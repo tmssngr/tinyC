@@ -59,7 +59,6 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
 	call printIntLf_Pi16[g{r0}]
 	move h{r0}, h{r8}
 	call printIntLf_Pi16[h{r0}]
-	; 17:35 return a + b + c + d + e + f + g + h
 	move t.14.1{r0}, param.a{r16}
 	add t.14.1{r0}, param.b{r18}
 	add t.13.1{r0}, param.c{r20}
