@@ -15,7 +15,7 @@ tileValue_Pu8:
         ld   r2, #%01
         ; const index.1{r3}, 0
         ld   r3, #%00
-        ; 42:2 for index < exponent
+        ; 45:2 for index < exponent
         jr   for_1
 
 for_1_body:
@@ -28,13 +28,13 @@ for_1:
         ; branch index.2{r3} lt param.exponent{r0}: for_1_body
         cp   r3, r0
         jr   ult, for_1_body
-        ; 45:9 return value
+        ; 48:9 return value
         ; move value.2{r0}, value.2{r1}
         ld   r0, r1
         ld   r1, r2
         ret
 
-        ; void spawnTile
+        ; u8 spawnTile
 spawnTile:
         ; save clobbered non-volatile registers
         push r8
@@ -43,13 +43,13 @@ spawnTile:
         ld   r0, #%00
         ; const index.1{r1}, 0
         ld   r1, #%00
-        ; 50:2 for index < 16
+        ; 53:2 for index < 16
         ; move emptyCount.2{r8}, emptyCount.1{r0}
         ld   r8, r0
         jr   for_2
 
 for_2_body:
-        ; 51:3 if [...] == 0
+        ; 54:3 if [...] == 0
         ; cast t.7.1{r1}(i16), index.2{r0}(u8)
         ld   r2, r0
         ld   r1, #0
@@ -82,9 +82,9 @@ for_2:
         ; branch index.2{r0} lt 16: for_2_body
         cp   r0, #%10
         jr   ult, for_2_body
-        ; branch emptyCount.2{r8} equals 0: spawnTile_ret
+        ; branch emptyCount.2{r8} equals 0: if_4_then
         cp   r8, #%00
-        jr   eq, spawnTile_ret
+        jr   eq, if_4_then
         ; call t.9.1{r0} = random16[] -> i16
         call random16
         ; cast t.10.1{r2}(i16), emptyCount.2{r8}(u8)
@@ -104,30 +104,39 @@ for_2:
         ld   r0, r1
         ; const index.3{r1}, 0
         ld   r1, #%00
-        ; 60:2 for index < 16
+        ; 63:2 for index < 16
+        ; move chosen.2{r2}, chosen.1{r0}
+        ld   r2, r0
         ; move index.4{r8}, index.3{r1}
         ld   r8, r1
         jr   for_5
 
 for_5_body:
-        ; 61:3 if [...] != 0
-        ; cast t.13.1{r1}(i16), index.4{r8}(u8)
-        ld   r2, r8
-        ld   r1, #0
+        ; 64:3 if [...] != 0
+        ; cast t.13.1{r0}(i16), index.4{r8}(u8)
+        ld   r1, r8
+        ld   r0, #0
         ; addrof t.12.1{r4}, tiles
         ld   r4, #hi(var_0)
         ld   r5, #lo(var_0)
-        ; add t.12.2{r4}, t.13.1{r1}
-        add  r5, r2
-        adc  r4, r1
-        ; load t.11.1{r1}, [t.12.2{r4}]
-        lde  r1, @rr4
-        ; branch t.11.1{r1} notequals 0: for_5_continue
-        cp   r1, #%00
-        jr   ne, for_5_continue
-        ; branch chosen.2{r0} equals 0: if_7_then
+        ; add t.12.2{r4}, t.13.1{r0}
+        add  r5, r1
+        adc  r4, r0
+        ; load t.11.1{r0}, [t.12.2{r4}]
+        lde  r0, @rr4
+        ; branch t.11.1{r0} equals 0: if_6_end
         cp   r0, #%00
+        jr   eq, if_6_end
+        ; move chosen.3{r0}, chosen.2{r2}
+        ld   r0, r2
+        jr   for_5_continue
+
+if_6_end:
+        ; branch chosen.2{r2} equals 0: if_7_then
+        cp   r2, #%00
         jr   eq, if_7_then
+        ; move chosen.4{r0}, chosen.2{r2}
+        ld   r0, r2
         ; sub chosen.4{r0}, 1
         dec  r0
 for_5_continue:
@@ -135,18 +144,29 @@ for_5_continue:
         ld   r1, r8
         ; add index.8{r1}, 1
         inc  r1
+        ; move chosen.2{r2}, chosen.3{r0}
+        ld   r2, r0
         ; move index.4{r8}, index.8{r1}
         ld   r8, r1
+        jr   for_5
+
+if_4_then:
+        ; const {r0}, 255
+        ld   r0, #%ff
+        jr   spawnTile_ret
+
 for_5:
-        ; branch index.4{r8} gteq 16: spawnTile_ret, for_5_body
+        ; branch index.4{r8} lt 16: for_5_body
         cp   r8, #%10
-        jr   uge, spawnTile_ret
-        jr   for_5_body
+        jr   ult, for_5_body
+        ; const {r0}, 255
+        ld   r0, #%ff
+        jr   spawnTile_ret
 
 if_7_then:
         ; const tile.1{r9}, 1
         ld   r9, #%01
-        ; 66:4 if random16([]) % 10 == 0
+        ; 69:4 if random16([]) % 10 == 0
         ; call t.15.1{r0} = random16[] -> i16
         call random16
         ; mod t.14.1{r0}, 10
@@ -184,7 +204,9 @@ if_8_end:
         adc  r4, r1
         ; store [t.16.2{r4}], tile.2{r0}
         lde  @rr4, r0
-        ; 70:4 return
+        ; 73:11 return index
+        ; move index.4{r0}, index.4{r8}
+        ld   r0, r8
 spawnTile_ret:
         ; restore clobbered non-volatile registers
         pop  r9
@@ -224,7 +246,7 @@ slideLine_Pu8_Pu8:
         ld   r3, #%00
         ; const position.1{r4}, 0
         ld   r4, #%00
-        ; 81:2 for position < 4
+        ; 85:2 for position < 4
         ; move source.2{r10}, source.1{r0}
         ld   r10, r0
         ; move target.2{r11}, target.1{r1}
@@ -272,7 +294,7 @@ for_9_body:
         ld   r1, r3
         ; load tile.1{r2}, [sourceTile.2{r2}]
         lde  r2, @rr2
-        ; 84:3 if tile != 0
+        ; 88:3 if tile != 0
         ; branch tile.1{r2} notequals 0: if_10_then
         cp   r2, #%00
         jr   ne, if_10_then
@@ -287,7 +309,7 @@ if_10_then:
         lde  @rr0, r3
         ; const merged.1{r0}, 0
         ld   r0, #%00
-        ; 87:4 if target != first && !previousMerged
+        ; 91:4 if target != first && !previousMerged
         ; branch target.2{r11} notequals param.first{r8}: and_12
         cp   r11, r8
         jr   ne, and_12
@@ -359,7 +381,7 @@ if_11_then:
         ; add previousTile.2{r6}, t.16.1{r3}
         add  r7, r4
         adc  r6, r3
-        ; 90:5 if *previousTile == tile
+        ; 94:5 if *previousTile == tile
         ; move previousTile.2{r4}, previousTile.2{r6}
         ld   r4, r6
         ld   r5, r7
@@ -394,17 +416,21 @@ if_11_then:
         jr   if_11_end
 
 if_13_then:
-        ; cast t.19.1{r6}(i16), source.2{r10}(u8)
+        ; move t.18.1{r0}, previous.1{r1}
+        ld   r0, r1
+        ; or t.18.1{r0}, 128
+        or  r0, #%80
+        ; cast t.20.1{r6}(i16), source.2{r10}(u8)
         ld   r7, r10
         ld   r6, #0
-        ; addrof t.18.1{r12}, moveTargets
+        ; addrof t.19.1{r12}, moveTargets
         ld   r12, #hi(var_2)
         ld   r13, #lo(var_2)
-        ; add t.18.2{r12}, t.19.1{r6}
+        ; add t.19.2{r12}, t.20.1{r6}
         add  r13, r7
         adc  r12, r6
-        ; store [t.18.2{r12}], previous.1{r1}
-        lde  @rr12, r1
+        ; store [t.19.2{r12}], t.18.1{r0}
+        lde  @rr12, r0
         ; move nextTile.1{r0}, tile.1{r2}
         ld   r0, r2
         ; addrof memVarAddr{r14}, tile.1
@@ -420,16 +446,16 @@ if_13_then:
         ld   r12, r0
         ; store [previousTile.2{r4}], nextTile.1{r12}
         lde  @rr4, r12
-        ; call t.20.1{r0} = tileValue_Pu8[nextTile.1{r0}] -> i16
+        ; call t.21.1{r0} = tileValue_Pu8[nextTile.1{r0}] -> i16
         call tileValue_Pu8
-        ; cast mergedScore.1{r0}(i32), t.20.1{r0}(i16)
+        ; cast mergedScore.1{r0}(i32), t.21.1{r0}(i16)
         ld   r3, r1
         ld   r2, r0
         ld   r1, r2
         rl   r1
         sbc  r1, r1
         sbc  r0, r0
-        ; addrof a.22.1{r4}, score
+        ; addrof a.23.1{r4}, score
         ld   r4, #hi(var_3)
         ld   r5, #lo(var_3)
         ; addrof memVarAddr{r14}, param.first
@@ -446,7 +472,7 @@ if_13_then:
         adc  r14, #%00
         ; store [memVarAddr{r14}], param.step{r9}
         lde  @rr14, r9
-        ; load t.23.1{r6}, [a.22.1{r4}]
+        ; load t.24.1{r6}, [a.23.1{r4}]
         lde  r6, @rr4
         incw r4
         lde  r7, @rr4
@@ -456,20 +482,20 @@ if_13_then:
         lde  r9, @rr4
         sub  r5, #3
         sbc  r4, #0
-        ; move t.21.1{r4}, t.23.1{r6}
+        ; move t.22.1{r4}, t.24.1{r6}
         ld   r4, r6
         ld   r5, r7
         ld   r6, r8
         ld   r7, r9
-        ; add t.21.1{r4}, mergedScore.1{r0}
+        ; add t.22.1{r4}, mergedScore.1{r0}
         add  r7, r3
         adc  r6, r2
         adc  r5, r1
         adc  r4, r0
-        ; addrof a.24.1{r0}, score
+        ; addrof a.25.1{r0}, score
         ld   r0, #hi(var_3)
         ld   r1, #lo(var_3)
-        ; store [a.24.1{r0}], t.21.1{r4}
+        ; store [a.25.1{r0}], t.22.1{r4}
         lde  @rr0, r4
         incw r0
         lde  @rr0, r5
@@ -479,16 +505,16 @@ if_13_then:
         lde  @rr0, r7
         sub  r1, #3
         sbc  r0, #0
-        ; 96:6 if nextTile == 11
+        ; 101:6 if nextTile == 11
         ; branch nextTile.1{r12} notequals 11: if_14_end
         cp   r12, #%0b
         jr   ne, if_14_end
-        ; const t.25.1{r0}, 1
+        ; const t.26.1{r0}, 1
         ld   r0, #%01
-        ; addrof a.26.1{r2}, gameState
+        ; addrof a.27.1{r2}, gameState
         ld   r2, #hi(var_4)
         ld   r3, #lo(var_4)
-        ; store [a.26.1{r2}], t.25.1{r0}
+        ; store [a.27.1{r2}], t.26.1{r0}
         lde  @rr2, r0
 if_14_end:
         ; const merged.3{r0}, 1
@@ -517,26 +543,26 @@ if_11_end:
         jr   if_10_end
 
 if_15_then:
-        ; cast t.28.1{r0}(i16), source.2{r10}(u8)
+        ; cast t.29.1{r0}(i16), source.2{r10}(u8)
         ld   r1, r10
         ld   r0, #0
-        ; addrof t.27.1{r2}, moveTargets
+        ; addrof t.28.1{r2}, moveTargets
         ld   r2, #hi(var_2)
         ld   r3, #lo(var_2)
-        ; add t.27.2{r2}, t.28.1{r0}
+        ; add t.28.2{r2}, t.29.1{r0}
         add  r3, r1
         adc  r2, r0
         ; move target.2{r0}, target.2{r11}
         ld   r0, r11
-        ; store [t.27.2{r2}], target.2{r0}
+        ; store [t.28.2{r2}], target.2{r0}
         lde  @rr2, r0
-        ; cast t.30.1{r1}(i16), target.2{r0}(u8)
+        ; cast t.31.1{r1}(i16), target.2{r0}(u8)
         ld   r2, r0
         ld   r1, #0
-        ; addrof t.29.1{r4}, tiles
+        ; addrof t.30.1{r4}, tiles
         ld   r4, #hi(var_0)
         ld   r5, #lo(var_0)
-        ; add t.29.2{r4}, t.30.1{r1}
+        ; add t.30.2{r4}, t.31.1{r1}
         add  r5, r2
         adc  r4, r1
         ; addrof memVarAddr{r14}, tile.1
@@ -546,9 +572,9 @@ if_15_then:
         adc  r14, #%00
         ; load tile.1{r1}, [memVarAddr{r14}]
         lde  r1, @rr14
-        ; store [t.29.2{r4}], tile.1{r1}
+        ; store [t.30.2{r4}], tile.1{r1}
         lde  @rr4, r1
-        ; 107:5 if target != source
+        ; 112:5 if target != source
         ; branch target.2{r0} notequals source.2{r10}: if_16_then
         cp   r0, r10
         jr   ne, if_16_then
@@ -596,7 +622,7 @@ for_9:
         ; branch position.2{r16} lt 4: for_9_body
         cp   %30, #%04
         jr   ult, for_9_body
-        ; 116:9 return moved
+        ; 121:9 return moved
         ; move moved.2{r0}, moved.2{r13}
         ld   r0, r13
         ; restore clobbered non-volatile registers
@@ -626,7 +652,7 @@ slide_Pu8:
         ld   r8, r0
         ; const index.1{r0}, 0
         ld   r0, #%00
-        ; 120:2 for index < 16
+        ; 125:2 for index < 16
         jr   for_17
 
 for_17_body:
@@ -673,7 +699,7 @@ for_17:
         ld   r0, #%00
         ; const line.1{r1}, 0
         ld   r1, #%00
-        ; 125:2 for line < 4
+        ; 130:2 for line < 4
         ; move moved.2{r9}, moved.1{r0}
         ld   r9, r0
         ; move line.2{r10}, line.1{r1}
@@ -688,7 +714,7 @@ for_18_body:
         add r0, r0
         ; const step.1{r1}, 1
         ld   r1, #%01
-        ; 128:3 if direction == 1
+        ; 133:3 if direction == 1
         ; branch param.direction{r8} equals 1: if_19_then
         cp   r8, #%01
         jr   eq, if_19_then
@@ -725,7 +751,7 @@ if_21_then:
         ; const step.5{r1}, 252
         ld   r1, #%fc
 if_19_end:
-        ; 140:3 if slideLine_Pu8_Pu8([ExprVarAccess[varName=first, index=4, scope=function, type=u8, varIsArray=false, location=140:16], ExprVarAccess[varName=step, index=5, scope=function, type=u8, varIsArray=false, location=140:23]])
+        ; 145:3 if slideLine_Pu8_Pu8([ExprVarAccess[varName=first, index=4, scope=function, type=u8, varIsArray=false, location=145:16], ExprVarAccess[varName=step, index=5, scope=function, type=u8, varIsArray=false, location=145:23]])
         ; call t.13.1{r0} = slideLine_Pu8_Pu8[first.3{r0}, step.3{r1}] -> bool
         call slideLine_Pu8_Pu8
         ; branch t.13.1{r0} notequals 0: if_22_then
@@ -751,7 +777,7 @@ for_18:
         ; branch line.2{r10} lt 4: for_18_body
         cp   r10, #%04
         jr   ult, for_18_body
-        ; 144:9 return moved
+        ; 149:9 return moved
         ; move moved.2{r0}, moved.2{r9}
         ld   r0, r9
         ; restore clobbered non-volatile registers
@@ -764,7 +790,7 @@ for_18:
 canMove:
         ; const index.1{r0}, 0
         ld   r0, #%00
-        ; 148:2 for index < 16
+        ; 153:2 for index < 16
         jr   for_23
 
 for_23_body:
@@ -779,11 +805,11 @@ for_23_body:
         adc  r4, r1
         ; load tile.1{r1}, [t.2.2{r4}]
         lde  r1, @rr4
-        ; 150:3 if tile == 0
+        ; 155:3 if tile == 0
         ; branch tile.1{r1} equals 0: if_24_then
         cp   r1, #%00
         jr   eq, if_24_then
-        ; 153:3 if index & 3 != 3 && [...] == tile
+        ; 158:3 if index & 3 != 3 && [...] == tile
         ; move t.4.1{r2}, index.2{r0}
         ld   r2, r0
         ; and t.4.1{r2}, 3
@@ -1116,6 +1142,828 @@ drawTileAt_Pi16_Pi16_Pu8_ret:
         pop  r8
         ret
 
+        ; u8 tileRow_Pu8
+        ; arg index (u8): r0
+tileRow_Pu8:
+        ; 226:19 return index & 12 + 3
+        ; and t.2.1{r0}, 12
+        and  r0, #%0c
+        ; add t.1.1{r0}, 3
+        add  r0, #%03
+        ret
+
+        ; u8 tileColumn_Pu8
+        ; arg index (u8): r0
+tileColumn_Pu8:
+        ; and column.1{r0}, 3
+        and  r0, #%03
+        ; 231:36 return column << 3 + 1 + column
+        ; move t.4.1{r1}, column.1{r0}
+        ld   r1, r0
+        ; shiftleft t.4.1{r1}, 3
+        add r1, r1
+        add r1, r1
+        add r1, r1
+        ; add t.3.1{r1}, 1
+        inc  r1
+        ; add t.2.1{r1}, column.1{r0}
+        add  r1, r0
+        ; move t.2.1{r0}, t.2.1{r1}
+        ld   r0, r1
+        ret
+
+        ; void clearTileTrail_Pu8_Pu8_Pu8_Pu8
+        ; arg row (u8): r0
+        ; arg column (u8): r1
+        ; arg direction (u8): r2
+        ; arg distance (u8): r3
+clearTileTrail_Pu8_Pu8_Pu8_Pu8:
+        ; save clobbered non-volatile registers
+        push r8
+        push r9
+        push r10
+        push r11
+        push r12
+        push r13
+        ; const width.1{r4}, 8
+        ld   r4, #%08
+        ; const height.1{r5}, 3
+        ld   r5, #%03
+        ; 237:2 if direction < 2
+        ; branch param.direction{r2} lt 2: if_42_then
+        cp   r2, #%02
+        jr   ult, if_42_then
+        ; branch param.distance{r3} gteq height.1{r5}: clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_14, if_45_end
+        cp   r3, r5
+        jr   uge, clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_14
+        jr   if_45_end
+
+if_42_then:
+        ; branch param.distance{r3} gteq width.1{r4}: clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_16, if_43_end
+        cp   r3, r4
+        jr   uge, clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_16
+        jr   if_43_end
+
+clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_14:
+        ; move height.2{r3}, height.1{r5}
+        ld   r3, r5
+        jr   if_45_end
+
+clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_16:
+        ; move width.3{r3}, width.1{r4}
+        ld   r3, r4
+        jr   if_43_end
+
+if_45_end:
+        ; branch param.direction{r2} notequals 2: clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_15, if_46_then
+        cp   r2, #%02
+        jr   ne, clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_15
+        jr   if_46_then
+
+if_43_end:
+        ; branch param.direction{r2} notequals 0: clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_17, if_44_then
+        cp   r2, #%00
+        jr   ne, clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_17
+        jr   if_44_then
+
+clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_15:
+        ; move column.3{r8}, param.column{r1}
+        ld   r8, r1
+        ; move width.5{r1}, width.1{r4}
+        ld   r1, r4
+        ; move height.5{r9}, height.2{r3}
+        ld   r9, r3
+        jr   if_42_end
+
+if_46_then:
+        ; const t.11.1{r2}, 3
+        ld   r2, #%03
+        ; sub t.10.1{r2}, height.2{r3}
+        sub  r2, r3
+        ; add row.4{r0}, t.10.1{r2}
+        add  r0, r2
+        ; move column.3{r8}, param.column{r1}
+        ld   r8, r1
+        ; move width.5{r1}, width.1{r4}
+        ld   r1, r4
+        ; move height.5{r9}, height.2{r3}
+        ld   r9, r3
+        jr   if_42_end
+
+clearTileTrail_Pu8_Pu8_Pu8_Pu8.no_critical_edge_17:
+        ; move column.3{r8}, param.column{r1}
+        ld   r8, r1
+        ; move width.5{r1}, width.3{r3}
+        ld   r1, r3
+        ; move height.5{r9}, height.1{r5}
+        ld   r9, r5
+        jr   if_42_end
+
+if_44_then:
+        ; const t.9.1{r2}, 8
+        ld   r2, #%08
+        ; sub t.8.1{r2}, width.3{r3}
+        sub  r2, r3
+        ; add column.4{r1}, t.8.1{r2}
+        add  r1, r2
+        ; move column.3{r8}, column.4{r1}
+        ld   r8, r1
+        ; move width.5{r1}, width.3{r3}
+        ld   r1, r3
+        ; move height.5{r9}, height.1{r5}
+        ld   r9, r5
+if_42_end:
+        ; const spaces.1{r2}, [string-14]
+        ld   r2, #hi(string_14)
+        ld   r3, #lo(string_14)
+        ; const t.14.1{r4}, 8
+        ld   r4, #%08
+        ; sub t.13.1{r4}, width.5{r1}
+        sub  r4, r1
+        ; cast t.12.1{r4}(i16), t.13.1{r4}(u8)
+        ld   r5, r4
+        ld   r4, #0
+        ; move spaces.2{r10}, spaces.1{r2}
+        ld   r11, r3
+        ld   r10, r2
+        ; add spaces.2{r10}, t.12.1{r4}
+        add  r11, r5
+        adc  r10, r4
+        ; const line.1{r1}, 0
+        ld   r1, #%00
+        ; 255:2 for line < height
+        ; move row.5{r12}, row.3{r0}
+        ld   r12, r0
+        ; move line.2{r13}, line.1{r1}
+        ld   r13, r1
+        jr   for_47
+
+for_47_body:
+        ; cast t.15.1{r0}(i16), row.5{r12}(u8)
+        ld   r1, r12
+        ld   r0, #0
+        ; cast t.16.1{r2}(i16), column.3{r8}(u8)
+        ld   r3, r8
+        ld   r2, #0
+        ; call setCursor_Pi16_Pi16[t.15.1{r0}, t.16.1{r2}]
+        call setCursor_Pi16_Pi16
+        ; move spaces.2{r0}, spaces.2{r10}
+        ld   r0, r10
+        ld   r1, r11
+        ; call printString_P_pu8[spaces.2{r0}]
+        call printString_P_pu8
+        ; move row.6{r0}, row.5{r12}
+        ld   r0, r12
+        ; add row.6{r0}, 1
+        inc  r0
+        ; move line.3{r1}, line.2{r13}
+        ld   r1, r13
+        ; add line.3{r1}, 1
+        inc  r1
+        ; move row.5{r12}, row.6{r0}
+        ld   r12, r0
+        ; move line.2{r13}, line.3{r1}
+        ld   r13, r1
+for_47:
+        ; branch line.2{r13} lt height.5{r9}: for_47_body
+        cp   r13, r9
+        jr   ult, for_47_body
+        ; restore clobbered non-volatile registers
+        pop  r13
+        pop  r12
+        pop  r11
+        pop  r10
+        pop  r9
+        pop  r8
+        ret
+
+        ; bool drawMoveFrame_Pu8_Pu8_Pu8_Pbool
+        ; arg direction (u8): r0
+        ; arg previous (u8): r1
+        ; arg travel (u8): r2
+        ; arg erase (bool): r3
+drawMoveFrame_Pu8_Pu8_Pu8_Pbool:
+        ; save clobbered non-volatile registers
+        push r8
+        push r9
+        push r10
+        push r11
+        push r12
+        push r13
+        push r14
+        push r15
+        push %30
+        push %31
+        push %32
+        push %33
+        push %34
+        push %35
+        push %36
+        push %37
+        push %38
+        ; move param.direction{r8}, direction{r0}
+        ld   r8, r0
+        ; move param.previous{r9}, previous{r1}
+        ld   r9, r1
+        ; move param.travel{r10}, travel{r2}
+        ld   r10, r2
+        ; move param.erase{r11}, erase{r3}
+        ld   r11, r3
+        ; lt horizontal.1{r12}, param.direction{r8}, 2
+        cp   r8, #%02
+        jr   ult, .ult2
+        ld   r12, #0  ; false
+        jr   .2
+.ult2:
+        ld   r12, #1
+.2:
+        ; and t.17.1{r0}, 1
+        and  r0, #%01
+        ; notequals forward.1{r13}, t.17.1{r0}, 0
+        cp   r0, #%00
+        jr   ne, .ne3
+        ld   r13, #0  ; false
+        jr   .3
+.ne3:
+        ld   r13, #1
+.3:
+        ; const pending.1{r0}, 0
+        ld   r0, #%00
+        ; const count.1{r1}, 0
+        ld   r1, #%00
+        ; 267:2 for count < 16
+        ; move pending.2{r16}, pending.1{r0}
+        ld   %30, r0
+        ; move count.2{r17}, count.1{r1}
+        ld   %31, r1
+        jr   for_48
+
+for_48_body:
+        ; move index.1{r0}, count.2{r17}
+        ld   r0, %31
+        ; 269:3 if !forward
+        ; branch forward.1{r13} equals 0: if_49_then
+        cp   r13, #%00
+        jr   eq, if_49_then
+        ; move index.2{r18}, index.1{r0}
+        ld   %32, r0
+        jr   if_49_end
+
+if_49_then:
+        ; const t.18.1{r0}, 15
+        ld   r0, #%0f
+        ; sub index.3{r0}, count.2{r17}
+        sub  r0, %31
+        ; move index.2{r18}, index.3{r0}
+        ld   %32, r0
+if_49_end:
+        ; cast t.20.1{r0}(i16), index.2{r18}(u8)
+        ld   r1, %32
+        ld   r0, #0
+        ; addrof t.19.1{r2}, moveTiles
+        ld   r2, #hi(var_1)
+        ld   r3, #lo(var_1)
+        ; add t.19.2{r2}, t.20.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load exponent.1{r4}, [t.19.2{r2}]
+        lde  r4, @rr2
+        ; 274:3 if exponent == 0
+        ; branch exponent.1{r4} equals 0: for_48_continue
+        cp   r4, #%00
+        jr   eq, for_48_continue
+        ; addrof t.22.1{r2}, moveTargets
+        ld   r2, #hi(var_2)
+        ld   r3, #lo(var_2)
+        ; add t.22.2{r2}, t.23.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load t.21.1{r0}, [t.22.2{r2}]
+        lde  r0, @rr2
+        ; move target.1{r19}, t.21.1{r0}
+        ld   %33, r0
+        ; and target.1{r19}, 15
+        and  %33, #%0f
+        ; move distance.1{r0}, index.2{r18}
+        ld   r0, %32
+        ; sub distance.1{r0}, target.1{r19}
+        sub  r0, %33
+        ; 280:3 if forward
+        ; branch forward.1{r13} equals 0: if_51_end
+        cp   r13, #%00
+        jr   eq, if_51_end
+        ; move distance.3{r0}, target.1{r19}
+        ld   r0, %33
+        ; sub distance.3{r0}, index.2{r18}
+        sub  r0, %32
+if_51_end:
+        ; branch horizontal.1{r12} notequals 0: if_52_then
+        cp   r12, #%00
+        jr   ne, if_52_then
+        ; move distance.4{r20}, distance.2{r0}
+        ld   %34, r0
+        jr   if_52_end
+
+if_52_then:
+        ; move t.24.1{r1}, distance.2{r0}
+        ld   r1, r0
+        ; shiftleft t.24.1{r1}, 3
+        add r1, r1
+        add r1, r1
+        add r1, r1
+        ; add distance.5{r0}, t.24.1{r1}
+        add  r0, r1
+        ; move distance.4{r20}, distance.5{r0}
+        ld   %34, r0
+if_52_end:
+        ; move oldOffset.1{r0}, param.previous{r9}
+        ld   r0, r9
+        ; 289:3 if oldOffset > distance
+        ; branch oldOffset.1{r0} gt distance.4{r20}: if_53_then
+        cp   r0, %34
+        jr   ugt, if_53_then
+        ; move oldOffset.2{r21}, oldOffset.1{r0}
+        ld   %35, r0
+        jr   if_53_end
+
+if_53_then:
+        ; move oldOffset.3{r0}, distance.4{r20}
+        ld   r0, %34
+        ; move oldOffset.2{r21}, oldOffset.3{r0}
+        ld   %35, r0
+if_53_end:
+        ; move offset.1{r0}, param.travel{r10}
+        ld   r0, r10
+        ; 295:3 if offset >= distance
+        ; branch offset.1{r0} gteq distance.4{r20}: if_54_then
+        cp   r0, %34
+        jr   uge, if_54_then
+        ; const pending.8{r1}, 1
+        ld   r1, #%01
+        ; move pending.9{r16}, pending.8{r1}
+        ld   %30, r1
+        ; move offset.2{r22}, offset.1{r0}
+        ld   %36, r0
+        jr   if_54_end
+
+if_54_then:
+        ; move offset.3{r0}, distance.4{r20}
+        ld   r0, %34
+        ; move offset.2{r22}, offset.3{r0}
+        ld   %36, r0
+if_54_end:
+        ; branch oldOffset.2{r21} notequals offset.2{r22}: if_55_end
+        cp   %35, %36
+        jr   ne, if_55_end
+        ; branch param.erase{r11} notequals 0: for_48_continue
+        cp   r11, #%00
+        jr   ne, for_48_continue
+        ; cast t.27.1{r0}(i16), target.1{r19}(u8)
+        ld   r1, %33
+        ld   r0, #0
+        ; addrof t.26.1{r2}, tiles
+        ld   r2, #hi(var_0)
+        ld   r3, #lo(var_0)
+        ; add t.26.2{r2}, t.27.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load t.25.1{r0}, [t.26.2{r2}]
+        lde  r0, @rr2
+        ; branch exponent.1{r4} equals t.25.1{r0}: for_48_continue, if_55_end
+        cp   r4, r0
+        jr   eq, for_48_continue
+if_55_end:
+        ; move displacement.1{r0}, offset.2{r22}
+        ld   r0, %36
+        ; 307:3 if erase
+        ; branch param.erase{r11} equals 0: if_58_end
+        cp   r11, #%00
+        jr   eq, if_58_end
+        ; move displacement.3{r0}, oldOffset.2{r21}
+        ld   r0, %35
+if_58_end:
+        ; branch forward.1{r13} notequals 0: if_59_end
+        cp   r13, #%00
+        jr   ne, if_59_end
+        ; const t.28.1{r1}, 0
+        ld   r1, #%00
+        ; sub displacement.5{r1}, displacement.2{r0}
+        sub  r1, r0
+        ; move displacement.4{r0}, displacement.5{r1}
+        ld   r0, r1
+if_59_end:
+        ; move t.29.1{r1}, index.2{r18}
+        ld   r1, %32
+        ; and t.29.1{r1}, 12
+        and  r1, #%0c
+        ; add row.1{r1}, 3
+        add  r1, #%03
+        ; move column.1{r2}, index.2{r18}
+        ld   r2, %32
+        ; and column.1{r2}, 3
+        and  r2, #%03
+        ; move t.31.1{r3}, column.1{r2}
+        ld   r3, r2
+        ; shiftleft t.31.1{r3}, 3
+        add r3, r3
+        add r3, r3
+        add r3, r3
+        ; add t.30.1{r3}, 1
+        inc  r3
+        ; add column.2{r2}, t.30.1{r3}
+        add  r2, r3
+        ; 319:3 if horizontal
+        ; branch horizontal.1{r12} notequals 0: if_60_then
+        cp   r12, #%00
+        jr   ne, if_60_then
+        ; add row.2{r1}, displacement.4{r0}
+        add  r1, r0
+        ; move row.3{r23}, row.2{r1}
+        ld   %37, r1
+        ; move column.3{r24}, column.2{r2}
+        ld   %38, r2
+        jr   if_60_end
+
+if_60_then:
+        ; add column.4{r2}, displacement.4{r0}
+        add  r2, r0
+        ; move row.3{r23}, row.1{r1}
+        ld   %37, r1
+        ; move column.3{r24}, column.4{r2}
+        ld   %38, r2
+if_60_end:
+        ; branch param.erase{r11} notequals 0: if_61_then
+        cp   r11, #%00
+        jr   ne, if_61_then
+        ; cast t.33.1{r0}(i16), row.3{r23}(u8)
+        ld   r1, %37
+        ld   r0, #0
+        ; cast t.34.1{r2}(i16), column.3{r24}(u8)
+        ld   r3, %38
+        ld   r2, #0
+        ; call drawTileAt_Pi16_Pi16_Pu8[t.33.1{r0}, t.34.1{r2}, exponent.1{r4}]
+        call drawTileAt_Pi16_Pi16_Pu8
+        ; 331:4 if offset == distance
+        ; branch offset.2{r22} notequals distance.4{r20}: for_48_continue, if_62_then
+        cp   %36, %34
+        jr   ne, for_48_continue
+        jr   if_62_then
+
+if_61_then:
+        ; move t.32.1{r3}, offset.2{r22}
+        ld   r3, %36
+        ; sub t.32.1{r3}, oldOffset.2{r21}
+        sub  r3, %35
+        ; move row.3{r0}, row.3{r23}
+        ld   r0, %37
+        ; move column.3{r1}, column.3{r24}
+        ld   r1, %38
+        ; move param.direction{r2}, param.direction{r8}
+        ld   r2, r8
+        ; call clearTileTrail_Pu8_Pu8_Pu8_Pu8[row.3{r0}, column.3{r1}, param.direction{r2}, t.32.1{r3}]
+        call clearTileTrail_Pu8_Pu8_Pu8_Pu8
+        jr   for_48_continue
+
+if_62_then:
+        ; 332:5 if [...] & 128 != 0
+        ; cast t.38.1{r0}(i16), index.2{r18}(u8)
+        ld   r1, %32
+        ld   r0, #0
+        ; addrof t.37.1{r2}, moveTargets
+        ld   r2, #hi(var_2)
+        ld   r3, #lo(var_2)
+        ; add t.37.2{r2}, t.38.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load t.36.1{r0}, [t.37.2{r2}]
+        lde  r0, @rr2
+        ; and t.35.1{r0}, 128
+        and  r0, #%80
+        ; branch t.35.1{r0} notequals 0: if_63_then
+        cp   r0, #%00
+        jr   ne, if_63_then
+        ; 336:10 if [...] & 64 != 0
+        ; cast t.51.1{r0}(i16), target.1{r19}(u8)
+        ld   r1, %33
+        ld   r0, #0
+        ; addrof t.50.1{r2}, moveTargets
+        ld   r2, #hi(var_2)
+        ld   r3, #lo(var_2)
+        ; add t.50.2{r2}, t.51.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load t.49.1{r0}, [t.50.2{r2}]
+        lde  r0, @rr2
+        ; and t.48.1{r0}, 64
+        and  r0, #%40
+        ; branch t.48.1{r0} equals 0: for_48_continue, if_64_then
+        cp   r0, #%00
+        jr   eq, for_48_continue
+        jr   if_64_then
+
+if_63_then:
+        ; cast t.42.1{r0}(i16), target.1{r19}(u8)
+        ld   r1, %33
+        ld   r0, #0
+        ; addrof t.41.1{r2}, moveTargets
+        ld   r2, #hi(var_2)
+        ld   r3, #lo(var_2)
+        ; add t.41.2{r2}, t.42.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load t.40.1{r0}, [t.41.2{r2}]
+        lde  r0, @rr2
+        ; or t.39.1{r0}, 64
+        or  r0, #%40
+        ; cast t.44.1{r1}(i16), target.1{r19}(u8)
+        ld   r2, %33
+        ld   r1, #0
+        ; addrof t.43.1{r4}, moveTargets
+        ld   r4, #hi(var_2)
+        ld   r5, #lo(var_2)
+        ; add t.43.2{r4}, t.44.1{r1}
+        add  r5, r2
+        adc  r4, r1
+        ; store [t.43.2{r4}], t.39.1{r0}
+        lde  @rr4, r0
+        ; const t.45.1{r0}, 0
+        ld   r0, #%00
+        ; cast t.47.1{r1}(i16), index.2{r18}(u8)
+        ld   r2, %32
+        ld   r1, #0
+        ; addrof t.46.1{r4}, moveTiles
+        ld   r4, #hi(var_1)
+        ld   r5, #lo(var_1)
+        ; add t.46.2{r4}, t.47.1{r1}
+        add  r5, r2
+        adc  r4, r1
+        ; store [t.46.2{r4}], t.45.1{r0}
+        lde  @rr4, r0
+        jr   for_48_continue
+
+if_64_then:
+        ; move target.1{r0}, target.1{r19}
+        ld   r0, %33
+        ; call t.53.1{r0} = tileRow_Pu8[target.1{r0}] -> u8
+        call tileRow_Pu8
+        ; cast t.52.1{r20}(i16), t.53.1{r0}(u8)
+        ld   %35, r0
+        ld   %34, #0
+        ; move target.1{r0}, target.1{r19}
+        ld   r0, %33
+        ; call t.55.1{r0} = tileColumn_Pu8[target.1{r0}] -> u8
+        call tileColumn_Pu8
+        ; cast t.54.1{r2}(i16), t.55.1{r0}(u8)
+        ld   r3, r0
+        ld   r2, #0
+        ; cast t.58.1{r0}(i16), target.1{r19}(u8)
+        ld   r1, %33
+        ld   r0, #0
+        ; addrof t.57.1{r4}, tiles
+        ld   r4, #hi(var_0)
+        ld   r5, #lo(var_0)
+        ; add t.57.2{r4}, t.58.1{r0}
+        add  r5, r1
+        adc  r4, r0
+        ; load t.56.1{r6}, [t.57.2{r4}]
+        lde  r6, @rr4
+        ; move t.52.1{r0}, t.52.1{r20}
+        ld   r0, %34
+        ld   r1, %35
+        ; move t.56.1{r4}, t.56.1{r6}
+        ld   r4, r6
+        ; call drawTileAt_Pi16_Pi16_Pu8[t.52.1{r0}, t.54.1{r2}, t.56.1{r4}]
+        call drawTileAt_Pi16_Pi16_Pu8
+        ; const t.59.1{r0}, 0
+        ld   r0, #%00
+        ; cast t.61.1{r1}(i16), index.2{r18}(u8)
+        ld   r2, %32
+        ld   r1, #0
+        ; addrof t.60.1{r4}, moveTiles
+        ld   r4, #hi(var_1)
+        ld   r5, #lo(var_1)
+        ; add t.60.2{r4}, t.61.1{r1}
+        add  r5, r2
+        adc  r4, r1
+        ; store [t.60.2{r4}], t.59.1{r0}
+        lde  @rr4, r0
+for_48_continue:
+        ; move count.5{r0}, count.2{r17}
+        ld   r0, %31
+        ; add count.5{r0}, 1
+        inc  r0
+        ; move count.2{r17}, count.5{r0}
+        ld   %31, r0
+for_48:
+        ; branch count.2{r17} lt 16: for_48_body
+        cp   %31, #%10
+        jr   ult, for_48_body
+        ; 343:9 return pending
+        ; move pending.2{r0}, pending.2{r16}
+        ld   r0, %30
+        ; restore clobbered non-volatile registers
+        pop  %38
+        pop  %37
+        pop  %36
+        pop  %35
+        pop  %34
+        pop  %33
+        pop  %32
+        pop  %31
+        pop  %30
+        pop  r15
+        pop  r14
+        pop  r13
+        pop  r12
+        pop  r11
+        pop  r10
+        pop  r9
+        pop  r8
+        ret
+
+        ; void animateMove_Pu8
+        ; arg direction (u8): r0
+animateMove_Pu8:
+        ; save clobbered non-volatile registers
+        push r8
+        push r9
+        push r10
+        push r11
+        ; move param.direction{r8}, direction{r0}
+        ld   r8, r0
+        ; const travel.1{r0}, 0
+        ld   r0, #%00
+        ; const speed.1{r1}, 1
+        ld   r1, #%01
+        ; const pending.1{r2}, 1
+        ld   r2, #%01
+        ; 352:2 while pending
+        ; move travel.2{r9}, travel.1{r0}
+        ld   r9, r0
+        ; move speed.2{r10}, speed.1{r1}
+        ld   r10, r1
+        ; move pending.2{r11}, pending.1{r2}
+        ld   r11, r2
+        jr   while_65
+
+while_65_body:
+        ; move previous.1{r11}, travel.2{r9}
+        ld   r11, r9
+        ; add travel.3{r9}, speed.2{r10}
+        add  r9, r10
+        ; add speed.3{r10}, 1
+        inc  r10
+        ; const t.7.1{r3}, 1
+        ld   r3, #%01
+        ; move param.direction{r0}, param.direction{r8}
+        ld   r0, r8
+        ; move previous.1{r1}, previous.1{r11}
+        ld   r1, r11
+        ; move travel.3{r2}, travel.3{r9}
+        ld   r2, r9
+        ; call _ = drawMoveFrame_Pu8_Pu8_Pu8_Pbool[param.direction{r0}, previous.1{r1}, travel.3{r2}, t.7.1{r3}] -> bool
+        call drawMoveFrame_Pu8_Pu8_Pu8_Pbool
+        ; const t.8.1{r3}, 0
+        ld   r3, #%00
+        ; move param.direction{r0}, param.direction{r8}
+        ld   r0, r8
+        ; move previous.1{r1}, previous.1{r11}
+        ld   r1, r11
+        ; move travel.3{r2}, travel.3{r9}
+        ld   r2, r9
+        ; call pending.3{r0} = drawMoveFrame_Pu8_Pu8_Pu8_Pbool[param.direction{r0}, previous.1{r1}, travel.3{r2}, t.8.1{r3}] -> bool
+        call drawMoveFrame_Pu8_Pu8_Pu8_Pbool
+        ; move pending.3{r11}, pending.3{r0}
+        ld   r11, r0
+        ; call waitFrame[]
+        call waitFrame
+while_65:
+        ; branch pending.2{r11} notequals 0: while_65_body
+        cp   r11, #%00
+        jr   ne, while_65_body
+        ; const index.1{r0}, 0
+        ld   r0, #%00
+        ; 362:2 for index < 16
+        ; move index.2{r8}, index.1{r0}
+        ld   r8, r0
+        jr   for_66
+
+for_66_body:
+        ; cast t.11.1{r0}(i16), index.2{r8}(u8)
+        ld   r1, r8
+        ld   r0, #0
+        ; addrof t.10.1{r2}, moveTargets
+        ld   r2, #hi(var_2)
+        ld   r3, #lo(var_2)
+        ; add t.10.2{r2}, t.11.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load t.9.1{r0}, [t.10.2{r2}]
+        lde  r0, @rr2
+        ; move target.1{r9}, t.9.1{r0}
+        ld   r9, r0
+        ; and target.1{r9}, 15
+        and  r9, #%0f
+        ; 364:3 if [...] != 0 && [...] != [...]
+        ; cast t.14.1{r0}(i16), index.2{r8}(u8)
+        ld   r1, r8
+        ld   r0, #0
+        ; addrof t.13.1{r2}, moveTiles
+        ld   r2, #hi(var_1)
+        ld   r3, #lo(var_1)
+        ; add t.13.2{r2}, t.14.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load t.12.1{r0}, [t.13.2{r2}]
+        lde  r0, @rr2
+        ; branch t.12.1{r0} equals 0: for_66_continue
+        cp   r0, #%00
+        jr   eq, for_66_continue
+        ; cast t.17.1{r0}(i16), index.2{r8}(u8)
+        ld   r1, r8
+        ld   r0, #0
+        ; addrof t.16.1{r2}, moveTiles
+        ld   r2, #hi(var_1)
+        ld   r3, #lo(var_1)
+        ; add t.16.2{r2}, t.17.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load t.15.1{r0}, [t.16.2{r2}]
+        lde  r0, @rr2
+        ; cast t.20.1{r1}(i16), target.1{r9}(u8)
+        ld   r2, r9
+        ld   r1, #0
+        ; addrof t.19.1{r4}, tiles
+        ld   r4, #hi(var_0)
+        ld   r5, #lo(var_0)
+        ; add t.19.2{r4}, t.20.1{r1}
+        add  r5, r2
+        adc  r4, r1
+        ; load t.18.1{r1}, [t.19.2{r4}]
+        lde  r1, @rr4
+        ; branch t.15.1{r0} equals t.18.1{r1}: for_66_continue
+        cp   r0, r1
+        jr   eq, for_66_continue
+        ; move target.1{r0}, target.1{r9}
+        ld   r0, r9
+        ; call t.23.1{r0} = tileRow_Pu8[target.1{r0}] -> u8
+        call tileRow_Pu8
+        ; cast t.22.1{r0}(i16), t.23.1{r0}(u8)
+        ld   r1, r0
+        ld   r0, #0
+        ; move t.21.1{r10}, t.22.1{r0}
+        ld   r11, r1
+        ld   r10, r0
+        ; add t.21.1{r10}, 1
+        incw r10
+        ; move target.1{r0}, target.1{r9}
+        ld   r0, r9
+        ; call t.26.1{r0} = tileColumn_Pu8[target.1{r0}] -> u8
+        call tileColumn_Pu8
+        ; cast t.25.1{r0}(i16), t.26.1{r0}(u8)
+        ld   r1, r0
+        ld   r0, #0
+        ; move t.24.1{r2}, t.25.1{r0}
+        ld   r3, r1
+        ld   r2, r0
+        ; add t.24.1{r2}, 1
+        incw r2
+        ; move t.21.1{r0}, t.21.1{r10}
+        ld   r0, r10
+        ld   r1, r11
+        ; call setCursor_Pi16_Pi16[t.21.1{r0}, t.24.1{r2}]
+        call setCursor_Pi16_Pi16
+        ; cast t.29.1{r0}(i16), target.1{r9}(u8)
+        ld   r1, r9
+        ld   r0, #0
+        ; addrof t.28.1{r2}, tiles
+        ld   r2, #hi(var_0)
+        ld   r3, #lo(var_0)
+        ; add t.28.2{r2}, t.29.1{r0}
+        add  r3, r1
+        adc  r2, r0
+        ; load t.27.1{r0}, [t.28.2{r2}]
+        lde  r0, @rr2
+        ; call printTile_Pu8[t.27.1{r0}]
+        call printTile_Pu8
+for_66_continue:
+        ; move index.4{r0}, index.2{r8}
+        ld   r0, r8
+        ; add index.4{r0}, 1
+        inc  r0
+        ; move index.2{r8}, index.4{r0}
+        ld   r8, r0
+for_66:
+        ; branch index.2{r8} lt 16: for_66_body
+        cp   r8, #%10
+        jr   ult, for_66_body
+        ; restore clobbered non-volatile registers
+        pop  r11
+        pop  r10
+        pop  r9
+        pop  r8
+        ret
+
         ; void drawFrame
 drawFrame:
         ; const arg.0.0{r0}, 12
@@ -1130,9 +1978,9 @@ drawFrame:
         ld   r3, #%00
         ; call setCursor_Pi16_Pi16[arg.1.0{r0}, arg.1.1{r2}]
         call setCursor_Pi16_Pi16
-        ; const t.0.1{r0}, [string-14]
-        ld   r0, #hi(string_14)
-        ld   r1, #lo(string_14)
+        ; const t.0.1{r0}, [string-15]
+        ld   r0, #hi(string_15)
+        ld   r1, #lo(string_15)
         ; call printString_P_pu8[t.0.1{r0}]
         call printString_P_pu8
         ret
@@ -1145,13 +1993,13 @@ clearBoard:
         ; const row.1{r0}, 0
         ld   r0, #%00
         ld   r1, #%00
-        ; 228:2 for row < 15
+        ; 404:2 for row < 15
         ; move row.2{r8}, row.1{r0}
         ld   r9, r1
         ld   r8, r0
-        jr   for_42
+        jr   for_69
 
-for_42_body:
+for_69_body:
         ; move t.1.1{r0}, row.2{r8}
         ld   r0, r8
         ld   r1, r9
@@ -1163,9 +2011,9 @@ for_42_body:
         ld   r3, #%01
         ; call setCursor_Pi16_Pi16[t.1.1{r0}, arg.0.1{r2}]
         call setCursor_Pi16_Pi16
-        ; const t.2.1{r0}, [string-15]
-        ld   r0, #hi(string_15)
-        ld   r1, #lo(string_15)
+        ; const t.2.1{r0}, [string-16]
+        ld   r0, #hi(string_16)
+        ld   r1, #lo(string_16)
         ; call printString_P_pu8[t.2.1{r0}]
         call printString_P_pu8
         ; move row.3{r0}, row.2{r8}
@@ -1176,14 +2024,14 @@ for_42_body:
         ; move row.2{r8}, row.3{r0}
         ld   r9, r1
         ld   r8, r0
-for_42:
-        ; branch row.2{r8} lt 15: for_42_body
+for_69:
+        ; branch row.2{r8} lt 15: for_69_body
         cp   r8, #%00
-        jr   lt, for_42_body
-        jr   ne, .lt2
+        jr   lt, for_69_body
+        jr   ne, .lt4
         cp   r9, #%0f
-        jr   ult, for_42_body
-.lt2:
+        jr   ult, for_69_body
+.lt4:
         ; restore clobbered non-volatile registers
         pop  r9
         pop  r8
@@ -1210,7 +2058,7 @@ drawBoard:
         ld   r2, #%03
         ; const boardRow.1{r3}, 0
         ld   r3, #%00
-        ; 238:2 for boardRow < 4
+        ; 414:2 for boardRow < 4
         ; move index.2{r8}, index.1{r0}
         ld   r8, r0
         ; move row.2{r9}, row.1{r1}
@@ -1218,23 +2066,23 @@ drawBoard:
         ld   r9, r1
         ; move boardRow.2{r11}, boardRow.1{r3}
         ld   r11, r3
-        jr   for_43
+        jr   for_70
 
-for_43_body:
+for_70_body:
         ; const column.1{r0}, 1
         ld   r0, #%00
         ld   r1, #%01
         ; const boardColumn.1{r2}, 0
         ld   r2, #%00
-        ; 240:3 for boardColumn < 4
+        ; 416:3 for boardColumn < 4
         ; move column.2{r12}, column.1{r0}
         ld   r13, r1
         ld   r12, r0
         ; move boardColumn.2{r16}, boardColumn.1{r2}
         ld   %30, r2
-        jr   for_44
+        jr   for_71
 
-for_44_body:
+for_71_body:
         ; cast t.7.1{r0}(i16), index.3{r8}(u8)
         ld   r1, r8
         ld   r0, #0
@@ -1275,10 +2123,10 @@ for_44_body:
         ld   r12, r1
         ; move boardColumn.2{r16}, boardColumn.3{r3}
         ld   %30, r3
-for_44:
-        ; branch boardColumn.2{r16} lt 4: for_44_body
+for_71:
+        ; branch boardColumn.2{r16} lt 4: for_71_body
         cp   %30, #%04
-        jr   ult, for_44_body
+        jr   ult, for_71_body
         ; move row.4{r0}, row.2{r9}
         ld   r0, r9
         ld   r1, r10
@@ -1294,10 +2142,10 @@ for_44:
         ld   r9, r0
         ; move boardRow.2{r11}, boardRow.4{r2}
         ld   r11, r2
-for_43:
-        ; branch boardRow.2{r11} lt 4: for_43_body
+for_70:
+        ; branch boardRow.2{r11} lt 4: for_70_body
         cp   r11, #%04
-        jr   ult, for_43_body
+        jr   ult, for_70_body
         ; restore clobbered non-volatile registers
         pop  %30
         pop  r15
@@ -1320,9 +2168,9 @@ drawScore:
         ld   r3, #%00
         ; call setCursor_Pi16_Pi16[arg.0.0{r0}, arg.0.1{r2}]
         call setCursor_Pi16_Pi16
-        ; const t.0.1{r0}, [string-16]
-        ld   r0, #hi(string_16)
-        ld   r1, #lo(string_16)
+        ; const t.0.1{r0}, [string-17]
+        ld   r0, #hi(string_17)
+        ld   r1, #lo(string_17)
         ; call printString_P_pu8[t.0.1{r0}]
         call printString_P_pu8
         ; addrof a.1.1{r0}, score
@@ -1345,9 +2193,9 @@ drawScore:
         ld   r3, r5
         ; call printUint_Pi32[t.2.1{r0}]
         call printUint_Pi32
-        ; const t.3.1{r0}, [string-17]
-        ld   r0, #hi(string_17)
-        ld   r1, #lo(string_17)
+        ; const t.3.1{r0}, [string-18]
+        ld   r0, #hi(string_18)
+        ld   r1, #lo(string_18)
         ; call printString_P_pu8[t.3.1{r0}]
         call printString_P_pu8
         ret
@@ -1362,9 +2210,9 @@ drawStatus:
         ld   r3, #%00
         ; call setCursor_Pi16_Pi16[arg.0.0{r0}, arg.0.1{r2}]
         call setCursor_Pi16_Pi16
-        ; const t.0.1{r0}, [string-18]
-        ld   r0, #hi(string_18)
-        ld   r1, #lo(string_18)
+        ; const t.0.1{r0}, [string-19]
+        ld   r0, #hi(string_19)
+        ld   r1, #lo(string_19)
         ; call printString_P_pu8[t.0.1{r0}]
         call printString_P_pu8
         ; const arg.2.0{r0}, 19
@@ -1375,33 +2223,33 @@ drawStatus:
         ld   r3, #%00
         ; call setCursor_Pi16_Pi16[arg.2.0{r0}, arg.2.1{r2}]
         call setCursor_Pi16_Pi16
-        ; 260:2 if gameState == 1
+        ; 436:2 if gameState == 1
         ; addrof a.1.1{r0}, gameState
         ld   r0, #hi(var_4)
         ld   r1, #lo(var_4)
         ; load t.2.1{r2}, [a.1.1{r0}]
         lde  r2, @rr0
-        ; branch t.2.1{r2} equals 1: if_45_then
+        ; branch t.2.1{r2} equals 1: if_72_then
         cp   r2, #%01
-        jr   eq, if_45_then
-        ; 263:7 if gameState == 2
-        ; branch t.5.1{r2} notequals 2: drawStatus_ret, if_46_then
+        jr   eq, if_72_then
+        ; 439:7 if gameState == 2
+        ; branch t.5.1{r2} notequals 2: drawStatus_ret, if_73_then
         cp   r2, #%02
         jr   ne, drawStatus_ret
-        jr   if_46_then
+        jr   if_73_then
 
-if_45_then:
-        ; const t.3.1{r0}, [string-19]
-        ld   r0, #hi(string_19)
-        ld   r1, #lo(string_19)
+if_72_then:
+        ; const t.3.1{r0}, [string-20]
+        ld   r0, #hi(string_20)
+        ld   r1, #lo(string_20)
         ; call printString_P_pu8[t.3.1{r0}]
         call printString_P_pu8
         jr   drawStatus_ret
 
-if_46_then:
-        ; const t.6.1{r0}, [string-20]
-        ld   r0, #hi(string_20)
-        ld   r1, #lo(string_20)
+if_73_then:
+        ; const t.6.1{r0}, [string-21]
+        ld   r0, #hi(string_21)
+        ld   r1, #lo(string_21)
         ; call printString_P_pu8[t.6.1{r0}]
         call printString_P_pu8
 drawStatus_ret:
@@ -1411,10 +2259,10 @@ drawStatus_ret:
 newGame:
         ; const index.1{r0}, 0
         ld   r0, #%00
-        ; 269:2 for index < 16
-        jr   for_47
+        ; 445:2 for index < 16
+        jr   for_74
 
-for_47_body:
+for_74_body:
         ; const t.1.1{r1}, 0
         ld   r1, #%00
         ; cast t.3.1{r2}(i16), index.2{r0}(u8)
@@ -1430,10 +2278,10 @@ for_47_body:
         lde  @rr4, r1
         ; add index.3{r0}, 1
         inc  r0
-for_47:
-        ; branch index.2{r0} lt 16: for_47_body
+for_74:
+        ; branch index.2{r0} lt 16: for_74_body
         cp   r0, #%10
-        jr   ult, for_47_body
+        jr   ult, for_74_body
         ; const t.4.1{r0}, 0
         ld   r0, #%00
         ld   r1, #%00
@@ -1461,9 +2309,9 @@ for_47:
         ld   r3, #lo(var_4)
         ; store [a.7.1{r2}], t.6.1{r0}
         lde  @rr2, r0
-        ; call spawnTile[]
+        ; call _ = spawnTile[] -> u8
         call spawnTile
-        ; call spawnTile[]
+        ; call _ = spawnTile[] -> u8
         call spawnTile
         ; call drawBoard[]
         call drawBoard
@@ -1484,16 +2332,17 @@ main:
         ; save clobbered non-volatile registers
         push r8
         push r9
+        push r10
         ; begin initialize global variables
-        ; const t.2.1{r0}, 0
+        ; const t.3.1{r0}, 0
         ld   r0, #%00
         ld   r1, #%00
         ld   r2, #%00
         ld   r3, #%00
-        ; addrof a.3.1{r4}, score
+        ; addrof a.4.1{r4}, score
         ld   r4, #hi(var_3)
         ld   r5, #lo(var_3)
-        ; store [a.3.1{r4}], t.2.1{r0}
+        ; store [a.4.1{r4}], t.3.1{r0}
         lde  @rr4, r0
         incw r4
         lde  @rr4, r1
@@ -1503,12 +2352,12 @@ main:
         lde  @rr4, r3
         sub  r5, #3
         sbc  r4, #0
-        ; const t.4.1{r0}, 0
+        ; const t.5.1{r0}, 0
         ld   r0, #%00
-        ; addrof a.5.1{r2}, gameState
+        ; addrof a.6.1{r2}, gameState
         ld   r2, #hi(var_4)
         ld   r3, #lo(var_4)
-        ; store [a.5.1{r2}], t.4.1{r0}
+        ; store [a.6.1{r2}], t.5.1{r0}
         lde  @rr2, r0
         ; end initialize global variables
         ; const arg.0.0{r0}, 7439742
@@ -1522,205 +2371,255 @@ main:
         call drawFrame
         ; call newGame[]
         call newGame
-        ; 286:2 while true
-        jr   while_48
+        ; 462:2 while true
+        jr   while_75
 
-if_49_end:
-        ; branch key.1{r8} equals 114: if_50_then
+if_76_end:
+        ; branch key.1{r8} equals 114: if_77_then
         cp   r9, #%72
-        jr   ne, .notEquals3
-        cp   r8, #%00
-        jr   eq, if_50_then
-.notEquals3:
-        ; branch key.1{r8} equals 82: if_50_then
-        cp   r9, #%52
-        jr   ne, .notEquals4
-        cp   r8, #%00
-        jr   eq, if_50_then
-.notEquals4:
-        ; 295:3 if gameState != 0
-        ; addrof a.6.1{r0}, gameState
-        ld   r0, #hi(var_4)
-        ld   r1, #lo(var_4)
-        ; load t.7.1{r2}, [a.6.1{r0}]
-        lde  r2, @rr0
-        ; branch t.7.1{r2} notequals 0: while_48
-        cp   r2, #%00
-        jr   ne, while_48
-        ; branch key.1{r8} equals 1: if_53_then, or_55
-        cp   r9, #%01
         jr   ne, .notEquals5
         cp   r8, #%00
-        jr   eq, if_53_then
+        jr   eq, if_77_then
 .notEquals5:
-        jr   or_55
-
-if_50_then:
-        ; call newGame[]
-        call newGame
-        jr   while_48
-
-or_55:
-        ; branch key.1{r8} equals 97: if_53_then
-        cp   r9, #%61
+        ; branch key.1{r8} equals 82: if_77_then
+        cp   r9, #%52
         jr   ne, .notEquals6
         cp   r8, #%00
-        jr   eq, if_53_then
+        jr   eq, if_77_then
 .notEquals6:
-        ; branch key.1{r8} equals 65: if_53_then
-        cp   r9, #%41
+        ; 471:3 if gameState != 0
+        ; addrof a.7.1{r0}, gameState
+        ld   r0, #hi(var_4)
+        ld   r1, #lo(var_4)
+        ; load t.8.1{r2}, [a.7.1{r0}]
+        lde  r2, @rr0
+        ; branch t.8.1{r2} notequals 0: while_75
+        cp   r2, #%00
+        jr   ne, while_75
+        ; branch key.1{r8} equals 1: if_80_then, or_82
+        cp   r9, #%01
         jr   ne, .notEquals7
         cp   r8, #%00
-        jr   eq, if_53_then
+        jr   eq, if_80_then
 .notEquals7:
-        ; branch key.1{r8} equals 2: if_56_then
-        cp   r9, #%02
+        jr   or_82
+
+if_77_then:
+        ; call newGame[]
+        call newGame
+        jr   while_75
+
+or_82:
+        ; branch key.1{r8} equals 97: if_80_then
+        cp   r9, #%61
         jr   ne, .notEquals8
         cp   r8, #%00
-        jr   eq, if_56_then
+        jr   eq, if_80_then
 .notEquals8:
-        ; branch key.1{r8} equals 100: if_56_then, or_57
-        cp   r9, #%64
+        ; branch key.1{r8} equals 65: if_80_then
+        cp   r9, #%41
         jr   ne, .notEquals9
         cp   r8, #%00
-        jr   eq, if_56_then
+        jr   eq, if_80_then
 .notEquals9:
-        jr   or_57
-
-if_53_then:
-        ; const direction.2{r0}, 0
-        ld   r0, #%00
-        jr   if_53_end
-
-or_57:
-        ; branch key.1{r8} equals 68: if_56_then
-        cp   r9, #%44
+        ; branch key.1{r8} equals 2: if_83_then
+        cp   r9, #%02
         jr   ne, .notEquals10
         cp   r8, #%00
-        jr   eq, if_56_then
+        jr   eq, if_83_then
 .notEquals10:
-        ; branch key.1{r8} equals 3: if_59_then
-        cp   r9, #%03
+        ; branch key.1{r8} equals 100: if_83_then, or_84
+        cp   r9, #%64
         jr   ne, .notEquals11
         cp   r8, #%00
-        jr   eq, if_59_then
+        jr   eq, if_83_then
 .notEquals11:
-        ; branch key.1{r8} equals 119: if_59_then, or_60
-        cp   r9, #%77
+        jr   or_84
+
+if_80_then:
+        ; const direction.2{r0}, 0
+        ld   r0, #%00
+        ; move direction.3{r8}, direction.2{r0}
+        ld   r8, r0
+        jr   if_80_end
+
+or_84:
+        ; branch key.1{r8} equals 68: if_83_then
+        cp   r9, #%44
         jr   ne, .notEquals12
         cp   r8, #%00
-        jr   eq, if_59_then
+        jr   eq, if_83_then
 .notEquals12:
-        jr   or_60
-
-if_56_then:
-        ; const direction.4{r0}, 1
-        ld   r0, #%01
-        jr   if_53_end
-
-or_60:
-        ; branch key.1{r8} equals 87: if_59_then
-        cp   r9, #%57
+        ; branch key.1{r8} equals 3: if_86_then
+        cp   r9, #%03
         jr   ne, .notEquals13
         cp   r8, #%00
-        jr   eq, if_59_then
+        jr   eq, if_86_then
 .notEquals13:
-        ; branch key.1{r8} equals 4: if_62_then
-        cp   r9, #%04
+        ; branch key.1{r8} equals 119: if_86_then, or_87
+        cp   r9, #%77
         jr   ne, .notEquals14
         cp   r8, #%00
-        jr   eq, if_62_then
+        jr   eq, if_86_then
 .notEquals14:
-        ; branch key.1{r8} equals 115: if_62_then, or_63
-        cp   r9, #%73
+        jr   or_87
+
+if_83_then:
+        ; const direction.4{r0}, 1
+        ld   r0, #%01
+        ; move direction.3{r8}, direction.4{r0}
+        ld   r8, r0
+        jr   if_80_end
+
+or_87:
+        ; branch key.1{r8} equals 87: if_86_then
+        cp   r9, #%57
         jr   ne, .notEquals15
         cp   r8, #%00
-        jr   eq, if_62_then
+        jr   eq, if_86_then
 .notEquals15:
-        jr   or_63
+        ; branch key.1{r8} equals 4: if_89_then
+        cp   r9, #%04
+        jr   ne, .notEquals16
+        cp   r8, #%00
+        jr   eq, if_89_then
+.notEquals16:
+        ; branch key.1{r8} equals 115: if_89_then, or_90
+        cp   r9, #%73
+        jr   ne, .notEquals17
+        cp   r8, #%00
+        jr   eq, if_89_then
+.notEquals17:
+        jr   or_90
 
-if_59_then:
+if_86_then:
         ; const direction.5{r0}, 2
         ld   r0, #%02
-        jr   if_53_end
+        ; move direction.3{r8}, direction.5{r0}
+        ld   r8, r0
+        jr   if_80_end
 
-or_63:
-        ; branch key.1{r8} notequals 83: while_48, if_62_then
+or_90:
+        ; branch key.1{r8} notequals 83: while_75, if_89_then
         cp   r9, #%53
-        jr   ne, while_48
+        jr   ne, while_75
         cp   r8, #%00
-        jr   ne, while_48
-if_62_then:
+        jr   ne, while_75
+if_89_then:
         ; const direction.6{r0}, 3
         ld   r0, #%03
-if_53_end:
-        ; 315:3 if !slide_Pu8([ExprVarAccess[varName=direction, index=1, scope=function, type=u8, varIsArray=false, location=315:13]])
-        ; call t.8.1{r0} = slide_Pu8[direction.3{r0}] -> bool
+        ; move direction.3{r8}, direction.6{r0}
+        ld   r8, r0
+if_80_end:
+        ; 491:3 if !slide_Pu8([ExprVarAccess[varName=direction, index=1, scope=function, type=u8, varIsArray=false, location=491:13]])
+        ; move direction.3{r0}, direction.3{r8}
+        ld   r0, r8
+        ; call t.9.1{r0} = slide_Pu8[direction.3{r0}] -> bool
         call slide_Pu8
-        ; branch t.8.1{r0} equals 0: while_48
+        ; branch t.9.1{r0} equals 0: while_75
         cp   r0, #%00
-        jr   eq, while_48
-        ; call spawnTile[]
+        jr   eq, while_75
+        ; move direction.3{r0}, direction.3{r8}
+        ld   r0, r8
+        ; call animateMove_Pu8[direction.3{r0}]
+        call animateMove_Pu8
+        ; call spawned.1{r0} = spawnTile[] -> u8
         call spawnTile
-        ; 320:3 if gameState == 0 && !canMove([])
-        ; addrof a.9.1{r0}, gameState
+        ; move spawned.1{r8}, spawned.1{r0}
+        ld   r8, r0
+        ; 497:3 if spawned != 255
+        ; branch spawned.1{r8} equals 255: if_93_end
+        cp   r8, #%ff
+        jr   eq, if_93_end
+        ; call t.11.1{r0} = tileRow_Pu8[spawned.1{r0}] -> u8
+        call tileRow_Pu8
+        ; cast t.10.1{r9}(i16), t.11.1{r0}(u8)
+        ld   r10, r0
+        ld   r9, #0
+        ; move spawned.1{r0}, spawned.1{r8}
+        ld   r0, r8
+        ; call t.13.1{r0} = tileColumn_Pu8[spawned.1{r0}] -> u8
+        call tileColumn_Pu8
+        ; cast t.12.1{r2}(i16), t.13.1{r0}(u8)
+        ld   r3, r0
+        ld   r2, #0
+        ; cast t.16.1{r0}(i16), spawned.1{r8}(u8)
+        ld   r1, r8
+        ld   r0, #0
+        ; addrof t.15.1{r4}, tiles
+        ld   r4, #hi(var_0)
+        ld   r5, #lo(var_0)
+        ; add t.15.2{r4}, t.16.1{r0}
+        add  r5, r1
+        adc  r4, r0
+        ; load t.14.1{r6}, [t.15.2{r4}]
+        lde  r6, @rr4
+        ; move t.10.1{r0}, t.10.1{r9}
+        ld   r0, r9
+        ld   r1, r10
+        ; move t.14.1{r4}, t.14.1{r6}
+        ld   r4, r6
+        ; call drawTileAt_Pi16_Pi16_Pu8[t.10.1{r0}, t.12.1{r2}, t.14.1{r4}]
+        call drawTileAt_Pi16_Pi16_Pu8
+if_93_end:
+        ; 500:3 if gameState == 0 && !canMove([])
+        ; addrof a.17.1{r0}, gameState
         ld   r0, #hi(var_4)
         ld   r1, #lo(var_4)
-        ; load t.10.1{r2}, [a.9.1{r0}]
+        ; load t.18.1{r2}, [a.17.1{r0}]
         lde  r2, @rr0
-        ; branch t.10.1{r2} notequals 0: if_66_end
+        ; branch t.18.1{r2} notequals 0: if_94_end
         cp   r2, #%00
-        jr   ne, if_66_end
-        ; call t.11.1{r0} = canMove[] -> bool
+        jr   ne, if_94_end
+        ; call t.19.1{r0} = canMove[] -> bool
         call canMove
-        ; branch t.11.1{r0} notequals 0: if_66_end
+        ; branch t.19.1{r0} notequals 0: if_94_end
         cp   r0, #%00
-        jr   ne, if_66_end
-        ; const t.12.1{r0}, 2
+        jr   ne, if_94_end
+        ; const t.20.1{r0}, 2
         ld   r0, #%02
-        ; addrof a.13.1{r2}, gameState
+        ; addrof a.21.1{r2}, gameState
         ld   r2, #hi(var_4)
         ld   r3, #lo(var_4)
-        ; store [a.13.1{r2}], t.12.1{r0}
+        ; store [a.21.1{r2}], t.20.1{r0}
         lde  @rr2, r0
-if_66_end:
-        ; call drawBoard[]
-        call drawBoard
+if_94_end:
         ; call drawScore[]
         call drawScore
-        ; 325:3 if gameState != 0
-        ; addrof a.14.1{r0}, gameState
+        ; 504:3 if gameState != 0
+        ; addrof a.22.1{r0}, gameState
         ld   r0, #hi(var_4)
         ld   r1, #lo(var_4)
-        ; load t.15.1{r2}, [a.14.1{r0}]
+        ; load t.23.1{r2}, [a.22.1{r0}]
         lde  r2, @rr0
-        ; branch t.15.1{r2} equals 0: if_68_end
+        ; branch t.23.1{r2} equals 0: if_96_end
         cp   r2, #%00
-        jr   eq, if_68_end
+        jr   eq, if_96_end
         ; call drawStatus[]
         call drawStatus
-if_68_end:
-        ; const arg.10.0{r0}, 21
+if_96_end:
+        ; const arg.13.0{r0}, 21
         ld   r0, #%00
         ld   r1, #%15
-        ; const arg.10.1{r2}, 0
+        ; const arg.13.1{r2}, 0
         ld   r2, #%00
         ld   r3, #%00
-        ; call setCursor_Pi16_Pi16[arg.10.0{r0}, arg.10.1{r2}]
+        ; call setCursor_Pi16_Pi16[arg.13.0{r0}, arg.13.1{r2}]
         call setCursor_Pi16_Pi16
-while_48:
+while_75:
         ; call key.1{r0} = getChar[] -> i16
         call getChar
         ; move key.1{r8}, key.1{r0}
         ld   r9, r1
         ld   r8, r0
-        ; 288:3 if key == 27
-        ; branch key.1{r8} notequals 27: if_49_end
+        ; 464:3 if key == 27
+        ; branch key.1{r8} notequals 27: if_76_end
         cp   r9, #%1b
-        jr   ne, if_49_end
+        jr   ne, if_76_end
         cp   r8, #%00
-        jr   ne, if_49_end
+        jr   ne, if_76_end
         ; restore clobbered non-volatile registers
+        pop  r10
         pop  r9
         pop  r8
         ret
@@ -1870,6 +2769,10 @@ random16:
         and  r0, #%7f
         ret
 
+        ; void waitFrame
+waitFrame:
+        ret
+
         ; variable 0: tiles[] (u8*/16)
 var_0:
         .data %00 %00 %00 %00 %00 %00 %00 %00 %00 %00 %00 %00 %00 %00 %00 %00
@@ -1915,17 +2818,19 @@ string_12:
 string_13:
         .data "+------+" %00
 string_14:
-        .data "Arrows/WASD  R restart  Esc quit" %00
+        .data "        " %00
 string_15:
-        .data "                                   " %00
+        .data "Arrows/WASD  R restart  Esc quit" %00
 string_16:
-        .data "2048  Score: " %00
+        .data "                                   " %00
 string_17:
-        .data "          " %00
+        .data "2048  Score: " %00
 string_18:
-        .data "                                      " %00
+        .data "          " %00
 string_19:
-        .data "2048! Press R to play again." %00
+        .data "                                      " %00
 string_20:
+        .data "2048! Press R to play again." %00
+string_21:
         .data "No moves left. Press R to restart." %00
 
