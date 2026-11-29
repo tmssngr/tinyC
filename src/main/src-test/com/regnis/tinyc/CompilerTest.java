@@ -172,6 +172,12 @@ public class CompilerTest {
 	}
 
 	@Test
+	public void testDalek() throws IOException, InterruptedException {
+		final Path inputFile = absolutePath("dalek.tc");
+		Compiler.compile(inputFile);
+	}
+
+	@Test
 	public void testMine() throws IOException, InterruptedException {
 		final Path inputFile = absolutePath("mine.tc");
 		Compiler.compile(inputFile);

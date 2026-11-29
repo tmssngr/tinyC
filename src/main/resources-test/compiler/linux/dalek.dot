@@ -1,0 +1,548 @@
+digraph program {
+	edge[fontsize="10pt"];
+	subgraph fn___getChar {
+		BasicBlock_0___getChar [label="__getChar\ljump while__1",shape=box];
+		BasicBlock_0___getChar -> BasicBlock_0_while__1;
+		BasicBlock_0_if__2__end [label="if__2__end\lcall c_d2 = __________getChar[] -> i16\lbranch c_d2 notequals 27: if__3__end, if__3__then\ljump if__3__then",shape=box];
+		BasicBlock_0_if__2__end -> BasicBlock_0_if__3__end [label="(c.2)"];
+		BasicBlock_0_if__2__end -> BasicBlock_0_if__3__then [label="(c.2)"];
+		BasicBlock_0_if__3__end [label="if__3__end\lbranch c_d2 notequals 91: __getChar_dno__critical__edge__15, if__4__end\ljump if__4__end",shape=box];
+		BasicBlock_0_if__3__end -> BasicBlock_0___getChar_dno__critical__edge__15;
+		BasicBlock_0_if__3__end -> BasicBlock_0_if__4__end;
+		BasicBlock_0___getChar_dno__critical__edge__15 [label="__getChar_dno__critical__edge__15\ljump while__1",shape=box];
+		BasicBlock_0___getChar_dno__critical__edge__15 -> BasicBlock_0_while__1;
+		BasicBlock_0_if__4__end [label="if__4__end\lcall c_d3 = __________getChar[] -> i16\lbranch c_d3 notequals 65: if__5__end, if__5__then\ljump if__5__then",shape=box];
+		BasicBlock_0_if__4__end -> BasicBlock_0_if__5__end [label="(c.3)"];
+		BasicBlock_0_if__4__end -> BasicBlock_0_if__5__then;
+		BasicBlock_0_if__5__end [label="if__5__end\lbranch c_d3 notequals 66: if__6__end, if__6__then\ljump if__6__then",shape=box];
+		BasicBlock_0_if__5__end -> BasicBlock_0_if__6__end [label="(c.3)"];
+		BasicBlock_0_if__5__end -> BasicBlock_0_if__6__then;
+		BasicBlock_0_if__6__end [label="if__6__end\lbranch c_d3 notequals 67: if__7__end, if__7__then\ljump if__7__then",shape=box];
+		BasicBlock_0_if__6__end -> BasicBlock_0_if__7__end [label="(c.3)"];
+		BasicBlock_0_if__6__end -> BasicBlock_0_if__7__then;
+		BasicBlock_0_if__7__end [label="if__7__end\lbranch c_d3 notequals 68: __getChar_dno__critical__edge__16, if__8__then\ljump if__8__then",shape=box];
+		BasicBlock_0_if__7__end -> BasicBlock_0___getChar_dno__critical__edge__16;
+		BasicBlock_0_if__7__end -> BasicBlock_0_if__8__then;
+		BasicBlock_0___getChar_dno__critical__edge__16 [label="__getChar_dno__critical__edge__16\ljump while__1",shape=box];
+		BasicBlock_0___getChar_dno__critical__edge__16 -> BasicBlock_0_while__1;
+		BasicBlock_0_while__1 [label="while__1\lcall c_d1 = __________getChar[] -> i16\lbranch c_d1 equals 27: if__2__end, if__2__then\ljump if__2__then",shape=box];
+		BasicBlock_0_while__1 -> BasicBlock_0_if__2__end;
+		BasicBlock_0_while__1 -> BasicBlock_0_if__2__then [label="(c.1)"];
+		BasicBlock_0_if__2__then [label="if__2__then\lret c_d1\ljump __getChar__ret",shape=box];
+		BasicBlock_0_if__2__then -> BasicBlock_0___getChar__ret;
+		BasicBlock_0_if__3__then [label="if__3__then\lret c_d2\ljump __getChar__ret",shape=box];
+		BasicBlock_0_if__3__then -> BasicBlock_0___getChar__ret;
+		BasicBlock_0_if__5__then [label="if__5__then\lret -8120\ljump __getChar__ret",shape=box];
+		BasicBlock_0_if__5__then -> BasicBlock_0___getChar__ret;
+		BasicBlock_0_if__6__then [label="if__6__then\lret -8112\ljump __getChar__ret",shape=box];
+		BasicBlock_0_if__6__then -> BasicBlock_0___getChar__ret;
+		BasicBlock_0_if__7__then [label="if__7__then\lret -8115\ljump __getChar__ret",shape=box];
+		BasicBlock_0_if__7__then -> BasicBlock_0___getChar__ret;
+		BasicBlock_0_if__8__then [label="if__8__then\lret -8117\ljump __getChar__ret",shape=box];
+		BasicBlock_0_if__8__then -> BasicBlock_0___getChar__ret;
+		BasicBlock_0___getChar__ret [label="__getChar__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___setCursor_Ai16_Ai16 {
+		BasicBlock_1___setCursor_Ai16_Ai16 [label="__setCursor_Ai16_Ai16\lconst t_d2_d1, [string-0]\lcall __printString_A_Au8[t_d2_d1]\lcall __printUint_Ai16[row]\lcall __printChar_Au8[59]\lcall __printUint_Ai16[column]\lcall __printChar_Au8[72]\ljump __setCursor_Ai16_Ai16__ret",shape=box];
+		BasicBlock_1___setCursor_Ai16_Ai16 -> BasicBlock_1___setCursor_Ai16_Ai16__ret;
+		BasicBlock_1___setCursor_Ai16_Ai16__ret [label="__setCursor_Ai16_Ai16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___printString_A_Au8 {
+		BasicBlock_2___printString_A_Au8 [label="__printString_A_Au8\lcall length_d1 = __strlen_A_Au8[str] -> i64\lcall __printStringLength_A_Au8_Ai64[str, length_d1]\ljump __printString_A_Au8__ret",shape=box];
+		BasicBlock_2___printString_A_Au8 -> BasicBlock_2___printString_A_Au8__ret;
+		BasicBlock_2___printString_A_Au8__ret [label="__printString_A_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___printChar_Au8 {
+		BasicBlock_3___printChar_Au8 [label="__printChar_Au8\laddrof t_d1_d1, chr\lcall __printStringLength_A_Au8_Au8[t_d1_d1, 1]\ljump __printChar_Au8__ret",shape=box];
+		BasicBlock_3___printChar_Au8 -> BasicBlock_3___printChar_Au8__ret [label="(chr)"];
+		BasicBlock_3___printChar_Au8__ret [label="__printChar_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___printUint_Au8 {
+		BasicBlock_4___printUint_Au8 [label="__printUint_Au8\lcast t_d1_d1(i64), number(u8)\lcall __printUint_Ai64[t_d1_d1]\ljump __printUint_Au8__ret",shape=box];
+		BasicBlock_4___printUint_Au8 -> BasicBlock_4___printUint_Au8__ret;
+		BasicBlock_4___printUint_Au8__ret [label="__printUint_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___printUint_Ai16 {
+		BasicBlock_5___printUint_Ai16 [label="__printUint_Ai16\lcast t_d1_d1(i64), number(i16)\lcall __printUint_Ai64[t_d1_d1]\ljump __printUint_Ai16__ret",shape=box];
+		BasicBlock_5___printUint_Ai16 -> BasicBlock_5___printUint_Ai16__ret;
+		BasicBlock_5___printUint_Ai16__ret [label="__printUint_Ai16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___printUint_Ai64 {
+		BasicBlock_6___printUint_Ai64 [label="__printUint_Ai64\lconst pos_d1, 20\lmove number_d1, number\lmove pos_d2, pos_d1\ljump while__9",shape=box];
+		BasicBlock_6___printUint_Ai64 -> BasicBlock_6_while__9 [label="(buffer,number.1,pos.2)"];
+		BasicBlock_6___printUint_Ai64_dno__critical__edge__4 [label="__printUint_Ai64_dno__critical__edge__4\lmove number_d1, number_d2\lmove pos_d2, pos_d3\ljump while__9",shape=box];
+		BasicBlock_6___printUint_Ai64_dno__critical__edge__4 -> BasicBlock_6_while__9 [label="(buffer,number.1,pos.2)"];
+		BasicBlock_6_while__9 [label="while__9\lmove pos_d3, pos_d2\lsub pos_d3, 1\lmove remainder_d1, number_d1\lmod remainder_d1, 10\lmove number_d2, number_d1\ldiv number_d2, 10\lcast t_d5_d1(u8), remainder_d1(i64)\lmove digit_d1, t_d5_d1\ladd digit_d1, 48\lcast t_d7_d1(i64), pos_d3(u8)\laddrof t_d6_d1, buffer\lmove t_d6_d2, t_d6_d1\ladd t_d6_d2, t_d7_d1\lstore [t_d6_d2], digit_d1\lbranch number_d2 notequals 0: __printUint_Ai64_dno__critical__edge__4, while__9__break\ljump while__9__break",shape=box];
+		BasicBlock_6_while__9 -> BasicBlock_6___printUint_Ai64_dno__critical__edge__4 [label="(buffer,number.2,pos.3)"];
+		BasicBlock_6_while__9 -> BasicBlock_6_while__9__break [label="(buffer,pos.3)"];
+		BasicBlock_6_while__9__break [label="while__9__break\lcast t_d9_d1(i64), pos_d3(u8)\laddrof t_d8_d1, buffer\lmove t_d8_d2, t_d8_d1\ladd t_d8_d2, t_d9_d1\lconst t_d11_d1, 20\lmove t_d10_d1, t_d11_d1\lsub t_d10_d1, pos_d3\lcall __printStringLength_A_Au8_Au8[t_d8_d2, t_d10_d1]\ljump __printUint_Ai64__ret",shape=box];
+		BasicBlock_6_while__9__break -> BasicBlock_6___printUint_Ai64__ret [label="(buffer)"];
+		BasicBlock_6___printUint_Ai64__ret [label="__printUint_Ai64__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___strlen_A_Au8 {
+		BasicBlock_7___strlen_A_Au8 [label="__strlen_A_Au8\lconst length_d1, 0\lmove str_d1, str\lmove length_d2, length_d1\ljump for__11",shape=box];
+		BasicBlock_7___strlen_A_Au8 -> BasicBlock_7_for__11 [label="(length.2,str.1)"];
+		BasicBlock_7_for__11__body [label="for__11__body\lmove length_d3, length_d2\ladd length_d3, 1\lmove str_d2, str_d1\ladd str_d2, 1\lmove str_d1, str_d2\lmove length_d2, length_d3\ljump for__11",shape=box];
+		BasicBlock_7_for__11__body -> BasicBlock_7_for__11 [label="(length.2,str.1)"];
+		BasicBlock_7_for__11 [label="for__11\lload t_d2_d1, [str_d1]\lbranch t_d2_d1 equals 0: for__11__break, for__11__body\ljump for__11__body",shape=box];
+		BasicBlock_7_for__11 -> BasicBlock_7_for__11__break [label="(length.2)"];
+		BasicBlock_7_for__11 -> BasicBlock_7_for__11__body [label="(length.2,str.1)"];
+		BasicBlock_7_for__11__break [label="for__11__break\lret length_d2\ljump __strlen_A_Au8__ret",shape=box];
+		BasicBlock_7_for__11__break -> BasicBlock_7___strlen_A_Au8__ret;
+		BasicBlock_7___strlen_A_Au8__ret [label="__strlen_A_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___printStringLength_A_Au8_Au8 {
+		BasicBlock_8___printStringLength_A_Au8_Au8 [label="__printStringLength_A_Au8_Au8\lcast t_d2_d1(i64), length(u8)\lcall __printStringLength_A_Au8_Ai64[str, t_d2_d1]\ljump __printStringLength_A_Au8_Au8__ret",shape=box];
+		BasicBlock_8___printStringLength_A_Au8_Au8 -> BasicBlock_8___printStringLength_A_Au8_Au8__ret;
+		BasicBlock_8___printStringLength_A_Au8_Au8__ret [label="__printStringLength_A_Au8_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___initRandom_Ai32 {
+		BasicBlock_9___initRandom_Ai32 [label="__initRandom_Ai32\lmove t_d1_d1, salt\laddrof a_d2_d1, ____random____\lstore [a_d2_d1], t_d1_d1\ljump __initRandom_Ai32__ret",shape=box];
+		BasicBlock_9___initRandom_Ai32 -> BasicBlock_9___initRandom_Ai32__ret;
+		BasicBlock_9___initRandom_Ai32__ret [label="__initRandom_Ai32__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___random {
+		BasicBlock_10___random [label="__random\laddrof a_d5_d1, ____random____\lload r_d1, [a_d5_d1]\lmove t_d6_d1, r_d1\land t_d6_d1, 524287\lmove b_d1, t_d6_d1\lmul b_d1, 48271\lmove t_d7_d1, r_d1\lshiftright t_d7_d1, 15\lmove c_d1, t_d7_d1\lmul c_d1, 48271\lmove t_d8_d1, c_d1\land t_d8_d1, 65535\lmove d_d1, t_d8_d1\lshiftleft d_d1, 15\lmove t_d10_d1, c_d1\lshiftright t_d10_d1, 16\lmove t_d9_d1, t_d10_d1\ladd t_d9_d1, b_d1\lmove e_d1, t_d9_d1\ladd e_d1, d_d1\lmove t_d12_d1, e_d1\land t_d12_d1, 2147483647\lmove t_d13_d1, e_d1\lshiftright t_d13_d1, 31\lmove t_d11_d1, t_d12_d1\ladd t_d11_d1, t_d13_d1\laddrof a_d14_d1, ____random____\lstore [a_d14_d1], t_d11_d1\laddrof a_d15_d1, ____random____\lload t_d16_d1, [a_d15_d1]\lret t_d16_d1\ljump __random__ret",shape=box];
+		BasicBlock_10___random -> BasicBlock_10___random__ret;
+		BasicBlock_10___random__ret [label="__random__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___random16 {
+		BasicBlock_11___random16 [label="__random16\lcall t_d2_d1 = __random[] -> i32\lcast t_d1_d1(i16), t_d2_d1(i32)\lmove t_d0_d1, t_d1_d1\land t_d0_d1, 32767\lret t_d0_d1\ljump __random16__ret",shape=box];
+		BasicBlock_11___random16 -> BasicBlock_11___random16__ret;
+		BasicBlock_11___random16__ret [label="__random16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___isDalekOrWreckageAt_Ai16 {
+		BasicBlock_12___isDalekOrWreckageAt_Ai16 [label="__isDalekOrWreckageAt_Ai16\lconst i_d1, 0\lmove i_d2, i_d1\ljump for__12",shape=box];
+		BasicBlock_12___isDalekOrWreckageAt_Ai16 -> BasicBlock_12_for__12 [label="(i.2,pos)"];
+		BasicBlock_12_for__12__body [label="for__12__body\lcast t_d7_d1(i64), i_d2(u8)\lconst t_d8_d1, 2\lmove t_d8_d2, t_d8_d1\lmul t_d8_d2, t_d7_d1\laddrof t_d6_d1, positions\lmove t_d6_d2, t_d6_d1\ladd t_d6_d2, t_d8_d2\lload t_d5_d1, [t_d6_d2]\lmove t_d4_d1, t_d5_d1\land t_d4_d1, 32767\lbranch t_d4_d1 notequals pos: for__12__continue, if__13__then\ljump if__13__then",shape=box];
+		BasicBlock_12_for__12__body -> BasicBlock_12_for__12__continue [label="(i.2,pos)"];
+		BasicBlock_12_for__12__body -> BasicBlock_12_if__13__then;
+		BasicBlock_12_for__12__continue [label="for__12__continue\lmove i_d3, i_d2\ladd i_d3, 1\lmove i_d2, i_d3\ljump for__12",shape=box];
+		BasicBlock_12_for__12__continue -> BasicBlock_12_for__12 [label="(i.2,pos)"];
+		BasicBlock_12_for__12 [label="for__12\laddrof a_d2_d1, dalekCount\lload t_d3_d1, [a_d2_d1]\lbranch i_d2 gteq t_d3_d1: for__12__break, for__12__body\ljump for__12__body",shape=box];
+		BasicBlock_12_for__12 -> BasicBlock_12_for__12__break;
+		BasicBlock_12_for__12 -> BasicBlock_12_for__12__body [label="(i.2,pos)"];
+		BasicBlock_12_for__12__break [label="for__12__break\lret 0\ljump __isDalekOrWreckageAt_Ai16__ret",shape=box];
+		BasicBlock_12_for__12__break -> BasicBlock_12___isDalekOrWreckageAt_Ai16__ret;
+		BasicBlock_12_if__13__then [label="if__13__then\lret 1\ljump __isDalekOrWreckageAt_Ai16__ret",shape=box];
+		BasicBlock_12_if__13__then -> BasicBlock_12___isDalekOrWreckageAt_Ai16__ret;
+		BasicBlock_12___isDalekOrWreckageAt_Ai16__ret [label="__isDalekOrWreckageAt_Ai16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___posToX_Ai16 {
+		BasicBlock_13___posToX_Ai16 [label="__posToX_Ai16\lmove t_d2_d1, pos\land t_d2_d1, 255\lcast t_d1_d1(u8), t_d2_d1(i16)\lret t_d1_d1\ljump __posToX_Ai16__ret",shape=box];
+		BasicBlock_13___posToX_Ai16 -> BasicBlock_13___posToX_Ai16__ret;
+		BasicBlock_13___posToX_Ai16__ret [label="__posToX_Ai16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___posToY_Ai16 {
+		BasicBlock_14___posToY_Ai16 [label="__posToY_Ai16\lmove t_d3_d1, pos\lshiftright t_d3_d1, 8\lmove t_d2_d1, t_d3_d1\land t_d2_d1, 127\lcast t_d1_d1(u8), t_d2_d1(i16)\lret t_d1_d1\ljump __posToY_Ai16__ret",shape=box];
+		BasicBlock_14___posToY_Ai16 -> BasicBlock_14___posToY_Ai16__ret;
+		BasicBlock_14___posToY_Ai16__ret [label="__posToY_Ai16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___setCursor_Ai16 {
+		BasicBlock_15___setCursor_Ai16 [label="__setCursor_Ai16\lcall t_d3_d1 = __posToY_Ai16[pos] -> u8\lcast t_d2_d1(i16), t_d3_d1(u8)\lmove t_d1_d1, t_d2_d1\ladd t_d1_d1, 2\lcall t_d6_d1 = __posToX_Ai16[pos] -> u8\lcast t_d5_d1(i16), t_d6_d1(u8)\lmove t_d4_d1, t_d5_d1\ladd t_d4_d1, 1\lcall __setCursor_Ai16_Ai16[t_d1_d1, t_d4_d1]\ljump __setCursor_Ai16__ret",shape=box];
+		BasicBlock_15___setCursor_Ai16 -> BasicBlock_15___setCursor_Ai16__ret;
+		BasicBlock_15___setCursor_Ai16__ret [label="__setCursor_Ai16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___drawObject_Au8_Ai16 {
+		BasicBlock_16___drawObject_Au8_Ai16 [label="__drawObject_Au8_Ai16\lcall __setCursor_Ai16[pos]\lcall __printChar_Au8[chr]\ljump __drawObject_Au8_Ai16__ret",shape=box];
+		BasicBlock_16___drawObject_Au8_Ai16 -> BasicBlock_16___drawObject_Au8_Ai16__ret;
+		BasicBlock_16___drawObject_Au8_Ai16__ret [label="__drawObject_Au8_Ai16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___drawBoxLine_Au8_Au8_Au8_Au8 {
+		BasicBlock_17___drawBoxLine_Au8_Au8_Au8_Au8 [label="__drawBoxLine_Au8_Au8_Au8_Au8\lcall __printChar_Au8[firstChar]\lmove i_d1, count\lmove i_d2, i_d1\ljump for__14",shape=box];
+		BasicBlock_17___drawBoxLine_Au8_Au8_Au8_Au8 -> BasicBlock_17_for__14 [label="(i.2,interior,lastChar)"];
+		BasicBlock_17_for__14__body [label="for__14__body\lcall __printChar_Au8[interior]\lmove i_d3, i_d2\lsub i_d3, 1\lmove i_d2, i_d3\ljump for__14",shape=box];
+		BasicBlock_17_for__14__body -> BasicBlock_17_for__14 [label="(i.2,interior,lastChar)"];
+		BasicBlock_17_for__14 [label="for__14\lbranch i_d2 lteq 0: for__14__break, for__14__body\ljump for__14__body",shape=box];
+		BasicBlock_17_for__14 -> BasicBlock_17_for__14__break [label="(lastChar)"];
+		BasicBlock_17_for__14 -> BasicBlock_17_for__14__body [label="(i.2,interior,lastChar)"];
+		BasicBlock_17_for__14__break [label="for__14__break\lcall __printChar_Au8[lastChar]\ljump __drawBoxLine_Au8_Au8_Au8_Au8__ret",shape=box];
+		BasicBlock_17_for__14__break -> BasicBlock_17___drawBoxLine_Au8_Au8_Au8_Au8__ret;
+		BasicBlock_17___drawBoxLine_Au8_Au8_Au8_Au8__ret [label="__drawBoxLine_Au8_Au8_Au8_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___drawBox_Au8_Au8_Au8_Au8 {
+		BasicBlock_18___drawBox_Au8_Au8_Au8_Au8 [label="__drawBox_Au8_Au8_Au8_Au8\lcast t_d5_d1(i16), top(u8)\lcast t_d6_d1(i16), left(u8)\lcall __setCursor_Ai16_Ai16[t_d5_d1, t_d6_d1]\lcall __drawBoxLine_Au8_Au8_Au8_Au8[43, width, 45, 43]\lmove top_d1, top\ladd top_d1, 1\lmove h_d1, height\lmove top_d2, top_d1\lmove h_d2, h_d1\ljump for__15",shape=box];
+		BasicBlock_18___drawBox_Au8_Au8_Au8_Au8 -> BasicBlock_18_for__15 [label="(h.2,left,top.2,width)"];
+		BasicBlock_18_for__15__body [label="for__15__body\lcast t_d7_d1(i16), top_d2(u8)\lcast t_d8_d1(i16), left(u8)\lcall __setCursor_Ai16_Ai16[t_d7_d1, t_d8_d1]\lcall __drawBoxLine_Au8_Au8_Au8_Au8[124, width, 32, 124]\lmove top_d3, top_d2\ladd top_d3, 1\lmove h_d3, h_d2\lsub h_d3, 1\lmove top_d2, top_d3\lmove h_d2, h_d3\ljump for__15",shape=box];
+		BasicBlock_18_for__15__body -> BasicBlock_18_for__15 [label="(h.2,left,top.2,width)"];
+		BasicBlock_18_for__15 [label="for__15\lbranch h_d2 lteq 0: for__15__break, for__15__body\ljump for__15__body",shape=box];
+		BasicBlock_18_for__15 -> BasicBlock_18_for__15__break [label="(left,top.2,width)"];
+		BasicBlock_18_for__15 -> BasicBlock_18_for__15__body [label="(h.2,left,top.2,width)"];
+		BasicBlock_18_for__15__break [label="for__15__break\lcast t_d9_d1(i16), top_d2(u8)\lcast t_d10_d1(i16), left(u8)\lcall __setCursor_Ai16_Ai16[t_d9_d1, t_d10_d1]\lcall __drawBoxLine_Au8_Au8_Au8_Au8[43, width, 45, 43]\ljump __drawBox_Au8_Au8_Au8_Au8__ret",shape=box];
+		BasicBlock_18_for__15__break -> BasicBlock_18___drawBox_Au8_Au8_Au8_Au8__ret;
+		BasicBlock_18___drawBox_Au8_Au8_Au8_Au8__ret [label="__drawBox_Au8_Au8_Au8_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___drawOutline {
+		BasicBlock_19___drawOutline [label="__drawOutline\lcall __drawBox_Au8_Au8_Au8_Au8[0, 1, 32, 16]\ljump __drawOutline__ret",shape=box];
+		BasicBlock_19___drawOutline -> BasicBlock_19___drawOutline__ret;
+		BasicBlock_19___drawOutline__ret [label="__drawOutline__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___randomPos {
+		BasicBlock_20___randomPos [label="__randomPos\lcall t_d1_d1 = __random16[] -> i16\lmove rnd_d1, t_d1_d1\land rnd_d1, 511\lmove t_d4_d1, rnd_d1\lshiftright t_d4_d1, 5\lmove t_d3_d1, t_d4_d1\lshiftleft t_d3_d1, 8\lmove t_d5_d1, rnd_d1\land t_d5_d1, 31\lmove t_d2_d1, t_d3_d1\lor t_d2_d1, t_d5_d1\lret t_d2_d1\ljump __randomPos__ret",shape=box];
+		BasicBlock_20___randomPos -> BasicBlock_20___randomPos__ret;
+		BasicBlock_20___randomPos__ret [label="__randomPos__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___distance_Au8_Au8 {
+		BasicBlock_21___distance_Au8_Au8 [label="__distance_Au8_Au8\lbranch a lteq b: if__16__end, if__16__then\ljump if__16__then",shape=box];
+		BasicBlock_21___distance_Au8_Au8 -> BasicBlock_21_if__16__end [label="(a,b)"];
+		BasicBlock_21___distance_Au8_Au8 -> BasicBlock_21_if__16__then [label="(a,b)"];
+		BasicBlock_21_if__16__end [label="if__16__end\lmove t_d3_d1, a\lsub t_d3_d1, b\lret t_d3_d1\ljump __distance_Au8_Au8__ret",shape=box];
+		BasicBlock_21_if__16__end -> BasicBlock_21___distance_Au8_Au8__ret;
+		BasicBlock_21_if__16__then [label="if__16__then\lmove t_d2_d1, b\lsub t_d2_d1, a\lret t_d2_d1\ljump __distance_Au8_Au8__ret",shape=box];
+		BasicBlock_21_if__16__then -> BasicBlock_21___distance_Au8_Au8__ret;
+		BasicBlock_21___distance_Au8_Au8__ret [label="__distance_Au8_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___spawnDalek {
+		BasicBlock_22___spawnDalek [label="__spawnDalek\laddrof a_d5_d1, playerPos\lload t_d6_d1, [a_d5_d1]\lcall playerX_d1 = __posToX_Ai16[t_d6_d1] -> u8\laddrof a_d7_d1, playerPos\lload t_d8_d1, [a_d7_d1]\lcall playerY_d1 = __posToY_Ai16[t_d8_d1] -> u8\ljump while__17",shape=box];
+		BasicBlock_22___spawnDalek -> BasicBlock_22_while__17 [label="(playerX.1,playerY.1)"];
+		BasicBlock_22___spawnDalek_dno__critical__edge__7 [label="__spawnDalek_dno__critical__edge__7\ljump while__17",shape=box];
+		BasicBlock_22___spawnDalek_dno__critical__edge__7 -> BasicBlock_22_while__17 [label="(playerX.1,playerY.1)"];
+		BasicBlock_22_if__18__end [label="if__18__end\lcall x_d1 = __posToX_Ai16[pos_d1] -> u8\lcall y_d1 = __posToY_Ai16[pos_d1] -> u8\lcall t_d10_d1 = __distance_Au8_Au8[playerX_d1, x_d1] -> u8\lbranch t_d10_d1 gteq 2: __spawnDalek_dno__critical__edge__8, and__20\ljump and__20",shape=box];
+		BasicBlock_22_if__18__end -> BasicBlock_22___spawnDalek_dno__critical__edge__8 [label="(pos.1)"];
+		BasicBlock_22_if__18__end -> BasicBlock_22_and__20 [label="(playerX.1,playerY.1,pos.1,y.1)"];
+		BasicBlock_22_and__20 [label="and__20\lcall t_d11_d1 = __distance_Au8_Au8[playerY_d1, y_d1] -> u8\lbranch t_d11_d1 lt 2: __spawnDalek_dno__critical__edge__9, __spawnDalek_dno__critical__edge__10\ljump __spawnDalek_dno__critical__edge__10",shape=box];
+		BasicBlock_22_and__20 -> BasicBlock_22___spawnDalek_dno__critical__edge__9 [label="(playerX.1,playerY.1)"];
+		BasicBlock_22_and__20 -> BasicBlock_22___spawnDalek_dno__critical__edge__10 [label="(pos.1)"];
+		BasicBlock_22___spawnDalek_dno__critical__edge__9 [label="__spawnDalek_dno__critical__edge__9\ljump while__17",shape=box];
+		BasicBlock_22___spawnDalek_dno__critical__edge__9 -> BasicBlock_22_while__17 [label="(playerX.1,playerY.1)"];
+		BasicBlock_22_while__17 [label="while__17\lcall pos_d1 = __randomPos[] -> i16\lcall t_d9_d1 = __isDalekOrWreckageAt_Ai16[pos_d1] -> bool\lbranch t_d9_d1 notequals 0: __spawnDalek_dno__critical__edge__7, if__18__end\ljump if__18__end",shape=box];
+		BasicBlock_22_while__17 -> BasicBlock_22___spawnDalek_dno__critical__edge__7 [label="(playerX.1,playerY.1)"];
+		BasicBlock_22_while__17 -> BasicBlock_22_if__18__end [label="(playerX.1,playerY.1,pos.1)"];
+		BasicBlock_22___spawnDalek_dno__critical__edge__8 [label="__spawnDalek_dno__critical__edge__8\ljump if__19__end",shape=box];
+		BasicBlock_22___spawnDalek_dno__critical__edge__8 -> BasicBlock_22_if__19__end [label="(pos.1)"];
+		BasicBlock_22___spawnDalek_dno__critical__edge__10 [label="__spawnDalek_dno__critical__edge__10\ljump if__19__end",shape=box];
+		BasicBlock_22___spawnDalek_dno__critical__edge__10 -> BasicBlock_22_if__19__end [label="(pos.1)"];
+		BasicBlock_22_if__19__end [label="if__19__end\laddrof a_d14_d1, dalekCount\lload t_d15_d1, [a_d14_d1]\lcast t_d13_d1(i64), t_d15_d1(u8)\lconst t_d16_d1, 2\lmove t_d16_d2, t_d16_d1\lmul t_d16_d2, t_d13_d1\laddrof t_d12_d1, positions\lmove t_d12_d2, t_d12_d1\ladd t_d12_d2, t_d16_d2\lstore [t_d12_d2], pos_d1\laddrof a_d18_d1, dalekCount\lload t_d19_d1, [a_d18_d1]\lmove t_d17_d1, t_d19_d1\ladd t_d17_d1, 1\laddrof a_d20_d1, dalekCount\lstore [a_d20_d1], t_d17_d1\laddrof a_d22_d1, daleksAlive\lload t_d23_d1, [a_d22_d1]\lmove t_d21_d1, t_d23_d1\ladd t_d21_d1, 1\laddrof a_d24_d1, daleksAlive\lstore [a_d24_d1], t_d21_d1\lret pos_d1\ljump __spawnDalek__ret",shape=box];
+		BasicBlock_22_if__19__end -> BasicBlock_22___spawnDalek__ret;
+		BasicBlock_22___spawnDalek__ret [label="__spawnDalek__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___movePlayer {
+		BasicBlock_23___movePlayer [label="__movePlayer\laddrof a_d4_d1, playerPos\lload t_d5_d1, [a_d4_d1]\lcall __drawObject_Au8_Ai16[64, t_d5_d1]\laddrof a_d6_d1, playerPos\lload t_d7_d1, [a_d6_d1]\lcall __setCursor_Ai16[t_d7_d1]\ljump while__21",shape=box];
+		BasicBlock_23___movePlayer -> BasicBlock_23_while__21;
+		BasicBlock_23_if__22__end [label="if__22__end\lbranch key_d1 lt 97: __movePlayer_dno__critical__edge__37, and__24\ljump and__24",shape=box];
+		BasicBlock_23_if__22__end -> BasicBlock_23___movePlayer_dno__critical__edge__37 [label="(key.1)"];
+		BasicBlock_23_if__22__end -> BasicBlock_23_and__24 [label="(key.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__37 [label="__movePlayer_dno__critical__edge__37\lmove key_d2, key_d1\ljump if__23__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__37 -> BasicBlock_23_if__23__end [label="(key.2)"];
+		BasicBlock_23_and__24 [label="and__24\lbranch key_d1 gt 122: __movePlayer_dno__critical__edge__64, if__23__then\ljump if__23__then",shape=box];
+		BasicBlock_23_and__24 -> BasicBlock_23___movePlayer_dno__critical__edge__64 [label="(key.1)"];
+		BasicBlock_23_and__24 -> BasicBlock_23_if__23__then [label="(key.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__64 [label="__movePlayer_dno__critical__edge__64\lmove key_d2, key_d1\ljump if__23__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__64 -> BasicBlock_23_if__23__end [label="(key.2)"];
+		BasicBlock_23_if__23__then [label="if__23__then\lmove key_d3, key_d1\lsub key_d3, 32\lmove key_d2, key_d3\ljump if__23__end",shape=box];
+		BasicBlock_23_if__23__then -> BasicBlock_23_if__23__end [label="(key.2)"];
+		BasicBlock_23_if__23__end [label="if__23__end\lbranch key_d2 notequals 83: if__25__end, if__25__then\ljump if__25__then",shape=box];
+		BasicBlock_23_if__23__end -> BasicBlock_23_if__25__end [label="(key.2)"];
+		BasicBlock_23_if__23__end -> BasicBlock_23_if__25__then;
+		BasicBlock_23_if__25__end [label="if__25__end\laddrof a_d8_d1, playerPos\lload pos_d1, [a_d8_d1]\lcall x_d1 = __posToX_Ai16[pos_d1] -> u8\lcall y_d1 = __posToY_Ai16[pos_d1] -> u8\lbranch x_d1 lteq 0: __movePlayer_dno__critical__edge__38, and__27\ljump and__27",shape=box];
+		BasicBlock_23_if__25__end -> BasicBlock_23___movePlayer_dno__critical__edge__38 [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23_if__25__end -> BasicBlock_23_and__27 [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__38 [label="__movePlayer_dno__critical__edge__38\lmove pos_d2, pos_d1\ljump if__26__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__38 -> BasicBlock_23_if__26__end [label="(key.2,pos.2,x.1,y.1)"];
+		BasicBlock_23_and__27 [label="and__27\lbranch key_d2 equals 81: __movePlayer_dno__critical__edge__60, or__29\ljump or__29",shape=box];
+		BasicBlock_23_and__27 -> BasicBlock_23___movePlayer_dno__critical__edge__60 [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23_and__27 -> BasicBlock_23_or__29 [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__60 [label="__movePlayer_dno__critical__edge__60\ljump if__26__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__60 -> BasicBlock_23_if__26__then [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23_or__29 [label="or__29\lbranch key_d2 equals 65: __movePlayer_dno__critical__edge__61, or__28\ljump or__28",shape=box];
+		BasicBlock_23_or__29 -> BasicBlock_23___movePlayer_dno__critical__edge__61 [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23_or__29 -> BasicBlock_23_or__28 [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__61 [label="__movePlayer_dno__critical__edge__61\ljump if__26__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__61 -> BasicBlock_23_if__26__then [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23_or__28 [label="or__28\lbranch key_d2 notequals 90: __movePlayer_dno__critical__edge__62, __movePlayer_dno__critical__edge__63\ljump __movePlayer_dno__critical__edge__63",shape=box];
+		BasicBlock_23_or__28 -> BasicBlock_23___movePlayer_dno__critical__edge__62 [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23_or__28 -> BasicBlock_23___movePlayer_dno__critical__edge__63 [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__62 [label="__movePlayer_dno__critical__edge__62\lmove pos_d2, pos_d1\ljump if__26__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__62 -> BasicBlock_23_if__26__end [label="(key.2,pos.2,x.1,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__63 [label="__movePlayer_dno__critical__edge__63\ljump if__26__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__63 -> BasicBlock_23_if__26__then [label="(key.2,pos.1,x.1,y.1)"];
+		BasicBlock_23_if__26__then [label="if__26__then\lmove pos_d5, pos_d1\lsub pos_d5, 1\lmove pos_d2, pos_d5\ljump if__26__end",shape=box];
+		BasicBlock_23_if__26__then -> BasicBlock_23_if__26__end [label="(key.2,pos.2,x.1,y.1)"];
+		BasicBlock_23_if__26__end [label="if__26__end\lbranch x_d1 gteq 31: __movePlayer_dno__critical__edge__39, and__31\ljump and__31",shape=box];
+		BasicBlock_23_if__26__end -> BasicBlock_23___movePlayer_dno__critical__edge__39 [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23_if__26__end -> BasicBlock_23_and__31 [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__39 [label="__movePlayer_dno__critical__edge__39\lmove pos_d4, pos_d2\ljump if__30__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__39 -> BasicBlock_23_if__30__end [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23_and__31 [label="and__31\lbranch key_d2 equals 69: __movePlayer_dno__critical__edge__56, or__33\ljump or__33",shape=box];
+		BasicBlock_23_and__31 -> BasicBlock_23___movePlayer_dno__critical__edge__56 [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23_and__31 -> BasicBlock_23_or__33 [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__56 [label="__movePlayer_dno__critical__edge__56\ljump if__30__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__56 -> BasicBlock_23_if__30__then [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23_or__33 [label="or__33\lbranch key_d2 equals 68: __movePlayer_dno__critical__edge__57, or__32\ljump or__32",shape=box];
+		BasicBlock_23_or__33 -> BasicBlock_23___movePlayer_dno__critical__edge__57 [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23_or__33 -> BasicBlock_23_or__32 [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__57 [label="__movePlayer_dno__critical__edge__57\ljump if__30__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__57 -> BasicBlock_23_if__30__then [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23_or__32 [label="or__32\lbranch key_d2 notequals 67: __movePlayer_dno__critical__edge__58, __movePlayer_dno__critical__edge__59\ljump __movePlayer_dno__critical__edge__59",shape=box];
+		BasicBlock_23_or__32 -> BasicBlock_23___movePlayer_dno__critical__edge__58 [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23_or__32 -> BasicBlock_23___movePlayer_dno__critical__edge__59 [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__58 [label="__movePlayer_dno__critical__edge__58\lmove pos_d4, pos_d2\ljump if__30__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__58 -> BasicBlock_23_if__30__end [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__59 [label="__movePlayer_dno__critical__edge__59\ljump if__30__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__59 -> BasicBlock_23_if__30__then [label="(key.2,pos.2,y.1)"];
+		BasicBlock_23_if__30__then [label="if__30__then\lmove pos_d8, pos_d2\ladd pos_d8, 1\lmove pos_d4, pos_d8\ljump if__30__end",shape=box];
+		BasicBlock_23_if__30__then -> BasicBlock_23_if__30__end [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23_if__30__end [label="if__30__end\lbranch y_d1 lteq 0: __movePlayer_dno__critical__edge__40, and__35\ljump and__35",shape=box];
+		BasicBlock_23_if__30__end -> BasicBlock_23___movePlayer_dno__critical__edge__40 [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23_if__30__end -> BasicBlock_23_and__35 [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__40 [label="__movePlayer_dno__critical__edge__40\lmove pos_d7, pos_d4\ljump if__34__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__40 -> BasicBlock_23_if__34__end [label="(key.2,pos.7,y.1)"];
+		BasicBlock_23_and__35 [label="and__35\lbranch key_d2 equals 81: __movePlayer_dno__critical__edge__52, or__37\ljump or__37",shape=box];
+		BasicBlock_23_and__35 -> BasicBlock_23___movePlayer_dno__critical__edge__52 [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23_and__35 -> BasicBlock_23_or__37 [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__52 [label="__movePlayer_dno__critical__edge__52\ljump if__34__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__52 -> BasicBlock_23_if__34__then [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23_or__37 [label="or__37\lbranch key_d2 equals 87: __movePlayer_dno__critical__edge__53, or__36\ljump or__36",shape=box];
+		BasicBlock_23_or__37 -> BasicBlock_23___movePlayer_dno__critical__edge__53 [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23_or__37 -> BasicBlock_23_or__36 [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__53 [label="__movePlayer_dno__critical__edge__53\ljump if__34__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__53 -> BasicBlock_23_if__34__then [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23_or__36 [label="or__36\lbranch key_d2 notequals 69: __movePlayer_dno__critical__edge__54, __movePlayer_dno__critical__edge__55\ljump __movePlayer_dno__critical__edge__55",shape=box];
+		BasicBlock_23_or__36 -> BasicBlock_23___movePlayer_dno__critical__edge__54 [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23_or__36 -> BasicBlock_23___movePlayer_dno__critical__edge__55 [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__54 [label="__movePlayer_dno__critical__edge__54\lmove pos_d7, pos_d4\ljump if__34__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__54 -> BasicBlock_23_if__34__end [label="(key.2,pos.7,y.1)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__55 [label="__movePlayer_dno__critical__edge__55\ljump if__34__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__55 -> BasicBlock_23_if__34__then [label="(key.2,pos.4,y.1)"];
+		BasicBlock_23_if__34__then [label="if__34__then\lmove pos_d11, pos_d4\lsub pos_d11, 256\lmove pos_d7, pos_d11\ljump if__34__end",shape=box];
+		BasicBlock_23_if__34__then -> BasicBlock_23_if__34__end [label="(key.2,pos.7,y.1)"];
+		BasicBlock_23_if__34__end [label="if__34__end\lbranch y_d1 gteq 15: __movePlayer_dno__critical__edge__41, and__39\ljump and__39",shape=box];
+		BasicBlock_23_if__34__end -> BasicBlock_23___movePlayer_dno__critical__edge__41 [label="(key.2,pos.7)"];
+		BasicBlock_23_if__34__end -> BasicBlock_23_and__39 [label="(key.2,pos.7)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__41 [label="__movePlayer_dno__critical__edge__41\lmove pos_d10, pos_d7\ljump if__38__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__41 -> BasicBlock_23_if__38__end [label="(key.2,pos.10)"];
+		BasicBlock_23_and__39 [label="and__39\lbranch key_d2 equals 90: __movePlayer_dno__critical__edge__48, or__41\ljump or__41",shape=box];
+		BasicBlock_23_and__39 -> BasicBlock_23___movePlayer_dno__critical__edge__48 [label="(key.2,pos.7)"];
+		BasicBlock_23_and__39 -> BasicBlock_23_or__41 [label="(key.2,pos.7)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__48 [label="__movePlayer_dno__critical__edge__48\ljump if__38__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__48 -> BasicBlock_23_if__38__then [label="(key.2,pos.7)"];
+		BasicBlock_23_or__41 [label="or__41\lbranch key_d2 equals 88: __movePlayer_dno__critical__edge__49, or__40\ljump or__40",shape=box];
+		BasicBlock_23_or__41 -> BasicBlock_23___movePlayer_dno__critical__edge__49 [label="(key.2,pos.7)"];
+		BasicBlock_23_or__41 -> BasicBlock_23_or__40 [label="(key.2,pos.7)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__49 [label="__movePlayer_dno__critical__edge__49\ljump if__38__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__49 -> BasicBlock_23_if__38__then [label="(key.2,pos.7)"];
+		BasicBlock_23_or__40 [label="or__40\lbranch key_d2 notequals 67: __movePlayer_dno__critical__edge__50, __movePlayer_dno__critical__edge__51\ljump __movePlayer_dno__critical__edge__51",shape=box];
+		BasicBlock_23_or__40 -> BasicBlock_23___movePlayer_dno__critical__edge__50 [label="(key.2,pos.7)"];
+		BasicBlock_23_or__40 -> BasicBlock_23___movePlayer_dno__critical__edge__51 [label="(key.2,pos.7)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__50 [label="__movePlayer_dno__critical__edge__50\lmove pos_d10, pos_d7\ljump if__38__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__50 -> BasicBlock_23_if__38__end [label="(key.2,pos.10)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__51 [label="__movePlayer_dno__critical__edge__51\ljump if__38__then",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__51 -> BasicBlock_23_if__38__then [label="(key.2,pos.7)"];
+		BasicBlock_23_if__38__then [label="if__38__then\lmove pos_d14, pos_d7\ladd pos_d14, 256\lmove pos_d10, pos_d14\ljump if__38__end",shape=box];
+		BasicBlock_23_if__38__then -> BasicBlock_23_if__38__end [label="(key.2,pos.10)"];
+		BasicBlock_23_if__38__end [label="if__38__end\lbranch key_d2 notequals 84: __movePlayer_dno__critical__edge__42, if__42__then\ljump if__42__then",shape=box];
+		BasicBlock_23_if__38__end -> BasicBlock_23___movePlayer_dno__critical__edge__42 [label="(pos.10)"];
+		BasicBlock_23_if__38__end -> BasicBlock_23_if__42__then;
+		BasicBlock_23___movePlayer_dno__critical__edge__42 [label="__movePlayer_dno__critical__edge__42\lmove pos_d13, pos_d10\ljump if__42__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__42 -> BasicBlock_23_if__42__end [label="(pos.13)"];
+		BasicBlock_23_if__42__then [label="if__42__then\ljump while__43",shape=box];
+		BasicBlock_23_if__42__then -> BasicBlock_23_while__43;
+		BasicBlock_23___movePlayer_dno__critical__edge__45 [label="__movePlayer_dno__critical__edge__45\ljump while__43",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__45 -> BasicBlock_23_while__43;
+		BasicBlock_23_if__44__end [label="if__44__end\lcall t_d11_d1 = __isDalekOrWreckageAt_Ai16[pos_d15] -> bool\lbranch t_d11_d1 notequals 0: __movePlayer_dno__critical__edge__46, __movePlayer_dno__critical__edge__47\ljump __movePlayer_dno__critical__edge__47",shape=box];
+		BasicBlock_23_if__44__end -> BasicBlock_23___movePlayer_dno__critical__edge__46;
+		BasicBlock_23_if__44__end -> BasicBlock_23___movePlayer_dno__critical__edge__47 [label="(pos.15)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__46 [label="__movePlayer_dno__critical__edge__46\ljump while__43",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__46 -> BasicBlock_23_while__43;
+		BasicBlock_23_while__43 [label="while__43\lcall pos_d15 = __randomPos[] -> i16\laddrof a_d9_d1, playerPos\lload t_d10_d1, [a_d9_d1]\lbranch pos_d15 equals t_d10_d1: __movePlayer_dno__critical__edge__45, if__44__end\ljump if__44__end",shape=box];
+		BasicBlock_23_while__43 -> BasicBlock_23___movePlayer_dno__critical__edge__45;
+		BasicBlock_23_while__43 -> BasicBlock_23_if__44__end [label="(pos.15)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__47 [label="__movePlayer_dno__critical__edge__47\lmove pos_d13, pos_d15\ljump if__42__end",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__47 -> BasicBlock_23_if__42__end [label="(pos.13)"];
+		BasicBlock_23_if__42__end [label="if__42__end\laddrof a_d12_d1, playerPos\lload t_d13_d1, [a_d12_d1]\lbranch pos_d13 equals t_d13_d1: __movePlayer_dno__critical__edge__43, if__46__end\ljump if__46__end",shape=box];
+		BasicBlock_23_if__42__end -> BasicBlock_23___movePlayer_dno__critical__edge__43;
+		BasicBlock_23_if__42__end -> BasicBlock_23_if__46__end [label="(pos.13)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__43 [label="__movePlayer_dno__critical__edge__43\ljump while__21",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__43 -> BasicBlock_23_while__21;
+		BasicBlock_23_if__46__end [label="if__46__end\lcall t_d14_d1 = __isDalekOrWreckageAt_Ai16[pos_d13] -> bool\lbranch t_d14_d1 notequals 0: __movePlayer_dno__critical__edge__44, if__47__end\ljump if__47__end",shape=box];
+		BasicBlock_23_if__46__end -> BasicBlock_23___movePlayer_dno__critical__edge__44;
+		BasicBlock_23_if__46__end -> BasicBlock_23_if__47__end [label="(pos.13)"];
+		BasicBlock_23___movePlayer_dno__critical__edge__44 [label="__movePlayer_dno__critical__edge__44\ljump while__21",shape=box];
+		BasicBlock_23___movePlayer_dno__critical__edge__44 -> BasicBlock_23_while__21;
+		BasicBlock_23_while__21 [label="while__21\lcall key_d1 = __getChar[] -> i16\lbranch key_d1 notequals 27: if__22__end, if__22__then\ljump if__22__then",shape=box];
+		BasicBlock_23_while__21 -> BasicBlock_23_if__22__end [label="(key.1)"];
+		BasicBlock_23_while__21 -> BasicBlock_23_if__22__then;
+		BasicBlock_23_if__22__then [label="if__22__then\lret 0\ljump __movePlayer__ret",shape=box];
+		BasicBlock_23_if__22__then -> BasicBlock_23___movePlayer__ret;
+		BasicBlock_23_if__25__then [label="if__25__then\lret 1\ljump __movePlayer__ret",shape=box];
+		BasicBlock_23_if__25__then -> BasicBlock_23___movePlayer__ret;
+		BasicBlock_23_if__47__end [label="if__47__end\laddrof a_d15_d1, playerPos\lload t_d16_d1, [a_d15_d1]\lcall __drawObject_Au8_Ai16[32, t_d16_d1]\lmove t_d17_d1, pos_d13\laddrof a_d18_d1, playerPos\lstore [a_d18_d1], t_d17_d1\lcall __drawObject_Au8_Ai16[64, pos_d13]\lret 1\ljump __movePlayer__ret",shape=box];
+		BasicBlock_23_if__47__end -> BasicBlock_23___movePlayer__ret;
+		BasicBlock_23___movePlayer__ret [label="__movePlayer__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___detectCollisions {
+		BasicBlock_24___detectCollisions [label="__detectCollisions\lconst i_d1, 0\lmove i_d2, i_d1\ljump for__48",shape=box];
+		BasicBlock_24___detectCollisions -> BasicBlock_24_for__48 [label="(i.2)"];
+		BasicBlock_24_for__48__body [label="for__48__body\lcast t_d9_d1(i64), i_d2(u8)\lconst t_d10_d1, 2\lmove t_d10_d2, t_d10_d1\lmul t_d10_d2, t_d9_d1\laddrof t_d8_d1, positions\lmove t_d8_d2, t_d8_d1\ladd t_d8_d2, t_d10_d2\lload pos1_d1, [t_d8_d2]\lmove j_d1, i_d2\ladd j_d1, 1\lmove pos1_d2, pos1_d1\lmove j_d2, j_d1\ljump for__49",shape=box];
+		BasicBlock_24_for__48__body -> BasicBlock_24_for__49 [label="(i.2,j.2,pos1.2)"];
+		BasicBlock_24_for__49__body [label="for__49__body\lcast t_d14_d1(i64), j_d2(u8)\lconst t_d15_d1, 2\lmove t_d15_d2, t_d15_d1\lmul t_d15_d2, t_d14_d1\laddrof t_d13_d1, positions\lmove t_d13_d2, t_d13_d1\ladd t_d13_d2, t_d15_d2\lload pos2_d1, [t_d13_d2]\lmove t_d16_d1, pos1_d2\lxor t_d16_d1, pos2_d1\lmove result_d1, t_d16_d1\land result_d1, 32767\lbranch result_d1 notequals 0: __detectCollisions_dno__critical__edge__14, if__50__end\ljump if__50__end",shape=box];
+		BasicBlock_24_for__49__body -> BasicBlock_24___detectCollisions_dno__critical__edge__14 [label="(i.2,j.2,pos1.2)"];
+		BasicBlock_24_for__49__body -> BasicBlock_24_if__50__end [label="(i.2,j.2,pos1.2,pos2.1)"];
+		BasicBlock_24___detectCollisions_dno__critical__edge__14 [label="__detectCollisions_dno__critical__edge__14\lmove pos1_d3, pos1_d2\ljump for__49__continue",shape=box];
+		BasicBlock_24___detectCollisions_dno__critical__edge__14 -> BasicBlock_24_for__49__continue [label="(i.2,j.2,pos1.3)"];
+		BasicBlock_24_if__50__end [label="if__50__end\lmove t_d17_d1, pos1_d2\land t_d17_d1, -32768\lbranch t_d17_d1 notequals 0: __detectCollisions_dno__critical__edge__15, if__51__then\ljump if__51__then",shape=box];
+		BasicBlock_24_if__50__end -> BasicBlock_24___detectCollisions_dno__critical__edge__15 [label="(i.2,j.2,pos1.2,pos2.1)"];
+		BasicBlock_24_if__50__end -> BasicBlock_24_if__51__then [label="(i.2,j.2,pos1.2,pos2.1)"];
+		BasicBlock_24___detectCollisions_dno__critical__edge__15 [label="__detectCollisions_dno__critical__edge__15\lmove pos1_d4, pos1_d2\ljump if__51__end",shape=box];
+		BasicBlock_24___detectCollisions_dno__critical__edge__15 -> BasicBlock_24_if__51__end [label="(i.2,j.2,pos1.4,pos2.1)"];
+		BasicBlock_24_if__51__then [label="if__51__then\lmove pos1_d5, pos1_d2\lor pos1_d5, -32768\lcast t_d19_d1(i64), i_d2(u8)\lconst t_d20_d1, 2\lmove t_d20_d2, t_d20_d1\lmul t_d20_d2, t_d19_d1\laddrof t_d18_d1, positions\lmove t_d18_d2, t_d18_d1\ladd t_d18_d2, t_d20_d2\lstore [t_d18_d2], pos1_d5\laddrof a_d22_d1, daleksAlive\lload t_d23_d1, [a_d22_d1]\lmove t_d21_d1, t_d23_d1\lsub t_d21_d1, 1\laddrof a_d24_d1, daleksAlive\lstore [a_d24_d1], t_d21_d1\lmove pos1_d4, pos1_d5\ljump if__51__end",shape=box];
+		BasicBlock_24_if__51__then -> BasicBlock_24_if__51__end [label="(i.2,j.2,pos1.4,pos2.1)"];
+		BasicBlock_24_if__51__end [label="if__51__end\lmove t_d25_d1, pos2_d1\land t_d25_d1, -32768\lbranch t_d25_d1 notequals 0: __detectCollisions_dno__critical__edge__16, if__52__then\ljump if__52__then",shape=box];
+		BasicBlock_24_if__51__end -> BasicBlock_24___detectCollisions_dno__critical__edge__16 [label="(i.2,j.2,pos1.4)"];
+		BasicBlock_24_if__51__end -> BasicBlock_24_if__52__then [label="(i.2,j.2,pos1.4,pos2.1)"];
+		BasicBlock_24___detectCollisions_dno__critical__edge__16 [label="__detectCollisions_dno__critical__edge__16\ljump if__52__end",shape=box];
+		BasicBlock_24___detectCollisions_dno__critical__edge__16 -> BasicBlock_24_if__52__end [label="(i.2,j.2,pos1.4)"];
+		BasicBlock_24_if__52__then [label="if__52__then\lmove pos2_d3, pos2_d1\lor pos2_d3, -32768\lcast t_d27_d1(i64), j_d2(u8)\lconst t_d28_d1, 2\lmove t_d28_d2, t_d28_d1\lmul t_d28_d2, t_d27_d1\laddrof t_d26_d1, positions\lmove t_d26_d2, t_d26_d1\ladd t_d26_d2, t_d28_d2\lstore [t_d26_d2], pos2_d3\laddrof a_d30_d1, daleksAlive\lload t_d31_d1, [a_d30_d1]\lmove t_d29_d1, t_d31_d1\lsub t_d29_d1, 1\laddrof a_d32_d1, daleksAlive\lstore [a_d32_d1], t_d29_d1\ljump if__52__end",shape=box];
+		BasicBlock_24_if__52__then -> BasicBlock_24_if__52__end [label="(i.2,j.2,pos1.4)"];
+		BasicBlock_24_if__52__end [label="if__52__end\lmove pos_d1, pos1_d4\land pos_d1, 32767\laddrof a_d33_d1, playerPos\lload t_d34_d1, [a_d33_d1]\lbranch pos_d1 equals t_d34_d1: __detectCollisions_dno__critical__edge__17, if__53__then\ljump if__53__then",shape=box];
+		BasicBlock_24_if__52__end -> BasicBlock_24___detectCollisions_dno__critical__edge__17 [label="(i.2,j.2,pos1.4)"];
+		BasicBlock_24_if__52__end -> BasicBlock_24_if__53__then [label="(i.2,j.2,pos.1,pos1.4)"];
+		BasicBlock_24___detectCollisions_dno__critical__edge__17 [label="__detectCollisions_dno__critical__edge__17\lmove pos1_d3, pos1_d4\ljump for__49__continue",shape=box];
+		BasicBlock_24___detectCollisions_dno__critical__edge__17 -> BasicBlock_24_for__49__continue [label="(i.2,j.2,pos1.3)"];
+		BasicBlock_24_if__53__then [label="if__53__then\lcall __drawObject_Au8_Ai16[59, pos_d1]\lmove pos1_d3, pos1_d4\ljump for__49__continue",shape=box];
+		BasicBlock_24_if__53__then -> BasicBlock_24_for__49__continue [label="(i.2,j.2,pos1.3)"];
+		BasicBlock_24_for__49__continue [label="for__49__continue\lmove j_d4, j_d2\ladd j_d4, 1\lmove pos1_d2, pos1_d3\lmove j_d2, j_d4\ljump for__49",shape=box];
+		BasicBlock_24_for__49__continue -> BasicBlock_24_for__49 [label="(i.2,j.2,pos1.2)"];
+		BasicBlock_24_for__49 [label="for__49\laddrof a_d11_d1, dalekCount\lload t_d12_d1, [a_d11_d1]\lbranch j_d2 gteq t_d12_d1: for__48__continue, for__49__body\ljump for__49__body",shape=box];
+		BasicBlock_24_for__49 -> BasicBlock_24_for__48__continue [label="(i.2)"];
+		BasicBlock_24_for__49 -> BasicBlock_24_for__49__body [label="(i.2,j.2,pos1.2)"];
+		BasicBlock_24_for__48__continue [label="for__48__continue\lmove i_d4, i_d2\ladd i_d4, 1\lmove i_d2, i_d4\ljump for__48",shape=box];
+		BasicBlock_24_for__48__continue -> BasicBlock_24_for__48 [label="(i.2)"];
+		BasicBlock_24_for__48 [label="for__48\laddrof a_d6_d1, dalekCount\lload t_d7_d1, [a_d6_d1]\lbranch i_d2 gteq t_d7_d1: __detectCollisions__ret, for__48__body\ljump for__48__body",shape=box];
+		BasicBlock_24_for__48 -> BasicBlock_24___detectCollisions__ret;
+		BasicBlock_24_for__48 -> BasicBlock_24_for__48__body [label="(i.2)"];
+		BasicBlock_24___detectCollisions__ret [label="__detectCollisions__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___hideAllDaleks {
+		BasicBlock_25___hideAllDaleks [label="__hideAllDaleks\lconst i_d1, 0\lmove i_d2, i_d1\ljump for__54",shape=box];
+		BasicBlock_25___hideAllDaleks -> BasicBlock_25_for__54 [label="(i.2)"];
+		BasicBlock_25_for__54__body [label="for__54__body\lcast t_d5_d1(i64), i_d2(u8)\lconst t_d6_d1, 2\lmove t_d6_d2, t_d6_d1\lmul t_d6_d2, t_d5_d1\laddrof t_d4_d1, positions\lmove t_d4_d2, t_d4_d1\ladd t_d4_d2, t_d6_d2\lload pos_d1, [t_d4_d2]\lmove t_d7_d1, pos_d1\land t_d7_d1, -32768\lbranch t_d7_d1 notequals 0: __hideAllDaleks_dno__critical__edge__6, if__55__end\ljump if__55__end",shape=box];
+		BasicBlock_25_for__54__body -> BasicBlock_25___hideAllDaleks_dno__critical__edge__6 [label="(i.2)"];
+		BasicBlock_25_for__54__body -> BasicBlock_25_if__55__end [label="(i.2,pos.1)"];
+		BasicBlock_25___hideAllDaleks_dno__critical__edge__6 [label="__hideAllDaleks_dno__critical__edge__6\ljump for__54__continue",shape=box];
+		BasicBlock_25___hideAllDaleks_dno__critical__edge__6 -> BasicBlock_25_for__54__continue [label="(i.2)"];
+		BasicBlock_25_if__55__end [label="if__55__end\lcall __drawObject_Au8_Ai16[32, pos_d1]\ljump for__54__continue",shape=box];
+		BasicBlock_25_if__55__end -> BasicBlock_25_for__54__continue [label="(i.2)"];
+		BasicBlock_25_for__54__continue [label="for__54__continue\lmove i_d4, i_d2\ladd i_d4, 1\lmove i_d2, i_d4\ljump for__54",shape=box];
+		BasicBlock_25_for__54__continue -> BasicBlock_25_for__54 [label="(i.2)"];
+		BasicBlock_25_for__54 [label="for__54\laddrof a_d2_d1, dalekCount\lload t_d3_d1, [a_d2_d1]\lbranch i_d2 gteq t_d3_d1: __hideAllDaleks__ret, for__54__body\ljump for__54__body",shape=box];
+		BasicBlock_25_for__54 -> BasicBlock_25___hideAllDaleks__ret;
+		BasicBlock_25_for__54 -> BasicBlock_25_for__54__body [label="(i.2)"];
+		BasicBlock_25___hideAllDaleks__ret [label="__hideAllDaleks__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___moveDaleks {
+		BasicBlock_26___moveDaleks [label="__moveDaleks\lcall __hideAllDaleks[]\laddrof a_d7_d1, playerPos\lload t_d8_d1, [a_d7_d1]\lcall playerX_d1 = __posToX_Ai16[t_d8_d1] -> u8\laddrof a_d9_d1, playerPos\lload t_d10_d1, [a_d9_d1]\lcall playerY_d1 = __posToY_Ai16[t_d10_d1] -> u8\lconst alive_d1, 1\lconst i_d1, 0\lmove alive_d2, alive_d1\lmove i_d2, i_d1\ljump for__56",shape=box];
+		BasicBlock_26___moveDaleks -> BasicBlock_26_for__56 [label="(alive.2,i.2,playerX.1,playerY.1)"];
+		BasicBlock_26_for__56__body [label="for__56__body\lcast t_d14_d1(i64), i_d2(u8)\lconst t_d15_d1, 2\lmove t_d15_d2, t_d15_d1\lmul t_d15_d2, t_d14_d1\laddrof t_d13_d1, positions\lmove t_d13_d2, t_d13_d1\ladd t_d13_d2, t_d15_d2\lload pos_d1, [t_d13_d2]\lmove t_d16_d1, pos_d1\land t_d16_d1, -32768\lbranch t_d16_d1 notequals 0: __moveDaleks_dno__critical__edge__21, if__57__end\ljump if__57__end",shape=box];
+		BasicBlock_26_for__56__body -> BasicBlock_26___moveDaleks_dno__critical__edge__21 [label="(alive.2,i.2,playerX.1,playerY.1)"];
+		BasicBlock_26_for__56__body -> BasicBlock_26_if__57__end [label="(alive.2,i.2,playerX.1,playerY.1,pos.1)"];
+		BasicBlock_26___moveDaleks_dno__critical__edge__21 [label="__moveDaleks_dno__critical__edge__21\lmove alive_d3, alive_d2\ljump for__56__continue",shape=box];
+		BasicBlock_26___moveDaleks_dno__critical__edge__21 -> BasicBlock_26_for__56__continue [label="(alive.3,i.2,playerX.1,playerY.1)"];
+		BasicBlock_26_if__57__end [label="if__57__end\lcall x_d1 = __posToX_Ai16[pos_d1] -> u8\lcall y_d1 = __posToY_Ai16[pos_d1] -> u8\lbranch x_d1 gteq playerX_d1: if__58__else, if__58__then\ljump if__58__then",shape=box];
+		BasicBlock_26_if__57__end -> BasicBlock_26_if__58__else [label="(alive.2,i.2,playerX.1,playerY.1,pos.1,x.1,y.1)"];
+		BasicBlock_26_if__57__end -> BasicBlock_26_if__58__then [label="(alive.2,i.2,playerX.1,playerY.1,pos.1,y.1)"];
+		BasicBlock_26_if__58__else [label="if__58__else\lbranch x_d1 lteq playerX_d1: __moveDaleks_dno__critical__edge__22, if__59__then\ljump if__59__then",shape=box];
+		BasicBlock_26_if__58__else -> BasicBlock_26___moveDaleks_dno__critical__edge__22 [label="(alive.2,i.2,playerX.1,playerY.1,pos.1,y.1)"];
+		BasicBlock_26_if__58__else -> BasicBlock_26_if__59__then [label="(alive.2,i.2,playerX.1,playerY.1,pos.1,y.1)"];
+		BasicBlock_26_if__58__then [label="if__58__then\lmove pos_d2, pos_d1\ladd pos_d2, 1\lmove pos_d3, pos_d2\ljump if__58__end",shape=box];
+		BasicBlock_26_if__58__then -> BasicBlock_26_if__58__end [label="(alive.2,i.2,playerX.1,playerY.1,pos.3,y.1)"];
+		BasicBlock_26___moveDaleks_dno__critical__edge__22 [label="__moveDaleks_dno__critical__edge__22\lmove pos_d3, pos_d1\ljump if__58__end",shape=box];
+		BasicBlock_26___moveDaleks_dno__critical__edge__22 -> BasicBlock_26_if__58__end [label="(alive.2,i.2,playerX.1,playerY.1,pos.3,y.1)"];
+		BasicBlock_26_if__59__then [label="if__59__then\lmove pos_d4, pos_d1\lsub pos_d4, 1\lmove pos_d3, pos_d4\ljump if__58__end",shape=box];
+		BasicBlock_26_if__59__then -> BasicBlock_26_if__58__end [label="(alive.2,i.2,playerX.1,playerY.1,pos.3,y.1)"];
+		BasicBlock_26_if__58__end [label="if__58__end\lbranch y_d1 gteq playerY_d1: if__60__else, if__60__then\ljump if__60__then",shape=box];
+		BasicBlock_26_if__58__end -> BasicBlock_26_if__60__else [label="(alive.2,i.2,playerX.1,playerY.1,pos.3,y.1)"];
+		BasicBlock_26_if__58__end -> BasicBlock_26_if__60__then [label="(alive.2,i.2,playerX.1,playerY.1,pos.3)"];
+		BasicBlock_26_if__60__else [label="if__60__else\lbranch y_d1 lteq playerY_d1: __moveDaleks_dno__critical__edge__23, if__61__then\ljump if__61__then",shape=box];
+		BasicBlock_26_if__60__else -> BasicBlock_26___moveDaleks_dno__critical__edge__23 [label="(alive.2,i.2,playerX.1,playerY.1,pos.3)"];
+		BasicBlock_26_if__60__else -> BasicBlock_26_if__61__then [label="(alive.2,i.2,playerX.1,playerY.1,pos.3)"];
+		BasicBlock_26_if__60__then [label="if__60__then\lmove pos_d5, pos_d3\ladd pos_d5, 256\lmove pos_d6, pos_d5\ljump if__60__end",shape=box];
+		BasicBlock_26_if__60__then -> BasicBlock_26_if__60__end [label="(alive.2,i.2,playerX.1,playerY.1,pos.6)"];
+		BasicBlock_26___moveDaleks_dno__critical__edge__23 [label="__moveDaleks_dno__critical__edge__23\lmove pos_d6, pos_d3\ljump if__60__end",shape=box];
+		BasicBlock_26___moveDaleks_dno__critical__edge__23 -> BasicBlock_26_if__60__end [label="(alive.2,i.2,playerX.1,playerY.1,pos.6)"];
+		BasicBlock_26_if__61__then [label="if__61__then\lmove pos_d7, pos_d3\lsub pos_d7, 256\lmove pos_d6, pos_d7\ljump if__60__end",shape=box];
+		BasicBlock_26_if__61__then -> BasicBlock_26_if__60__end [label="(alive.2,i.2,playerX.1,playerY.1,pos.6)"];
+		BasicBlock_26_if__60__end [label="if__60__end\lcast t_d18_d1(i64), i_d2(u8)\lconst t_d19_d1, 2\lmove t_d19_d2, t_d19_d1\lmul t_d19_d2, t_d18_d1\laddrof t_d17_d1, positions\lmove t_d17_d2, t_d17_d1\ladd t_d17_d2, t_d19_d2\lstore [t_d17_d2], pos_d6\laddrof a_d20_d1, playerPos\lload t_d21_d1, [a_d20_d1]\lbranch pos_d6 notequals t_d21_d1: if__62__else, if__62__then\ljump if__62__then",shape=box];
+		BasicBlock_26_if__60__end -> BasicBlock_26_if__62__else [label="(alive.2,i.2,playerX.1,playerY.1,pos.6)"];
+		BasicBlock_26_if__60__end -> BasicBlock_26_if__62__then [label="(alive.2,i.2,playerX.1,playerY.1,pos.6)"];
+		BasicBlock_26_if__62__else [label="if__62__else\lcall __drawObject_Au8_Ai16[65, pos_d6]\lmove alive_d3, alive_d2\ljump for__56__continue",shape=box];
+		BasicBlock_26_if__62__else -> BasicBlock_26_for__56__continue [label="(alive.3,i.2,playerX.1,playerY.1)"];
+		BasicBlock_26_if__62__then [label="if__62__then\lbranch alive_d2 equals 0: __moveDaleks_dno__critical__edge__24, if__63__then\ljump if__63__then",shape=box];
+		BasicBlock_26_if__62__then -> BasicBlock_26___moveDaleks_dno__critical__edge__24 [label="(alive.2,i.2,playerX.1,playerY.1)"];
+		BasicBlock_26_if__62__then -> BasicBlock_26_if__63__then [label="(i.2,playerX.1,playerY.1,pos.6)"];
+		BasicBlock_26___moveDaleks_dno__critical__edge__24 [label="__moveDaleks_dno__critical__edge__24\lmove alive_d3, alive_d2\ljump for__56__continue",shape=box];
+		BasicBlock_26___moveDaleks_dno__critical__edge__24 -> BasicBlock_26_for__56__continue [label="(alive.3,i.2,playerX.1,playerY.1)"];
+		BasicBlock_26_if__63__then [label="if__63__then\lconst alive_d6, 0\lcall __drawObject_Au8_Ai16[43, pos_d6]\lmove alive_d3, alive_d6\ljump for__56__continue",shape=box];
+		BasicBlock_26_if__63__then -> BasicBlock_26_for__56__continue [label="(alive.3,i.2,playerX.1,playerY.1)"];
+		BasicBlock_26_for__56__continue [label="for__56__continue\lmove i_d4, i_d2\ladd i_d4, 1\lmove alive_d2, alive_d3\lmove i_d2, i_d4\ljump for__56",shape=box];
+		BasicBlock_26_for__56__continue -> BasicBlock_26_for__56 [label="(alive.2,i.2,playerX.1,playerY.1)"];
+		BasicBlock_26_for__56 [label="for__56\laddrof a_d11_d1, dalekCount\lload t_d12_d1, [a_d11_d1]\lbranch i_d2 gteq t_d12_d1: for__56__break, for__56__body\ljump for__56__body",shape=box];
+		BasicBlock_26_for__56 -> BasicBlock_26_for__56__break [label="(alive.2)"];
+		BasicBlock_26_for__56 -> BasicBlock_26_for__56__body [label="(alive.2,i.2,playerX.1,playerY.1)"];
+		BasicBlock_26_for__56__break [label="for__56__break\lcall __detectCollisions[]\lmove t_d22_d1, alive_d2\lbranch t_d22_d1 equals 0: __moveDaleks_dno__critical__edge__20, and__2nd__64\ljump and__2nd__64",shape=box];
+		BasicBlock_26_for__56__break -> BasicBlock_26___moveDaleks_dno__critical__edge__20 [label="(t.22.1)"];
+		BasicBlock_26_for__56__break -> BasicBlock_26_and__2nd__64;
+		BasicBlock_26___moveDaleks_dno__critical__edge__20 [label="__moveDaleks_dno__critical__edge__20\lmove t_d22_d2, t_d22_d1\ljump and__next__64",shape=box];
+		BasicBlock_26___moveDaleks_dno__critical__edge__20 -> BasicBlock_26_and__next__64 [label="(t.22.2)"];
+		BasicBlock_26_and__2nd__64 [label="and__2nd__64\laddrof a_d23_d1, daleksAlive\lload t_d24_d1, [a_d23_d1]\lgt t_d22_d3, t_d24_d1, 0\lmove t_d22_d2, t_d22_d3\ljump and__next__64",shape=box];
+		BasicBlock_26_and__2nd__64 -> BasicBlock_26_and__next__64 [label="(t.22.2)"];
+		BasicBlock_26_and__next__64 [label="and__next__64\lret t_d22_d2\ljump __moveDaleks__ret",shape=box];
+		BasicBlock_26_and__next__64 -> BasicBlock_26___moveDaleks__ret;
+		BasicBlock_26___moveDaleks__ret [label="__moveDaleks__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___printDaleksLeft {
+		BasicBlock_27___printDaleksLeft [label="__printDaleksLeft\lcall __setCursor_Ai16_Ai16[0, 20]\laddrof a_d0_d1, daleksAlive\lload t_d1_d1, [a_d0_d1]\lcall __printUint_Au8[t_d1_d1]\lcall __printChar_Au8[32]\ljump __printDaleksLeft__ret",shape=box];
+		BasicBlock_27___printDaleksLeft -> BasicBlock_27___printDaleksLeft__ret;
+		BasicBlock_27___printDaleksLeft__ret [label="__printDaleksLeft__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+	subgraph fn___main {
+		BasicBlock_28___main [label="__main\lconst t_d9_d1, 0\laddrof a_d10_d1, ____random____\lstore [a_d10_d1], t_d9_d1\lconst t_d11_d1, 0\laddrof a_d12_d1, dalekCount\lstore [a_d12_d1], t_d11_d1\lconst t_d13_d1, 0\laddrof a_d14_d1, daleksAlive\lstore [a_d14_d1], t_d13_d1\lconst t_d15_d1, 0\laddrof a_d16_d1, playerPos\lstore [a_d16_d1], t_d15_d1\lcall __initRandom_Ai32[7439742]\lcall __printChar_Au8[12]\lconst t_d17_d1, [string-1]\lcall __printString_A_Au8[t_d17_d1]\lconst initialDalekCount_d1, 8\lmove initialDalekCount_d2, initialDalekCount_d1\ljump while__65",shape=box];
+		BasicBlock_28___main -> BasicBlock_28_while__65 [label="(initialDalekCount.2)"];
+		BasicBlock_28_for__66__body [label="for__66__body\lcall pos_d1 = __spawnDalek[] -> i16\lcall __drawObject_Au8_Ai16[65, pos_d1]\lmove i_d3, i_d2\lsub i_d3, 1\lmove i_d2, i_d3\ljump for__66",shape=box];
+		BasicBlock_28_for__66__body -> BasicBlock_28_for__66 [label="(i.2,initialDalekCount.2)"];
+		BasicBlock_28_for__66 [label="for__66\lbranch i_d2 lteq 0: for__66__break, for__66__body\ljump for__66__body",shape=box];
+		BasicBlock_28_for__66 -> BasicBlock_28_for__66__break [label="(initialDalekCount.2)"];
+		BasicBlock_28_for__66 -> BasicBlock_28_for__66__body [label="(i.2,initialDalekCount.2)"];
+		BasicBlock_28_for__66__break [label="for__66__break\ljump while__67",shape=box];
+		BasicBlock_28_for__66__break -> BasicBlock_28_while__67 [label="(initialDalekCount.2)"];
+		BasicBlock_28_if__68__end [label="if__68__end\lcall t_d25_d1 = __moveDaleks[] -> bool\lbranch t_d25_d1 notequals 0: __main_dno__critical__edge__20, __main_dno__critical__edge__21\ljump __main_dno__critical__edge__21",shape=box];
+		BasicBlock_28_if__68__end -> BasicBlock_28___main_dno__critical__edge__20 [label="(initialDalekCount.2)"];
+		BasicBlock_28_if__68__end -> BasicBlock_28___main_dno__critical__edge__21 [label="(initialDalekCount.2)"];
+		BasicBlock_28___main_dno__critical__edge__20 [label="__main_dno__critical__edge__20\ljump while__67",shape=box];
+		BasicBlock_28___main_dno__critical__edge__20 -> BasicBlock_28_while__67 [label="(initialDalekCount.2)"];
+		BasicBlock_28_while__67 [label="while__67\lcall __printDaleksLeft[]\lcall t_d24_d1 = __movePlayer[] -> bool\lbranch t_d24_d1 equals 0: __main_dno__critical__edge__16, if__68__end\ljump if__68__end",shape=box];
+		BasicBlock_28_while__67 -> BasicBlock_28___main_dno__critical__edge__16 [label="(initialDalekCount.2)"];
+		BasicBlock_28_while__67 -> BasicBlock_28_if__68__end [label="(initialDalekCount.2)"];
+		BasicBlock_28___main_dno__critical__edge__16 [label="__main_dno__critical__edge__16\ljump while__67__break",shape=box];
+		BasicBlock_28___main_dno__critical__edge__16 -> BasicBlock_28_while__67__break [label="(initialDalekCount.2)"];
+		BasicBlock_28___main_dno__critical__edge__21 [label="__main_dno__critical__edge__21\ljump while__67__break",shape=box];
+		BasicBlock_28___main_dno__critical__edge__21 -> BasicBlock_28_while__67__break [label="(initialDalekCount.2)"];
+		BasicBlock_28_while__67__break [label="while__67__break\lcall __printDaleksLeft[]\laddrof a_d26_d1, daleksAlive\lload t_d27_d1, [a_d26_d1]\lbranch t_d27_d1 lteq 0: if__70__else, if__70__then\ljump if__70__then",shape=box];
+		BasicBlock_28_while__67__break -> BasicBlock_28_if__70__else [label="(initialDalekCount.2)"];
+		BasicBlock_28_while__67__break -> BasicBlock_28_if__70__then;
+		BasicBlock_28_if__70__else [label="if__70__else\lconst top_d1, 7\lconst left_d1, 7\lcall __drawBox_Au8_Au8_Au8_Au8[left_d1, top_d1, 19, 4]\lmove top_d2, top_d1\ladd top_d2, 2\lmove left_d2, left_d1\ladd left_d2, 2\lcast t_d34_d1(i16), top_d2(u8)\lcast t_d35_d1(i16), left_d2(u8)\lcall __setCursor_Ai16_Ai16[t_d34_d1, t_d35_d1]\lconst t_d36_d1, [string-4]\lcall __printString_A_Au8[t_d36_d1]\lmove top_d3, top_d2\ladd top_d3, 1\lmove left_d3, left_d2\ladd left_d3, 6\lcast t_d37_d1(i16), top_d3(u8)\lcast t_d38_d1(i16), left_d3(u8)\lcall __setCursor_Ai16_Ai16[t_d37_d1, t_d38_d1]\lconst t_d39_d1, [string-3]\lcall __printString_A_Au8[t_d39_d1]\lcall key_d1 = __getChar[] -> i16\lbranch key_d1 equals 27: __main_dno__critical__edge__17, if__72__end\ljump if__72__end",shape=box];
+		BasicBlock_28_if__70__else -> BasicBlock_28___main_dno__critical__edge__17;
+		BasicBlock_28_if__70__else -> BasicBlock_28_if__72__end [label="(initialDalekCount.2)"];
+		BasicBlock_28_if__70__then [label="if__70__then\lconst top_d4, 7\lconst left_d4, 9\lcall __drawBox_Au8_Au8_Au8_Au8[left_d4, top_d4, 16, 4]\lmove top_d5, top_d4\ladd top_d5, 2\lmove left_d5, left_d4\ladd left_d5, 2\lcast t_d28_d1(i16), top_d5(u8)\lcast t_d29_d1(i16), left_d5(u8)\lcall __setCursor_Ai16_Ai16[t_d28_d1, t_d29_d1]\lconst t_d30_d1, [string-2]\lcall __printString_A_Au8[t_d30_d1]\lmove top_d6, top_d5\ladd top_d6, 1\lmove left_d6, left_d5\ladd left_d6, 3\lcast t_d31_d1(i16), top_d6(u8)\lcast t_d32_d1(i16), left_d6(u8)\lcall __setCursor_Ai16_Ai16[t_d31_d1, t_d32_d1]\lconst t_d33_d1, [string-3]\lcall __printString_A_Au8[t_d33_d1]\lcall key_d2 = __getChar[] -> i16\lbranch key_d2 equals 27: __main_dno__critical__edge__19, if__71__end\ljump if__71__end",shape=box];
+		BasicBlock_28_if__70__then -> BasicBlock_28___main_dno__critical__edge__19;
+		BasicBlock_28_if__70__then -> BasicBlock_28_if__71__end;
+		BasicBlock_28_if__72__end [label="if__72__end\lmove initialDalekCount_d6, initialDalekCount_d2\ladd initialDalekCount_d6, 4\lbranch initialDalekCount_d6 lteq 40: __main_dno__critical__edge__18, if__73__then\ljump if__73__then",shape=box];
+		BasicBlock_28_if__72__end -> BasicBlock_28___main_dno__critical__edge__18 [label="(initialDalekCount.6)"];
+		BasicBlock_28_if__72__end -> BasicBlock_28_if__73__then;
+		BasicBlock_28_if__71__end [label="if__71__end\lconst initialDalekCount_d7, 8\lmove initialDalekCount_d2, initialDalekCount_d7\ljump while__65",shape=box];
+		BasicBlock_28_if__71__end -> BasicBlock_28_while__65 [label="(initialDalekCount.2)"];
+		BasicBlock_28___main_dno__critical__edge__18 [label="__main_dno__critical__edge__18\lmove initialDalekCount_d2, initialDalekCount_d6\ljump while__65",shape=box];
+		BasicBlock_28___main_dno__critical__edge__18 -> BasicBlock_28_while__65 [label="(initialDalekCount.2)"];
+		BasicBlock_28_if__73__then [label="if__73__then\lconst initialDalekCount_d8, 40\lmove initialDalekCount_d2, initialDalekCount_d8\ljump while__65",shape=box];
+		BasicBlock_28_if__73__then -> BasicBlock_28_while__65 [label="(initialDalekCount.2)"];
+		BasicBlock_28_while__65 [label="while__65\lcall __drawOutline[]\lcall t_d18_d1 = __randomPos[] -> i16\laddrof a_d19_d1, playerPos\lstore [a_d19_d1], t_d18_d1\lconst t_d20_d1, 0\laddrof a_d21_d1, dalekCount\lstore [a_d21_d1], t_d20_d1\lconst t_d22_d1, 0\laddrof a_d23_d1, daleksAlive\lstore [a_d23_d1], t_d22_d1\lmove i_d1, initialDalekCount_d2\lmove i_d2, i_d1\ljump for__66",shape=box];
+		BasicBlock_28_while__65 -> BasicBlock_28_for__66 [label="(i.2,initialDalekCount.2)"];
+		BasicBlock_28___main_dno__critical__edge__17 [label="__main_dno__critical__edge__17\ljump while__65__break",shape=box];
+		BasicBlock_28___main_dno__critical__edge__17 -> BasicBlock_28_while__65__break;
+		BasicBlock_28___main_dno__critical__edge__19 [label="__main_dno__critical__edge__19\ljump while__65__break",shape=box];
+		BasicBlock_28___main_dno__critical__edge__19 -> BasicBlock_28_while__65__break;
+		BasicBlock_28_while__65__break [label="while__65__break\lcall __setCursor_Ai16_Ai16[18, 0]\ljump __main__ret",shape=box];
+		BasicBlock_28_while__65__break -> BasicBlock_28___main__ret;
+		BasicBlock_28___main__ret [label="__main__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
+	}
+}

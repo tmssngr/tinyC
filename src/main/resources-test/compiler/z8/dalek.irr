@@ -1,0 +1,854 @@
+printUint_Pu8:
+ Local variables
+	arg 0: number (u8/1)
+
+	cast t.1.1{r0}(i32), param.number{r0}(u8)
+	call printUint_Pi32[t.1.1{r0}]
+
+isDalekOrWreckageAt_Pi16:
+ Local variables
+	arg 0: pos (i16/2)
+
+	const i.1{r2}, 0
+	jump for_1
+for_1_body:
+	cast t.7.1{r3}(i16), i.2{r2}(u8)
+	const t.8.1{r5}, 2
+	mul t.8.2{r5}, t.7.1{r3}
+	addrof t.6.1{r8}, positions
+	add t.6.2{r8}, t.8.2{r5}
+	load t.5.1{r3}, [t.6.2{r8}]
+	and t.4.1{r3}, 32767
+	branch t.4.1{r3} equals param.pos{r0}: if_2_then
+	add i.3{r2}, 1
+for_1:
+	addrof a.2.1{r4}, dalekCount
+	load t.3.1{r3}, [a.2.1{r4}]
+	branch i.2{r2} lt t.3.1{r3}: for_1_body
+	const {r0}, 0
+	jump isDalekOrWreckageAt_Pi16_ret
+if_2_then:
+	const {r0}, 1
+isDalekOrWreckageAt_Pi16_ret:
+
+posToX_Pi16:
+ Local variables
+	arg 0: pos (i16/2)
+
+	and t.2.1{r0}, 255
+	cast t.1.1{r0}(u8), t.2.1{r0}(i16)
+
+posToY_Pi16:
+ Local variables
+	arg 0: pos (i16/2)
+
+	shiftright t.3.1{r0}, 8
+	and t.2.1{r0}, 127
+	cast t.1.1{r0}(u8), t.2.1{r0}(i16)
+
+setCursor_Pi16:
+ Local variables
+	arg 0: pos (i16/2)
+
+	move param.pos{r8}, pos{r0}
+	call t.3.1{r0} = posToY_Pi16[param.pos{r0}] -> u8
+	cast t.2.1{r0}(i16), t.3.1{r0}(u8)
+	move t.1.1{r10}, t.2.1{r0}
+	add t.1.1{r10}, 2
+	move param.pos{r0}, param.pos{r8}
+	call t.6.1{r0} = posToX_Pi16[param.pos{r0}] -> u8
+	cast t.5.1{r0}(i16), t.6.1{r0}(u8)
+	move t.4.1{r2}, t.5.1{r0}
+	add t.4.1{r2}, 1
+	move t.1.1{r0}, t.1.1{r10}
+	call setCursor_Pi16_Pi16[t.1.1{r0}, t.4.1{r2}]
+
+drawObject_Pu8_Pi16:
+ Local variables
+	arg 0: chr (u8/1)
+	arg 1: pos (i16/2)
+
+	move param.chr{r8}, chr{r0}
+	move param.pos{r0}, param.pos{r1}
+	call setCursor_Pi16[param.pos{r0}]
+	move param.chr{r0}, param.chr{r8}
+	call printChar_Pu8[param.chr{r0}]
+
+drawBoxLine_Pu8_Pu8_Pu8_Pu8:
+ Local variables
+	arg 0: firstChar (u8/1)
+	arg 1: count (u8/1)
+	arg 2: interior (u8/1)
+	arg 3: lastChar (u8/1)
+
+	move param.count{r8}, count{r1}
+	move param.interior{r9}, interior{r2}
+	move param.lastChar{r10}, lastChar{r3}
+	call printChar_Pu8[param.firstChar{r0}]
+	move i.1{r0}, param.count{r8}
+	jump for_3
+for_3_body:
+	move param.interior{r0}, param.interior{r9}
+	call printChar_Pu8[param.interior{r0}]
+	move i.3{r0}, i.2{r8}
+	sub i.3{r0}, 1
+	move i.2{r8}, i.3{r0}
+for_3:
+	branch i.2{r8} gt 0: for_3_body
+	move param.lastChar{r0}, param.lastChar{r10}
+	call printChar_Pu8[param.lastChar{r0}]
+
+drawBox_Pu8_Pu8_Pu8_Pu8:
+ Local variables
+	arg 0: left (u8/1)
+	arg 1: top (u8/1)
+	arg 2: width (u8/1)
+	arg 3: height (u8/1)
+
+	move param.left{r8}, left{r0}
+	move param.top{r9}, top{r1}
+	move param.width{r10}, width{r2}
+	move param.height{r11}, height{r3}
+	cast t.5.1{r0}(i16), param.top{r9}(u8)
+	cast t.6.1{r2}(i16), param.left{r8}(u8)
+	call setCursor_Pi16_Pi16[t.5.1{r0}, t.6.1{r2}]
+	move param.width{r1}, param.width{r10}
+	const arg.1.0{r0}, 43
+	const arg.1.2{r2}, 45
+	const arg.1.3{r3}, 43
+	call drawBoxLine_Pu8_Pu8_Pu8_Pu8[arg.1.0{r0}, param.width{r1}, arg.1.2{r2}, arg.1.3{r3}]
+	move top.1{r0}, param.top{r9}
+	add top.1{r0}, 1
+	move h.1{r1}, param.height{r11}
+	move top.2{r9}, top.1{r0}
+	jump for_4
+for_4_body:
+	cast t.7.1{r0}(i16), top.2{r9}(u8)
+	cast t.8.1{r2}(i16), param.left{r8}(u8)
+	call setCursor_Pi16_Pi16[t.7.1{r0}, t.8.1{r2}]
+	move param.width{r1}, param.width{r10}
+	const arg.3.0{r0}, 124
+	const arg.3.2{r2}, 32
+	const arg.3.3{r3}, 124
+	call drawBoxLine_Pu8_Pu8_Pu8_Pu8[arg.3.0{r0}, param.width{r1}, arg.3.2{r2}, arg.3.3{r3}]
+	move top.3{r0}, top.2{r9}
+	add top.3{r0}, 1
+	move h.3{r1}, h.2{r11}
+	sub h.3{r1}, 1
+	move top.2{r9}, top.3{r0}
+	move h.2{r11}, h.3{r1}
+for_4:
+	branch h.2{r11} gt 0: for_4_body
+	cast t.9.1{r0}(i16), top.2{r9}(u8)
+	cast t.10.1{r2}(i16), param.left{r8}(u8)
+	call setCursor_Pi16_Pi16[t.9.1{r0}, t.10.1{r2}]
+	move param.width{r1}, param.width{r10}
+	const arg.5.0{r0}, 43
+	const arg.5.2{r2}, 45
+	const arg.5.3{r3}, 43
+	call drawBoxLine_Pu8_Pu8_Pu8_Pu8[arg.5.0{r0}, param.width{r1}, arg.5.2{r2}, arg.5.3{r3}]
+
+drawOutline:
+	const arg.0.0{r0}, 0
+	const arg.0.1{r1}, 1
+	const arg.0.2{r2}, 32
+	const arg.0.3{r3}, 16
+	call drawBox_Pu8_Pu8_Pu8_Pu8[arg.0.0{r0}, arg.0.1{r1}, arg.0.2{r2}, arg.0.3{r3}]
+
+randomPos:
+	call t.1.1{r0} = random16[] -> i16
+	and rnd.1{r0}, 511
+	move t.4.1{r2}, rnd.1{r0}
+	shiftright t.4.1{r2}, 5
+	shiftleft t.3.1{r2}, 8
+	and t.5.1{r0}, 31
+	or t.2.1{r2}, t.5.1{r0}
+	move t.2.1{r0}, t.2.1{r2}
+
+distance_Pu8_Pu8:
+ Local variables
+	arg 0: a (u8/1)
+	arg 1: b (u8/1)
+
+	move param.a{r2}, a{r0}
+	branch param.a{r2} gt param.b{r1}: if_5_then
+	sub t.3.1{r0}, param.b{r1}
+	jump distance_Pu8_Pu8_ret
+if_5_then:
+	sub t.2.1{r1}, param.a{r2}
+	move t.2.1{r0}, t.2.1{r1}
+distance_Pu8_Pu8_ret:
+
+spawnDalek:
+	addrof a.5.1{r0}, playerPos
+	load t.6.1{r2}, [a.5.1{r0}]
+	move t.6.1{r0}, t.6.1{r2}
+	call playerX.1{r0} = posToX_Pi16[t.6.1{r0}] -> u8
+	move playerX.1{r8}, playerX.1{r0}
+	addrof a.7.1{r0}, playerPos
+	load t.8.1{r2}, [a.7.1{r0}]
+	move t.8.1{r0}, t.8.1{r2}
+	call playerY.1{r0} = posToY_Pi16[t.8.1{r0}] -> u8
+	move playerY.1{r9}, playerY.1{r0}
+	jump while_6
+if_7_end:
+	move pos.1{r0}, pos.1{r10}
+	call x.1{r0} = posToX_Pi16[pos.1{r0}] -> u8
+	move x.1{r12}, x.1{r0}
+	move pos.1{r0}, pos.1{r10}
+	call y.1{r0} = posToY_Pi16[pos.1{r0}] -> u8
+	move y.1{r13}, y.1{r0}
+	move playerX.1{r0}, playerX.1{r8}
+	move x.1{r1}, x.1{r12}
+	call t.10.1{r0} = distance_Pu8_Pu8[playerX.1{r0}, x.1{r1}] -> u8
+	branch t.10.1{r0} gteq 2: if_8_end
+	move playerY.1{r0}, playerY.1{r9}
+	move y.1{r1}, y.1{r13}
+	call t.11.1{r0} = distance_Pu8_Pu8[playerY.1{r0}, y.1{r1}] -> u8
+	branch t.11.1{r0} gteq 2: if_8_end, while_6
+while_6:
+	call pos.1{r0} = randomPos[] -> i16
+	move pos.1{r10}, pos.1{r0}
+	call t.9.1{r0} = isDalekOrWreckageAt_Pi16[pos.1{r0}] -> bool
+	branch t.9.1{r0} notequals 0: while_6, if_7_end
+	jump if_7_end
+if_8_end:
+	addrof a.14.1{r0}, dalekCount
+	load t.15.1{r2}, [a.14.1{r0}]
+	cast t.13.1{r0}(i16), t.15.1{r2}(u8)
+	const t.16.1{r2}, 2
+	mul t.16.2{r2}, t.13.1{r0}
+	addrof t.12.1{r0}, positions
+	add t.12.2{r0}, t.16.2{r2}
+	store [t.12.2{r0}], pos.1{r10}
+	addrof a.18.1{r0}, dalekCount
+	load t.19.1{r2}, [a.18.1{r0}]
+	move t.17.1{r0}, t.19.1{r2}
+	add t.17.1{r0}, 1
+	addrof a.20.1{r2}, dalekCount
+	store [a.20.1{r2}], t.17.1{r0}
+	addrof a.22.1{r0}, daleksAlive
+	load t.23.1{r2}, [a.22.1{r0}]
+	move t.21.1{r0}, t.23.1{r2}
+	add t.21.1{r0}, 1
+	addrof a.24.1{r2}, daleksAlive
+	store [a.24.1{r2}], t.21.1{r0}
+	move pos.1{r0}, pos.1{r10}
+
+movePlayer:
+	addrof a.4.1{r0}, playerPos
+	load t.5.1{r2}, [a.4.1{r0}]
+	move t.5.1{r1}, t.5.1{r2}
+	const arg.0.0{r0}, 64
+	call drawObject_Pu8_Pi16[arg.0.0{r0}, t.5.1{r1}]
+	addrof a.6.1{r0}, playerPos
+	load t.7.1{r2}, [a.6.1{r0}]
+	move t.7.1{r0}, t.7.1{r2}
+	call setCursor_Pi16[t.7.1{r0}]
+	jump while_10
+if_11_end:
+	branch key.1{r8} lt 97: if_12_end
+	branch key.1{r8} gt 122: if_12_end
+	move key.3{r0}, key.1{r8}
+	sub key.3{r0}, 32
+	move key.2{r8}, key.3{r0}
+if_12_end:
+	branch key.2{r8} equals 83: if_14_then
+	addrof a.8.1{r0}, playerPos
+	load pos.1{r10}, [a.8.1{r0}]
+	move pos.1{r0}, pos.1{r10}
+	call x.1{r0} = posToX_Pi16[pos.1{r0}] -> u8
+	move x.1{r12}, x.1{r0}
+	move pos.1{r0}, pos.1{r10}
+	call y.1{r0} = posToY_Pi16[pos.1{r0}] -> u8
+	branch x.1{r12} gt 0: and_16
+	move pos.2{r1}, pos.1{r10}
+	jump if_15_end
+and_16:
+	branch key.2{r8} equals 81: if_15_then
+	branch key.2{r8} equals 65: if_15_then
+	branch key.2{r8} equals 90: if_15_then
+	move pos.2{r1}, pos.1{r10}
+	jump if_15_end
+if_15_then:
+	move pos.5{r1}, pos.1{r10}
+	sub pos.5{r1}, 1
+if_15_end:
+	branch x.1{r12} gteq 31: if_19_end
+	branch key.2{r8} equals 69: if_19_then
+	branch key.2{r8} equals 68: if_19_then
+	branch key.2{r8} notequals 67: if_19_end, if_19_then
+if_19_then:
+	add pos.8{r1}, 1
+if_19_end:
+	branch y.1{r0} lteq 0: if_23_end
+	branch key.2{r8} equals 81: if_23_then
+	branch key.2{r8} equals 87: if_23_then
+	branch key.2{r8} notequals 69: if_23_end, if_23_then
+if_23_then:
+	sub pos.11{r1}, 256
+if_23_end:
+	branch y.1{r0} lt 15: and_28
+	move pos.10{r0}, pos.7{r1}
+	jump if_27_end
+and_28:
+	branch key.2{r8} equals 90: if_27_then
+	branch key.2{r8} equals 88: if_27_then
+	branch key.2{r8} equals 67: if_27_then
+	move pos.10{r0}, pos.7{r1}
+	jump if_27_end
+if_27_then:
+	move pos.14{r0}, pos.7{r1}
+	add pos.14{r0}, 256
+if_27_end:
+	branch key.2{r8} equals 84: while_32
+	move pos.13{r8}, pos.10{r0}
+	jump if_31_end
+if_33_end:
+	move pos.15{r0}, pos.15{r8}
+	call t.11.1{r0} = isDalekOrWreckageAt_Pi16[pos.15{r0}] -> bool
+	branch t.11.1{r0} equals 0: if_31_end, while_32
+while_32:
+	call pos.15{r0} = randomPos[] -> i16
+	move pos.15{r8}, pos.15{r0}
+	addrof a.9.1{r0}, playerPos
+	load t.10.1{r2}, [a.9.1{r0}]
+	branch pos.15{r8} equals t.10.1{r2}: while_32, if_33_end
+	jump if_33_end
+if_31_end:
+	addrof a.12.1{r0}, playerPos
+	load t.13.1{r2}, [a.12.1{r0}]
+	branch pos.13{r8} equals t.13.1{r2}: while_10
+	move pos.13{r0}, pos.13{r8}
+	call t.14.1{r0} = isDalekOrWreckageAt_Pi16[pos.13{r0}] -> bool
+	branch t.14.1{r0} equals 0: if_36_end, while_10
+while_10:
+	call key.1{r0} = getChar[] -> i16
+	move key.1{r8}, key.1{r0}
+	branch key.1{r8} notequals 27: if_11_end
+	const {r0}, 0
+	jump movePlayer_ret
+if_14_then:
+	const {r0}, 1
+	jump movePlayer_ret
+if_36_end:
+	addrof a.15.1{r2}, playerPos
+	load t.16.1{r4}, [a.15.1{r2}]
+	move t.16.1{r1}, t.16.1{r4}
+	const arg.8.0{r0}, 32
+	call drawObject_Pu8_Pi16[arg.8.0{r0}, t.16.1{r1}]
+	move t.17.1{r0}, pos.13{r8}
+	addrof a.18.1{r2}, playerPos
+	store [a.18.1{r2}], t.17.1{r0}
+	move pos.13{r1}, pos.13{r8}
+	const arg.9.0{r0}, 64
+	call drawObject_Pu8_Pi16[arg.9.0{r0}, pos.13{r1}]
+	const {r0}, 1
+movePlayer_ret:
+
+detectCollisions:
+	const i.1{r0}, 0
+	move i.2{r8}, i.1{r0}
+	jump for_37
+for_37_body:
+	cast t.9.1{r0}(i16), i.2{r8}(u8)
+	const t.10.1{r2}, 2
+	mul t.10.2{r2}, t.9.1{r0}
+	addrof t.8.1{r0}, positions
+	add t.8.2{r0}, t.10.2{r2}
+	load pos1.1{r2}, [t.8.2{r0}]
+	move j.1{r0}, i.2{r8}
+	add j.1{r0}, 1
+	move pos1.2{r9}, pos1.1{r2}
+	move j.2{r11}, j.1{r0}
+	jump for_38
+for_38_body:
+	cast t.14.1{r0}(i16), j.2{r11}(u8)
+	const t.15.1{r2}, 2
+	mul t.15.2{r2}, t.14.1{r0}
+	addrof t.13.1{r0}, positions
+	add t.13.2{r0}, t.15.2{r2}
+	load pos2.1{r2}, [t.13.2{r0}]
+	move t.16.1{r0}, pos1.2{r9}
+	xor t.16.1{r0}, pos2.1{r2}
+	and result.1{r0}, 32767
+	branch result.1{r0} notequals 0: for_38_continue
+	move t.17.1{r0}, pos1.2{r9}
+	and t.17.1{r0}, -32768
+	branch t.17.1{r0} notequals 0: if_40_end
+	move pos1.5{r0}, pos1.2{r9}
+	or pos1.5{r0}, -32768
+	cast t.19.1{r4}(i16), i.2{r8}(u8)
+	const t.20.1{r6}, 2
+	mul t.20.2{r6}, t.19.1{r4}
+	addrof t.18.1{r4}, positions
+	add t.18.2{r4}, t.20.2{r6}
+	store [t.18.2{r4}], pos1.5{r0}
+	addrof a.22.1{r4}, daleksAlive
+	load t.23.1{r6}, [a.22.1{r4}]
+	move t.21.1{r4}, t.23.1{r6}
+	sub t.21.1{r4}, 1
+	addrof a.24.1{r6}, daleksAlive
+	store [a.24.1{r6}], t.21.1{r4}
+	move pos1.4{r9}, pos1.5{r0}
+if_40_end:
+	move t.25.1{r0}, pos2.1{r2}
+	and t.25.1{r0}, -32768
+	branch t.25.1{r0} notequals 0: if_41_end
+	move pos2.3{r0}, pos2.1{r2}
+	or pos2.3{r0}, -32768
+	cast t.27.1{r2}(i16), j.2{r11}(u8)
+	const t.28.1{r4}, 2
+	mul t.28.2{r4}, t.27.1{r2}
+	addrof t.26.1{r2}, positions
+	add t.26.2{r2}, t.28.2{r4}
+	store [t.26.2{r2}], pos2.3{r0}
+	addrof a.30.1{r0}, daleksAlive
+	load t.31.1{r2}, [a.30.1{r0}]
+	move t.29.1{r0}, t.31.1{r2}
+	sub t.29.1{r0}, 1
+	addrof a.32.1{r2}, daleksAlive
+	store [a.32.1{r2}], t.29.1{r0}
+if_41_end:
+	move pos.1{r1}, pos1.4{r9}
+	and pos.1{r1}, 32767
+	addrof a.33.1{r4}, playerPos
+	load t.34.1{r6}, [a.33.1{r4}]
+	branch pos.1{r1} equals t.34.1{r6}: for_38_continue
+	const arg.0.0{r0}, 59
+	call drawObject_Pu8_Pi16[arg.0.0{r0}, pos.1{r1}]
+for_38_continue:
+	move j.4{r0}, j.2{r11}
+	add j.4{r0}, 1
+	move j.2{r11}, j.4{r0}
+for_38:
+	addrof a.11.1{r0}, dalekCount
+	load t.12.1{r2}, [a.11.1{r0}]
+	branch j.2{r11} lt t.12.1{r2}: for_38_body
+	move i.4{r0}, i.2{r8}
+	add i.4{r0}, 1
+	move i.2{r8}, i.4{r0}
+for_37:
+	addrof a.6.1{r0}, dalekCount
+	load t.7.1{r2}, [a.6.1{r0}]
+	branch i.2{r8} lt t.7.1{r2}: for_37_body
+
+hideAllDaleks:
+	const i.1{r0}, 0
+	move i.2{r8}, i.1{r0}
+	jump for_43
+for_43_body:
+	cast t.5.1{r0}(i16), i.2{r8}(u8)
+	const t.6.1{r2}, 2
+	mul t.6.2{r2}, t.5.1{r0}
+	addrof t.4.1{r0}, positions
+	add t.4.2{r0}, t.6.2{r2}
+	load pos.1{r2}, [t.4.2{r0}]
+	move t.7.1{r0}, pos.1{r2}
+	and t.7.1{r0}, -32768
+	branch t.7.1{r0} notequals 0: for_43_continue
+	move pos.1{r1}, pos.1{r2}
+	const arg.0.0{r0}, 32
+	call drawObject_Pu8_Pi16[arg.0.0{r0}, pos.1{r1}]
+for_43_continue:
+	move i.4{r0}, i.2{r8}
+	add i.4{r0}, 1
+	move i.2{r8}, i.4{r0}
+for_43:
+	addrof a.2.1{r0}, dalekCount
+	load t.3.1{r2}, [a.2.1{r0}]
+	branch i.2{r8} lt t.3.1{r2}: for_43_body
+
+moveDaleks:
+ Local variables
+	var 0: x.1 (u8/1)
+
+	call hideAllDaleks[]
+	addrof a.7.1{r0}, playerPos
+	load t.8.1{r2}, [a.7.1{r0}]
+	move t.8.1{r0}, t.8.1{r2}
+	call playerX.1{r0} = posToX_Pi16[t.8.1{r0}] -> u8
+	move playerX.1{r8}, playerX.1{r0}
+	addrof a.9.1{r0}, playerPos
+	load t.10.1{r2}, [a.9.1{r0}]
+	move t.10.1{r0}, t.10.1{r2}
+	call playerY.1{r0} = posToY_Pi16[t.10.1{r0}] -> u8
+	move playerY.1{r9}, playerY.1{r0}
+	const alive.1{r0}, 1
+	const i.1{r1}, 0
+	move alive.2{r10}, alive.1{r0}
+	move i.2{r11}, i.1{r1}
+	jump for_45
+for_45_body:
+	cast t.14.1{r0}(i16), i.2{r11}(u8)
+	const t.15.1{r2}, 2
+	mul t.15.2{r2}, t.14.1{r0}
+	addrof t.13.1{r0}, positions
+	add t.13.2{r0}, t.15.2{r2}
+	load pos.1{r12}, [t.13.2{r0}]
+	move t.16.1{r0}, pos.1{r12}
+	and t.16.1{r0}, -32768
+	branch t.16.1{r0} notequals 0: for_45_continue
+	move pos.1{r0}, pos.1{r12}
+	call x.1{r0} = posToX_Pi16[pos.1{r0}] -> u8
+	addrof memVarAddr{r14}, x.1
+	store [memVarAddr{r14}], x.1{r0}
+	move pos.1{r0}, pos.1{r12}
+	call y.1{r0} = posToY_Pi16[pos.1{r0}] -> u8
+	load x.1{r1}, [memVarAddr{r14}]
+	branch x.1{r1} lt playerX.1{r8}: if_47_then
+	branch x.1{r1} lteq playerX.1{r8}: moveDaleks.no_critical_edge_22, if_48_then
+	jump if_48_then
+if_47_then:
+	move pos.2{r1}, pos.1{r12}
+	add pos.2{r1}, 1
+	jump if_47_end
+moveDaleks.no_critical_edge_22:
+	move pos.3{r1}, pos.1{r12}
+	jump if_47_end
+if_48_then:
+	move pos.4{r1}, pos.1{r12}
+	sub pos.4{r1}, 1
+if_47_end:
+	branch y.1{r0} lt playerY.1{r9}: if_49_then
+	branch y.1{r0} lteq playerY.1{r9}: moveDaleks.no_critical_edge_23, if_50_then
+	jump if_50_then
+if_49_then:
+	move pos.5{r0}, pos.3{r1}
+	add pos.5{r0}, 256
+	move pos.6{r12}, pos.5{r0}
+	jump if_49_end
+moveDaleks.no_critical_edge_23:
+	move pos.6{r12}, pos.3{r1}
+	jump if_49_end
+if_50_then:
+	move pos.7{r0}, pos.3{r1}
+	sub pos.7{r0}, 256
+	move pos.6{r12}, pos.7{r0}
+if_49_end:
+	cast t.18.1{r0}(i16), i.2{r11}(u8)
+	const t.19.1{r2}, 2
+	mul t.19.2{r2}, t.18.1{r0}
+	addrof t.17.1{r0}, positions
+	add t.17.2{r0}, t.19.2{r2}
+	store [t.17.2{r0}], pos.6{r12}
+	addrof a.20.1{r0}, playerPos
+	load t.21.1{r2}, [a.20.1{r0}]
+	branch pos.6{r12} equals t.21.1{r2}: if_51_then
+	move pos.6{r1}, pos.6{r12}
+	const arg.5.0{r0}, 65
+	call drawObject_Pu8_Pi16[arg.5.0{r0}, pos.6{r1}]
+	jump for_45_continue
+if_51_then:
+	branch alive.2{r10} equals 0: for_45_continue
+	const alive.6{r10}, 0
+	move pos.6{r1}, pos.6{r12}
+	const arg.6.0{r0}, 43
+	call drawObject_Pu8_Pi16[arg.6.0{r0}, pos.6{r1}]
+for_45_continue:
+	move i.4{r0}, i.2{r11}
+	add i.4{r0}, 1
+	move i.2{r11}, i.4{r0}
+for_45:
+	addrof a.11.1{r0}, dalekCount
+	load t.12.1{r2}, [a.11.1{r0}]
+	branch i.2{r11} lt t.12.1{r2}: for_45_body
+	call detectCollisions[]
+	move t.22.1{r0}, alive.2{r10}
+	branch t.22.1{r0} equals 0: moveDaleks_ret
+	addrof a.23.1{r0}, daleksAlive
+	load t.24.1{r2}, [a.23.1{r0}]
+	gt t.22.3{r0}, t.24.1{r2}, 0
+moveDaleks_ret:
+
+printDaleksLeft:
+	const arg.0.0{r0}, 0
+	const arg.0.1{r2}, 20
+	call setCursor_Pi16_Pi16[arg.0.0{r0}, arg.0.1{r2}]
+	addrof a.0.1{r0}, daleksAlive
+	load t.1.1{r2}, [a.0.1{r0}]
+	move t.1.1{r0}, t.1.1{r2}
+	call printUint_Pu8[t.1.1{r0}]
+	const arg.2.0{r0}, 32
+	call printChar_Pu8[arg.2.0{r0}]
+
+main:
+	const t.9.1{r0}, 0
+	addrof a.10.1{r2}, dalekCount
+	store [a.10.1{r2}], t.9.1{r0}
+	addrof a.12.1{r2}, daleksAlive
+	store [a.12.1{r2}], t.11.1{r0}
+	const t.13.1{r0}, 0
+	addrof a.14.1{r2}, playerPos
+	store [a.14.1{r2}], t.13.1{r0}
+	const arg.0.0{r0}, 7439742
+	call initRandom_Pi32[arg.0.0{r0}]
+	const arg.1.0{r0}, 12
+	call printChar_Pu8[arg.1.0{r0}]
+	const t.15.1{r0}, [string-0]
+	call printString_P_pu8[t.15.1{r0}]
+	const initialDalekCount.1{r0}, 8
+	move initialDalekCount.2{r8}, initialDalekCount.1{r0}
+	jump while_54
+for_55_body:
+	call pos.1{r0} = spawnDalek[] -> i16
+	move pos.1{r1}, pos.1{r0}
+	const arg.4.0{r0}, 65
+	call drawObject_Pu8_Pi16[arg.4.0{r0}, pos.1{r1}]
+	move i.3{r0}, i.2{r9}
+	sub i.3{r0}, 1
+	move i.2{r9}, i.3{r0}
+for_55:
+	branch i.2{r9} lteq 0: while_56, for_55_body
+	jump for_55_body
+if_57_end:
+	call t.23.1{r0} = moveDaleks[] -> bool
+	branch t.23.1{r0} equals 0: while_56_break, while_56
+while_56:
+	call printDaleksLeft[]
+	call t.22.1{r0} = movePlayer[] -> bool
+	branch t.22.1{r0} notequals 0: if_57_end, while_56_break
+while_56_break:
+	call printDaleksLeft[]
+	addrof a.24.1{r0}, daleksAlive
+	load t.25.1{r2}, [a.24.1{r0}]
+	branch t.25.1{r2} gt 0: if_59_then
+	const top.1{r9}, 7
+	const left.1{r10}, 7
+	move left.1{r0}, left.1{r10}
+	move top.1{r1}, top.1{r9}
+	const arg.9.2{r2}, 19
+	const arg.9.3{r3}, 4
+	call drawBox_Pu8_Pu8_Pu8_Pu8[left.1{r0}, top.1{r1}, arg.9.2{r2}, arg.9.3{r3}]
+	add top.2{r9}, 2
+	move left.2{r10}, left.2{r9}
+	cast t.32.1{r0}(i16), top.2{r9}(u8)
+	move t.33.1{r2}, t.33.1{r0}
+	call setCursor_Pi16_Pi16[t.32.1{r0}, t.33.1{r2}]
+	const t.34.1{r0}, [string-3]
+	call printString_P_pu8[t.34.1{r0}]
+	move top.3{r0}, top.2{r9}
+	add top.3{r0}, 1
+	move left.3{r1}, left.2{r10}
+	add left.3{r1}, 6
+	cast t.35.1{r2}(i16), top.3{r0}(u8)
+	cast t.36.1{r4}(i16), left.3{r1}(u8)
+	move t.35.1{r0}, t.35.1{r2}
+	move t.36.1{r2}, t.36.1{r4}
+	call setCursor_Pi16_Pi16[t.35.1{r0}, t.36.1{r2}]
+	const t.37.1{r0}, [string-2]
+	call printString_P_pu8[t.37.1{r0}]
+	call key.1{r0} = getChar[] -> i16
+	branch key.1{r0} equals 27: while_54_break, if_61_end
+	jump if_61_end
+if_59_then:
+	const top.4{r8}, 7
+	const left.4{r9}, 9
+	move left.4{r0}, left.4{r9}
+	move top.4{r1}, top.4{r8}
+	const arg.15.2{r2}, 16
+	const arg.15.3{r3}, 4
+	call drawBox_Pu8_Pu8_Pu8_Pu8[left.4{r0}, top.4{r1}, arg.15.2{r2}, arg.15.3{r3}]
+	add top.5{r8}, 2
+	add left.5{r9}, 2
+	cast t.26.1{r0}(i16), top.5{r8}(u8)
+	cast t.27.1{r2}(i16), left.5{r9}(u8)
+	call setCursor_Pi16_Pi16[t.26.1{r0}, t.27.1{r2}]
+	const t.28.1{r0}, [string-1]
+	call printString_P_pu8[t.28.1{r0}]
+	move top.6{r0}, top.5{r8}
+	add top.6{r0}, 1
+	move left.6{r1}, left.5{r9}
+	add left.6{r1}, 3
+	cast t.29.1{r2}(i16), top.6{r0}(u8)
+	cast t.30.1{r4}(i16), left.6{r1}(u8)
+	move t.29.1{r0}, t.29.1{r2}
+	move t.30.1{r2}, t.30.1{r4}
+	call setCursor_Pi16_Pi16[t.29.1{r0}, t.30.1{r2}]
+	const t.31.1{r0}, [string-2]
+	call printString_P_pu8[t.31.1{r0}]
+	call key.2{r0} = getChar[] -> i16
+	branch key.2{r0} equals 27: while_54_break, if_60_end
+	jump if_60_end
+if_61_end:
+	move initialDalekCount.6{r0}, initialDalekCount.2{r8}
+	add initialDalekCount.6{r0}, 4
+	branch initialDalekCount.6{r0} lteq 40: main.no_critical_edge_18, if_62_then
+	jump if_62_then
+if_60_end:
+	const initialDalekCount.7{r0}, 8
+	move initialDalekCount.2{r8}, initialDalekCount.7{r0}
+	jump while_54
+main.no_critical_edge_18:
+	move initialDalekCount.2{r8}, initialDalekCount.6{r0}
+	jump while_54
+if_62_then:
+	const initialDalekCount.8{r0}, 40
+	move initialDalekCount.2{r8}, initialDalekCount.8{r0}
+while_54:
+	call drawOutline[]
+	call t.16.1{r0} = randomPos[] -> i16
+	addrof a.17.1{r2}, playerPos
+	store [a.17.1{r2}], t.16.1{r0}
+	const t.18.1{r0}, 0
+	addrof a.19.1{r2}, dalekCount
+	store [a.19.1{r2}], t.18.1{r0}
+	addrof a.21.1{r2}, daleksAlive
+	store [a.21.1{r2}], t.20.1{r0}
+	move i.1{r0}, initialDalekCount.2{r8}
+	move i.2{r9}, i.1{r0}
+	jump for_55
+while_54_break:
+	const arg.23.0{r0}, 18
+	const arg.23.1{r2}, 0
+	call setCursor_Pi16_Pi16[arg.23.0{r0}, arg.23.1{r2}]
+
+printString_P_pu8:
+	ld   r2, r0
+	ld   r3, r1
+	jr   .loop
+	.print:
+	call printChar_Pu8
+	incw r2
+	.loop:
+	lde  r0, @rr2
+	or   r0, r0
+	jr   nz, .print
+	ret
+
+printChar_Pu8:
+	cp    r0, #%0a
+	jr    ne, .1
+	ld    r0, #%0d
+	.1:
+	ld    %15, r0
+	jp    %0818
+
+printUint_Pi32:
+	ld   r4, #1
+	ld   r5, #%28
+	ld   r6, #8
+	.push:
+	push @r5
+	inc  r5
+	djnz r6, .push
+	; result
+	clr     r11
+	clr     r12
+	clr     r13
+	clr     r14
+	clr     r15
+	; summand (bcd-shifted power of 2)
+	clr     r6
+	clr     r7
+	clr     r8
+	clr     r9
+	ld      r10, #1
+	; counter
+	ld      r5, #%20
+	.1:
+	sra     r0
+	rrc     r1
+	rrc     r2
+	rrc     r3
+	jr      nc, .2
+	add     r15, r10
+	da      r15
+	adc     r14, r9
+	da      r14
+	adc     r13, r8
+	da      r13
+	adc     r12, r7
+	da      r12
+	adc     r11, r6
+	da      r11
+	.2:
+	add     r10, r10
+	da      r10
+	adc     r9, r9
+	da      r9
+	adc     r8, r8
+	da      r8
+	adc     r7, r7
+	da      r7
+	adc     r6, r6
+	da      r6
+	djnz    r5, .1
+	ld      r6, #%2b
+	; counter
+	ld      r7, #10
+	.loop:
+	ld      r5, @r6
+	tm      r7, #1
+	jr      nz, .4
+	swap    r5
+	.4:
+	and     r5, #%0f
+	or      r4, r4
+	jr      z, .5
+	cp      r7, #1
+	jr      eq, .5
+	or      r5, r5
+	jr      z, .6
+	clr     r4
+	.5:
+	ld      %15, r5
+	add     %15, #'0'
+	call    %0818
+	.6:
+	tm      r7, #1
+	jr      z, .7
+	inc     r6
+	.7:
+	djnz    r7, .loop
+	ld   r5, #%2f
+	ld   r6, #8
+	.pop:
+	pop  @r5
+	dec  r5
+	djnz r6, .pop
+	ret
+
+setCursor_Pi16_Pi16:
+	ld   %5b, r3
+	ld   %5c, r1
+	ret
+
+getChar:
+	call %081e
+	ld   r0, #0
+	ld   r1, %13
+	ret
+
+initRandom_Pi32:
+	ld   %74, r0
+	ld   %75, r1
+	ld   %76, r2
+	ld   %77, r3
+	ld   r0, #%F7
+	ld   r1, #%A8
+	ld   r2, #%74
+	ld   r3, #4
+	.1:
+	ldei @rr0, @r2
+	djnz r3, .1
+	ret
+
+random16:
+	call %0836
+	ld   r0, %74
+	ld   r1, %75
+	and  r0, #%7f
+	ret
+
+Global variables
+	0: positions[] (i16*/80)
+	1: dalekCount (u8/1)
+	2: daleksAlive (u8/1)
+	3: playerPos (i16/2)
+
+String literals
+	string lit 0 "Dalek\0"
+	string lit 1 "You've died :(\0"
+	string lit 2 "ESC -> exit\0"
+	string lit 3 "Level finished :)\0"
