@@ -1,0 +1,367 @@
+#include "io.tc"
+#include "random.tc"
+
+const BOARD_WIDTH = 32
+const BOARD_HEIGHT = 16
+
+const MAX_DALEKS = 40
+
+const CHAR_SPACE = ' '
+const CHAR_PLAYER = '@'
+const CHAR_DALEK = 'A'
+const CHAR_WRECKAGE = ';'
+const CHAR_DEAD = '+'
+
+const KEY_LEFT_UP = 'Q'
+const KEY_LEFT = 'A'
+const KEY_LEFT_DOWN = 'Z'
+const KEY_UP = 'W'
+const KEY_DOWN = 'X'
+const KEY_RIGHT_UP = 'E'
+const KEY_RIGHT = 'D'
+const KEY_RIGHT_DOWN = 'C'
+const KEY_STAY = 'S'
+const KEY_TELEPORT = 'T'
+
+const POS_MASK = 0x7fff
+const POS_WRECKAGE = 0x8000 as i16
+
+i16 positions[MAX_DALEKS]
+u8 dalekCount = 0
+u8 daleksAlive = 0
+i16 playerPos = 0
+
+bool isDalekOrWreckageAt(i16 pos) {
+	for u8 i = 0; i < dalekCount; i += 1 {
+		if (positions[i] & POS_MASK) == pos {
+			return true
+		}
+	}
+	return false
+}
+
+u8 posToX(i16 pos) {
+	return (pos & 0xFF) as u8
+}
+
+u8 posToY(i16 pos) {
+	return ((pos >> 8) & (POS_MASK >> 8)) as u8
+}
+
+void setCursor(i16 pos) {
+	setCursor(posToY(pos) as i16 + 2i16,
+	          posToX(pos) as i16 + 1i16)
+}
+
+void drawObject(u8 chr, i16 pos) {
+	setCursor(pos)
+	printChar(chr)
+}
+
+void drawBoxLine(u8 firstChar, u8 count, u8 interior, u8 lastChar) {
+	printChar(firstChar)
+	for u8 i = count; i > 0; i -= 1 {
+		printChar(interior)
+	}
+	printChar(lastChar)
+}
+
+void drawBox(u8 left, u8 top, u8 width, u8 height) {
+	setCursor(top as i16, left as i16)
+	drawBoxLine('+', width, '-', '+')
+	top += 1
+	for u8 h = height; h > 0; h -= 1 {
+		setCursor(top as i16, left as i16)
+		drawBoxLine('|', width, CHAR_SPACE, '|')
+		top += 1
+	}
+	setCursor(top as i16, left as i16)
+	drawBoxLine('+', width, '-', '+')
+}
+
+void drawOutline() {
+	drawBox(0, 1, BOARD_WIDTH, BOARD_HEIGHT)
+}
+
+i16 randomPos() {
+	i16 rnd = random16() % (BOARD_WIDTH as i16 * BOARD_HEIGHT)
+	return (rnd / BOARD_WIDTH) << 8 | (rnd % BOARD_WIDTH)
+}
+
+u8 distance(u8 a, u8 b) {
+	if a > b {
+		return b - a
+	}
+	return a - b
+}
+
+i16 spawnDalek() {
+	u8 playerX = posToX(playerPos)
+	u8 playerY = posToY(playerPos)
+	while true {
+		i16 pos = randomPos()
+		if isDalekOrWreckageAt(pos) {
+			continue
+		}
+
+		u8 x = posToX(pos)
+		u8 y = posToY(pos)
+		if distance(playerX, x) < 2 &&
+		   distance(playerY, y) < 2 {
+			continue
+		}
+		positions[dalekCount] = pos
+		dalekCount += 1
+		daleksAlive += 1
+		return pos
+	}
+	// just to satisfy the compiler
+	return 0
+}
+
+bool movePlayer() {
+	drawObject(CHAR_PLAYER, playerPos)
+	setCursor(playerPos)
+	while true {
+		i16 key = getChar()
+		if key == ESCAPE {
+			return false
+		}
+
+		if key >= 'a' && key <= 'z' {
+			key -= 0x20
+		}
+		if key == 'Y' {
+			key = 'Z'
+		}
+
+		if key == KEY_STAY {
+			return true
+		}
+
+		i16 pos = playerPos
+		u8 x = posToX(pos)
+		u8 y = posToY(pos)
+		if x > 0 && (key == KEY_LEFT_UP || key == KEY_LEFT || key == KEY_LEFT_DOWN) {
+			pos -= 1
+		}
+		if x < BOARD_WIDTH - 1 && (key == KEY_RIGHT_UP || key == KEY_RIGHT || key == KEY_RIGHT_DOWN) {
+			pos += 1
+		}
+		if y > 0 && (key == KEY_LEFT_UP || key == KEY_UP || key == KEY_RIGHT_UP) {
+			pos -= 256
+		}
+		if y < BOARD_HEIGHT - 1 && (key == KEY_LEFT_DOWN || key == KEY_DOWN || key == KEY_RIGHT_DOWN) {
+			pos += 256
+		}
+		if key == KEY_TELEPORT {
+			while true {
+				pos = randomPos()
+				if pos == playerPos {
+					continue
+				}
+
+				if isDalekOrWreckageAt(pos) {
+					continue
+				}
+
+				break
+			}
+		}
+
+		if pos == playerPos {
+			continue
+		}
+
+		if isDalekOrWreckageAt(pos) {
+			continue
+		}
+
+		drawObject(CHAR_SPACE, playerPos)
+		playerPos = pos
+		drawObject(CHAR_PLAYER, pos)
+		break
+	}
+
+	return true
+}
+
+void detectCollisions() {
+	for u8 i = 0; i < dalekCount; i += 1 {
+		i16 pos1 = positions[i]
+		for u8 j = i + 1; j < dalekCount; j += 1 {
+			i16 pos2 = positions[j]
+			i16 result = (pos1 ^ pos2) & POS_MASK
+			if result != 0 {
+				continue
+			}
+
+			if (pos1 & POS_WRECKAGE) == 0 {
+				pos1 |= POS_WRECKAGE
+				positions[i] = pos1
+				daleksAlive -= 1
+			}
+			if (pos2 & POS_WRECKAGE) == 0 {
+				pos2 |= POS_WRECKAGE
+				positions[j] = pos2
+				daleksAlive -= 1
+			}
+			i16 pos = pos1 & POS_MASK
+			if pos != playerPos {
+				drawObject(CHAR_WRECKAGE, pos)
+			}
+		}
+	}
+}
+
+void hideAllDaleks() {
+	for u8 i = 0; i < dalekCount; i += 1 {
+		i16 pos = positions[i]
+		if (pos & POS_WRECKAGE) != 0 {
+			continue
+		}
+
+		drawObject(CHAR_SPACE, pos)
+	}
+}
+
+bool moveDaleks() {
+	hideAllDaleks()
+
+	u8 playerX = posToX(playerPos)
+	u8 playerY = posToY(playerPos)
+	bool alive = true
+
+	for u8 i = 0; i < dalekCount; i += 1 {
+		i16 pos = positions[i]
+		if (pos & POS_WRECKAGE) != 0 {
+			continue
+		}
+
+		u8 x = posToX(pos)
+		u8 y = posToY(pos)
+		if x < playerX {
+			pos += 1
+		}
+		else if x > playerX {
+			pos -= 1
+		}
+
+		if y < playerY {
+			pos += 256
+		}
+		else if y > playerY {
+			pos -= 256
+		}
+
+		positions[i] = pos
+		if pos == playerPos {
+			if alive {
+				alive = false
+				drawObject(CHAR_DEAD, pos)
+			}
+		}
+		else {
+			drawObject(CHAR_DALEK, pos)
+		}
+	}
+
+	detectCollisions()
+	return alive && daleksAlive > 0
+}
+
+void printDaleksLeft() {
+	setCursor(0i16, 20i16)
+	printUint(daleksAlive)
+	printChar(' ')
+}
+
+void main() {
+	initRandom(7439742)
+	printChar(0x0C)
+	printString("Dalek")
+	i16 left = (BOARD_WIDTH + 3) as i16
+	setCursor(2i16, left)
+	printString("QWE")
+	setCursor(3i16, left)
+	printString("A D")
+	setCursor(4i16, left)
+	printString("ZXC")
+	setCursor(6i16, left)
+	printString("Stay")
+	setCursor(7i16, left)
+	printString("Telep")
+
+	u8 initialDalekCount = 8
+
+	while true {
+		drawOutline()
+
+		playerPos = randomPos()
+
+		dalekCount = 0
+		daleksAlive = 0
+		for u8 i = initialDalekCount; i > 0; i -= 1 {
+			i16 pos = spawnDalek()
+			drawObject(CHAR_DALEK, pos)
+		}
+
+		while true {
+			printDaleksLeft()
+
+			if !movePlayer() {
+				break
+			}
+
+			if !moveDaleks() {
+				break
+			}
+		}
+
+		printDaleksLeft()
+
+		if daleksAlive > 0 {
+			u8 top = 7
+			u8 left = 9
+			drawBox(left, top, 16, 4)
+			top += 2
+			left += 2
+			setCursor(top as i16, left as i16)
+			printString("You've died :(")
+			top += 1
+			left += 3
+			setCursor(top as i16, left as i16)
+			printString("ESC -> exit")
+			i16 key = getChar()
+			if key == ESCAPE {
+				break
+			}
+
+			initialDalekCount = 8
+		}
+		else {
+			u8 top = 7
+			u8 left = 7
+			drawBox(left, top, 19, 4)
+			top += 2
+			left += 2
+			setCursor(top as i16, left as i16)
+			printString("Level finished :)")
+			top += 1
+			left += 6
+			setCursor(top as i16, left as i16)
+			printString("ESC -> exit")
+			i16 key = getChar()
+			if key == ESCAPE {
+				break
+			}
+
+			initialDalekCount += 4
+			if initialDalekCount > 40 {
+				initialDalekCount = 40
+			}
+		}
+	}
+
+	setCursor((BOARD_HEIGHT + 2) as i16, 0i16)
+}
