@@ -1,0 +1,1024 @@
+_printString@@u8:
+ Local variables
+	arg 0: str (u8*/8)
+
+	move str{r6}, str{r1}
+	call length.1{r0} = _strlen@@u8[str{r1}] -> i64
+	move str{r1}, str{r6}
+	move length.1{r2}, length.1{r0}
+	call _printStringLength@@u8@i64[str{r1}, length.1{r2}]
+
+_printChar@u8:
+ Local variables
+	arg 0: chr (u8/1)
+
+	addrof memVarAddr{r7}, chr
+	store [memVarAddr{r7}], chr{r1}
+	move t.1.1{r1}, t.1.1{r7}
+	const arg.0.1{r2}, 1
+	call _printStringLength@@u8@u8[t.1.1{r1}, arg.0.1{r2}]
+
+_printUint@u8:
+ Local variables
+	arg 0: number (u8/1)
+
+	cast t.1.1{r1}(i64), number{r1}(u8)
+	call _printUint@i64[t.1.1{r1}]
+
+_printUint@i64:
+ Local variables
+	arg 0: number (i64/8)
+	var 1: buffer[] (u8*/20)
+
+	const pos.1{r0}, 20
+	move number.1{r3}, number{r1}
+	jump while_1
+_printUint@i64.no_critical_edge_4:
+	move pos.2{r0}, pos.3{r4}
+while_1:
+	move pos.3{r4}, pos.2{r0}
+	sub pos.3{r4}, 1
+	move remainder.1{r5}, number.1{r3}
+	move remainder.1{r0}, remainder.1{r5}
+	mod remainder.1{r2}, remainder.1{r0}, 10
+	move remainder.1{r5}, remainder.1{r2}
+	move number.2{r0}, number.2{r3}
+	div number.2{r0}, 10
+	move number.2{r3}, number.2{r0}
+	cast t.5.1{r0}(u8), remainder.1{r5}(i64)
+	add digit.1{r0}, 48
+	cast t.7.1{r1}(i64), pos.3{r4}(u8)
+	addrof t.6.1{r2}, buffer
+	add t.6.2{r2}, t.7.1{r1}
+	store [t.6.2{r2}], digit.1{r0}
+	branch number.2{r3} notequals 0: _printUint@i64.no_critical_edge_4
+	move t.8.2{r1}, t.8.2{r2}
+	const t.11.1{r0}, 20
+	move t.10.1{r2}, t.11.1{r0}
+	sub t.10.1{r2}, pos.3{r4}
+	call _printStringLength@@u8@u8[t.8.2{r1}, t.10.1{r2}]
+
+_strlen@@u8:
+ Local variables
+	arg 0: str (u8*/8)
+
+	const length.1{r0}, 0
+	jump for_3
+for_3_body:
+	add length.3{r0}, 1
+	add str.2{r1}, 1
+for_3:
+	load t.2.1{r2}, [str.1{r1}]
+	branch t.2.1{r2} notequals 0: for_3_body
+
+_printStringLength@@u8@u8:
+ Local variables
+	arg 0: str (u8*/8)
+	arg 1: length (u8/1)
+
+	cast t.2.1{r2}(i64), length{r2}(u8)
+	call _printStringLength@@u8@i64[str{r1}, t.2.1{r2}]
+
+_initRandom@i32:
+ Local variables
+	arg 0: salt (i32/4)
+
+	move t.1.1{r0}, salt{r1}
+	addrof a.2.1{r1}, __random__
+	store [a.2.1{r1}], t.1.1{r0}
+
+_random:
+	addrof a.5.1{r0}, __random__
+	load r.1{r0}, [a.5.1{r0}]
+	move t.6.1{r1}, r.1{r0}
+	and t.6.1{r1}, 524287
+	mul b.1{r1}, 48271
+	shiftright t.7.1{r0}, 15
+	mul c.1{r0}, 48271
+	move t.8.1{r2}, c.1{r0}
+	and t.8.1{r2}, 65535
+	shiftleft d.1{r2}, 15
+	shiftright t.10.1{r0}, 16
+	add t.9.1{r0}, b.1{r1}
+	add e.1{r0}, d.1{r2}
+	move t.12.1{r1}, e.1{r0}
+	and t.12.1{r1}, 2147483647
+	shiftright t.13.1{r0}, 31
+	add t.11.1{r1}, t.13.1{r0}
+	addrof a.14.1{r0}, __random__
+	store [a.14.1{r0}], t.11.1{r1}
+	move t.16.1{r0}, t.16.1{r1}
+
+_random16:
+	call t.2.1{r0} = _random[] -> i32
+	cast t.1.1{r0}(i16), t.2.1{r0}(i32)
+	and t.0.1{r0}, 32767
+
+_isDalekOrWreckageAt@i16:
+ Local variables
+	arg 0: pos (i16/2)
+
+	const i.1{r0}, 0
+	jump for_4
+for_4_body:
+	cast t.7.1{r2}(i64), i.2{r0}(u8)
+	const t.8.1{r3}, 2
+	mul t.8.2{r3}, t.7.1{r2}
+	addrof t.6.1{r2}, positions
+	add t.6.2{r2}, t.8.2{r3}
+	load t.5.1{r2}, [t.6.2{r2}]
+	and t.4.1{r2}, 32767
+	branch t.4.1{r2} equals pos{r1}: if_5_then
+	add i.3{r0}, 1
+for_4:
+	addrof a.2.1{r2}, dalekCount
+	load t.3.1{r2}, [a.2.1{r2}]
+	branch i.2{r0} lt t.3.1{r2}: for_4_body
+	const {r0}, 0
+	jump _isDalekOrWreckageAt@i16_ret
+if_5_then:
+	const {r0}, 1
+_isDalekOrWreckageAt@i16_ret:
+
+_posToX@i16:
+ Local variables
+	arg 0: pos (i16/2)
+
+	move t.2.1{r0}, pos{r1}
+	and t.2.1{r0}, 255
+	cast t.1.1{r0}(u8), t.2.1{r0}(i16)
+
+_posToY@i16:
+ Local variables
+	arg 0: pos (i16/2)
+
+	move t.3.1{r0}, pos{r1}
+	shiftright t.3.1{r0}, 8
+	and t.2.1{r0}, 127
+	cast t.1.1{r0}(u8), t.2.1{r0}(i16)
+
+_setCursor@i16:
+ Local variables
+	arg 0: pos (i16/2)
+
+	move pos{r6}, pos{r1}
+	call t.3.1{r0} = _posToY@i16[pos{r1}] -> u8
+	cast t.2.1{r0}(i16), t.3.1{r0}(u8)
+	move t.1.1{r7}, t.2.1{r0}
+	add t.1.1{r7}, 2
+	move pos{r1}, pos{r6}
+	call t.6.1{r0} = _posToX@i16[pos{r1}] -> u8
+	cast t.5.1{r0}(i16), t.6.1{r0}(u8)
+	move t.4.1{r2}, t.5.1{r0}
+	add t.4.1{r2}, 1
+	move t.1.1{r1}, t.1.1{r7}
+	call _setCursor@i16@i16[t.1.1{r1}, t.4.1{r2}]
+
+_drawObject@u8@i16:
+ Local variables
+	arg 0: chr (u8/1)
+	arg 1: pos (i16/2)
+
+	move chr{r6}, chr{r1}
+	move pos{r1}, pos{r2}
+	call _setCursor@i16[pos{r1}]
+	move chr{r1}, chr{r6}
+	call _printChar@u8[chr{r1}]
+
+_drawBoxLine@u8@u8@u8@u8:
+ Local variables
+	arg 0: firstChar (u8/1)
+	arg 1: count (u8/1)
+	arg 2: interior (u8/1)
+	arg 3: lastChar (u8/1)
+
+	move count{r6}, count{r2}
+	addrof memVarAddr{r7}, interior
+	store [memVarAddr{r7}], interior{r3}
+	addrof memVarAddr{r7}, lastChar
+	store [memVarAddr{r7}], lastChar{r4}
+	call _printChar@u8[firstChar{r1}]
+	move i.1{r0}, count{r6}
+	jump for_6
+for_6_body:
+	addrof memVarAddr{r7}, interior
+	load interior{r3}, [memVarAddr{r7}]
+	move interior{r1}, interior{r3}
+	call _printChar@u8[interior{r1}]
+	move i.3{r0}, i.2{r6}
+	sub i.3{r0}, 1
+	move i.2{r6}, i.3{r0}
+for_6:
+	branch i.2{r6} gt 0: for_6_body
+	addrof memVarAddr{r7}, lastChar
+	load lastChar{r4}, [memVarAddr{r7}]
+	move lastChar{r1}, lastChar{r4}
+	call _printChar@u8[lastChar{r1}]
+
+_drawBox@u8@u8@u8@u8:
+ Local variables
+	arg 0: left (u8/1)
+	arg 1: top (u8/1)
+	arg 2: width (u8/1)
+	arg 3: height (u8/1)
+	var 4: top.2 (u8/1)
+	var 5: h.2 (u8/1)
+
+	move left{r6}, left{r1}
+	addrof memVarAddr{r7}, width
+	store [memVarAddr{r7}], width{r3}
+	addrof memVarAddr{r7}, height
+	store [memVarAddr{r7}], height{r4}
+	cast t.5.1{r1}(i16), top{r2}(u8)
+	addrof memVarAddr{r7}, top
+	store [memVarAddr{r7}], top{r2}
+	cast t.6.1{r2}(i16), left{r6}(u8)
+	call _setCursor@i16@i16[t.5.1{r1}, t.6.1{r2}]
+	addrof memVarAddr{r7}, width
+	load width{r3}, [memVarAddr{r7}]
+	move width{r2}, width{r3}
+	const arg.1.0{r1}, 43
+	const arg.1.2{r3}, 45
+	const arg.1.3{r4}, 43
+	call _drawBoxLine@u8@u8@u8@u8[arg.1.0{r1}, width{r2}, arg.1.2{r3}, arg.1.3{r4}]
+	addrof memVarAddr{r7}, top
+	load top{r2}, [memVarAddr{r7}]
+	move top.1{r0}, top{r2}
+	add top.1{r0}, 1
+	addrof memVarAddr{r7}, height
+	load height{r4}, [memVarAddr{r7}]
+	move h.1{r1}, height{r4}
+	addrof memVarAddr{r7}, h.2
+	store [memVarAddr{r7}], h.2{r1}
+	jump for_7
+for_7_body:
+	addrof memVarAddr{r7}, h.2
+	store [memVarAddr{r7}], h.2{r1}
+	cast t.7.1{r1}(i16), top.2{r0}(u8)
+	addrof memVarAddr{r7}, top.2
+	store [memVarAddr{r7}], top.2{r0}
+	cast t.8.1{r2}(i16), left{r6}(u8)
+	call _setCursor@i16@i16[t.7.1{r1}, t.8.1{r2}]
+	addrof memVarAddr{r7}, width
+	load width{r3}, [memVarAddr{r7}]
+	move width{r2}, width{r3}
+	const arg.3.0{r1}, 124
+	const arg.3.2{r3}, 32
+	const arg.3.3{r4}, 124
+	call _drawBoxLine@u8@u8@u8@u8[arg.3.0{r1}, width{r2}, arg.3.2{r3}, arg.3.3{r4}]
+	addrof memVarAddr{r7}, top.2
+	load top.2{r0}, [memVarAddr{r7}]
+	add top.3{r0}, 1
+	addrof memVarAddr{r7}, h.2
+	load h.2{r1}, [memVarAddr{r7}]
+	sub h.3{r1}, 1
+for_7:
+	branch h.2{r1} gt 0: for_7_body
+	cast t.9.1{r1}(i16), top.2{r0}(u8)
+	cast t.10.1{r2}(i16), left{r6}(u8)
+	call _setCursor@i16@i16[t.9.1{r1}, t.10.1{r2}]
+	addrof memVarAddr{r7}, width
+	load width{r3}, [memVarAddr{r7}]
+	move width{r2}, width{r3}
+	const arg.5.0{r1}, 43
+	const arg.5.2{r3}, 45
+	const arg.5.3{r4}, 43
+	call _drawBoxLine@u8@u8@u8@u8[arg.5.0{r1}, width{r2}, arg.5.2{r3}, arg.5.3{r4}]
+
+_drawOutline:
+	const arg.0.0{r1}, 0
+	const arg.0.1{r2}, 1
+	const arg.0.2{r3}, 32
+	const arg.0.3{r4}, 16
+	call _drawBox@u8@u8@u8@u8[arg.0.0{r1}, arg.0.1{r2}, arg.0.2{r3}, arg.0.3{r4}]
+
+_randomPos:
+	call t.1.1{r0} = _random16[] -> i16
+	and rnd.1{r0}, 511
+	move t.4.1{r1}, rnd.1{r0}
+	shiftright t.4.1{r1}, 5
+	shiftleft t.3.1{r1}, 8
+	and t.5.1{r0}, 31
+	or t.2.1{r1}, t.5.1{r0}
+	move t.2.1{r0}, t.2.1{r1}
+
+_distance@u8@u8:
+ Local variables
+	arg 0: a (u8/1)
+	arg 1: b (u8/1)
+
+	branch a{r1} gt b{r2}: if_8_then
+	move t.3.1{r0}, a{r1}
+	sub t.3.1{r0}, b{r2}
+	jump _distance@u8@u8_ret
+if_8_then:
+	sub t.2.1{r2}, a{r1}
+	move t.2.1{r0}, t.2.1{r2}
+_distance@u8@u8_ret:
+
+_spawnDalek:
+ Local variables
+	var 0: playerY.1 (u8/1)
+	var 1: pos.1 (i16/2)
+	var 2: x.1 (u8/1)
+	var 3: y.1 (u8/1)
+
+	addrof a.5.1{r0}, playerPos
+	load t.6.1{r1}, [a.5.1{r0}]
+	call playerX.1{r0} = _posToX@i16[t.6.1{r1}] -> u8
+	move playerX.1{r6}, playerX.1{r0}
+	addrof a.7.1{r0}, playerPos
+	load t.8.1{r1}, [a.7.1{r0}]
+	call playerY.1{r0} = _posToY@i16[t.8.1{r1}] -> u8
+	addrof memVarAddr{r7}, playerY.1
+	store [memVarAddr{r7}], playerY.1{r0}
+	jump while_9
+if_10_end:
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r0}, [memVarAddr{r7}]
+	move pos.1{r1}, pos.1{r0}
+	call x.1{r0} = _posToX@i16[pos.1{r1}] -> u8
+	addrof memVarAddr{r7}, x.1
+	store [memVarAddr{r7}], x.1{r0}
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r0}, [memVarAddr{r7}]
+	move pos.1{r1}, pos.1{r0}
+	call y.1{r0} = _posToY@i16[pos.1{r1}] -> u8
+	addrof memVarAddr{r7}, y.1
+	store [memVarAddr{r7}], y.1{r0}
+	move playerX.1{r1}, playerX.1{r6}
+	addrof memVarAddr{r7}, x.1
+	load x.1{r0}, [memVarAddr{r7}]
+	move x.1{r2}, x.1{r0}
+	call t.10.1{r0} = _distance@u8@u8[playerX.1{r1}, x.1{r2}] -> u8
+	branch t.10.1{r0} gteq 2: if_11_end
+	addrof memVarAddr{r7}, playerY.1
+	load playerY.1{r0}, [memVarAddr{r7}]
+	move playerY.1{r1}, playerY.1{r0}
+	addrof memVarAddr{r7}, y.1
+	load y.1{r0}, [memVarAddr{r7}]
+	move y.1{r2}, y.1{r0}
+	call t.11.1{r0} = _distance@u8@u8[playerY.1{r1}, y.1{r2}] -> u8
+	branch t.11.1{r0} gteq 2: if_11_end, while_9
+while_9:
+	call pos.1{r0} = _randomPos[] -> i16
+	move pos.1{r1}, pos.1{r0}
+	addrof memVarAddr{r7}, pos.1
+	store [memVarAddr{r7}], pos.1{r0}
+	call t.9.1{r0} = _isDalekOrWreckageAt@i16[pos.1{r1}] -> bool
+	branch t.9.1{r0} notequals 0: while_9, if_10_end
+	jump if_10_end
+if_11_end:
+	addrof a.14.1{r0}, dalekCount
+	load t.15.1{r0}, [a.14.1{r0}]
+	cast t.13.1{r0}(i64), t.15.1{r0}(u8)
+	const t.16.1{r1}, 2
+	mul t.16.2{r1}, t.13.1{r0}
+	addrof t.12.1{r0}, positions
+	add t.12.2{r0}, t.16.2{r1}
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r1}, [memVarAddr{r7}]
+	store [t.12.2{r0}], pos.1{r1}
+	addrof a.18.1{r0}, dalekCount
+	load t.19.1{r0}, [a.18.1{r0}]
+	add t.17.1{r0}, 1
+	addrof a.20.1{r2}, dalekCount
+	store [a.20.1{r2}], t.17.1{r0}
+	addrof a.22.1{r0}, daleksAlive
+	load t.23.1{r0}, [a.22.1{r0}]
+	add t.21.1{r0}, 1
+	addrof a.24.1{r2}, daleksAlive
+	store [a.24.1{r2}], t.21.1{r0}
+	move pos.1{r0}, pos.1{r1}
+
+_movePlayer:
+ Local variables
+	var 0: pos.1 (i16/2)
+	var 1: x.1 (u8/1)
+
+	addrof a.4.1{r0}, playerPos
+	load t.5.1{r2}, [a.4.1{r0}]
+	const arg.0.0{r1}, 64
+	call _drawObject@u8@i16[arg.0.0{r1}, t.5.1{r2}]
+	addrof a.6.1{r0}, playerPos
+	load t.7.1{r1}, [a.6.1{r0}]
+	call _setCursor@i16[t.7.1{r1}]
+	jump while_13
+if_14_end:
+	branch key.1{r6} lt 97: if_15_end
+	branch key.1{r6} gt 122: if_15_end
+	move key.3{r0}, key.1{r6}
+	sub key.3{r0}, 32
+	move key.2{r6}, key.3{r0}
+if_15_end:
+	branch key.2{r6} equals 83: if_17_then
+	addrof a.8.1{r0}, playerPos
+	load pos.1{r0}, [a.8.1{r0}]
+	move pos.1{r1}, pos.1{r0}
+	addrof memVarAddr{r7}, pos.1
+	store [memVarAddr{r7}], pos.1{r0}
+	call x.1{r0} = _posToX@i16[pos.1{r1}] -> u8
+	addrof memVarAddr{r7}, x.1
+	store [memVarAddr{r7}], x.1{r0}
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r0}, [memVarAddr{r7}]
+	move pos.1{r1}, pos.1{r0}
+	call y.1{r0} = _posToY@i16[pos.1{r1}] -> u8
+	addrof memVarAddr{r7}, x.1
+	load x.1{r1}, [memVarAddr{r7}]
+	branch x.1{r1} gt 0: and_19
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r2}, [memVarAddr{r7}]
+	jump if_18_end
+and_19:
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r2}, [memVarAddr{r7}]
+	branch key.2{r6} equals 81: if_18_then
+	branch key.2{r6} equals 65: if_18_then
+	branch key.2{r6} notequals 90: if_18_end, if_18_then
+if_18_then:
+	sub pos.5{r2}, 1
+if_18_end:
+	branch x.1{r1} lt 31: and_23
+	move pos.4{r1}, pos.2{r2}
+	jump if_22_end
+and_23:
+	branch key.2{r6} equals 69: if_22_then
+	branch key.2{r6} equals 68: if_22_then
+	branch key.2{r6} equals 67: if_22_then
+	move pos.4{r1}, pos.2{r2}
+	jump if_22_end
+if_22_then:
+	move pos.8{r1}, pos.2{r2}
+	add pos.8{r1}, 1
+if_22_end:
+	branch y.1{r0} lteq 0: if_26_end
+	branch key.2{r6} equals 81: if_26_then
+	branch key.2{r6} equals 87: if_26_then
+	branch key.2{r6} notequals 69: if_26_end, if_26_then
+if_26_then:
+	sub pos.11{r1}, 256
+if_26_end:
+	branch y.1{r0} lt 15: and_31
+	move pos.10{r0}, pos.7{r1}
+	jump if_30_end
+and_31:
+	branch key.2{r6} equals 90: if_30_then
+	branch key.2{r6} equals 88: if_30_then
+	branch key.2{r6} equals 67: if_30_then
+	move pos.10{r0}, pos.7{r1}
+	jump if_30_end
+if_30_then:
+	move pos.14{r0}, pos.7{r1}
+	add pos.14{r0}, 256
+if_30_end:
+	branch key.2{r6} equals 84: while_35
+	move pos.13{r6}, pos.10{r0}
+	jump if_34_end
+if_36_end:
+	move pos.15{r1}, pos.15{r6}
+	call t.11.1{r0} = _isDalekOrWreckageAt@i16[pos.15{r1}] -> bool
+	branch t.11.1{r0} equals 0: if_34_end, while_35
+while_35:
+	call pos.15{r0} = _randomPos[] -> i16
+	move pos.15{r6}, pos.15{r0}
+	addrof a.9.1{r0}, playerPos
+	load t.10.1{r0}, [a.9.1{r0}]
+	branch pos.15{r6} equals t.10.1{r0}: while_35, if_36_end
+	jump if_36_end
+if_34_end:
+	addrof a.12.1{r0}, playerPos
+	load t.13.1{r0}, [a.12.1{r0}]
+	branch pos.13{r6} equals t.13.1{r0}: while_13
+	move pos.13{r1}, pos.13{r6}
+	call t.14.1{r0} = _isDalekOrWreckageAt@i16[pos.13{r1}] -> bool
+	branch t.14.1{r0} equals 0: if_39_end, while_13
+while_13:
+	call key.1{r0} = _getChar[] -> i16
+	move key.1{r6}, key.1{r0}
+	branch key.1{r6} notequals 27: if_14_end
+	const {r0}, 0
+	jump _movePlayer_ret
+if_17_then:
+	const {r0}, 1
+	jump _movePlayer_ret
+if_39_end:
+	addrof a.15.1{r1}, playerPos
+	load t.16.1{r2}, [a.15.1{r1}]
+	const arg.8.0{r1}, 32
+	call _drawObject@u8@i16[arg.8.0{r1}, t.16.1{r2}]
+	move t.17.1{r0}, pos.13{r6}
+	addrof a.18.1{r1}, playerPos
+	store [a.18.1{r1}], t.17.1{r0}
+	move pos.13{r2}, pos.13{r6}
+	const arg.9.0{r1}, 64
+	call _drawObject@u8@i16[arg.9.0{r1}, pos.13{r2}]
+	const {r0}, 1
+_movePlayer_ret:
+
+_detectCollisions:
+ Local variables
+	var 0: j.2 (u8/1)
+	var 1: pos1.3 (i16/2)
+	var 2: pos1.4 (i16/2)
+
+	const i.1{r0}, 0
+	move i.2{r6}, i.1{r0}
+	jump for_40
+for_40_body:
+	cast t.9.1{r0}(i64), i.2{r6}(u8)
+	const t.10.1{r1}, 2
+	mul t.10.2{r1}, t.9.1{r0}
+	addrof t.8.1{r0}, positions
+	add t.8.2{r0}, t.10.2{r1}
+	load pos1.1{r0}, [t.8.2{r0}]
+	move j.1{r1}, i.2{r6}
+	add j.1{r1}, 1
+	jump for_41
+for_41_body:
+	cast t.14.1{r2}(i64), j.2{r1}(u8)
+	const t.15.1{r3}, 2
+	mul t.15.2{r3}, t.14.1{r2}
+	addrof t.13.1{r2}, positions
+	add t.13.2{r2}, t.15.2{r3}
+	load pos2.1{r2}, [t.13.2{r2}]
+	move t.16.1{r3}, pos1.2{r0}
+	xor t.16.1{r3}, pos2.1{r2}
+	and result.1{r3}, 32767
+	branch result.1{r3} equals 0: if_42_end
+	addrof memVarAddr{r7}, j.2
+	store [memVarAddr{r7}], j.2{r1}
+	jump for_41_continue
+if_42_end:
+	move t.17.1{r3}, pos1.2{r0}
+	and t.17.1{r3}, -32768
+	branch t.17.1{r3} notequals 0: if_43_end
+	or pos1.5{r0}, -32768
+	cast t.19.1{r3}(i64), i.2{r6}(u8)
+	const t.20.1{r4}, 2
+	mul t.20.2{r4}, t.19.1{r3}
+	addrof t.18.1{r3}, positions
+	add t.18.2{r3}, t.20.2{r4}
+	store [t.18.2{r3}], pos1.5{r0}
+	addrof a.22.1{r3}, daleksAlive
+	load t.23.1{r3}, [a.22.1{r3}]
+	sub t.21.1{r3}, 1
+	addrof a.24.1{r4}, daleksAlive
+	store [a.24.1{r4}], t.21.1{r3}
+if_43_end:
+	move t.25.1{r3}, pos2.1{r2}
+	and t.25.1{r3}, -32768
+	branch t.25.1{r3} equals 0: if_44_then
+	addrof memVarAddr{r7}, j.2
+	store [memVarAddr{r7}], j.2{r1}
+	jump if_44_end
+if_44_then:
+	or pos2.3{r2}, -32768
+	cast t.27.1{r3}(i64), j.2{r1}(u8)
+	addrof memVarAddr{r7}, j.2
+	store [memVarAddr{r7}], j.2{r1}
+	const t.28.1{r1}, 2
+	mul t.28.2{r1}, t.27.1{r3}
+	addrof t.26.1{r3}, positions
+	add t.26.2{r3}, t.28.2{r1}
+	store [t.26.2{r3}], pos2.3{r2}
+	addrof a.30.1{r1}, daleksAlive
+	load t.31.1{r1}, [a.30.1{r1}]
+	sub t.29.1{r1}, 1
+	addrof a.32.1{r2}, daleksAlive
+	store [a.32.1{r2}], t.29.1{r1}
+if_44_end:
+	move pos.1{r2}, pos1.4{r0}
+	and pos.1{r2}, 32767
+	addrof a.33.1{r1}, playerPos
+	load t.34.1{r1}, [a.33.1{r1}]
+	branch pos.1{r2} notequals t.34.1{r1}: if_45_then
+	addrof memVarAddr{r7}, pos1.3
+	store [memVarAddr{r7}], pos1.3{r0}
+	jump for_41_continue
+if_45_then:
+	addrof memVarAddr{r7}, pos1.4
+	store [memVarAddr{r7}], pos1.4{r0}
+	const arg.0.0{r1}, 59
+	call _drawObject@u8@i16[arg.0.0{r1}, pos.1{r2}]
+	load pos1.4{r0}, [memVarAddr{r7}]
+for_41_continue:
+	addrof memVarAddr{r7}, j.2
+	load j.2{r1}, [memVarAddr{r7}]
+	add j.4{r1}, 1
+for_41:
+	addrof a.11.1{r2}, dalekCount
+	load t.12.1{r2}, [a.11.1{r2}]
+	branch j.2{r1} lt t.12.1{r2}: for_41_body
+	move i.4{r0}, i.2{r6}
+	add i.4{r0}, 1
+	move i.2{r6}, i.4{r0}
+for_40:
+	addrof a.6.1{r0}, dalekCount
+	load t.7.1{r0}, [a.6.1{r0}]
+	branch i.2{r6} lt t.7.1{r0}: for_40_body
+
+_hideAllDaleks:
+	const i.1{r0}, 0
+	move i.2{r6}, i.1{r0}
+	jump for_46
+for_46_body:
+	cast t.5.1{r0}(i64), i.2{r6}(u8)
+	const t.6.1{r1}, 2
+	mul t.6.2{r1}, t.5.1{r0}
+	addrof t.4.1{r0}, positions
+	add t.4.2{r0}, t.6.2{r1}
+	load pos.1{r2}, [t.4.2{r0}]
+	move t.7.1{r0}, pos.1{r2}
+	and t.7.1{r0}, -32768
+	branch t.7.1{r0} notequals 0: for_46_continue
+	const arg.0.0{r1}, 32
+	call _drawObject@u8@i16[arg.0.0{r1}, pos.1{r2}]
+for_46_continue:
+	move i.4{r0}, i.2{r6}
+	add i.4{r0}, 1
+	move i.2{r6}, i.4{r0}
+for_46:
+	addrof a.2.1{r0}, dalekCount
+	load t.3.1{r0}, [a.2.1{r0}]
+	branch i.2{r6} lt t.3.1{r0}: for_46_body
+
+_moveDaleks:
+ Local variables
+	var 0: playerY.1 (u8/1)
+	var 1: alive.2 (bool/1)
+	var 2: i.2 (u8/1)
+	var 3: pos.1 (i16/2)
+	var 4: alive.3 (bool/1)
+	var 5: x.1 (u8/1)
+	var 6: pos.6 (i16/2)
+	var 7: alive.6 (bool/1)
+
+	call _hideAllDaleks[]
+	addrof a.7.1{r0}, playerPos
+	load t.8.1{r1}, [a.7.1{r0}]
+	call playerX.1{r0} = _posToX@i16[t.8.1{r1}] -> u8
+	move playerX.1{r6}, playerX.1{r0}
+	addrof a.9.1{r0}, playerPos
+	load t.10.1{r1}, [a.9.1{r0}]
+	call playerY.1{r0} = _posToY@i16[t.10.1{r1}] -> u8
+	addrof memVarAddr{r7}, playerY.1
+	store [memVarAddr{r7}], playerY.1{r0}
+	const alive.1{r0}, 1
+	const i.1{r1}, 0
+	addrof memVarAddr{r7}, alive.2
+	store [memVarAddr{r7}], alive.2{r0}
+	jump for_48
+for_48_body:
+	addrof memVarAddr{r7}, alive.2
+	load alive.2{r0}, [memVarAddr{r7}]
+	cast t.14.1{r2}(i64), i.2{r1}(u8)
+	addrof memVarAddr{r7}, i.2
+	store [memVarAddr{r7}], i.2{r1}
+	const t.15.1{r1}, 2
+	mul t.15.2{r1}, t.14.1{r2}
+	addrof t.13.1{r2}, positions
+	add t.13.2{r2}, t.15.2{r1}
+	load pos.1{r2}, [t.13.2{r2}]
+	move t.16.1{r1}, pos.1{r2}
+	and t.16.1{r1}, -32768
+	branch t.16.1{r1} equals 0: if_49_end
+	addrof memVarAddr{r7}, alive.3
+	store [memVarAddr{r7}], alive.3{r0}
+	jump for_48_continue
+if_49_end:
+	addrof memVarAddr{r7}, alive.2
+	store [memVarAddr{r7}], alive.2{r0}
+	move pos.1{r1}, pos.1{r2}
+	addrof memVarAddr{r7}, pos.1
+	store [memVarAddr{r7}], pos.1{r2}
+	call x.1{r0} = _posToX@i16[pos.1{r1}] -> u8
+	addrof memVarAddr{r7}, x.1
+	store [memVarAddr{r7}], x.1{r0}
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r0}, [memVarAddr{r7}]
+	move pos.1{r1}, pos.1{r0}
+	call y.1{r0} = _posToY@i16[pos.1{r1}] -> u8
+	addrof memVarAddr{r7}, x.1
+	load x.1{r1}, [memVarAddr{r7}]
+	branch x.1{r1} lt playerX.1{r6}: if_50_then
+	branch x.1{r1} lteq playerX.1{r6}: _moveDaleks.no_critical_edge_22, if_51_then
+	jump if_51_then
+if_50_then:
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r1}, [memVarAddr{r7}]
+	add pos.2{r1}, 1
+	jump if_50_end
+_moveDaleks.no_critical_edge_22:
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r1}, [memVarAddr{r7}]
+	jump if_50_end
+if_51_then:
+	addrof memVarAddr{r7}, pos.1
+	load pos.1{r1}, [memVarAddr{r7}]
+	sub pos.4{r1}, 1
+if_50_end:
+	addrof memVarAddr{r7}, playerY.1
+	load playerY.1{r2}, [memVarAddr{r7}]
+	branch y.1{r0} lt playerY.1{r2}: if_52_then
+	branch y.1{r0} lteq playerY.1{r2}: _moveDaleks.no_critical_edge_23, if_53_then
+	jump if_53_then
+if_52_then:
+	addrof memVarAddr{r7}, playerY.1
+	store [memVarAddr{r7}], playerY.1{r2}
+	move pos.5{r0}, pos.3{r1}
+	add pos.5{r0}, 256
+	jump if_52_end
+_moveDaleks.no_critical_edge_23:
+	addrof memVarAddr{r7}, playerY.1
+	store [memVarAddr{r7}], playerY.1{r2}
+	move pos.6{r0}, pos.3{r1}
+	jump if_52_end
+if_53_then:
+	addrof memVarAddr{r7}, playerY.1
+	store [memVarAddr{r7}], playerY.1{r2}
+	move pos.7{r0}, pos.3{r1}
+	sub pos.7{r0}, 256
+if_52_end:
+	addrof memVarAddr{r7}, i.2
+	load i.2{r1}, [memVarAddr{r7}]
+	cast t.18.1{r2}(i64), i.2{r1}(u8)
+	const t.19.1{r1}, 2
+	mul t.19.2{r1}, t.18.1{r2}
+	addrof t.17.1{r2}, positions
+	add t.17.2{r2}, t.19.2{r1}
+	store [t.17.2{r2}], pos.6{r0}
+	addrof a.20.1{r1}, playerPos
+	load t.21.1{r1}, [a.20.1{r1}]
+	branch pos.6{r0} equals t.21.1{r1}: if_54_then
+	move pos.6{r2}, pos.6{r0}
+	const arg.5.0{r1}, 65
+	call _drawObject@u8@i16[arg.5.0{r1}, pos.6{r2}]
+	addrof memVarAddr{r7}, alive.2
+	load alive.2{r0}, [memVarAddr{r7}]
+	jump for_48_continue
+if_54_then:
+	addrof memVarAddr{r7}, pos.6
+	store [memVarAddr{r7}], pos.6{r0}
+	addrof memVarAddr{r7}, alive.2
+	load alive.2{r0}, [memVarAddr{r7}]
+	branch alive.2{r0} notequals 0: if_55_then
+	addrof memVarAddr{r7}, alive.3
+	store [memVarAddr{r7}], alive.3{r0}
+	jump for_48_continue
+if_55_then:
+	const alive.6{r0}, 0
+	addrof memVarAddr{r7}, alive.6
+	store [memVarAddr{r7}], alive.6{r0}
+	addrof memVarAddr{r7}, pos.6
+	load pos.6{r2}, [memVarAddr{r7}]
+	const arg.6.0{r1}, 43
+	call _drawObject@u8@i16[arg.6.0{r1}, pos.6{r2}]
+	addrof memVarAddr{r7}, alive.6
+	load alive.6{r0}, [memVarAddr{r7}]
+for_48_continue:
+	addrof memVarAddr{r7}, i.2
+	load i.2{r1}, [memVarAddr{r7}]
+	add i.4{r1}, 1
+	addrof memVarAddr{r7}, alive.2
+	store [memVarAddr{r7}], alive.2{r0}
+for_48:
+	addrof a.11.1{r0}, dalekCount
+	load t.12.1{r0}, [a.11.1{r0}]
+	branch i.2{r1} lt t.12.1{r0}: for_48_body
+	call _detectCollisions[]
+	addrof memVarAddr{r7}, alive.2
+	load alive.2{r0}, [memVarAddr{r7}]
+	branch t.22.1{r0} equals 0: _moveDaleks_ret
+	addrof a.23.1{r0}, daleksAlive
+	load t.24.1{r0}, [a.23.1{r0}]
+	gt t.22.3{r0}, t.24.1{r0}, 0
+_moveDaleks_ret:
+
+_printDaleksLeft:
+	const arg.0.0{r1}, 0
+	const arg.0.1{r2}, 20
+	call _setCursor@i16@i16[arg.0.0{r1}, arg.0.1{r2}]
+	addrof a.0.1{r0}, daleksAlive
+	load t.1.1{r1}, [a.0.1{r0}]
+	call _printUint@u8[t.1.1{r1}]
+	const arg.2.0{r1}, 32
+	call _printChar@u8[arg.2.0{r1}]
+
+_main:
+ Local variables
+	var 0: i.2 (u8/1)
+	var 1: top.1 (u8/1)
+	var 2: left.1 (u8/1)
+	var 3: top.2 (u8/1)
+	var 4: left.2 (u8/1)
+	var 5: left.4 (u8/1)
+	var 6: left.5 (u8/1)
+
+	const t.9.1{r0}, 0
+	addrof a.10.1{r1}, __random__
+	store [a.10.1{r1}], t.9.1{r0}
+	const t.11.1{r0}, 0
+	addrof a.12.1{r1}, dalekCount
+	store [a.12.1{r1}], t.11.1{r0}
+	addrof a.14.1{r1}, daleksAlive
+	store [a.14.1{r1}], t.13.1{r0}
+	const t.15.1{r0}, 0
+	addrof a.16.1{r1}, playerPos
+	store [a.16.1{r1}], t.15.1{r0}
+	const arg.0.0{r1}, 7439742
+	call _initRandom@i32[arg.0.0{r1}]
+	const arg.1.0{r1}, 12
+	call _printChar@u8[arg.1.0{r1}]
+	const t.17.1{r1}, [string-0]
+	call _printString@@u8[t.17.1{r1}]
+	const initialDalekCount.1{r0}, 8
+	move initialDalekCount.2{r6}, initialDalekCount.1{r0}
+	jump while_57
+for_58_body:
+	addrof memVarAddr{r7}, i.2
+	store [memVarAddr{r7}], i.2{r0}
+	call pos.1{r0} = _spawnDalek[] -> i16
+	move pos.1{r2}, pos.1{r0}
+	const arg.4.0{r1}, 65
+	call _drawObject@u8@i16[arg.4.0{r1}, pos.1{r2}]
+	load i.2{r0}, [memVarAddr{r7}]
+	sub i.3{r0}, 1
+for_58:
+	branch i.2{r0} lteq 0: while_59, for_58_body
+	addrof memVarAddr{r7}, i.2
+	store [memVarAddr{r7}], i.2{r0}
+	jump for_58_body
+if_60_end:
+	call t.25.1{r0} = _moveDaleks[] -> bool
+	branch t.25.1{r0} equals 0: while_59_break, while_59
+while_59:
+	call _printDaleksLeft[]
+	call t.24.1{r0} = _movePlayer[] -> bool
+	branch t.24.1{r0} notequals 0: if_60_end, while_59_break
+while_59_break:
+	call _printDaleksLeft[]
+	addrof a.26.1{r0}, daleksAlive
+	load t.27.1{r0}, [a.26.1{r0}]
+	branch t.27.1{r0} gt 0: if_62_then
+	const top.1{r0}, 7
+	const left.1{r2}, 7
+	move left.1{r1}, left.1{r2}
+	addrof memVarAddr{r7}, left.1
+	store [memVarAddr{r7}], left.1{r2}
+	addrof memVarAddr{r7}, top.1
+	store [memVarAddr{r7}], top.1{r0}
+	const arg.9.2{r3}, 19
+	const arg.9.3{r4}, 4
+	call _drawBox@u8@u8@u8@u8[left.1{r1}, top.1{r2}, arg.9.2{r3}, arg.9.3{r4}]
+	load top.1{r2}, [memVarAddr{r7}]
+	move top.2{r0}, top.1{r2}
+	add top.2{r0}, 2
+	move left.2{r1}, left.2{r0}
+	cast t.34.1{r2}(i16), top.2{r0}(u8)
+	addrof memVarAddr{r7}, top.2
+	store [memVarAddr{r7}], top.2{r0}
+	move t.35.1{r0}, t.35.1{r2}
+	addrof memVarAddr{r7}, left.2
+	store [memVarAddr{r7}], left.2{r1}
+	move t.34.1{r1}, t.34.1{r2}
+	call _setCursor@i16@i16[t.34.1{r1}, t.35.1{r2}]
+	const t.36.1{r1}, [string-3]
+	call _printString@@u8[t.36.1{r1}]
+	addrof memVarAddr{r7}, top.2
+	load top.2{r0}, [memVarAddr{r7}]
+	add top.3{r0}, 1
+	addrof memVarAddr{r7}, left.2
+	load left.2{r1}, [memVarAddr{r7}]
+	add left.3{r1}, 6
+	cast t.37.1{r0}(i16), top.3{r0}(u8)
+	cast t.38.1{r2}(i16), left.3{r1}(u8)
+	move t.37.1{r1}, t.37.1{r0}
+	call _setCursor@i16@i16[t.37.1{r1}, t.38.1{r2}]
+	const t.39.1{r1}, [string-2]
+	call _printString@@u8[t.39.1{r1}]
+	call key.1{r0} = _getChar[] -> i16
+	branch key.1{r0} equals 27: while_57_break, if_64_end
+	jump if_64_end
+if_62_then:
+	const top.4{r6}, 7
+	const left.4{r0}, 9
+	move left.4{r1}, left.4{r0}
+	addrof memVarAddr{r7}, left.4
+	store [memVarAddr{r7}], left.4{r0}
+	move top.4{r2}, top.4{r6}
+	const arg.15.2{r3}, 16
+	const arg.15.3{r4}, 4
+	call _drawBox@u8@u8@u8@u8[left.4{r1}, top.4{r2}, arg.15.2{r3}, arg.15.3{r4}]
+	add top.5{r6}, 2
+	load left.4{r1}, [memVarAddr{r7}]
+	move left.5{r0}, left.4{r1}
+	add left.5{r0}, 2
+	cast t.28.1{r1}(i16), top.5{r6}(u8)
+	cast t.29.1{r2}(i16), left.5{r0}(u8)
+	addrof memVarAddr{r7}, left.5
+	store [memVarAddr{r7}], left.5{r0}
+	call _setCursor@i16@i16[t.28.1{r1}, t.29.1{r2}]
+	const t.30.1{r1}, [string-1]
+	call _printString@@u8[t.30.1{r1}]
+	move top.6{r0}, top.5{r6}
+	add top.6{r0}, 1
+	load left.5{r1}, [memVarAddr{r7}]
+	add left.6{r1}, 3
+	cast t.31.1{r0}(i16), top.6{r0}(u8)
+	cast t.32.1{r2}(i16), left.6{r1}(u8)
+	move t.31.1{r1}, t.31.1{r0}
+	call _setCursor@i16@i16[t.31.1{r1}, t.32.1{r2}]
+	const t.33.1{r1}, [string-2]
+	call _printString@@u8[t.33.1{r1}]
+	call key.2{r0} = _getChar[] -> i16
+	branch key.2{r0} equals 27: while_57_break, if_63_end
+	jump if_63_end
+if_64_end:
+	move initialDalekCount.6{r0}, initialDalekCount.2{r6}
+	add initialDalekCount.6{r0}, 4
+	branch initialDalekCount.6{r0} lteq 40: _main.no_critical_edge_18, if_65_then
+	jump if_65_then
+if_63_end:
+	const initialDalekCount.7{r0}, 8
+	move initialDalekCount.2{r6}, initialDalekCount.7{r0}
+	jump while_57
+_main.no_critical_edge_18:
+	move initialDalekCount.2{r6}, initialDalekCount.6{r0}
+	jump while_57
+if_65_then:
+	const initialDalekCount.8{r0}, 40
+	move initialDalekCount.2{r6}, initialDalekCount.8{r0}
+while_57:
+	call _drawOutline[]
+	call t.18.1{r0} = _randomPos[] -> i16
+	addrof a.19.1{r1}, playerPos
+	store [a.19.1{r1}], t.18.1{r0}
+	const t.20.1{r0}, 0
+	addrof a.21.1{r1}, dalekCount
+	store [a.21.1{r1}], t.20.1{r0}
+	addrof a.23.1{r1}, daleksAlive
+	store [a.23.1{r1}], t.22.1{r0}
+	move i.1{r0}, initialDalekCount.2{r6}
+	jump for_58
+while_57_break:
+	const arg.23.0{r1}, 18
+	const arg.23.1{r2}, 0
+	call _setCursor@i16@i16[arg.23.0{r1}, arg.23.1{r2}]
+
+_printStringLength@@u8@i64:
+	mov     rdi, rsp
+	
+	mov     r8, rdx
+	mov     rdx, rcx
+	lea     rcx, [hStdOut]
+	mov     rcx, [rcx]
+	xor     r9, r9
+	push    0
+	sub     rsp, 20h
+	  call    [WriteFile]
+	mov     rsp, rdi
+	ret
+
+_getChar:
+	push   rbx
+	sub    rsp, 20h
+	  call [_getch]
+	  test al, al
+	  js   .1
+	  jnz  .2
+	  dec  al
+	.1:
+	  mov  rbx, rax
+	  shl  rbx, 8
+	  call [_getch]
+	  or   rax, rbx
+	.2:
+	add    rsp, 20h
+	pop    rbx
+	ret
+
+_setCursor@i16@i16:
+	sub     rsp, 28h
+	shl     rcx, 16
+	movsxd  rcx, ecx
+	movsx   rdx, dx
+	add     rdx, rcx
+	lea     rcx, [hStdOut]
+	mov     rcx, [rcx]
+	call   [SetConsoleCursorPosition]
+	add     rsp, 28h
+	ret
+
+Global variables
+	0: __random__ (i32/4)
+	1: positions[] (i16*/80)
+	2: dalekCount (u8/1)
+	3: daleksAlive (u8/1)
+	4: playerPos (i16/2)
+
+String literals
+	string lit 0 "Dalek\0"
+	string lit 1 "You've died :(\0"
+	string lit 2 "ESC -> exit\0"
+	string lit 3 "Level finished :)\0"

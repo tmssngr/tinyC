@@ -1,0 +1,474 @@
+i32 __random__;
+i16* positions[40];
+u8 dalekCount;
+u8 daleksAlive;
+i16 playerPos;
+
+void _printStringLength@@u8@i64(u8* str, i64 length) asm {
+}
+
+i16 _getChar() {
+	i16 c;
+
+	while (true) {
+		c = _____getChar();
+		if (c != 27) {
+			return c;
+		}
+		c = _____getChar();
+		if (c == 27) {
+			return c;
+		}
+		if (c != 91) {
+			continue;
+		}
+		c = _____getChar();
+		if (c == 65) {
+			return -8120;
+		}
+		if (c == 66) {
+			return -8112;
+		}
+		if (c == 67) {
+			return -8115;
+		}
+		if (c == 68) {
+			return -8117;
+		}
+	}
+}
+
+i16 _____getChar() asm {
+}
+
+void _setCursor@i16@i16(i16 row, i16 column) {
+	_printString@@u8("\u001b[");
+	_printUint@i16(row);
+	_printChar@u8(59);
+	_printUint@i16(column);
+	_printChar@u8(72);
+}
+
+void _printString@@u8(u8* str) {
+	i64 length;
+
+	length = _strlen@@u8(str);
+	_printStringLength@@u8@i64(str, length);
+}
+
+void _printChar@u8(u8 chr) {
+	_printStringLength@@u8@u8(&chr, 1);
+}
+
+void _printUint@u8(u8 number) {
+	_printUint@i64(number as i64);
+}
+
+void _printUint@i16(i16 number) {
+	_printUint@i64(number as i64);
+}
+
+void _printUint@i64(i64 number) {
+	u8* buffer[20];
+	u8 pos;
+	i64 remainder;
+	u8 digit;
+
+	pos = 20;
+	while (true) {
+		pos = pos - 1;
+		remainder = number % 10;
+		number = number / 10;
+		digit = (remainder as u8) + 48;
+		buffer[pos as i64] = digit;
+		if (number == 0) {
+			break;
+		}
+	}
+	_printStringLength@@u8@u8(&buffer[pos as i64], 20 - pos);
+}
+
+i64 _strlen@@u8(u8* str) {
+	i64 length;
+
+	length = 0;
+	for (; (*str) != 0; str = str + 1) {
+		length = length + 1;
+	}
+	return length;
+}
+
+void _printStringLength@@u8@u8(u8* str, u8 length) {
+	_printStringLength@@u8@i64(str, length as i64);
+}
+
+void _initRandom@i32(i32 salt) {
+	__random__ = salt;
+}
+
+i32 _random() {
+	i32 r;
+	i32 b;
+	i32 c;
+	i32 d;
+	i32 e;
+
+	r = __random__;
+	b = (r & 524287) * 48271;
+	c = (r >> 15) * 48271;
+	d = (c & 65535) << 15;
+	e = ((c >> 16) + b) + d;
+	__random__ = (e & 2147483647) + (e >> 31);
+	return __random__;
+}
+
+i16 _random16() {
+	return ((_random()) as i16) & 32767;
+}
+
+bool _isDalekOrWreckageAt@i16(i16 pos) {
+	u8 i;
+
+	i = 0;
+	for (; i < dalekCount; i = i + 1) {
+		if ((positions[i as i64] & 32767) == pos) {
+			return true;
+		}
+	}
+	return false;
+}
+
+u8 _posToX@i16(i16 pos) {
+	return (pos & 255) as u8;
+}
+
+u8 _posToY@i16(i16 pos) {
+	return ((pos >> 8) & 127) as u8;
+}
+
+void _setCursor@i16(i16 pos) {
+	_setCursor@i16@i16(((_posToY@i16(pos)) as i16) + 2, ((_posToX@i16(pos)) as i16) + 1);
+}
+
+void _drawObject@u8@i16(u8 chr, i16 pos) {
+	_setCursor@i16(pos);
+	_printChar@u8(chr);
+}
+
+void _drawBoxLine@u8@u8@u8@u8(u8 firstChar, u8 count, u8 interior, u8 lastChar) {
+	u8 i;
+
+	_printChar@u8(firstChar);
+	i = count;
+	for (; i > 0; i = i - 1) {
+		_printChar@u8(interior);
+	}
+	_printChar@u8(lastChar);
+}
+
+void _drawBox@u8@u8@u8@u8(u8 left, u8 top, u8 width, u8 height) {
+	u8 h;
+
+	_setCursor@i16@i16(top as i16, left as i16);
+	_drawBoxLine@u8@u8@u8@u8(43, width, 45, 43);
+	top = top + 1;
+	h = height;
+	for (; h > 0; h = h - 1) {
+		_setCursor@i16@i16(top as i16, left as i16);
+		_drawBoxLine@u8@u8@u8@u8(124, width, 32, 124);
+		top = top + 1;
+	}
+	_setCursor@i16@i16(top as i16, left as i16);
+	_drawBoxLine@u8@u8@u8@u8(43, width, 45, 43);
+}
+
+void _drawOutline() {
+	_drawBox@u8@u8@u8@u8(0, 1, 32, 16);
+}
+
+i16 _randomPos() {
+	i16 rnd;
+
+	rnd = (_random16()) & 511;
+	return ((rnd >> 5) << 8) | (rnd & 31);
+}
+
+u8 _distance@u8@u8(u8 a, u8 b) {
+	if (a > b) {
+		return b - a;
+	}
+	return a - b;
+}
+
+i16 _spawnDalek() {
+	u8 playerX;
+	u8 playerY;
+	i16 pos;
+	u8 x;
+	u8 y;
+
+	playerX = _posToX@i16(playerPos);
+	playerY = _posToY@i16(playerPos);
+	while (true) {
+		pos = _randomPos();
+		if (_isDalekOrWreckageAt@i16(pos)) {
+			continue;
+		}
+		x = _posToX@i16(pos);
+		y = _posToY@i16(pos);
+		if (((_distance@u8@u8(playerX, x)) < 2) && ((_distance@u8@u8(playerY, y)) < 2)) {
+			continue;
+		}
+		positions[dalekCount as i64] = pos;
+		dalekCount = dalekCount + 1;
+		daleksAlive = daleksAlive + 1;
+		return pos;
+	}
+	return 0;
+}
+
+bool _movePlayer() {
+	i16 key;
+	i16 pos;
+	u8 x;
+	u8 y;
+
+	_drawObject@u8@i16(64, playerPos);
+	_setCursor@i16(playerPos);
+	while (true) {
+		key = _getChar();
+		if (key == 27) {
+			return false;
+		}
+		if ((key >= 97) && (key <= 122)) {
+			key = key - 32;
+		}
+		if (key == 83) {
+			return true;
+		}
+		pos = playerPos;
+		x = _posToX@i16(pos);
+		y = _posToY@i16(pos);
+		if ((x > 0) && (((key == 81) || (key == 65)) || (key == 90))) {
+			pos = pos - 1;
+		}
+		if ((x < 31) && (((key == 69) || (key == 68)) || (key == 67))) {
+			pos = pos + 1;
+		}
+		if ((y > 0) && (((key == 81) || (key == 87)) || (key == 69))) {
+			pos = pos - 256;
+		}
+		if ((y < 15) && (((key == 90) || (key == 88)) || (key == 67))) {
+			pos = pos + 256;
+		}
+		if (key == 84) {
+			while (true) {
+				pos = _randomPos();
+				if (pos == playerPos) {
+					continue;
+				}
+				if (_isDalekOrWreckageAt@i16(pos)) {
+					continue;
+				}
+				break;
+			}
+		}
+		if (pos == playerPos) {
+			continue;
+		}
+		if (_isDalekOrWreckageAt@i16(pos)) {
+			continue;
+		}
+		_drawObject@u8@i16(32, playerPos);
+		playerPos = pos;
+		_drawObject@u8@i16(64, pos);
+		break;
+	}
+	return true;
+}
+
+void _detectCollisions() {
+	u8 i;
+	i16 pos1;
+	u8 j;
+	i16 pos2;
+	i16 result;
+	i16 pos;
+
+	i = 0;
+	for (; i < dalekCount; i = i + 1) {
+		pos1 = positions[i as i64];
+		j = i + 1;
+		for (; j < dalekCount; j = j + 1) {
+			pos2 = positions[j as i64];
+			result = (pos1 ^ pos2) & 32767;
+			if (result != 0) {
+				continue;
+			}
+			if ((pos1 & -32768) == 0) {
+				pos1 = pos1 | -32768;
+				positions[i as i64] = pos1;
+				daleksAlive = daleksAlive - 1;
+			}
+			if ((pos2 & -32768) == 0) {
+				pos2 = pos2 | -32768;
+				positions[j as i64] = pos2;
+				daleksAlive = daleksAlive - 1;
+			}
+			pos = pos1 & 32767;
+			if (pos != playerPos) {
+				_drawObject@u8@i16(59, pos);
+			}
+		}
+	}
+}
+
+void _hideAllDaleks() {
+	u8 i;
+	i16 pos;
+
+	i = 0;
+	for (; i < dalekCount; i = i + 1) {
+		pos = positions[i as i64];
+		if ((pos & -32768) != 0) {
+			continue;
+		}
+		_drawObject@u8@i16(32, pos);
+	}
+}
+
+bool _moveDaleks() {
+	u8 playerX;
+	u8 playerY;
+	bool alive;
+	u8 i;
+	i16 pos;
+	u8 x;
+	u8 y;
+
+	_hideAllDaleks();
+	playerX = _posToX@i16(playerPos);
+	playerY = _posToY@i16(playerPos);
+	alive = true;
+	i = 0;
+	for (; i < dalekCount; i = i + 1) {
+		pos = positions[i as i64];
+		if ((pos & -32768) != 0) {
+			continue;
+		}
+		x = _posToX@i16(pos);
+		y = _posToY@i16(pos);
+		if (x < playerX) {
+			pos = pos + 1;
+		}
+		else {
+			if (x > playerX) {
+				pos = pos - 1;
+			}
+		}
+		if (y < playerY) {
+			pos = pos + 256;
+		}
+		else {
+			if (y > playerY) {
+				pos = pos - 256;
+			}
+		}
+		positions[i as i64] = pos;
+		if (pos == playerPos) {
+			if (alive) {
+				alive = false;
+				_drawObject@u8@i16(43, pos);
+			}
+		}
+		else {
+			_drawObject@u8@i16(65, pos);
+		}
+	}
+	_detectCollisions();
+	return alive && (daleksAlive > 0);
+}
+
+void _printDaleksLeft() {
+	_setCursor@i16@i16(0, 20);
+	_printUint@u8(daleksAlive);
+	_printChar@u8(32);
+}
+
+void _main() {
+	u8 initialDalekCount;
+	u8 i;
+	i16 pos;
+	u8 top;
+	u8 left;
+	i16 key;
+	u8 top;
+	u8 left;
+	i16 key;
+
+	_initRandom@i32(7439742);
+	_printChar@u8(12);
+	_printString@@u8("Dalek");
+	initialDalekCount = 8;
+	while (true) {
+		_drawOutline();
+		playerPos = _randomPos();
+		dalekCount = 0;
+		daleksAlive = 0;
+		i = initialDalekCount;
+		for (; i > 0; i = i - 1) {
+			pos = _spawnDalek();
+			_drawObject@u8@i16(65, pos);
+		}
+		while (true) {
+			_printDaleksLeft();
+			if (!(_movePlayer())) {
+				break;
+			}
+			if (!(_moveDaleks())) {
+				break;
+			}
+		}
+		_printDaleksLeft();
+		if (daleksAlive > 0) {
+			top = 7;
+			left = 9;
+			_drawBox@u8@u8@u8@u8(left, top, 16, 4);
+			top = top + 2;
+			left = left + 2;
+			_setCursor@i16@i16(top as i16, left as i16);
+			_printString@@u8("You've died :(");
+			top = top + 1;
+			left = left + 3;
+			_setCursor@i16@i16(top as i16, left as i16);
+			_printString@@u8("ESC -> exit");
+			key = _getChar();
+			if (key == 27) {
+				break;
+			}
+			initialDalekCount = 8;
+		}
+		else {
+			top = 7;
+			left = 7;
+			_drawBox@u8@u8@u8@u8(left, top, 19, 4);
+			top = top + 2;
+			left = left + 2;
+			_setCursor@i16@i16(top as i16, left as i16);
+			_printString@@u8("Level finished :)");
+			top = top + 1;
+			left = left + 6;
+			_setCursor@i16@i16(top as i16, left as i16);
+			_printString@@u8("ESC -> exit");
+			key = _getChar();
+			if (key == 27) {
+				break;
+			}
+			initialDalekCount = initialDalekCount + 4;
+			if (initialDalekCount > 40) {
+				initialDalekCount = 40;
+			}
+		}
+	}
+	_setCursor@i16@i16(18, 0);
+}
