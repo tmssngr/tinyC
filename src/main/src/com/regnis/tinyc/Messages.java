@@ -260,6 +260,10 @@ public class Messages {
 		return "A character literal only may contain exactly one character";
 	}
 
+	public static String divisionByZero() {
+		return "Division by zero";
+	}
+
 	private static void functionWithType(String name, List<Type> argTypes, StringBuilder buffer) {
 		buffer.append(name);
 		buffer.append("(");

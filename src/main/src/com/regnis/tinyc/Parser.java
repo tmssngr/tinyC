@@ -229,7 +229,12 @@ public final class Parser {
 					return ExprIntLiteral.autoType(leftLit.value() * rightLit.value(), binary.location());
 				}
 				case Divide -> {
-					return ExprIntLiteral.autoType(leftLit.value() / rightLit.value(), binary.location());
+					final int leftValue = leftLit.value();
+					final int rightValue = rightLit.value();
+					if (rightValue == 0) {
+						throw new SyntaxException(Messages.divisionByZero(), rightLit.location());
+					}
+					return ExprIntLiteral.autoType(leftValue / rightValue, binary.location());
 				}
 				case Mod -> {
 					return ExprIntLiteral.autoType(leftLit.value() % rightLit.value(), binary.location());
