@@ -93,7 +93,7 @@ public final class Parser {
 				final String argName = consumeIdentifier();
 				args.add(new Function.Parameter(argType, argName, argLocation));
 				if (token.type() != TokenType.R_PAREN) {
-					consume(TokenType.COMMA);
+					consume(TokenType.COMMA, true);
 				}
 			}
 
@@ -133,10 +133,10 @@ public final class Parser {
 
 	private void handleRootTypeDef() {
 		final Location location = token.location();
-		consume(TokenType.TYPEDEF);
+		consume(TokenType.TYPEDEF, true);
 		final String typeName = consumeIdentifier();
-		consume(TokenType.STRUCT);
-		consume(TokenType.L_PAREN);
+		consume(TokenType.STRUCT, true);
+		consume(TokenType.L_PAREN, true);
 		final List<TypeDef.Part> parts = new ArrayList<>();
 		do {
 			final Location partLocation = token.location();
@@ -146,8 +146,7 @@ public final class Parser {
 			parts.add(new TypeDef.Part(partName, partType, null, partLocation));
 		}
 		while (isConsume(TokenType.COMMA));
-		expectType(TokenType.R_PAREN, null);
-		consume(false);
+		consume(TokenType.R_PAREN, false);
 		if (token.type() != TokenType.EOF) {
 			consumeSemiOrLineBreak();
 		}
@@ -163,14 +162,14 @@ public final class Parser {
 	}
 
 	private void handleRootConst() {
-		consume(TokenType.CONST);
+		consume(TokenType.CONST, true);
 		final Location location = token.location();
 		final String name = consumeIdentifier();
 		final Expression prevExpr = project.getConstant(name);
 		if (prevExpr != null) {
 			throw new SyntaxException(Messages.constantAlreadyDefinedAt(name, prevExpr.location()), location);
 		}
-		consume(TokenType.EQUAL);
+		consume(TokenType.EQUAL, true);
 		final Expression expression = getExpression();
 		consumeSemiOrLineBreak();
 		final Expression resolvedExpression = resolveConstExpression(expression);
@@ -304,7 +303,7 @@ public final class Parser {
 	}
 
 	private List<String> getAsmLines() {
-		consume(TokenType.L_BRACE);
+		consume(TokenType.L_BRACE, true);
 		final List<String> lines = new ArrayList<>();
 		do {
 			expectType(TokenType.STRING, null);
@@ -508,8 +507,7 @@ public final class Parser {
 		if (resolvedExpression instanceof ExprIntLiteral literal) {
 			final int size = literal.value();
 			if (size > 0) {
-				expectType(TokenType.R_BRACKET, null);
-				consume(false);
+				consume(TokenType.R_BRACKET, false);
 				return new StmtArrayDeclaration(typeString, name, size, location);
 			}
 		}
@@ -529,7 +527,7 @@ public final class Parser {
 	@NotNull
 	private StmtIf handleIf() {
 		final Location location = token.location();
-		consume(TokenType.IF);
+		consume(TokenType.IF, true);
 
 		final Expression condition = getExpression();
 
@@ -549,22 +547,22 @@ public final class Parser {
 	@NotNull
 	private Statement handleFor() {
 		final Location location = token.location();
-		consume(TokenType.FOR);
+		consume(TokenType.FOR, true);
 
 		final boolean isParen = isConsume(TokenType.L_PAREN);
 		final List<Statement> initialization = getCommaSeparatedSimpleStatements();
-		consume(TokenType.SEMI);
+		consume(TokenType.SEMI, true);
 		final Expression condition;
 		if (isConsume(TokenType.SEMI)) {
 			condition = ExprIntLiteral.autoType(1, location);
 		}
 		else {
 			condition = getExpression();
-			consume(TokenType.SEMI);
+			consume(TokenType.SEMI, true);
 		}
 		final List<Statement> iterate = getCommaSeparatedSimpleStatements();
 		if (isParen) {
-			consume(TokenType.R_PAREN);
+			consume(TokenType.R_PAREN, true);
 		}
 
 		final List<Statement> bodyStatements = getStatements();
@@ -596,7 +594,7 @@ public final class Parser {
 	@NotNull
 	private Statement handleWhile() {
 		final Location location = token.location();
-		consume(TokenType.WHILE);
+		consume(TokenType.WHILE, true);
 
 		final Expression condition = getExpression();
 
@@ -615,8 +613,7 @@ public final class Parser {
 	@NotNull
 	private StmtReturn handleReturn() {
 		final Location location = token.location();
-		expectType(TokenType.RETURN, null);
-		consume(false);
+		consume(TokenType.RETURN, false);
 
 		Expression expression = null;
 		if (token.type() == TokenType.SEMI || token.type() == TokenType.LINEBREAK) {
@@ -796,8 +793,7 @@ public final class Parser {
 		if (expression instanceof ExprVarAccess varAccess
 		    && isConsume(TokenType.L_BRACKET)) {
 			final Expression bracketExpression = getExpression();
-			expectType(TokenType.R_BRACKET, null);
-			consume(false);
+			consume(TokenType.R_BRACKET, false);
 			return new ExprArrayAccess(varAccess, null, bracketExpression);
 		}
 		return expression;
@@ -860,9 +856,9 @@ public final class Parser {
 		consume();
 	}
 
-	private void consume(@NotNull TokenType type) {
+	private void consume(@NotNull TokenType type, boolean skipLineBreaks) {
 		expectType(type, null);
-		consume();
+		consume(skipLineBreaks);
 	}
 
 	private void consume() {
