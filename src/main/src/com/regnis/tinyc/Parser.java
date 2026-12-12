@@ -296,7 +296,7 @@ public final class Parser {
 			}
 
 			final Expression subExpression = resolveConstExpression(cast.expression());
-			return new ExprCast(s, subExpression, null, cast.location());
+			return ExprCast.cast(s, subExpression, cast.location());
 		}
 
 		throw new SyntaxException(Messages.expressionNotSupportedInConstant(), expression.location());
@@ -697,7 +697,7 @@ public final class Parser {
 			expectType(TokenType.R_PAREN, Messages.expected(")"));
 			consume(false);
 		}
-		left = new ExprCast(typeString, left, null, location);
+		left = ExprCast.cast(typeString, left, location);
 		return left;
 	}
 
@@ -806,7 +806,7 @@ public final class Parser {
 			return switch (constantExpression) {
 				case ExprBoolLiteral literal -> new ExprBoolLiteral(literal.value(), location);
 				case ExprIntLiteral literal -> ExprIntLiteral.autoType(literal.value(), location);
-				case ExprCast cast -> new ExprCast(cast.typeString(), cast.expression(), null, location);
+				case ExprCast cast -> ExprCast.cast(cast.typeString(), cast.expression(), location);
 				default -> throw new IllegalStateException(String.valueOf(constantExpression));
 			};
 		}
