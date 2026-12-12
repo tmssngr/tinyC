@@ -1,7 +1,6 @@
 package com.regnis.tinyc;
 
 import com.regnis.tinyc.ast.*;
-import com.regnis.tinyc.ast.Function;
 
 import java.io.*;
 import java.nio.file.*;
@@ -177,129 +176,140 @@ public final class Parser {
 	}
 
 	private Expression resolveConstExpression(Expression expression) {
-		if (expression instanceof ExprIntLiteral
-		    || expression instanceof ExprBoolLiteral) {
-			return expression;
-		}
+		return switch (expression) {
+			case ExprIntLiteral e -> e;
+			case ExprBoolLiteral e -> e;
+			case ExprVarAccess e -> resolveConstVar(e);
+			case ExprUnary e -> resolveConstUnary(e);
+			case ExprBinary e -> resolveConstBinary(e);
+			case ExprCast e -> resolveConstCast(e);
+			default -> throw new SyntaxException(Messages.expressionNotSupportedInConstant(), expression.location());
+		};
+	}
 
-		if (expression instanceof ExprVarAccess access) {
-			final String name = access.varName();
-			final Expression result = project.getConstant(name);
-			if (result == null) {
-				throw new SyntaxException(Messages.unknownConstant(name), access.location());
-			}
-			return result;
+	@NotNull
+	private Expression resolveConstVar(@NotNull ExprVarAccess access) {
+		final String name = access.varName();
+		final Expression result = project.getConstant(name);
+		if (result == null) {
+			throw new SyntaxException(Messages.unknownConstant(name), access.location());
 		}
+		return result;
+	}
 
-		if (expression instanceof ExprUnary unary) {
-			final Expression expr = resolveConstExpression(unary.expression());
-			switch (unary.op()) {
-			case Com -> {
-				if (expr instanceof ExprIntLiteral literal) {
-					return ExprIntLiteral.autoType(~literal.value(), literal.location());
-				}
-			}
-			case Neg -> {
-				if (expr instanceof ExprIntLiteral literal) {
-					return ExprIntLiteral.autoType(-literal.value(), literal.location());
-				}
-			}
-			case NotLog -> {
-				if (expr instanceof ExprBoolLiteral literal) {
-					return new ExprBoolLiteral(!literal.value(), literal.location());
-				}
-			}
+	@NotNull
+	private Expression resolveConstUnary(@NotNull ExprUnary unary) {
+		final Expression expr = resolveConstExpression(unary.expression());
+		switch (unary.op()) {
+		case Com -> {
+			if (expr instanceof ExprIntLiteral literal) {
+				return ExprIntLiteral.autoType(~literal.value(), literal.location());
 			}
 		}
-
-		if (expression instanceof ExprBinary binary) {
-			final Expression left = resolveConstExpression(binary.left());
-			final Expression right = resolveConstExpression(binary.right());
-			if (left instanceof ExprIntLiteral leftLit
-			    && right instanceof ExprIntLiteral rightLit) {
-				switch (binary.op()) {
-				case Add -> {
-					return ExprIntLiteral.autoType(leftLit.value() + rightLit.value(), binary.location());
-				}
-				case Sub -> {
-					return ExprIntLiteral.autoType(leftLit.value() - rightLit.value(), binary.location());
-				}
-				case Multiply -> {
-					return ExprIntLiteral.autoType(leftLit.value() * rightLit.value(), binary.location());
-				}
-				case Divide -> {
-					final int leftValue = leftLit.value();
-					final int rightValue = rightLit.value();
-					if (rightValue == 0) {
-						throw new SyntaxException(Messages.divisionByZero(), rightLit.location());
-					}
-					return ExprIntLiteral.autoType(leftValue / rightValue, binary.location());
-				}
-				case Mod -> {
-					return ExprIntLiteral.autoType(leftLit.value() % rightLit.value(), binary.location());
-				}
-				case And -> {
-					return ExprIntLiteral.autoType(leftLit.value() & rightLit.value(), binary.location());
-				}
-				case Or -> {
-					return ExprIntLiteral.autoType(leftLit.value() | rightLit.value(), binary.location());
-				}
-				case Xor -> {
-					return ExprIntLiteral.autoType(leftLit.value() ^ rightLit.value(), binary.location());
-				}
-				case Lt -> {
-					return new ExprBoolLiteral(leftLit.value() < rightLit.value(), binary.location());
-				}
-				case LtEq -> {
-					return new ExprBoolLiteral(leftLit.value() <= rightLit.value(), binary.location());
-				}
-				case Equals -> {
-					return new ExprBoolLiteral(leftLit.value() == rightLit.value(), binary.location());
-				}
-				case NotEquals -> {
-					return new ExprBoolLiteral(leftLit.value() != rightLit.value(), binary.location());
-				}
-				case GtEq -> {
-					return new ExprBoolLiteral(leftLit.value() >= rightLit.value(), binary.location());
-				}
-				case Gt -> {
-					return new ExprBoolLiteral(leftLit.value() > rightLit.value(), binary.location());
-				}
-				}
-			}
-			else if (left instanceof ExprBoolLiteral leftLit
-			         && right instanceof ExprBoolLiteral rightLit) {
-				switch (binary.op()) {
-				case And, AndLog -> {
-					return new ExprBoolLiteral(leftLit.value() & rightLit.value(), binary.location());
-				}
-				case Or, OrLog -> {
-					return new ExprBoolLiteral(leftLit.value() | rightLit.value(), binary.location());
-				}
-				case Xor -> {
-					return new ExprBoolLiteral(leftLit.value() ^ rightLit.value(), binary.location());
-				}
-				case Equals -> {
-					return new ExprBoolLiteral(leftLit.value() == rightLit.value(), binary.location());
-				}
-				case NotEquals -> {
-					return new ExprBoolLiteral(leftLit.value() != rightLit.value(), binary.location());
-				}
-				}
+		case Neg -> {
+			if (expr instanceof ExprIntLiteral literal) {
+				return ExprIntLiteral.autoType(-literal.value(), literal.location());
 			}
 		}
-
-		if (expression instanceof ExprCast cast) {
-			final String s = cast.typeString();
-			if (Type.getIntType(s) == null) {
-				throw new SyntaxException(Messages.expressionNotSupportedInConstant(), expression.location());
+		case NotLog -> {
+			if (expr instanceof ExprBoolLiteral literal) {
+				return new ExprBoolLiteral(!literal.value(), literal.location());
 			}
+		}
+		}
+		throw new SyntaxException(Messages.expressionNotSupportedInConstant(), unary.location());
+	}
 
-			final Expression subExpression = resolveConstExpression(cast.expression());
-			return ExprCast.cast(s, subExpression, cast.location());
+	@NotNull
+	private Expression resolveConstBinary(ExprBinary binary) {
+		final Expression left = resolveConstExpression(binary.left());
+		final Expression right = resolveConstExpression(binary.right());
+		final Location location = binary.location();
+		if (left instanceof ExprIntLiteral leftLit
+		    && right instanceof ExprIntLiteral rightLit) {
+			switch (binary.op()) {
+			case Add -> {
+				return ExprIntLiteral.autoType(leftLit.value() + rightLit.value(), location);
+			}
+			case Sub -> {
+				return ExprIntLiteral.autoType(leftLit.value() - rightLit.value(), location);
+			}
+			case Multiply -> {
+				return ExprIntLiteral.autoType(leftLit.value() * rightLit.value(), location);
+			}
+			case Divide -> {
+				final int leftValue = leftLit.value();
+				final int rightValue = rightLit.value();
+				if (rightValue == 0) {
+					throw new SyntaxException(Messages.divisionByZero(), rightLit.location());
+				}
+				return ExprIntLiteral.autoType(leftValue / rightValue, location);
+			}
+			case Mod -> {
+				return ExprIntLiteral.autoType(leftLit.value() % rightLit.value(), location);
+			}
+			case And -> {
+				return ExprIntLiteral.autoType(leftLit.value() & rightLit.value(), location);
+			}
+			case Or -> {
+				return ExprIntLiteral.autoType(leftLit.value() | rightLit.value(), location);
+			}
+			case Xor -> {
+				return ExprIntLiteral.autoType(leftLit.value() ^ rightLit.value(), location);
+			}
+			case Lt -> {
+				return new ExprBoolLiteral(leftLit.value() < rightLit.value(), location);
+			}
+			case LtEq -> {
+				return new ExprBoolLiteral(leftLit.value() <= rightLit.value(), location);
+			}
+			case Equals -> {
+				return new ExprBoolLiteral(leftLit.value() == rightLit.value(), location);
+			}
+			case NotEquals -> {
+				return new ExprBoolLiteral(leftLit.value() != rightLit.value(), location);
+			}
+			case GtEq -> {
+				return new ExprBoolLiteral(leftLit.value() >= rightLit.value(), location);
+			}
+			case Gt -> {
+				return new ExprBoolLiteral(leftLit.value() > rightLit.value(), location);
+			}
+			}
+		}
+		else if (left instanceof ExprBoolLiteral leftLit
+		         && right instanceof ExprBoolLiteral rightLit) {
+			switch (binary.op()) {
+			case And, AndLog -> {
+				return new ExprBoolLiteral(leftLit.value() & rightLit.value(), location);
+			}
+			case Or, OrLog -> {
+				return new ExprBoolLiteral(leftLit.value() | rightLit.value(), location);
+			}
+			case Xor -> {
+				return new ExprBoolLiteral(leftLit.value() ^ rightLit.value(), location);
+			}
+			case Equals -> {
+				return new ExprBoolLiteral(leftLit.value() == rightLit.value(), location);
+			}
+			case NotEquals -> {
+				return new ExprBoolLiteral(leftLit.value() != rightLit.value(), location);
+			}
+			}
+		}
+		throw new SyntaxException(Messages.expressionNotSupportedInConstant(), location);
+	}
+
+	@NotNull
+	private Expression resolveConstCast(ExprCast cast) {
+		final String s = cast.typeString();
+		final Location location = cast.location();
+		if (Type.getIntType(s) == null) {
+			throw new SyntaxException(Messages.expressionNotSupportedInConstant(), location);
 		}
 
-		throw new SyntaxException(Messages.expressionNotSupportedInConstant(), expression.location());
+		final Expression subExpression = resolveConstExpression(cast.expression());
+		return ExprCast.cast(s, subExpression, location);
 	}
 
 	private List<String> getAsmLines() {
@@ -437,12 +447,15 @@ public final class Parser {
 		}
 
 		switch (left) {
-		case ExprArrayAccess ignored -> {}
+		case ExprArrayAccess ignored -> {
+		}
 		case ExprFuncCall ignored -> {
 			return new StmtExpr(left);
 		}
-		case ExprMemberAccess ignored -> {}
-		case ExprVarAccess ignored -> {}
+		case ExprMemberAccess ignored -> {
+		}
+		case ExprVarAccess ignored -> {
+		}
 		case ExprUnary unary -> {
 			if (unary.op() != ExprUnary.Op.Deref) {
 				throw new SyntaxException(Messages.expectedLValue(), location);
