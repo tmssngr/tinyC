@@ -66,105 +66,115 @@ public final class Parser {
 
 	public void parse() {
 		while (token.type() != TokenType.EOF) {
-			Location location = token.location();
+			switch (token.type()) {
+			case IDENTIFIER -> handleRootIdentifier();
+			case TYPEDEF -> handleRootTypeDef();
+			case HASH_INCLUDE -> handleRootInclude();
+			case CONST -> handleRootConst();
+			default -> throw new SyntaxException(Messages.expectedRootElement(), token.location());
+			}
+		}
+	}
 
-			if (token.type() == TokenType.IDENTIFIER) {
-				final String type = token.text();
-				consume(false);
-				final String typeString = getTypeString(type);
-				expectType(TokenType.IDENTIFIER, null);
-				final String name = token.text();
-				consume(false);
-				if (isConsume(TokenType.L_PAREN)) {
-					final List<Function.Parameter> args = new ArrayList<>();
-					while (!isConsume(TokenType.R_PAREN)) {
-						final Location argLocation = token.location();
-						final String identifier = consumeIdentifier();
-						final String argType = getTypeString(identifier);
-						final String argName = consumeIdentifier();
-						args.add(new Function.Parameter(argType, argName, argLocation));
-						if (token.type() != TokenType.R_PAREN) {
-							consume(TokenType.COMMA);
-						}
-					}
-
-					if (isConsume(TokenType.ASM)) {
-						final List<String> asmLines = getAsmLines();
-						project.addFunction(Function.createAsmInstance(name, typeString, args, asmLines, location));
-						continue;
-					}
-
-					final List<Statement> statements = getStatements();
-					project.addFunction(Function.createInstance(name, typeString, args, statements, location));
-					continue;
-				}
-
-				if (isConsume(TokenType.EQUAL)) {
-					final Expression expression = getExpression();
-					if (token.type() != TokenType.EOF) {
-						consumeSemiOrLineBreak();
-					}
-					project.addGlobalVar(new StmtVarDeclaration(typeString, name, expression, location));
-					continue;
-				}
-				if (isConsume(TokenType.SEMI) || isConsume(TokenType.LINEBREAK) || token.type() == TokenType.EOF) {
-					project.addGlobalVar(new StmtVarDeclaration(typeString, name, null, location));
-					continue;
-				}
-				if (isConsume(TokenType.L_BRACKET)) {
-					final StmtArrayDeclaration array = getArrayDeclaration(typeString, name, location);
-					if (token.type() != TokenType.EOF) {
-						consumeSemiOrLineBreak();
-					}
-					project.addGlobalVar(array);
-					continue;
+	private void handleRootIdentifier() {
+		final Location location = token.location();
+		final String type = token.text();
+		consume(false);
+		final String typeString = getTypeString(type);
+		expectType(TokenType.IDENTIFIER, null);
+		final String name = token.text();
+		consume(false);
+		if (isConsume(TokenType.L_PAREN)) {
+			final List<Function.Parameter> args = new ArrayList<>();
+			while (!isConsume(TokenType.R_PAREN)) {
+				final Location argLocation = token.location();
+				final String identifier = consumeIdentifier();
+				final String argType = getTypeString(identifier);
+				final String argName = consumeIdentifier();
+				args.add(new Function.Parameter(argType, argName, argLocation));
+				if (token.type() != TokenType.R_PAREN) {
+					consume(TokenType.COMMA);
 				}
 			}
-			else if (isConsume(TokenType.TYPEDEF)) {
-				final String typeName = consumeIdentifier();
-				consume(TokenType.STRUCT);
-				consume(TokenType.L_PAREN);
-				final List<TypeDef.Part> parts = new ArrayList<>();
-				do {
-					final Location partLocation = token.location();
-					String partType = consumeIdentifier();
-					partType = getTypeString(partType);
-					final String partName = consumeIdentifier();
-					parts.add(new TypeDef.Part(partName, partType, null, partLocation));
-				}
-				while (isConsume(TokenType.COMMA));
-				expectType(TokenType.R_PAREN, null);
-				consume(false);
-				if (token.type() != TokenType.EOF) {
-					consumeSemiOrLineBreak();
-				}
-				project.addTypeDef(new TypeDef(typeName, null, parts, location));
-				continue;
-			}
-			else if (isConsume(TokenType.HASH_INCLUDE, false)) {
-				expectType(TokenType.STRING, null);
-				final String fileName = consumeText();
-				includeHandler.parse(fileName, location);
-				continue;
-			}
-			else if (isConsume(TokenType.CONST)) {
-				location = token.location();
-				final String name = consumeIdentifier();
-				final Expression prevExpr = project.getConstant(name);
-				if (prevExpr != null) {
-					throw new SyntaxException(Messages.constantAlreadyDefinedAt(name, prevExpr.location()), location);
-				}
-				consume(TokenType.EQUAL);
-				final Expression expression = getExpression();
-				consumeSemiOrLineBreak();
-				final Expression resolvedExpression = resolveConstExpression(expression);
-				project.setConst(name, resolvedExpression);
-				continue;
+
+			if (isConsume(TokenType.ASM)) {
+				final List<String> asmLines = getAsmLines();
+				project.addFunction(Function.createAsmInstance(name, typeString, args, asmLines, location));
+				return;
 			}
 
-			throw new SyntaxException(Messages.expectedRootElement(), location);
+			final List<Statement> statements = getStatements();
+			project.addFunction(Function.createInstance(name, typeString, args, statements, location));
+			return;
 		}
 
+		if (isConsume(TokenType.EQUAL)) {
+			final Expression expression = getExpression();
+			if (token.type() != TokenType.EOF) {
+				consumeSemiOrLineBreak();
+			}
+			project.addGlobalVar(new StmtVarDeclaration(typeString, name, expression, location));
+			return;
+		}
+		if (isConsume(TokenType.SEMI) || isConsume(TokenType.LINEBREAK) || token.type() == TokenType.EOF) {
+			project.addGlobalVar(new StmtVarDeclaration(typeString, name, null, location));
+			return;
+		}
+		if (isConsume(TokenType.L_BRACKET)) {
+			final StmtArrayDeclaration array = getArrayDeclaration(typeString, name, location);
+			if (token.type() != TokenType.EOF) {
+				consumeSemiOrLineBreak();
+			}
+			project.addGlobalVar(array);
+			return;
+		}
+		throw new SyntaxException(Messages.expectedRootElement(), location);
+	}
+
+	private void handleRootTypeDef() {
+		final Location location = token.location();
+		consume(TokenType.TYPEDEF);
+		final String typeName = consumeIdentifier();
+		consume(TokenType.STRUCT);
+		consume(TokenType.L_PAREN);
+		final List<TypeDef.Part> parts = new ArrayList<>();
+		do {
+			final Location partLocation = token.location();
+			String partType = consumeIdentifier();
+			partType = getTypeString(partType);
+			final String partName = consumeIdentifier();
+			parts.add(new TypeDef.Part(partName, partType, null, partLocation));
+		}
+		while (isConsume(TokenType.COMMA));
+		expectType(TokenType.R_PAREN, null);
+		consume(false);
+		if (token.type() != TokenType.EOF) {
+			consumeSemiOrLineBreak();
+		}
+		project.addTypeDef(new TypeDef(typeName, null, parts, location));
+	}
+
+	private void handleRootInclude() {
+		final Location location = token.location();
+		consume(false);
+		expectType(TokenType.STRING, null);
+		final String fileName = consumeText();
+		includeHandler.parse(fileName, location);
+	}
+
+	private void handleRootConst() {
+		consume(TokenType.CONST);
+		final Location location = token.location();
+		final String name = consumeIdentifier();
+		final Expression prevExpr = project.getConstant(name);
+		if (prevExpr != null) {
+			throw new SyntaxException(Messages.constantAlreadyDefinedAt(name, prevExpr.location()), location);
+		}
+		consume(TokenType.EQUAL);
+		final Expression expression = getExpression();
+		consumeSemiOrLineBreak();
+		final Expression resolvedExpression = resolveConstExpression(expression);
+		project.setConst(name, resolvedExpression);
 	}
 
 	private Expression resolveConstExpression(Expression expression) {
