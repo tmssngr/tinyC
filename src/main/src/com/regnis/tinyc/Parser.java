@@ -340,8 +340,8 @@ public final class Parser {
 			case FOR -> handleFor();
 			case WHILE -> handleWhile();
 			case RETURN -> handleReturn();
-			case BREAK -> handleBreak();
-			case CONTINUE -> handleContinue();
+			case BREAK -> handleBreakOrContinue(TokenType.BREAK);
+			case CONTINUE -> handleBreakOrContinue(TokenType.CONTINUE);
 			case L_BRACE -> {
 				final Location location = token.location();
 				final List<Statement> statements = getStatements();
@@ -605,21 +605,11 @@ public final class Parser {
 	}
 
 	@NotNull
-	private StmtBreakContinue handleBreak() {
+	private StmtBreakContinue handleBreakOrContinue(TokenType expectedType) {
 		final Location location = token.location();
-		expectType(TokenType.BREAK, null);
-		consume(false);
+		consume(expectedType, false);
 		consumeSemiOrLineBreak();
-		return new StmtBreakContinue(true, location);
-	}
-
-	@NotNull
-	private StmtBreakContinue handleContinue() {
-		final Location location = token.location();
-		expectType(TokenType.CONTINUE, null);
-		consume(false);
-		consumeSemiOrLineBreak();
-		return new StmtBreakContinue(false, location);
+		return new StmtBreakContinue(expectedType == TokenType.BREAK, location);
 	}
 
 	@NotNull
