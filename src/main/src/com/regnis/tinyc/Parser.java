@@ -61,9 +61,7 @@ public final class Parser {
 
 	@Override
 	public String toString() {
-		final StringBuilder buffer = new StringBuilder();
-		buffer.append(token.toString());
-		return buffer.toString();
+		return token.toString();
 	}
 
 	public void parse() {
@@ -963,10 +961,6 @@ public final class Parser {
 
 		public Project(@NotNull Set<String> defines) {
 			this.defines = defines;
-		}
-
-		public boolean isDef(@NotNull String name) {
-			return defines.contains(name);
 		}
 
 		@Nullable
