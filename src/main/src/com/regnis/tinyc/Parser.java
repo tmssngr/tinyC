@@ -403,7 +403,7 @@ public final class Parser {
 			return statement;
 		}
 
-		throw new SyntaxException("Expected var declaration or assignment", location);
+		throw new SyntaxException(Messages.expectVarDeclarationOrAssignment(), location);
 	}
 
 	@Nullable

@@ -264,6 +264,11 @@ public class Messages {
 		return "Division by zero";
 	}
 
+	@NotNull
+	public static String expectVarDeclarationOrAssignment() {
+		return "Expected var declaration or assignment";
+	}
+
 	private static void functionWithType(String name, List<Type> argTypes, StringBuilder buffer) {
 		buffer.append(name);
 		buffer.append("(");
