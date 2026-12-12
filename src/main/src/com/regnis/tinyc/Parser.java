@@ -692,15 +692,15 @@ public final class Parser {
 
 	@NotNull
 	private Expression getCast(@NotNull Expression left) {
-		final boolean expectBrace = token.type() == TokenType.L_PAREN;
-		if (expectBrace) {
+		final boolean expectClosingParen = token.type() == TokenType.L_PAREN;
+		if (expectClosingParen) {
 			consume(false);
 		}
 		final Location location = token.location();
 		expectType(TokenType.IDENTIFIER, Messages.expected("( or type"));
 		String typeString = token.text();
 		consume(false);
-		if (expectBrace) {
+		if (expectClosingParen) {
 			typeString = getTypeString(typeString);
 			expectType(TokenType.R_PAREN, Messages.expected(")"));
 			consume(false);
