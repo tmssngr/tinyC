@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.regnis</groupId>
+    <artifactId>tinyc</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!--
+      The compiler tests reach their fixtures by *relative* path
+      (src/main/resources-test/compiler/...), so the build/test must run with
+      the working directory set to the project root (Maven's default here).
+    -->
+    <build>
+        <sourceDirectory>src/main/src</sourceDirectory>
+        <testSourceDirectory>src/main/src-test</testSourceDirectory>
+    </build>
+
+    <!--
+      Dependencies are the jars bundled in src/main/lib, referenced by systemPath
+      so the project stays self-contained (no internet, no install step).
+      Maven prints a deprecation warning for system scope; to use Maven Central
+      instead, replace the three entries with:
+        org.jetbrains:annotations:24.0.0     (compile)
+        junit:junit:4.13.2                   (test, pulls in hamcrest-core)
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+            <version>1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/lib/annotations.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/lib/junit.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-core</artifactId>
+            <version>1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/src/main/lib/hamcrest-core.jar</systemPath>
+        </dependency>
+    </dependencies>
+</project>

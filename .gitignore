@@ -2,5 +2,6 @@
 *.exe
 *.svg
 *.backup
+target/
 
 !**/.git*
