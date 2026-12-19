@@ -147,6 +147,58 @@ public class LSRegAllocTest {
 	}
 
 	@Test
+	public void testZ8SpillHelperUsesPointerCapableRegister() {
+		final IRVar value = new IRVar("value", 0, VariableScope.function, Type.I16);
+		final IRVar result = new IRVar("result", 1, VariableScope.function, Type.I32);
+		final IRVarInfos globalVarInfos = new IRVarInfos(List.of(), Set.of(), null);
+		final IRFunction function = new IRFunction("spillHelper", Type.I32,
+			new IRVarInfos(List.of(new IRVarDef(value, 2), new IRVarDef(result, 4)),
+			Set.of(), globalVarInfos),
+			List.of(
+				new IRMove(value, 7),
+				// the clobber call occupies enough registers that `value`
+				// must be spilled across it via the spill helper
+				new IRCall(null, Type.VOID, "clobber", List.of(
+					new IRValue(0, Type.I32),
+					new IRValue(0, Type.I16),
+					new IRValue(0, Type.U8),
+					new IRValue(0, Type.I64)
+				)),
+				new IRRetValue(value)
+			));
+		final List<IRInstruction> instructions = LSRegAlloc.process(function, new LSArchitecture.Z8()).instructions();
+
+		// The spill helper (MEM_VAR_ADDRESS) holds a 16-bit address that is used as
+		// @rrX in lde / load / store, so it must be a pointer-capable register:
+		// even-aligned and within the pointer-capable set. In this forced-spill
+		// function the only memory-address operations are the spills, so every one of
+		// them is the helper.
+		//
+		// Today the whole 16-register pool is pointer-capable and the helper is the top
+		// even register (r14/r15). This pins that invariant so the planned change to
+		// model pointer-capable vs. scalar-only registers keeps the helper pointer-
+		// capable instead of drifting to "registerCount - 1", which would pick a
+		// non-pointer register once scalar-only registers are added.
+		final int pointerCapableRegisterCount = 16;
+		for (IRInstruction instruction : instructions) {
+			final IRVar mva = switch (instruction) {
+				case IRAddrOf addrOf -> addrOf.target();
+				case IRMemLoad load -> load.addr();
+				case IRMemStore store -> store.addr();
+				default -> null;
+			};
+			if (mva == null || mva.scope() != VariableScope.register) {
+				continue;
+			}
+			final int reg = mva.index();
+			assertTrue("spill helper register " + reg + " must be even (pointer-aligned)",
+				reg % 2 == 0);
+			assertTrue("spill helper register " + reg + " must be within the pointer-capable set",
+				reg < pointerCapableRegisterCount);
+		}
+	}
+
+	@Test
 	public void testBlockEdgeSpillBeforeSplitReload() {
 		final IRVar varRow = new IRVar("row", 0, VariableScope.function, Type.U8);
 		final IRVar varLimit = new IRVar("limit", 1, VariableScope.function, Type.U8);
