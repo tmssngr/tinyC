@@ -72,7 +72,6 @@ final class Z8AsmWriter extends AsmWriter {
 
 	@Override
 	protected void writeAddrOf(int addrReg, IRVar source) throws IOException {
-		Utils.assertTrue((addrReg & 1) == 0);
 		final VariableScope scope = source.scope();
 		if (scope == VariableScope.global) {
 			final String globalVarLabel = getGlobalVarName(source.index());
