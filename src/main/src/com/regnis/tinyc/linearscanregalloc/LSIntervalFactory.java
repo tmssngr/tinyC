@@ -223,8 +223,6 @@ final class LSIntervalFactory {
 						expectRegister(left, rax);
 						expectRegister(target, rdx);
 
-						getRegisterInterval(rax).add(pos, pos + 1);
-
 						handleTarget(target, live);
 						final LSInterval rdxInterval = getRegisterInterval(rdx);
 						Utils.assertTrue(rdxInterval.getFrom() >= 0);
@@ -265,8 +263,6 @@ final class LSIntervalFactory {
 						// (rdx rax) % %reg -> rdx
 						expectRegister(left, rax);
 						expectRegister(target, rdx);
-
-						getRegisterInterval(rax).add(pos, pos + 1);
 
 						handleTarget(target, live);
 						final LSInterval rdxInterval = getRegisterInterval(rdx);
