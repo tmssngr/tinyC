@@ -43,7 +43,8 @@ public final class LSRegAlloc {
 		}
 
 		final Type z8PointerIntType = x86Registers != null ? null : pointerIntType;
-		final LSIntervalFactory intervalFactory = new LSIntervalFactory(varInfos, callingConventionProvider, registerCount, x86Registers, z8PointerIntType);
+		final LSInstructionBehavior.Supplier behaviorSupplier = x86Registers != null ? new LSInstructionBehavior.X86BehaviorSupplier(x86Registers) : instruction -> List.of();
+		final LSIntervalFactory intervalFactory = new LSIntervalFactory(varInfos, callingConventionProvider, registerCount, z8PointerIntType, behaviorSupplier);
 		intervalFactory.handleBlocks(blocks, liveness);
 		final Map<String, LSIntervalFactory.Indices> blockToIndex = intervalFactory.getBlockToIndex();
 		final List<LSIntervalFactory.Indices> blockBoundaries = intervalFactory.getBlockIndices();

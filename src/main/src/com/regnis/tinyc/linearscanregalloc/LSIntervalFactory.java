@@ -31,18 +31,18 @@ final class LSIntervalFactory {
 	private final Map<IRVar, LSInterval> varToInterval = new HashMap<>();
 	private final LSInterval[] fixedIntervals;
 	@Nullable private final Type pointerIntType;
-	private final X86Registers x86Registers;
 	private final IRCanBeRegister canBeRegister;
 	private final LSCallingConventionProvider callingConventionProvider;
+	private final LSInstructionBehavior.Supplier instructionBehaviorSupplier;
 
 	private int pos;
 	private int blockStart;
 
-	public LSIntervalFactory(@NotNull IRCanBeRegister canBeRegister, @NotNull LSCallingConventionProvider callingConventionProvider, int registerCount, @Nullable X86Registers x86Registers, @Nullable Type pointerIntType) {
+	public LSIntervalFactory(@NotNull IRCanBeRegister canBeRegister, @NotNull LSCallingConventionProvider callingConventionProvider, int registerCount, @Nullable Type pointerIntType, @NotNull LSInstructionBehavior.Supplier behaviorSupplier) {
 		this.canBeRegister = canBeRegister;
 		this.callingConventionProvider = callingConventionProvider;
-		this.x86Registers = x86Registers;
 		this.pointerIntType = pointerIntType;
+		instructionBehaviorSupplier = behaviorSupplier;
 
 		fixedIntervals = new LSInterval[registerCount];
 	}
@@ -199,85 +199,10 @@ final class LSIntervalFactory {
 			final IRValue right = binary.right();
 			final IRVar target = binary.target();
 			final IRVar rightVar = right.var();
+			handleTarget(target, live);
+			handleSource(left, live);
 			if (rightVar != null) {
-				if (x86Registers != null) {
-					final int rax = x86Registers.rax();
-					final int rcx = x86Registers.rcx();
-					final int rdx = x86Registers.rdx();
-					// https://www.felixcloutier.com/x86/idiv
-					switch (binary.op()) {
-					case Div -> {
-						// (rdx rax) / %reg -> rax
-						expectRegister(left, rax);
-						expectRegister(target, rax);
-
-						handleTarget(target, live);
-						getRegisterInterval(rdx).add(pos - 1, pos);
-
-						handleSource(left, live);
-						handleSource(rightVar, live);
-						return;
-					}
-					case Mod -> {
-						// (rdx rax) % %reg -> rdx
-						expectRegister(left, rax);
-						expectRegister(target, rdx);
-
-						handleTarget(target, live);
-						final LSInterval rdxInterval = getRegisterInterval(rdx);
-						Utils.assertTrue(rdxInterval.getFrom() >= 0);
-						rdxInterval.truncateFirstRangeTo(pos - 1);
-
-						handleSource(left, live);
-						handleSource(rightVar, live);
-						return;
-					}
-					case ShiftLeft, ShiftRight -> expectRegister(rightVar, rcx);
-					}
-				}
-
-				handleTarget(target, live);
-				handleSource(left, live);
 				handleSource(rightVar, live);
-			}
-			else {
-				if (x86Registers != null) {
-					final int rax = x86Registers.rax();
-					final int rcx = x86Registers.rcx();
-					final int rdx = x86Registers.rdx();
-					// https://www.felixcloutier.com/x86/idiv
-					switch (binary.op()) {
-					case Div -> {
-						// (rdx rax) / %reg -> rax
-						expectRegister(left, rax);
-						expectRegister(target, rax);
-
-						handleTarget(target, live);
-						getRegisterInterval(rdx).add(pos - 1, pos);
-
-						handleSource(left, live);
-						getRegisterInterval(rcx).add(pos - 1, pos);
-						return;
-					}
-					case Mod -> {
-						// (rdx rax) % %reg -> rdx
-						expectRegister(left, rax);
-						expectRegister(target, rdx);
-
-						handleTarget(target, live);
-						final LSInterval rdxInterval = getRegisterInterval(rdx);
-						Utils.assertTrue(rdxInterval.getFrom() >= 0);
-						rdxInterval.truncateFirstRangeTo(pos - 1);
-
-						handleSource(left, live);
-						getRegisterInterval(rcx).add(pos - 1, pos);
-						return;
-					}
-					}
-				}
-
-				handleTarget(target, live);
-				handleSource(left, live);
 			}
 		}
 		case IRBranch branch -> {
@@ -378,6 +303,20 @@ final class LSIntervalFactory {
 			handleSource(unary.source(), live);
 		}
 		default -> throw new UnsupportedOperationException(instruction.toString());
+		}
+
+		final List<LSInstructionBehavior.RegisterBehavior> behaviors = instructionBehaviorSupplier.apply(instruction);
+		for (LSInstructionBehavior.RegisterBehavior rb : behaviors) {
+			final int register = rb.register();
+			switch (rb.behavior()) {
+			case BlockInput -> getRegisterInterval(register).add(pos - 1, pos);
+			case TruncateInput -> {
+				final LSInterval interval = getRegisterInterval(register);
+				Utils.assertTrue(interval.getFrom() >= 0);
+				interval.truncateFirstRangeTo(pos - 1);
+			}
+			default -> throw new IllegalStateException(rb.toString());
+			}
 		}
 	}
 
