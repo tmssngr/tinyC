@@ -24,6 +24,8 @@ public interface LSArchitecture {
 	@NotNull
 	IRLocalOptimizer.PlatformSpecificInstructionBehavior getIROptimizationBehavior();
 
+	int spillHelperRegister();
+
 	class X86_64 implements LSArchitecture, LSCallingConventionProvider, IRLocalOptimizer.PlatformSpecificInstructionBehavior {
 		private final int argRegisterCount;
 		private final int otherVolatileRegisterCount;
@@ -47,6 +49,11 @@ public interface LSArchitecture {
 		@Override
 		public int registerCount() {
 			return 1 + argRegisterCount + otherVolatileRegisterCount + nonVolatileRegisterCount;
+		}
+
+		@Override
+		public int spillHelperRegister() {
+			return registerCount() - 1;
 		}
 
 		@NotNull
@@ -122,6 +129,11 @@ public interface LSArchitecture {
 		@Override
 		public int registerCount() {
 			return 16;
+		}
+
+		@Override
+		public int spillHelperRegister() {
+			return 14;
 		}
 
 		@NotNull
