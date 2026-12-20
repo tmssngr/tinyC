@@ -7,6 +7,7 @@ import com.regnis.tinyc.ir.cfg.*;
 
 import java.util.*;
 import java.util.function.*;
+import java.util.stream.*;
 
 import org.jetbrains.annotations.*;
 
@@ -64,15 +65,18 @@ public final class LSRegAlloc {
 		if (varToInterval == null || containsSpills(varToInterval)) {
 			final IRLocalVarFactory tempVarFactory = new IRLocalVarFactory(varInfos, pointerIntType);
 			int spillHelperRegister = registerCount - 1;
-			int registerCountWithSpillHelper = registerCount - 1;
 			if (z8PointerIntType != null && (spillHelperRegister & 1) != 0) {
 				spillHelperRegister--;
-				registerCountWithSpillHelper--;
 			}
+
 			spillHelper = tempVarFactory.createPointerVar(MEM_VAR_ADDRESS)
 					.asRegister(spillHelperRegister);
 			varInfos = tempVarFactory.createVarInfos();
-			varToInterval = LSAlgorithm.perform(intervalFactory.getVarIntervals(), intervalFactory.getFixedIntervals(), registerCountWithSpillHelper, z8PointerIntType, logger);
+
+			final List<LSInterval> fixedIntervals = new ArrayList<>(intervalFactory.getFixedIntervals());
+			getFixedIntervalsWithBlockedSpillRegister(spillHelperRegister, 2 * instructions2.size(), z8PointerIntType, fixedIntervals);
+
+			varToInterval = LSAlgorithm.perform(intervalFactory.getVarIntervals(), fixedIntervals, registerCount, z8PointerIntType, logger);
 		}
 
 		if (debug) {
@@ -92,7 +96,6 @@ public final class LSRegAlloc {
 
 		return function.derive(regAlloc.instructions, varInfos);
 	}
-
 	private final List<IRInstruction> instructions = new ArrayList<>();
 	private final Map<Integer, List<IRMove>> indexToBlockEntryMoves = new HashMap<>();
 	private final Map<Integer, List<IRMove>> indexToBlockExitMoves = new HashMap<>();
@@ -103,7 +106,6 @@ public final class LSRegAlloc {
 	private final IRCanBeRegister canBeRegister;
 	@Nullable private final Type pointerIntType;
 	@Nullable private final IRVar spillHelper;
-
 	private int pos;
 
 	private LSRegAlloc(@NotNull Map<IRVar, LSInterval> varToInterval,
@@ -462,13 +464,6 @@ public final class LSRegAlloc {
 		}
 	}
 
-	@NotNull
-	private static IRAddrOf createAddrOfCheckRegister(IRVar target, IRVar source, Location location) {
-		Utils.assertTrue(target.scope() == VariableScope.register);
-		Utils.assertTrue(source.scope() != VariableScope.register);
-		return new IRAddrOf(target, source, location);
-	}
-
 	private void memToReg(IRVar source, IRVar registerTarget, Location location) {
 		Utils.assertTrue(spillHelper != null);
 		Utils.assertTrue(source.scope() != VariableScope.register);
@@ -485,6 +480,35 @@ public final class LSRegAlloc {
 
 		add(createAddrOfCheckRegister(spillHelper, target, location));
 		add(new IRMemStore(spillHelper, registerSource, location));
+	}
+
+	private static void getFixedIntervalsWithBlockedSpillRegister(int spillHelperRegister, int maxBlockPos, @Nullable Type z8PointerIntType, List<LSInterval> fixedIntervals) {
+		final Set<Integer> fixedRegisters = fixedIntervals.stream()
+				.map(LSInterval::register)
+				.collect(Collectors.toSet());
+		Utils.assertTrue(fixedRegisters.size() == fixedIntervals.size());
+		int byteCount = z8PointerIntType != null ? Type.getSize(z8PointerIntType, z8PointerIntType) : 1;
+		for (int reg = spillHelperRegister; byteCount-- > 0; reg++) {
+			// can happen for unit tests
+			if (fixedRegisters.contains(reg)) {
+				for (final Iterator<LSInterval> it = fixedIntervals.iterator(); it.hasNext(); ) {
+					final LSInterval interval = it.next();
+					if (interval.register() == reg) {
+						it.remove();
+					}
+				}
+			}
+			final LSInterval i = new LSInterval(reg);
+			i.add(0, maxBlockPos);
+			fixedIntervals.add(i);
+		}
+	}
+
+	@NotNull
+	private static IRAddrOf createAddrOfCheckRegister(IRVar target, IRVar source, Location location) {
+		Utils.assertTrue(target.scope() == VariableScope.register);
+		Utils.assertTrue(source.scope() != VariableScope.register);
+		return new IRAddrOf(target, source, location);
 	}
 
 	private static boolean containsSpills(Map<IRVar, LSInterval> intervals) {
