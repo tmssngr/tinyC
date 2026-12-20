@@ -27,10 +27,7 @@ public final class LSRegAlloc {
 		final LSCallingConventionProvider callingConventionProvider = architecture.getCallingConventionProvider();
 		final Type pointerIntType = architecture.getPointerIntType();
 		final boolean hasStackSlotsForRegisterVars = x86Registers != null;
-		int spillHelperRegister = registeredCount - 1;
-		if (x86Registers == null && (spillHelperRegister & 1) != 0) {
-			spillHelperRegister--;
-		}
+		final int spillHelperRegister = architecture.spillHelperRegister();
 
 		return process(function, x86Registers, hasStackSlotsForRegisterVars, spillHelperRegister, registeredCount, callingConventionProvider, pointerIntType);
 	}
