@@ -27,11 +27,19 @@ public final class LSRegAlloc {
 		final LSCallingConventionProvider callingConventionProvider = architecture.getCallingConventionProvider();
 		final Type pointerIntType = architecture.getPointerIntType();
 		final boolean hasStackSlotsForRegisterVars = x86Registers != null;
-		return process(function, x86Registers, hasStackSlotsForRegisterVars, registeredCount, callingConventionProvider, pointerIntType);
+		int spillHelperRegister = registeredCount - 1;
+		if (x86Registers == null && (spillHelperRegister & 1) != 0) {
+			spillHelperRegister--;
+		}
+
+		return process(function, x86Registers, hasStackSlotsForRegisterVars, spillHelperRegister, registeredCount, callingConventionProvider, pointerIntType);
 	}
 
 	@NotNull
-	public static IRFunction process(@NotNull IRFunction function, @Nullable X86Registers x86Registers, boolean hasStackSlotsForRegisterVars, int registerCount, @NotNull LSCallingConventionProvider callingConventionProvider, @NotNull Type pointerIntType) {
+	public static IRFunction process(@NotNull IRFunction function, @Nullable X86Registers x86Registers, boolean hasStackSlotsForRegisterVars, int spillHelperRegister, int registerCount, @NotNull LSCallingConventionProvider callingConventionProvider, @NotNull Type pointerIntType) {
+		Utils.assertTrue(Utils.isInInterval(spillHelperRegister, 0, registerCount - 1));
+		Utils.assertTrue(x86Registers != null || (spillHelperRegister & 1) == 0);
+
 		final var preprocessorResult = LSPreprocessor.process(function, callingConventionProvider, x86Registers, hasStackSlotsForRegisterVars, pointerIntType);
 		IRVarInfos varInfos = preprocessorResult.first();
 		final List<IRInstruction> instructions = preprocessorResult.second();
@@ -64,11 +72,6 @@ public final class LSRegAlloc {
 		IRVar spillHelper = null;
 		if (varToInterval == null || containsSpills(varToInterval)) {
 			final IRLocalVarFactory tempVarFactory = new IRLocalVarFactory(varInfos, pointerIntType);
-			int spillHelperRegister = registerCount - 1;
-			if (z8PointerIntType != null && (spillHelperRegister & 1) != 0) {
-				spillHelperRegister--;
-			}
-
 			spillHelper = tempVarFactory.createPointerVar(MEM_VAR_ADDRESS)
 					.asRegister(spillHelperRegister);
 			varInfos = tempVarFactory.createVarInfos();
@@ -96,6 +99,7 @@ public final class LSRegAlloc {
 
 		return function.derive(regAlloc.instructions, varInfos);
 	}
+
 	private final List<IRInstruction> instructions = new ArrayList<>();
 	private final Map<Integer, List<IRMove>> indexToBlockEntryMoves = new HashMap<>();
 	private final Map<Integer, List<IRMove>> indexToBlockExitMoves = new HashMap<>();
