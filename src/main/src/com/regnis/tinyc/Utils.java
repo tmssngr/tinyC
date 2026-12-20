@@ -75,8 +75,8 @@ public class Utils {
 		return buffer.toString();
 	}
 
-	public static boolean isInInterval(int chr, char from, char to) {
-		return from <= chr && chr <= to;
+	public static boolean isInInterval(int value, int min, int max) {
+		return min <= value && value <= max;
 	}
 
 	public static <E> int binarySearch(E element, List<E> list, ToIntFunction<E> function) {
