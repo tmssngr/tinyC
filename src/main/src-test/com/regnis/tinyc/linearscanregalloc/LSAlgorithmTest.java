@@ -102,7 +102,7 @@ public class LSAlgorithmTest {
 		final IRVar varA = new IRVar("a", 0, VariableScope.function, Type.U8);
 		final IRVar varB = new IRVar("b", 0, VariableScope.function, Type.POINTER_U8);
 		final LSInterval iA = LSInterval.testVar(varA, List.of(new LSRange(0, 4)), List.of(write(0), read(4)));
-		final LSInterval iB = LSInterval.testVar(varB, List.of(new LSRange(2, 4)), List.of(write(2), read(4)));
+		final LSInterval iB = LSInterval.testVar(varB, List.of(new LSRange(2, 4)), List.of(write(2), read(4, true)));
 		final Map<IRVar, LSInterval> varMap = toVarMap(iA, iB);
 		final Map<IRVar, LSInterval> intervals = LSAlgorithm.perform(varMap, List.of(), 4, Z8_POINTER_INT_TYPE, new LSAlgorithmLoggerImpl(List.of()));
 
@@ -544,7 +544,7 @@ public class LSAlgorithmTest {
 	@Test
 	public void testPrefersLowestFittingZ8RegisterPair() {
 		final IRVar pointer = new IRVar("pointer", 0, VariableScope.function, Type.POINTER_U8);
-		final LSInterval interval = LSInterval.testVar(pointer, List.of(new LSRange(0, 10)), List.of(write(0), read(10)));
+		final LSInterval interval = LSInterval.testVar(pointer, List.of(new LSRange(0, 10)), List.of(write(0, true), read(10, true)));
 		final List<LSInterval> fixedIntervals = List.of(
 				LSInterval.testFixed(0, List.of(new LSRange(4))),
 				LSInterval.testFixed(3, List.of(new LSRange(4))),
@@ -560,7 +560,7 @@ public class LSAlgorithmTest {
 	@Test
 	public void testZ8RegisterHintMustFitWholePair() {
 		final IRVar pointer = new IRVar("pointer", 0, VariableScope.function, Type.POINTER_U8);
-		final LSInterval interval = LSInterval.testVar(pointer, List.of(new LSRange(0, 10)), List.of(write(0), read(10)));
+		final LSInterval interval = LSInterval.testVar(pointer, List.of(new LSRange(0, 10)), List.of(write(0, true), read(10, true)));
 		interval.setRegisterHint(2);
 		final Map<IRVar, LSInterval> varMap = toVarMap(interval);
 
