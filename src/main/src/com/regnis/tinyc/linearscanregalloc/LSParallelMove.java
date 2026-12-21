@@ -105,9 +105,8 @@ final class LSParallelMove {
 
 	private static int determineTemp(VarTransfer transfer, List<VarTransfer> pending, Map<Integer, IRVar> registerStates, int maxRegisters, @Nullable Type pointerIntType) {
 		final int registerAmount = getRegisterAmount(transfer.var, pointerIntType);
-		final boolean onlyEvenRegisters = isOnlyEvenRegisters(transfer.var, pointerIntType);
 		final int lastStart = maxRegisters - registerAmount;
-		for (int register = 0; register <= lastStart; register += onlyEvenRegisters ? 2 : 1) {
+		for (int register = 0; register <= lastStart; register++) {
 			boolean available = true;
 			for (int current = register; current < register + registerAmount; current++) {
 				if (registerStates.containsKey(current)) {
@@ -142,10 +141,6 @@ final class LSParallelMove {
 		return pointerIntType != null
 				? Type.getSize(var.type(), pointerIntType)
 				: 1;
-	}
-
-	private static boolean isOnlyEvenRegisters(IRVar var, @Nullable Type pointerIntType) {
-		return pointerIntType != null && var.type().isPointer();
 	}
 
 	private static void addRegisterRange(Map<Integer, IRVar> registerStates, int register, IRVar var, @Nullable Type pointerIntType) {
