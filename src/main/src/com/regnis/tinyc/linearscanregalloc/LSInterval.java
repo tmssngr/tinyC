@@ -1,6 +1,7 @@
 package com.regnis.tinyc.linearscanregalloc;
 
 import com.regnis.tinyc.*;
+import com.regnis.tinyc.ast.*;
 import com.regnis.tinyc.ir.*;
 
 import java.util.*;
@@ -374,6 +375,24 @@ final class LSInterval {
 		return false;
 	}
 
+	@Nullable
+	public LSInterval getNextSplit() {
+		return nextSplit;
+	}
+
+	public int getFreeUntil(LSInterval interval) {
+		return LSRange.getIntersectionFreeUntil(ranges, interval.ranges);
+	}
+
+	public boolean requiresEvenRegister() {
+		for (LSUse use : uses) {
+			if (use.mustBeEvenRegister()) {
+				return true;
+			}
+		}
+		return nextSplit != null && nextSplit.requiresEvenRegister();
+	}
+
 	@NotNull
 	private Pair<IRVar, IRVar> createTransition(int registerFrom, int registerTo, @NotNull IRVar var) {
 		Utils.assertTrue(registerFrom != registerTo);
@@ -398,15 +417,6 @@ final class LSInterval {
 
 	private boolean isBetweenFromAndTo(int pos) {
 		return getFrom() <= pos && pos <= getTo();
-	}
-
-	@Nullable
-	public LSInterval getNextSplit() {
-		return nextSplit;
-	}
-
-	public int getFreeUntil(LSInterval interval) {
-		return LSRange.getIntersectionFreeUntil(ranges, interval.ranges);
 	}
 
 	private boolean isFixed() {

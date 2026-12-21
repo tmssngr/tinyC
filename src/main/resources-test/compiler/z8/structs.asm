@@ -98,9 +98,12 @@ main:
         ; add t.4.1{r0}, 1
         inc  r0
         ; 10:6 ExprVarAccess[varName=pos, index=0, scope=function, type=Pos, varIsArray=false, location=10:2].y
-        ; addrof t.7.1{r2}, pos
-        ld   r2, SPH
-        ld   r3, SPL
+        ; addrof t.7.1{r1}, pos
+        ld   r1, SPH
+        ld   r2, SPL
+        ; move t.7.2{r2}, t.7.1{r1}
+        ld   r3, r2
+        ld   r2, r1
         ; add t.7.2{r2}, 1
         incw r2
         ; store [t.7.2{r2}], t.4.1{r0}

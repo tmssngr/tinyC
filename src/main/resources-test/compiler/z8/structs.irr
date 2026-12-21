@@ -42,7 +42,8 @@ main:
 	move t.4.1{r0}, t.5.1{r2}
 	add t.4.1{r0}, 1
 	; 10:6 ExprVarAccess[varName=pos, index=0, scope=function, type=Pos, varIsArray=false, location=10:2].y
-	addrof t.7.1{r2}, pos
+	addrof t.7.1{r1}, pos
+	move t.7.2{r2}, t.7.1{r1}
 	add t.7.2{r2}, 1
 	store [t.7.2{r2}], t.4.1{r0}
 	; 11:17 ExprVarAccess[varName=pos, index=0, scope=function, type=Pos, varIsArray=false, location=11:13].x

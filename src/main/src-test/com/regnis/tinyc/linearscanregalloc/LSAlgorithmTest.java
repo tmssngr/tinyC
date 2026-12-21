@@ -318,7 +318,7 @@ public class LSAlgorithmTest {
 		final LSInterval iByte0 = LSInterval.testVar(byte0, List.of(new LSRange(0, 8)), List.of(write(0), read(8)));
 		final LSInterval iWide = LSInterval.testVar(wide, List.of(new LSRange(2, 20)), List.of(write(2), read(20)));
 		final LSInterval iByte3 = LSInterval.testVar(byte3, List.of(new LSRange(4, 10)), List.of(write(4), read(10)));
-		final LSInterval iPointer = LSInterval.testVar(pointer, List.of(new LSRange(6, 12)), List.of(write(6), read(12)));
+		final LSInterval iPointer = LSInterval.testVar(pointer, List.of(new LSRange(6, 12)), List.of(write(6), read(12, true)));
 		final Map<IRVar, LSInterval> intervals = LSAlgorithm.perform(toVarMap(iByte0, iWide, iByte3, iPointer),
 		                                                             List.of(), 4, Z8_POINTER_INT_TYPE, LSAlgorithmLogger.DUMMY);
 

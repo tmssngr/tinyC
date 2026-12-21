@@ -114,7 +114,7 @@ final class LSAlgorithm {
 		final int currentTo = current.getTo();
 
 		final int registerAmount = getRegisterAmount(current);
-		final boolean onlyEvenRegisters = isOnlyEvenRegisters(current.var());
+		final boolean onlyEvenRegisters = requiresEvenRegister(current);
 
 		final int registerHint = current.getRegisterHint();
 		int reg = getIdealRegister(registerHint, currentTo, registerAmount, registersFreeUntil, onlyEvenRegisters);
@@ -157,9 +157,12 @@ final class LSAlgorithm {
 		return true;
 	}
 
-	private boolean isOnlyEvenRegisters(IRVar var) {
-		final Type type = var.type();
-		return pointerIntType != null && type.isPointer();
+	private boolean requiresEvenRegister(@NotNull LSInterval interval) {
+		if (pointerIntType == null) {
+			return false;
+		}
+
+		return interval.requiresEvenRegister();
 	}
 
 	private int getIdealRegister(int registerHint, int endExclusive, int registerAmount, RegisterPositions registersFreeUntil, boolean onlyEvenRegisters) {
@@ -222,7 +225,7 @@ final class LSAlgorithm {
 		final RegisterPositions registersBlockedNext = new RegisterPositions(registerCount);
 
 		final int registerAmount = getRegisterAmount(current);
-		final boolean onlyEvenRegisters = isOnlyEvenRegisters(current.var());
+		final boolean onlyEvenRegisters = requiresEvenRegister(current);
 		final int from = current.getFrom();
 		prepareUseAndBlockPos(current, registersUsedNext, registersBlockedNext);
 
@@ -411,7 +414,7 @@ final class LSAlgorithm {
 	private void setRegister(LSInterval current, int reg) {
 		Utils.assertTrue(reg >= 0);
 
-		if (isOnlyEvenRegisters(current.var())) {
+		if (requiresEvenRegister(current)) {
 			Utils.assertTrue((reg & 1) == 0);
 		}
 

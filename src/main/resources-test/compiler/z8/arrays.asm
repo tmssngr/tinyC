@@ -81,9 +81,12 @@ main:
         ; const t.3.1{r1}, 0
         ld   r1, #%00
         ld   r2, #%00
-        ; addrof t.2.1{r4}, chars
-        ld   r4, #hi(var_0)
-        ld   r5, #lo(var_0)
+        ; addrof t.2.1{r3}, chars
+        ld   r3, #hi(var_0)
+        ld   r4, #lo(var_0)
+        ; move t.2.2{r4}, t.2.1{r3}
+        ld   r5, r4
+        ld   r4, r3
         ; add t.2.2{r4}, t.3.1{r1}
         add  r5, r2
         adc  r4, r1
@@ -99,9 +102,12 @@ main:
         ; const t.9.1{r1}, 1
         ld   r1, #%00
         ld   r2, #%01
-        ; addrof t.8.1{r4}, chars
-        ld   r4, #hi(var_0)
-        ld   r5, #lo(var_0)
+        ; addrof t.8.1{r3}, chars
+        ld   r3, #hi(var_0)
+        ld   r4, #lo(var_0)
+        ; move t.8.2{r4}, t.8.1{r3}
+        ld   r5, r4
+        ld   r4, r3
         ; add t.8.2{r4}, t.9.1{r1}
         add  r5, r2
         adc  r4, r1
@@ -117,9 +123,12 @@ main:
         ; const t.15.1{r1}, 2
         ld   r1, #%00
         ld   r2, #%02
-        ; addrof t.14.1{r4}, chars
-        ld   r4, #hi(var_0)
-        ld   r5, #lo(var_0)
+        ; addrof t.14.1{r3}, chars
+        ld   r3, #hi(var_0)
+        ld   r4, #lo(var_0)
+        ; move t.14.2{r4}, t.14.1{r3}
+        ld   r5, r4
+        ld   r4, r3
         ; add t.14.2{r4}, t.15.1{r1}
         add  r5, r2
         adc  r4, r1

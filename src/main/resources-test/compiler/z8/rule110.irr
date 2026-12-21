@@ -42,7 +42,8 @@ for_3:
 	branch i.2{r0} lt 30: for_3_body
 	const t.7.1{r0}, 1
 	const t.9.1{r1}, 29
-	addrof t.8.1{r4}, board
+	addrof t.8.1{r3}, board
+	move t.8.2{r4}, t.8.1{r3}
 	add t.8.2{r4}, t.9.1{r1}
 	store [t.8.2{r4}], t.7.1{r0}
 	call printBoard[]
@@ -57,7 +58,8 @@ for_4_body:
 	load t.11.1{r0}, [t.12.2{r2}]
 	shiftleft t.10.1{r0}, 1
 	const t.16.1{r1}, 1
-	addrof t.15.1{r4}, board
+	addrof t.15.1{r3}, board
+	move t.15.2{r4}, t.15.1{r3}
 	add t.15.2{r4}, t.16.1{r1}
 	load t.14.1{r1}, [t.15.2{r4}]
 	or pattern.1{r0}, t.14.1{r1}
@@ -78,7 +80,8 @@ for_5_body:
 	shiftright t.24.1{r2}, pattern.3{r0}
 	and t.23.1{r2}, 1
 	cast t.27.1{r3}(i16), j.2{r1}(u8)
-	addrof t.26.1{r6}, board
+	addrof t.26.1{r5}, board
+	move t.26.2{r6}, t.26.1{r5}
 	add t.26.2{r6}, t.27.1{r3}
 	store [t.26.2{r6}], t.23.1{r2}
 	add j.3{r1}, 1
