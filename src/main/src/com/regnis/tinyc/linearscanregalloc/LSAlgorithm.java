@@ -114,10 +114,10 @@ final class LSAlgorithm {
 		final int currentTo = current.getTo();
 
 		final int registerAmount = getRegisterAmount(current);
-		final boolean onlyEvenRegisters = requiresEvenRegister(current);
+		final RegisterAffinity affinity = affinityFor(current);
 
 		final int registerHint = current.getRegisterHint();
-		int reg = getIdealRegister(registerHint, currentTo, registerAmount, registersFreeUntil, onlyEvenRegisters);
+		int reg = getIdealRegister(registerHint, currentTo, registerAmount, registersFreeUntil, affinity);
 		if (reg < 0) {
 			return false;
 		}
@@ -143,7 +143,7 @@ final class LSAlgorithm {
 		}
 
 		final int splitEnd = getIdealSplitEnd(current, maxFreeUntil);
-		reg = getIdealRegister(registerHint, splitEnd, registerAmount, registersFreeUntil, onlyEvenRegisters);
+		reg = getIdealRegister(registerHint, splitEnd, registerAmount, registersFreeUntil, affinity);
 		Utils.assertTrue(reg >= 0);
 		setRegister(current, reg);
 		final LSInterval split = truncateAndSplit(current, splitEnd);
@@ -157,33 +157,35 @@ final class LSAlgorithm {
 		return true;
 	}
 
-	private boolean requiresEvenRegister(@NotNull LSInterval interval) {
+	private RegisterAffinity affinityFor(@NotNull LSInterval interval) {
 		if (pointerIntType == null) {
-			return false;
+			return RegisterAffinity.ANY;
 		}
-
-		return interval.requiresEvenRegister();
+		if (interval.requiresEvenRegister()) {
+			return RegisterAffinity.EVEN;
+		}
+		return RegisterAffinity.ANY;
 	}
 
-	private int getIdealRegister(int registerHint, int endExclusive, int registerAmount, RegisterPositions registersFreeUntil, boolean onlyEvenRegisters) {
+	private int getIdealRegister(int registerHint, int endExclusive, int registerAmount, RegisterPositions registersFreeUntil, RegisterAffinity affinity) {
 		if (registerHint >= 0) {
-			Utils.assertTrue(!onlyEvenRegisters || (registerHint & 1) == 0);
+			Utils.assertTrue(affinity == RegisterAffinity.ANY || (registerHint & 1) == 0);
 			if (registersFreeUntil.get(registerHint, registerAmount) >= endExclusive) {
 				return registerHint;
 			}
 		}
 
-		final int exactReg = registersFreeUntil.getExact(endExclusive, registerAmount, onlyEvenRegisters);
+		final int exactReg = registersFreeUntil.getExact(endExclusive, registerAmount, affinity == RegisterAffinity.EVEN);
 		if (exactReg >= 0) {
 			return exactReg;
 		}
 
-		final int firstFitReg = registersFreeUntil.getFirstFit(endExclusive, registerAmount, onlyEvenRegisters);
+		final int firstFitReg = registersFreeUntil.getFirstFit(endExclusive, registerAmount, affinity == RegisterAffinity.EVEN);
 		if (firstFitReg >= 0) {
 			return firstFitReg;
 		}
 
-		return registersFreeUntil.getMax(registerAmount, onlyEvenRegisters);
+		return registersFreeUntil.getMax(registerAmount, affinity == RegisterAffinity.EVEN);
 	}
 
 	private void prepareFreeUntil(LSInterval current, RegisterPositions registersFreeUntil) {
@@ -225,7 +227,7 @@ final class LSAlgorithm {
 		final RegisterPositions registersBlockedNext = new RegisterPositions(registerCount);
 
 		final int registerAmount = getRegisterAmount(current);
-		final boolean onlyEvenRegisters = requiresEvenRegister(current);
+		final RegisterAffinity affinity = affinityFor(current);
 		final int from = current.getFrom();
 		prepareUseAndBlockPos(current, registersUsedNext, registersBlockedNext);
 
@@ -235,7 +237,7 @@ final class LSAlgorithm {
 		Utils.assertTrue(firstUse != null);
 
 		final int currentNextUse = firstUse.pos();
-		final int reg = Math.max(registersUsedNext.getMax(registerAmount, onlyEvenRegisters), 0);
+		final int reg = Math.max(registersUsedNext.getMax(registerAmount, affinity == RegisterAffinity.EVEN), 0);
 		final int regUsedNextAt = registersUsedNext.get(reg, registerAmount);
 		if (regUsedNextAt < currentNextUse) {
 			// all active and inactive intervals are used before current, so it is best to spill current
@@ -414,7 +416,7 @@ final class LSAlgorithm {
 	private void setRegister(LSInterval current, int reg) {
 		Utils.assertTrue(reg >= 0);
 
-		if (requiresEvenRegister(current)) {
+		if (affinityFor(current) == RegisterAffinity.EVEN) {
 			Utils.assertTrue((reg & 1) == 0);
 		}
 
@@ -431,6 +433,11 @@ final class LSAlgorithm {
 		    || prevInterval.getFrom() >= interval.getFrom()) {
 			varToInterval.put(var, interval);
 		}
+	}
+
+	enum RegisterAffinity {
+		ANY,
+		EVEN
 	}
 
 	static final class RegisterPositions {
