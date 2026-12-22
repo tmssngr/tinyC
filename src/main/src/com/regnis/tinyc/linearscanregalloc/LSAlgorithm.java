@@ -164,23 +164,41 @@ final class LSAlgorithm {
 		if (interval.requiresEvenRegister()) {
 			return RegisterAffinity.EVEN;
 		}
+		if (interval.var().type().isPointer()) {
+			return RegisterAffinity.PREFER_EVEN;
+		}
 		return RegisterAffinity.ANY;
 	}
 
 	private int getIdealRegister(int registerHint, int endExclusive, int registerAmount, RegisterPositions registersFreeUntil, RegisterAffinity affinity) {
 		if (registerHint >= 0) {
-			Utils.assertTrue(affinity == RegisterAffinity.ANY || (registerHint & 1) == 0);
+			if (affinity == RegisterAffinity.EVEN) {
+				Utils.assertTrue((registerHint & 1) == 0);
+			}
 			if (registersFreeUntil.get(registerHint, registerAmount) >= endExclusive) {
 				return registerHint;
 			}
 		}
 
-		final int reg = findFittingRegister(registersFreeUntil, endExclusive, registerAmount, affinity == RegisterAffinity.EVEN);
-		if (reg >= 0) {
-			return reg;
+		// For EVEN and PREFER_EVEN, first look for an even register that fits.
+		if (affinity == RegisterAffinity.EVEN || affinity == RegisterAffinity.PREFER_EVEN) {
+			final int evenReg = findFittingRegister(registersFreeUntil, endExclusive, registerAmount, true);
+			if (evenReg >= 0) {
+				return evenReg;
+			}
 		}
 
-		return maxRegister(registersFreeUntil, registerAmount, affinity);
+		if (affinity == RegisterAffinity.EVEN) {
+			// EVEN-only: fall back to the even max (may not fit, triggering a split).
+			return registersFreeUntil.getMax(registerAmount, true);
+		}
+
+		// ANY, or the PREFER_EVEN fallback: prefer the lowest any-parity register.
+		final int anyReg = findFittingRegister(registersFreeUntil, endExclusive, registerAmount, false);
+		if (anyReg >= 0) {
+			return anyReg;
+		}
+		return registersFreeUntil.getMax(registerAmount, false);
 	}
 
 	/**
@@ -195,8 +213,18 @@ final class LSAlgorithm {
 		return registersFreeUntil.getFirstFit(endExclusive, registerAmount, onlyEvenRegisters);
 	}
 
+	/**
+	 * The least-used register (max free-until) for spilling.
+	 * Prefers an even start for EVEN and PREFER_EVEN affinities.
+	 */
 	private int maxRegister(RegisterPositions positions, int registerAmount, RegisterAffinity affinity) {
-		return positions.getMax(registerAmount, affinity == RegisterAffinity.EVEN);
+		if (affinity == RegisterAffinity.EVEN || affinity == RegisterAffinity.PREFER_EVEN) {
+			final int evenReg = positions.getMax(registerAmount, true);
+			if (evenReg >= 0) {
+				return evenReg;
+			}
+		}
+		return positions.getMax(registerAmount, false);
 	}
 
 	private void prepareFreeUntil(LSInterval current, RegisterPositions registersFreeUntil) {
@@ -446,8 +474,14 @@ final class LSAlgorithm {
 		}
 	}
 
+	/**
+	 * How an interval should be placed relative to even registers:
+	 * ANY allows any start, PREFER_EVEN tries an even start first then falls back to odd,
+	 * EVEN allows an even start only.
+	 */
 	enum RegisterAffinity {
 		ANY,
+		PREFER_EVEN,
 		EVEN
 	}
 

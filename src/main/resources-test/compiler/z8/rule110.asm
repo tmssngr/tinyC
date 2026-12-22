@@ -103,12 +103,9 @@ for_3:
         ; const t.9.1{r1}, 29
         ld   r1, #%00
         ld   r2, #%1d
-        ; addrof t.8.1{r3}, board
-        ld   r3, #hi(var_0)
-        ld   r4, #lo(var_0)
-        ; move t.8.2{r4}, t.8.1{r3}
-        ld   r5, r4
-        ld   r4, r3
+        ; addrof t.8.1{r4}, board
+        ld   r4, #hi(var_0)
+        ld   r5, #lo(var_0)
         ; add t.8.2{r4}, t.9.1{r1}
         add  r5, r2
         adc  r4, r1
@@ -140,12 +137,9 @@ for_4_body:
         ; const t.16.1{r1}, 1
         ld   r1, #%00
         ld   r2, #%01
-        ; addrof t.15.1{r3}, board
-        ld   r3, #hi(var_0)
-        ld   r4, #lo(var_0)
-        ; move t.15.2{r4}, t.15.1{r3}
-        ld   r5, r4
-        ld   r4, r3
+        ; addrof t.15.1{r4}, board
+        ld   r4, #hi(var_0)
+        ld   r5, #lo(var_0)
         ; add t.15.2{r4}, t.16.1{r1}
         add  r5, r2
         adc  r4, r1
@@ -197,12 +191,9 @@ for_5_body:
         ; cast t.27.1{r3}(i16), j.2{r1}(u8)
         ld   r4, r1
         ld   r3, #0
-        ; addrof t.26.1{r5}, board
-        ld   r5, #hi(var_0)
-        ld   r6, #lo(var_0)
-        ; move t.26.2{r6}, t.26.1{r5}
-        ld   r7, r6
-        ld   r6, r5
+        ; addrof t.26.1{r6}, board
+        ld   r6, #hi(var_0)
+        ld   r7, #lo(var_0)
         ; add t.26.2{r6}, t.27.1{r3}
         add  r7, r4
         adc  r6, r3

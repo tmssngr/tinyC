@@ -558,6 +558,41 @@ public class LSAlgorithmTest {
 	}
 
 	@Test
+	public void testFreePointerPrefersEvenRegisterZ8() {
+		// A free pointer has no even-required use, so it is PREFER_EVEN rather than EVEN.
+		// With r0 occupied it must still take the even r2 instead of the odd r1, so that it
+		// can coalesce with an adjacent even piece instead of forcing a move.
+		final IRVar pointer = new IRVar("pointer", 0, VariableScope.function, Type.POINTER_U8);
+		final LSInterval interval = LSInterval.testVar(pointer, List.of(new LSRange(0, 10)),
+		                                                List.of(write(0), read(10)));
+		final List<LSInterval> fixedIntervals = List.of(LSInterval.testFixed(0, List.of(new LSRange(0, 10))));
+		final Map<IRVar, LSInterval> varMap = toVarMap(interval);
+
+		final Map<IRVar, LSInterval> intervals = LSAlgorithm.perform(varMap, fixedIntervals, 4, Z8_POINTER_INT_TYPE, LSAlgorithmLogger.DUMMY);
+		assertNull(assertInterval(0, 10, 2, intervals.get(pointer)));
+	}
+
+	@Test
+	public void testFreePointerFallsBackToOddZ8() {
+		// When no even start fits, a free pointer falls back to an odd start instead of failing.
+		final IRVar pointer = new IRVar("pointer", 0, VariableScope.function, Type.POINTER_U8);
+		final LSInterval interval = LSInterval.testVar(pointer, List.of(new LSRange(0, 10)),
+		                                                List.of(write(0), read(10)));
+		// Every even pair (r0/r1, r2/r3, r4/r5) is blocked, but the odd pair r3/r4 is free,
+		// so the free pointer must fall back to the odd start r3.
+		final List<LSInterval> fixedIntervals = List.of(
+				LSInterval.testFixed(0, List.of(new LSRange(0, 10))),
+				LSInterval.testFixed(1, List.of(new LSRange(0, 10))),
+				LSInterval.testFixed(2, List.of(new LSRange(0, 10))),
+				LSInterval.testFixed(5, List.of(new LSRange(0, 10)))
+		);
+		final Map<IRVar, LSInterval> varMap = toVarMap(interval);
+
+		final Map<IRVar, LSInterval> intervals = LSAlgorithm.perform(varMap, fixedIntervals, 6, Z8_POINTER_INT_TYPE, LSAlgorithmLogger.DUMMY);
+		assertNull(assertInterval(0, 10, 3, intervals.get(pointer)));
+	}
+
+	@Test
 	public void testZ8RegisterHintMustFitWholePair() {
 		final IRVar pointer = new IRVar("pointer", 0, VariableScope.function, Type.POINTER_U8);
 		final LSInterval interval = LSInterval.testVar(pointer, List.of(new LSRange(0, 10)), List.of(write(0, true), read(10, true)));
