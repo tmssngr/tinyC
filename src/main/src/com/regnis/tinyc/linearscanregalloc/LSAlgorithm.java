@@ -175,17 +175,28 @@ final class LSAlgorithm {
 			}
 		}
 
-		final int exactReg = registersFreeUntil.getExact(endExclusive, registerAmount, affinity == RegisterAffinity.EVEN);
+		final int reg = findFittingRegister(registersFreeUntil, endExclusive, registerAmount, affinity == RegisterAffinity.EVEN);
+		if (reg >= 0) {
+			return reg;
+		}
+
+		return maxRegister(registersFreeUntil, registerAmount, affinity);
+	}
+
+	/**
+	 * Returns a register that fits until endExclusive (exact fit, then first fit),
+	 * or -1 if none fits. Scans even starts only when onlyEvenRegisters is set.
+	 */
+	private int findFittingRegister(RegisterPositions registersFreeUntil, int endExclusive, int registerAmount, boolean onlyEvenRegisters) {
+		final int exactReg = registersFreeUntil.getExact(endExclusive, registerAmount, onlyEvenRegisters);
 		if (exactReg >= 0) {
 			return exactReg;
 		}
+		return registersFreeUntil.getFirstFit(endExclusive, registerAmount, onlyEvenRegisters);
+	}
 
-		final int firstFitReg = registersFreeUntil.getFirstFit(endExclusive, registerAmount, affinity == RegisterAffinity.EVEN);
-		if (firstFitReg >= 0) {
-			return firstFitReg;
-		}
-
-		return registersFreeUntil.getMax(registerAmount, affinity == RegisterAffinity.EVEN);
+	private int maxRegister(RegisterPositions positions, int registerAmount, RegisterAffinity affinity) {
+		return positions.getMax(registerAmount, affinity == RegisterAffinity.EVEN);
 	}
 
 	private void prepareFreeUntil(LSInterval current, RegisterPositions registersFreeUntil) {
@@ -237,7 +248,7 @@ final class LSAlgorithm {
 		Utils.assertTrue(firstUse != null);
 
 		final int currentNextUse = firstUse.pos();
-		final int reg = Math.max(registersUsedNext.getMax(registerAmount, affinity == RegisterAffinity.EVEN), 0);
+		final int reg = Math.max(maxRegister(registersUsedNext, registerAmount, affinity), 0);
 		final int regUsedNextAt = registersUsedNext.get(reg, registerAmount);
 		if (regUsedNextAt < currentNextUse) {
 			// all active and inactive intervals are used before current, so it is best to spill current
