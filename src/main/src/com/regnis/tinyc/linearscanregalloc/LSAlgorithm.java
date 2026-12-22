@@ -73,6 +73,10 @@ final class LSAlgorithm {
 			logger.log("Inactive:", inactive);
 			logger.log("Current '" + current.toDebugString() + ":", current);
 
+			final LSInterval evenPart = splitEvenBoundary(current);
+			if (evenPart != null) {
+				addToUnhandled(evenPart);
+			}
 			if (!tryAllocateFree(current)) {
 				allocateBlockedReg(current);
 			}
@@ -429,6 +433,32 @@ final class LSAlgorithm {
 		logger.log("into", interval);
 		logger.log("and", split);
 		return split;
+	}
+
+	/**
+	 * Splits {@code current} just before its first even use, when the first use does not
+	 * require an even register but a later use does. The free head may then take an odd
+	 * register (PREFER_EVEN); the even part starts with its even use and takes an even
+	 * register.
+	 *
+	 * <p>An even use at the very end of the interval is not split off: there is no room for a
+	 * tail, and such a use forces the whole interval to be even, which
+	 * {@link LSInterval#requiresEvenRegister()} reports.
+	 *
+	 * @return the even part, which must be re-queued, or null if no even-boundary split was needed
+	 */
+	@Nullable
+	private LSInterval splitEvenBoundary(@NotNull LSInterval current) {
+		if (current.uses().isEmpty() || current.uses().getFirst().mustBeEvenRegister()) {
+			return null;
+		}
+
+		final int firstEvenUse = current.firstEvenUsePos();
+		if (firstEvenUse < 0 || firstEvenUse >= current.getTo()) {
+			return null;
+		}
+
+		return truncateAndSplit(current, firstEvenUse);
 	}
 
 	private void addToUnhandled(LSInterval split) {

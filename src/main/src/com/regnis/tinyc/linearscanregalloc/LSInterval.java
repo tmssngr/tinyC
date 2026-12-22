@@ -268,6 +268,19 @@ final class LSInterval {
 		return null;
 	}
 
+	/**
+	 * The position of the first use that requires an even register, or -1 if none of the
+	 * interval's own uses requires an even register.
+	 */
+	public int firstEvenUsePos() {
+		for (LSUse use : uses) {
+			if (use.mustBeEvenRegister()) {
+				return use.pos();
+			}
+		}
+		return -1;
+	}
+
 	public void truncateFirstRangeTo(int pos) {
 		Utils.assertTrue(pos >= 0);
 		Utils.assertTrue(ranges.size() > 0);
@@ -387,13 +400,21 @@ final class LSInterval {
 		return LSRange.getIntersectionFreeUntil(ranges, interval.ranges);
 	}
 
+	/**
+	 * Whether this interval must start at an even register, e.g. to hold a pointer (an address).
+	 *
+	 * <p>The even-boundary split makes every even use the first use of its own interval, so the
+	 * first use alone usually decides the even requirement. The exception is an even use that sits
+	 * at the very end of the interval: it cannot be split off into its own node, so it forces the
+	 * whole interval to be even.
+	 */
 	public boolean requiresEvenRegister() {
-		for (LSUse use : uses) {
-			if (use.mustBeEvenRegister()) {
-				return true;
-			}
+		final LSUse firstUse = getUsedNext(0);
+		if (firstUse != null && firstUse.mustBeEvenRegister()) {
+			return true;
 		}
-		return nextSplit != null && nextSplit.requiresEvenRegister();
+		final int firstEvenUse = firstEvenUsePos();
+		return firstEvenUse >= getTo();
 	}
 
 	@NotNull
