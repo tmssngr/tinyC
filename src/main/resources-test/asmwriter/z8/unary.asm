@@ -17,12 +17,12 @@
         ; var b (bool): SP+8
         ; var c (bool): SP+9
 fn:
-        ld   %30, SPH
-        ld   %31, SPL
-        sub  %31, #%0a
-        sbc  %30, #%00
-        ld   SPH, %30
-        ld   SPL, %31
+        ld   %40, SPH
+        ld   %41, SPL
+        sub  %41, #%0a
+        sbc  %40, #%00
+        ld   SPH, %40
+        ld   SPL, %41
         ; neg u{r0}, v{r0}
         com  r0
         inc  r0
@@ -81,10 +81,10 @@ fn:
         jr   nz, .2
         ld   r0, #1  ; true
 .2:
-        ld   %30, SPH
-        ld   %31, SPL
-        add  %31, #%0a
-        adc  %30, #%00
-        ld   SPL, %31
-        ld   SPH, %30
+        ld   %40, SPH
+        ld   %41, SPL
+        add  %41, #%0a
+        adc  %40, #%00
+        ld   SPL, %41
+        ld   SPH, %40
         ret
