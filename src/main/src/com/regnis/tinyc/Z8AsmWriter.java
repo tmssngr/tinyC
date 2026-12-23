@@ -676,14 +676,14 @@ final class Z8AsmWriter extends AsmWriter {
 			if (i > 0) {
 				final StringBuilder buffer = new StringBuilder();
 				buffer.append("incw ");
-				getRegisterName(addrReg, buffer);
+				buffer.append(regName(addrReg));
 				writeIndented(buffer.toString());
 			}
 			final StringBuilder buffer = new StringBuilder();
 			buffer.append("lde  ");
-			getRegisterName(targetReg, buffer);
+			buffer.append(regName(targetReg));
 			buffer.append(", @r");
-			getRegisterName(addrReg, buffer);
+			buffer.append(regName(addrReg));
 			writeIndented(buffer.toString());
 		}
 		// just to be sure (we don't know whether it is reused later)
@@ -698,14 +698,14 @@ final class Z8AsmWriter extends AsmWriter {
 			if (i > 0) {
 				final StringBuilder buffer = new StringBuilder();
 				buffer.append("incw ");
-				getRegisterName(addrReg, buffer);
+				buffer.append(regName(addrReg));
 				writeIndented(buffer.toString());
 			}
 			final StringBuilder buffer = new StringBuilder();
 			buffer.append("lde  @r");
-			getRegisterName(addrReg, buffer);
+			buffer.append(regName(addrReg));
 			buffer.append(", ");
-			getRegisterName(valueReg, buffer);
+			buffer.append(regName(valueReg));
 			writeIndented(buffer.toString());
 		}
 		// just to be sure (we don't know whether it is reused later)
@@ -1148,11 +1148,6 @@ final class Z8AsmWriter extends AsmWriter {
 				}
 			}
 		}
-	}
-
-	private void getRegisterName(int reg, StringBuilder buffer) {
-		buffer.append("r");
-		buffer.append(reg);
 	}
 
 	private String regName(int reg) {
