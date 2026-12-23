@@ -78,12 +78,12 @@ if_1_end:
         ; var param.c (i16): SP+12
         ; var param.d (i16): SP+14
 printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
-        ld   %30, SPH
-        ld   %31, SPL
-        sub  %31, #%08
-        sbc  %30, #%00
-        ld   SPH, %30
-        ld   SPL, %31
+        ld   %40, SPH
+        ld   %41, SPL
+        sub  %41, #%08
+        sbc  %40, #%00
+        ld   SPH, %40
+        ld   SPL, %41
         ; save clobbered non-volatile registers
         push r8
         push r9
@@ -324,12 +324,12 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
         pop  r10
         pop  r9
         pop  r8
-        ld   %30, SPH
-        ld   %31, SPL
-        add  %31, #%08
-        adc  %30, #%00
-        ld   SPL, %31
-        ld   SPH, %30
+        ld   %40, SPH
+        ld   %41, SPL
+        add  %41, #%08
+        adc  %40, #%00
+        ld   SPL, %41
+        ld   SPH, %40
         ret
 
         ; void main

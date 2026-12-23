@@ -12,12 +12,12 @@
         ; var i (i16): SP+1
         ; var k (i32): SP+3
 fn:
-        ld   %30, SPH
-        ld   %31, SPL
-        sub  %31, #%07
-        sbc  %30, #%00
-        ld   SPH, %30
-        ld   SPL, %31
+        ld   %40, SPH
+        ld   %41, SPL
+        sub  %41, #%07
+        sbc  %40, #%00
+        ld   SPH, %40
+        ld   SPL, %41
         ; cast u{r0}(u8), i{r1}(i16)
         ld   r0, r2
         ; cast u{r0}(u8), i{r0}(i16)
@@ -111,10 +111,10 @@ fn:
         rl   r3
         sbc  r3, r3
         sbc  r2, r2
-        ld   %30, SPH
-        ld   %31, SPL
-        add  %31, #%07
-        adc  %30, #%00
-        ld   SPL, %31
-        ld   SPH, %30
+        ld   %40, SPH
+        ld   %41, SPL
+        add  %41, #%07
+        adc  %40, #%00
+        ld   SPL, %41
+        ld   SPH, %40
         ret
