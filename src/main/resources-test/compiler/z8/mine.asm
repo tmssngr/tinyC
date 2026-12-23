@@ -212,12 +212,12 @@ setCell_Pi16_Pi16_Pu8:
         ; var dc.2 (i16): SP+12
         ; var c.1 (i16): SP+14
 getBombCountAround_Pi16_Pi16:
-        ld   %30, SPH
-        ld   %31, SPL
-        sub  %31, #%08
-        sbc  %30, #%00
-        ld   SPH, %30
-        ld   SPL, %31
+        ld   %40, SPH
+        ld   %41, SPL
+        sub  %41, #%08
+        sbc  %40, #%00
+        ld   SPH, %40
+        ld   SPL, %41
         ; save clobbered non-volatile registers
         push r8
         push r9
@@ -418,12 +418,12 @@ for_4:
         pop  r10
         pop  r9
         pop  r8
-        ld   %30, SPH
-        ld   %31, SPL
-        add  %31, #%08
-        adc  %30, #%00
-        ld   SPL, %31
-        ld   SPH, %30
+        ld   %40, SPH
+        ld   %41, SPL
+        add  %41, #%08
+        adc  %40, #%00
+        ld   SPL, %41
+        ld   SPH, %40
         ret
 
         ; u8 getSpacer_Pi16_Pi16_Pi16_Pi16
@@ -1290,12 +1290,12 @@ for_27:
         ; var c.1 (i16): SP+12
         ; var cell.1 (u8): SP+14
 maybeRevealAround_Pi16_Pi16:
-        ld   %30, SPH
-        ld   %31, SPL
-        sub  %31, #%07
-        sbc  %30, #%00
-        ld   SPH, %30
-        ld   SPL, %31
+        ld   %40, SPH
+        ld   %41, SPL
+        sub  %41, #%07
+        sbc  %40, #%00
+        ld   SPH, %40
+        ld   SPL, %41
         ; save clobbered non-volatile registers
         push r8
         push r9
@@ -1585,12 +1585,12 @@ maybeRevealAround_Pi16_Pi16_ret:
         pop  r10
         pop  r9
         pop  r8
-        ld   %30, SPH
-        ld   %31, SPL
-        add  %31, #%07
-        adc  %30, #%00
-        ld   SPL, %31
-        ld   SPH, %30
+        ld   %40, SPH
+        ld   %41, SPL
+        add  %41, #%07
+        adc  %40, #%00
+        ld   SPL, %41
+        ld   SPH, %40
         ret
 
         ; void main

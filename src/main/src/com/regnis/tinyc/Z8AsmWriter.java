@@ -1070,16 +1070,16 @@ final class Z8AsmWriter extends AsmWriter {
 	private void writeFunctionProlog(int localVarSpace, int firstNonVolatileRegister, int count) throws IOException {
 		if (localVarSpace > 0) {
 			if (localVarSpace > 6) {
-				writeIndented("ld   %30, SPH");
-				writeIndented("ld   %31, SPL");
-				writeIndented("sub  %31, #%" + byteToHex(localVarSpace));
+				writeIndented("ld   %40, SPH");
+				writeIndented("ld   %41, SPL");
+				writeIndented("sub  %41, #%" + byteToHex(localVarSpace));
 				localVarSpace >>= 8;
-				writeIndented("sbc  %30, #%" + byteToHex(localVarSpace));
+				writeIndented("sbc  %40, #%" + byteToHex(localVarSpace));
 				// order matters! if an overflow in SPH happened, better let an
 				// interrupt overwrite something further below in the stack than
 				// in the active stack area
-				writeIndented("ld   SPH, %30");
-				writeIndented("ld   SPL, %31");
+				writeIndented("ld   SPH, %40");
+				writeIndented("ld   SPL, %41");
 			}
 			else {
 				for (int i = 0; i < localVarSpace; i++) {
@@ -1114,17 +1114,17 @@ final class Z8AsmWriter extends AsmWriter {
 		}
 		if (localVarSpace > 0) {
 			if (localVarSpace > 6) {
-				writeIndented("ld   %30, SPH");
-				writeIndented("ld   %31, SPL");
-				writeIndented("add  %31, #%" + byteToHex(localVarSpace));
+				writeIndented("ld   %40, SPH");
+				writeIndented("ld   %41, SPL");
+				writeIndented("add  %41, #%" + byteToHex(localVarSpace));
 				localVarSpace >>= 8;
-				writeIndented("adc  %30, #%" + byteToHex(localVarSpace));
+				writeIndented("adc  %40, #%" + byteToHex(localVarSpace));
 				// if SPH is unchanged, the order does not matter
 				// but if it changed, it will be higher, so the worst that
 				// can happen by an interrupt is overwriting stack memory
 				// which is discarded anyway
-				writeIndented("ld   SPL, %31");
-				writeIndented("ld   SPH, %30");
+				writeIndented("ld   SPL, %41");
+				writeIndented("ld   SPH, %40");
 			}
 			else {
 				for (int i = 0; i < localVarSpace; i++) {

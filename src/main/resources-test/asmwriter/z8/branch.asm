@@ -15,12 +15,12 @@
         ; var w1 (i32): SP+6
         ; var w2 (i32): SP+10
 branchRegReg:
-        ld   %30, SPH
-        ld   %31, SPL
-        sub  %31, #%0e
-        sbc  %30, #%00
-        ld   SPH, %30
-        ld   SPL, %31
+        ld   %40, SPH
+        ld   %41, SPL
+        sub  %41, #%0e
+        sbc  %40, #%00
+        ld   SPH, %40
+        ld   SPL, %41
         ; branch b1{r0} equals b2{r1}: target, next
         cp   r0, r1
         jr   eq, target
@@ -149,12 +149,12 @@ branchRegReg:
         cp   r3, r7
         jr   ugt, target
 .gt10:
-        ld   %30, SPH
-        ld   %31, SPL
-        add  %31, #%0e
-        adc  %30, #%00
-        ld   SPL, %31
-        ld   SPH, %30
+        ld   %40, SPH
+        ld   %41, SPL
+        add  %41, #%0e
+        adc  %40, #%00
+        ld   SPL, %41
+        ld   SPH, %40
         ret
 
         ; void branchRegLit
@@ -165,12 +165,12 @@ branchRegReg:
         ; var w1 (i32): SP+6
         ; var w2 (i32): SP+10
 branchRegLit:
-        ld   %30, SPH
-        ld   %31, SPL
-        sub  %31, #%0e
-        sbc  %30, #%00
-        ld   SPH, %30
-        ld   SPL, %31
+        ld   %40, SPH
+        ld   %41, SPL
+        sub  %41, #%0e
+        sbc  %40, #%00
+        ld   SPH, %40
+        ld   SPL, %41
         ; branch b1{r0} equals 42: target, next
         cp   r0, #%2a
         jr   eq, target
@@ -299,10 +299,10 @@ branchRegLit:
         cp   r3, #%2a
         jr   ugt, target
 .gt20:
-        ld   %30, SPH
-        ld   %31, SPL
-        add  %31, #%0e
-        adc  %30, #%00
-        ld   SPL, %31
-        ld   SPH, %30
+        ld   %40, SPH
+        ld   %41, SPL
+        add  %41, #%0e
+        adc  %40, #%00
+        ld   SPL, %41
+        ld   SPH, %40
         ret
