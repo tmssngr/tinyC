@@ -7,29 +7,38 @@ import org.jetbrains.annotations.*;
 /**
  * @author Thomas Singer
  */
-public record LSUse(int pos, boolean read, boolean write, boolean mustBeEvenRegister) {
-	public static LSUse write(int pos) {
-		return write(pos, false);
+public record LSUse(int pos, boolean read, boolean write, RegisterConstraint constraint) {
+	public enum RegisterConstraint {
+		NONE,
+		EVEN_WORKING;
+
+		public RegisterConstraint combine(RegisterConstraint other) {
+			return ordinal() >= other.ordinal() ? this : other;
+		}
 	}
 
-	public static LSUse write(int pos, boolean mustBeEvenRegister) {
-		return new LSUse(pos, false, true, mustBeEvenRegister);
+	public static LSUse write(int pos) {
+		return write(pos, RegisterConstraint.NONE);
+	}
+
+	public static LSUse write(int pos, RegisterConstraint constraint) {
+		return new LSUse(pos, false, true, constraint);
 	}
 
 	public static LSUse read(int pos) {
-		return read(pos, false);
+		return read(pos, RegisterConstraint.NONE);
 	}
 
-	public static LSUse read(int pos, boolean mustBeEvenRegister) {
-		return new LSUse(pos, true, false, mustBeEvenRegister);
+	public static LSUse read(int pos, RegisterConstraint constraint) {
+		return new LSUse(pos, true, false, constraint);
 	}
 
 	public static LSUse readWrite(int pos) {
-		return readWrite(pos, false);
+		return readWrite(pos, RegisterConstraint.NONE);
 	}
 
-	public static LSUse readWrite(int pos, boolean mustBeEvenRegister) {
-		return new LSUse(pos, true, true, mustBeEvenRegister);
+	public static LSUse readWrite(int pos, RegisterConstraint constraint) {
+		return new LSUse(pos, true, true, constraint);
 	}
 
 	public LSUse {

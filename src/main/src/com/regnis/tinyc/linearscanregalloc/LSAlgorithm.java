@@ -449,7 +449,7 @@ final class LSAlgorithm {
 	 */
 	@Nullable
 	private LSInterval splitEvenBoundary(@NotNull LSInterval current) {
-		if (current.uses().isEmpty() || current.uses().getFirst().mustBeEvenRegister()) {
+		if (current.uses().isEmpty() || current.uses().getFirst().constraint() == LSUse.RegisterConstraint.EVEN_WORKING) {
 			return null;
 		}
 

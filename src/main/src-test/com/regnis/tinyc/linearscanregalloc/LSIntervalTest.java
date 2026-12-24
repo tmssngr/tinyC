@@ -20,10 +20,10 @@ public class LSIntervalTest {
 	@Test
 	public void testUses() {
 		final LSInterval interval = new LSInterval(new IRVar("a", 0, VariableScope.function, Type.I16));
-		interval.addReadUse(10, false);
-		interval.addWritePos(6, false);
-		interval.addReadUse(6, false);
-		interval.addWritePos(2, false);
+		interval.addReadUse(10, LSUse.RegisterConstraint.NONE);
+		interval.addWritePos(6, LSUse.RegisterConstraint.NONE);
+		interval.addReadUse(6, LSUse.RegisterConstraint.NONE);
+		interval.addWritePos(2, LSUse.RegisterConstraint.NONE);
 		assertEquals(List.of(write(2), readWrite(6), read(10)), interval.uses());
 	}
 

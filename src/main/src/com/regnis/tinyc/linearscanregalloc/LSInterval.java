@@ -269,12 +269,11 @@ final class LSInterval {
 	}
 
 	/**
-	 * The position of the first use that requires an even register, or -1 if none of the
-	 * interval's own uses requires an even register.
+	 * The position of the first use that requires an even working register, or -1 if none.
 	 */
 	public int firstEvenUsePos() {
 		for (LSUse use : uses) {
-			if (use.mustBeEvenRegister()) {
+			if (use.constraint() == LSUse.RegisterConstraint.EVEN_WORKING) {
 				return use.pos();
 			}
 		}
@@ -289,29 +288,29 @@ final class LSInterval {
 		ranges.set(0, new LSRange(pos, firstRange.to()));
 	}
 
-	public void addReadUse(int pos, boolean mustBeEvenRegister) {
+	public void addReadUse(int pos, LSUse.RegisterConstraint constraint) {
 		Utils.assertTrue(pos >= 0);
 		Utils.assertTrue(var != null);
 		if (uses.size() > 0) {
 			final LSUse first = uses.getFirst();
 			if (first.pos() == pos) {
 				Utils.assertTrue(first.write());
-				uses.set(0, LSUse.readWrite(pos, first.mustBeEvenRegister() | mustBeEvenRegister));
+				uses.set(0, LSUse.readWrite(pos, first.constraint().combine(constraint)));
 				return;
 			}
 			Utils.assertTrue(pos < first.pos());
 		}
-		uses.addFirst(LSUse.read(pos, mustBeEvenRegister));
+		uses.addFirst(LSUse.read(pos, constraint));
 	}
 
-	public void addWritePos(int pos, boolean mustBeEvenRegister) {
+	public void addWritePos(int pos, LSUse.RegisterConstraint constraint) {
 		Utils.assertTrue(pos >= 0);
 		Utils.assertTrue(var != null);
 		if (uses.size() > 0) {
 			final LSUse first = uses.getFirst();
 			Utils.assertTrue(pos < first.pos());
 		}
-		uses.addFirst(LSUse.write(pos, mustBeEvenRegister));
+		uses.addFirst(LSUse.write(pos, constraint));
 	}
 
 	public int getRegisterHint() {
@@ -410,7 +409,7 @@ final class LSInterval {
 	 */
 	public boolean requiresEvenRegister() {
 		final LSUse firstUse = getUsedNext(0);
-		if (firstUse != null && firstUse.mustBeEvenRegister()) {
+		if (firstUse != null && firstUse.constraint() == LSUse.RegisterConstraint.EVEN_WORKING) {
 			return true;
 		}
 		final int firstEvenUse = firstEvenUsePos();
