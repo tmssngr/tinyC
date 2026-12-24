@@ -280,6 +280,18 @@ final class LSInterval {
 		return -1;
 	}
 
+	/**
+	 * The position of the first use with a register constraint, or -1 if none.
+	 */
+	public int firstConstrainedUsePos() {
+		for (LSUse use : uses) {
+			if (use.constraint() != LSUse.RegisterConstraint.NONE) {
+				return use.pos();
+			}
+		}
+		return -1;
+	}
+
 	public void truncateFirstRangeTo(int pos) {
 		Utils.assertTrue(pos >= 0);
 		Utils.assertTrue(ranges.size() > 0);
@@ -414,6 +426,18 @@ final class LSInterval {
 		}
 		final int firstEvenUse = firstEvenUsePos();
 		return firstEvenUse >= getTo();
+	}
+
+	/**
+	 * Whether this interval must use one of the working registers 0-15.
+	 */
+	public boolean requiresWorkingRegister() {
+		final LSUse firstUse = getUsedNext(0);
+		if (firstUse != null && firstUse.constraint() != LSUse.RegisterConstraint.NONE) {
+			return true;
+		}
+		final int firstConstrainedUse = firstConstrainedUsePos();
+		return firstConstrainedUse >= getTo();
 	}
 
 	@NotNull
