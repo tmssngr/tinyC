@@ -31,10 +31,6 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
 	arg 5: f (i16/2)
 	arg 6: g (i16/2)
 	arg 7: h (i16/2)
-	var 8: param.a (i16/2)
-	var 9: param.b (i16/2)
-	var 10: param.c (i16/2)
-	var 11: param.d (i16/2)
 
 	addrof memVarAddr{r14}, f
 	load f{r12}, [memVarAddr{r14}]
@@ -42,27 +38,16 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
 	load g{r10}, [memVarAddr{r14}]
 	addrof memVarAddr{r14}, h
 	load h{r8}, [memVarAddr{r14}]
-	addrof memVarAddr{r14}, param.a
-	store [memVarAddr{r14}], param.a{r0}
-	addrof memVarAddr{r14}, param.b
-	store [memVarAddr{r14}], param.b{r2}
-	addrof memVarAddr{r14}, param.c
-	store [memVarAddr{r14}], param.c{r4}
-	addrof memVarAddr{r14}, param.d
-	store [memVarAddr{r14}], param.d{r6}
-	move param.a{r2}, param.a{r0}
+	move param.a{r16}, a{r0}
+	move param.b{r18}, b{r2}
+	move param.c{r20}, c{r4}
+	move param.d{r22}, d{r6}
 	call printIntLf_Pi16[param.a{r0}]
-	addrof memVarAddr{r14}, param.b
-	load param.b{r2}, [memVarAddr{r14}]
-	move param.b{r0}, param.b{r2}
+	move param.b{r0}, param.b{r18}
 	call printIntLf_Pi16[param.b{r0}]
-	addrof memVarAddr{r14}, param.c
-	load param.c{r4}, [memVarAddr{r14}]
-	move param.c{r0}, param.c{r4}
+	move param.c{r0}, param.c{r20}
 	call printIntLf_Pi16[param.c{r0}]
-	addrof memVarAddr{r14}, param.d
-	load param.d{r6}, [memVarAddr{r14}]
-	move param.d{r0}, param.d{r6}
+	move param.d{r0}, param.d{r22}
 	call printIntLf_Pi16[param.d{r0}]
 	addrof memVarAddr{r14}, e
 	load e{r2}, [memVarAddr{r14}]
@@ -75,18 +60,10 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
 	move h{r0}, h{r8}
 	call printIntLf_Pi16[h{r0}]
 	; 17:35 return a + b + c + d + e + f + g + h
-	addrof memVarAddr{r14}, param.a
-	load param.a{r0}, [memVarAddr{r14}]
-	addrof memVarAddr{r14}, param.b
-	load param.b{r2}, [memVarAddr{r14}]
-	add t.14.1{r0}, param.b{r2}
-	addrof memVarAddr{r14}, param.c
-	load param.c{r4}, [memVarAddr{r14}]
-	add t.13.1{r0}, param.c{r4}
-	addrof memVarAddr{r14}, param.d
-	load param.d{r6}, [memVarAddr{r14}]
-	add t.12.1{r0}, param.d{r6}
-	addrof memVarAddr{r14}, e
+	move t.14.1{r0}, param.a{r16}
+	add t.14.1{r0}, param.b{r18}
+	add t.13.1{r0}, param.c{r20}
+	add t.12.1{r0}, param.d{r22}
 	load e{r2}, [memVarAddr{r14}]
 	add t.11.1{r0}, e{r2}
 	add t.10.1{r0}, f{r12}
