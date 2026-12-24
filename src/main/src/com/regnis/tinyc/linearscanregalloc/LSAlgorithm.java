@@ -456,7 +456,11 @@ final class LSAlgorithm {
 				if (use.pos() >= current.getTo()) {
 					return null;
 				}
-				return truncateAndSplit(current, use.pos());
+				final int splitPos = use.pos() - 1;
+				if (splitPos <= current.getFrom()) {
+					return truncateAndSplit(current, use.pos());
+				}
+				return truncateAndSplit(current, splitPos);
 			}
 		}
 		return null;
