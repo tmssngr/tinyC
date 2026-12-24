@@ -270,7 +270,7 @@ final class LSIntervalFactory {
 		case IRLabel ignored -> {
 		}
 		case IRMemLoad load -> {
-			handleTarget(load.target(), RegisterConstraint.NONE, live);
+			handleTarget(load.target(), RegisterConstraint.WORKING, live);
 			if (pointerIntType != null) {
 				pos++;
 				try {
@@ -281,12 +281,12 @@ final class LSIntervalFactory {
 				}
 			}
 			else {
-				handleSource(load.addr(), RegisterConstraint.NONE, live);
+				handleSource(load.addr(), RegisterConstraint.WORKING, live);
 			}
 		}
 		case IRMemStore store -> {
 			handleSource(store.addr(), RegisterConstraint.EVEN_WORKING, live);
-			handleSource(store.value(), RegisterConstraint.NONE, live);
+			handleSource(store.value(), RegisterConstraint.WORKING, live);
 		}
 		case IRMove move -> {
 			final IRVar target = move.target();

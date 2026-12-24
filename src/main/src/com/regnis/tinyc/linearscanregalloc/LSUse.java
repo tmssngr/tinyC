@@ -10,6 +10,7 @@ import org.jetbrains.annotations.*;
 public record LSUse(int pos, boolean read, boolean write, RegisterConstraint constraint) {
 	public enum RegisterConstraint {
 		NONE,
+		WORKING,
 		EVEN_WORKING;
 
 		public RegisterConstraint combine(RegisterConstraint other) {
