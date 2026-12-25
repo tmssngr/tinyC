@@ -275,29 +275,29 @@ final class LSInterval {
 		ranges.set(0, new LSRange(pos, firstRange.to()));
 	}
 
-	public void addReadUse(int pos) {
+	public void addReadUse(int pos, LSUse.RegisterConstraint constraint) {
 		Utils.assertTrue(pos >= 0);
 		Utils.assertTrue(var != null);
 		if (uses.size() > 0) {
 			final LSUse first = uses.getFirst();
 			if (first.pos() == pos) {
 				Utils.assertTrue(first.write());
-				uses.set(0, LSUse.readWrite(pos));
+				uses.set(0, LSUse.readWrite(pos, first.constraint().combine(constraint)));
 				return;
 			}
 			Utils.assertTrue(pos < first.pos());
 		}
-		uses.addFirst(LSUse.read(pos));
+		uses.addFirst(LSUse.read(pos, constraint));
 	}
 
-	public void addWritePos(int pos) {
+	public void addWritePos(int pos, LSUse.RegisterConstraint constraint) {
 		Utils.assertTrue(pos >= 0);
 		Utils.assertTrue(var != null);
 		if (uses.size() > 0) {
 			final LSUse first = uses.getFirst();
 			Utils.assertTrue(pos < first.pos());
 		}
-		uses.addFirst(LSUse.write(pos));
+		uses.addFirst(LSUse.write(pos, constraint));
 	}
 
 	public int getRegisterHint() {

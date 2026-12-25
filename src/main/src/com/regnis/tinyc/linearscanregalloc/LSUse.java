@@ -7,17 +7,49 @@ import org.jetbrains.annotations.*;
 /**
  * @author Thomas Singer
  */
-public record LSUse(int pos, boolean read, boolean write) {
+public record LSUse(int pos, boolean read, boolean write, RegisterConstraint constraint) {
+	public enum RegisterConstraint {
+		NONE(0),
+		WORKING(1),
+		EVEN_WORKING(2);
+
+		private final int strength;
+
+		RegisterConstraint(int strength) {
+			this.strength = strength;
+		}
+
+		public RegisterConstraint combine(RegisterConstraint other) {
+			return strength >= other.strength ? this : other;
+		}
+
+		boolean isStrongerThan(RegisterConstraint other) {
+			return strength > other.strength;
+		}
+	}
+
 	public static LSUse write(int pos) {
-		return new LSUse(pos, false, true);
+		return write(pos, RegisterConstraint.NONE);
+	}
+
+	public static LSUse write(int pos, RegisterConstraint constraint) {
+		return new LSUse(pos, false, true, constraint);
 	}
 
 	public static LSUse read(int pos) {
-		return new LSUse(pos, true, false);
+		return read(pos, RegisterConstraint.NONE);
+	}
+
+	public static LSUse read(int pos, RegisterConstraint constraint) {
+		return new LSUse(pos, true, false, constraint);
 	}
 
 	public static LSUse readWrite(int pos) {
-		return new LSUse(pos, true, true);
+		return readWrite(pos, RegisterConstraint.NONE);
+	}
+
+	public static LSUse readWrite(int pos, RegisterConstraint constraint) {
+		return new LSUse(pos, true, true, constraint);
 	}
 
 	public LSUse {
