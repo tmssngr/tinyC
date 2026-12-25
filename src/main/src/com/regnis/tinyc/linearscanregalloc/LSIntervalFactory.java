@@ -9,6 +9,8 @@ import java.util.*;
 
 import org.jetbrains.annotations.*;
 
+import com.regnis.tinyc.linearscanregalloc.LSUse.RegisterConstraint;
+
 /**
  * @author Thomas Singer
  */
@@ -193,23 +195,23 @@ final class LSIntervalFactory {
 //		System.out.println(getIndex() + ":\t" + instruction);
 
 		switch (instruction) {
-		case IRAddrOf addrOf -> handleTarget(addrOf.target(), live);
+		case IRAddrOf addrOf -> handleTarget(addrOf.target(), RegisterConstraint.NONE, live);
 		case IRBinary binary -> {
 			final IRVar left = binary.left();
 			final IRValue right = binary.right();
 			final IRVar target = binary.target();
 			final IRVar rightVar = right.var();
-			handleTarget(target, live);
-			handleSource(left, live);
+			handleTarget(target, RegisterConstraint.NONE, live);
+			handleSource(left, RegisterConstraint.NONE, live);
 			if (rightVar != null) {
-				handleSource(rightVar, live);
+				handleSource(rightVar, RegisterConstraint.NONE, live);
 			}
 		}
 		case IRBranch branch -> {
-			handleSource(branch.left(), live);
+			handleSource(branch.left(), RegisterConstraint.NONE, live);
 			final IRVar rightVar = branch.right().var();
 			if (rightVar != null) {
-				handleSource(rightVar, live);
+				handleSource(rightVar, RegisterConstraint.NONE, live);
 			}
 		}
 		case IRCall call -> {
@@ -217,7 +219,7 @@ final class LSIntervalFactory {
 			int highestResultRegister = -1;
 			if (target != null) {
 				expectRegister(target, 0);
-				handleTarget(target, live);
+				handleTarget(target, RegisterConstraint.NONE, live);
 				highestResultRegister = getRegisterAmount(target) - 1;
 			}
 
@@ -240,7 +242,7 @@ final class LSIntervalFactory {
 				}
 
 				if (var.scope() == VariableScope.register) {
-					handleSource(var, live);
+					handleSource(var, RegisterConstraint.NONE, live);
 				}
 				else {
 					Utils.assertTrue(var.scope() == VariableScope.function);
@@ -250,17 +252,17 @@ final class LSIntervalFactory {
 			}
 		}
 		case IRCast cast -> {
-			handleTarget(cast.target(), live);
-			handleSource(cast.source(), live);
+			handleTarget(cast.target(), RegisterConstraint.NONE, live);
+			handleSource(cast.source(), RegisterConstraint.NONE, live);
 		}
 		case IRComment ignored -> {
 		}
 		case IRCompare compare -> {
-			handleTarget(compare.target(), live);
-			handleSource(compare.left(), live);
+			handleTarget(compare.target(), RegisterConstraint.NONE, live);
+			handleSource(compare.left(), RegisterConstraint.NONE, live);
 			final IRVar rightVar = compare.right().var();
 			if (rightVar != null) {
-				handleSource(rightVar, live);
+				handleSource(rightVar, RegisterConstraint.NONE, live);
 			}
 		}
 		case IRJump ignored -> {
@@ -268,23 +270,23 @@ final class LSIntervalFactory {
 		case IRLabel ignored -> {
 		}
 		case IRMemLoad load -> {
-			handleTarget(load.target(), live);
+			handleTarget(load.target(), RegisterConstraint.WORKING, live);
 			if (pointerIntType != null) {
 				pos++;
 				try {
-					handleSource(load.addr(), live);
+					handleSource(load.addr(), RegisterConstraint.EVEN_WORKING, live);
 				}
 				finally {
 					pos--;
 				}
 			}
 			else {
-				handleSource(load.addr(), live);
+				handleSource(load.addr(), RegisterConstraint.WORKING, live);
 			}
 		}
 		case IRMemStore store -> {
-			handleSource(store.addr(), live);
-			handleSource(store.value(), live);
+			handleSource(store.addr(), RegisterConstraint.EVEN_WORKING, live);
+			handleSource(store.value(), RegisterConstraint.WORKING, live);
 		}
 		case IRMove move -> {
 			final IRVar target = move.target();
@@ -294,13 +296,13 @@ final class LSIntervalFactory {
 				handleMove(sourceVar, target, live);
 			}
 			else {
-				handleTarget(target, live);
+				handleTarget(target, RegisterConstraint.NONE, live);
 			}
 		}
-		case IRString literal -> handleTarget(literal.target(), live);
+		case IRString literal -> handleTarget(literal.target(), RegisterConstraint.NONE, live);
 		case IRUnary unary -> {
-			handleTarget(unary.target(), live);
-			handleSource(unary.source(), live);
+			handleTarget(unary.target(), RegisterConstraint.NONE, live);
+			handleSource(unary.source(), RegisterConstraint.NONE, live);
 		}
 		default -> throw new UnsupportedOperationException(instruction.toString());
 		}
@@ -344,7 +346,7 @@ final class LSIntervalFactory {
 		if (target.scope() == VariableScope.global) {
 			Utils.assertTrue(source.scope() != VariableScope.global);
 			Utils.assertTrue(canBeRegister.canBeRegister(source));
-			handleSource(source, live);
+			handleSource(source, RegisterConstraint.NONE, live);
 			return;
 		}
 
@@ -355,12 +357,12 @@ final class LSIntervalFactory {
 				Utils.assertTrue(canBeRegister.canBeRegister(source));
 				live.remove(target);
 
-				handleSource(source, live);
+				handleSource(source, RegisterConstraint.NONE, live);
 				return;
 			}
 		}
 
-		final LSInterval targetInterval = handleTarget(target, live);
+		final LSInterval targetInterval = handleTarget(target, RegisterConstraint.NONE, live);
 		if (source.scope() == VariableScope.global) {
 			return;
 		}
@@ -373,7 +375,7 @@ final class LSIntervalFactory {
 			// this may overwrite an already set register hint
 			targetInterval.setRegisterHint(source.index());
 		}
-		final LSInterval sourceInterval = handleSource(source, live);
+		final LSInterval sourceInterval = handleSource(source, RegisterConstraint.NONE, live);
 		if (target.scope() == VariableScope.register
 		    && sourceInterval != null) {
 			// there shouldn't be any move directly from one register to another
@@ -383,7 +385,7 @@ final class LSIntervalFactory {
 	}
 
 	@Nullable
-	private LSInterval handleSource(@NotNull IRVar var, Set<IRVar> live) {
+	private LSInterval handleSource(@NotNull IRVar var, RegisterConstraint constraint, Set<IRVar> live) {
 		Utils.assertTrue(var.scope() != VariableScope.global);
 		if (var.scope() == VariableScope.register) {
 			if (pos > blockStart) {
@@ -402,12 +404,12 @@ final class LSIntervalFactory {
 		if (pos > blockStart) {
 			interval.add(blockStart, pos);
 		}
-		interval.addReadUse(pos);
+		interval.addReadUse(pos, constraint);
 		return interval;
 	}
 
 	@Nullable
-	private LSInterval handleTarget(@NotNull IRVar var, Set<IRVar> live) {
+	private LSInterval handleTarget(@NotNull IRVar var, RegisterConstraint constraint, Set<IRVar> live) {
 		Utils.assertTrue(var.scope() != VariableScope.global);
 		if (var.scope() == VariableScope.register) {
 			final int registerAmount = getRegisterAmount(var);
@@ -434,7 +436,7 @@ final class LSIntervalFactory {
 		Utils.assertTrue(interval.getFrom() >= 0);
 
 		interval.truncateFirstRangeTo(pos);
-		interval.addWritePos(pos);
+		interval.addWritePos(pos, constraint);
 		return interval;
 	}
 
