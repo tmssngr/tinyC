@@ -73,17 +73,7 @@ if_1_end:
         ; arg f (i16): SP+20
         ; arg g (i16): SP+22
         ; arg h (i16): SP+24
-        ; var param.a (i16): SP+8
-        ; var param.b (i16): SP+10
-        ; var param.c (i16): SP+12
-        ; var param.d (i16): SP+14
 printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
-        ld   %40, SPH
-        ld   %41, SPL
-        sub  %41, #%08
-        sbc  %40, #%00
-        ld   SPH, %40
-        ld   SPL, %41
         ; save clobbered non-volatile registers
         push r8
         push r9
@@ -93,6 +83,14 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
         push r13
         push r14
         push r15
+        push %30
+        push %31
+        push %32
+        push %33
+        push %34
+        push %35
+        push %36
+        push %37
         ; addrof memVarAddr{r14}, f
         ld   r14, SPH
         ld   r15, SPL
@@ -123,94 +121,33 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
         incw r14
         lde  r9, @rr14
         decw r14
-        ; addrof memVarAddr{r14}, param.a
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], param.a{r0}
-        lde  @rr14, r0
-        incw r14
-        lde  @rr14, r1
-        decw r14
-        ; addrof memVarAddr{r14}, param.b
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], param.b{r2}
-        lde  @rr14, r2
-        incw r14
-        lde  @rr14, r3
-        decw r14
-        ; addrof memVarAddr{r14}, param.c
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0c
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], param.c{r4}
-        lde  @rr14, r4
-        incw r14
-        lde  @rr14, r5
-        decw r14
-        ; addrof memVarAddr{r14}, param.d
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0e
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], param.d{r6}
-        lde  @rr14, r6
-        incw r14
-        lde  @rr14, r7
-        decw r14
-        ; move param.a{r2}, param.a{r0}
-        ld   r3, r1
-        ld   r2, r0
+        ; move param.a{r16}, a{r0}
+        ld   %31, r1
+        ld   %30, r0
+        ; move param.b{r18}, b{r2}
+        ld   %33, r3
+        ld   %32, r2
+        ; move param.c{r20}, c{r4}
+        ld   %35, r5
+        ld   %34, r4
+        ; move param.d{r22}, d{r6}
+        ld   %37, r7
+        ld   %36, r6
         ; call printIntLf_Pi16[param.a{r0}]
         call printIntLf_Pi16
-        ; addrof memVarAddr{r14}, param.b
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; load param.b{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
-        ; move param.b{r0}, param.b{r2}
-        ld   r0, r2
-        ld   r1, r3
+        ; move param.b{r0}, param.b{r18}
+        ld   r0, %32
+        ld   r1, %33
         ; call printIntLf_Pi16[param.b{r0}]
         call printIntLf_Pi16
-        ; addrof memVarAddr{r14}, param.c
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0c
-        adc  r14, #%00
-        ; load param.c{r4}, [memVarAddr{r14}]
-        lde  r4, @rr14
-        incw r14
-        lde  r5, @rr14
-        decw r14
-        ; move param.c{r0}, param.c{r4}
-        ld   r0, r4
-        ld   r1, r5
+        ; move param.c{r0}, param.c{r20}
+        ld   r0, %34
+        ld   r1, %35
         ; call printIntLf_Pi16[param.c{r0}]
         call printIntLf_Pi16
-        ; addrof memVarAddr{r14}, param.d
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0e
-        adc  r14, #%00
-        ; load param.d{r6}, [memVarAddr{r14}]
-        lde  r6, @rr14
-        incw r14
-        lde  r7, @rr14
-        decw r14
-        ; move param.d{r0}, param.d{r6}
-        ld   r0, r6
-        ld   r1, r7
+        ; move param.d{r0}, param.d{r22}
+        ld   r0, %36
+        ld   r1, %37
         ; call printIntLf_Pi16[param.d{r0}]
         call printIntLf_Pi16
         ; addrof memVarAddr{r14}, e
@@ -244,60 +181,18 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
         ; call printIntLf_Pi16[h{r0}]
         call printIntLf_Pi16
         ; 17:35 return a + b + c + d + e + f + g + h
-        ; addrof memVarAddr{r14}, param.a
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load param.a{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        incw r14
-        lde  r1, @rr14
-        decw r14
-        ; addrof memVarAddr{r14}, param.b
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; load param.b{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
-        ; add t.14.1{r0}, param.b{r2}
-        add  r1, r3
-        adc  r0, r2
-        ; addrof memVarAddr{r14}, param.c
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0c
-        adc  r14, #%00
-        ; load param.c{r4}, [memVarAddr{r14}]
-        lde  r4, @rr14
-        incw r14
-        lde  r5, @rr14
-        decw r14
-        ; add t.13.1{r0}, param.c{r4}
-        add  r1, r5
-        adc  r0, r4
-        ; addrof memVarAddr{r14}, param.d
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0e
-        adc  r14, #%00
-        ; load param.d{r6}, [memVarAddr{r14}]
-        lde  r6, @rr14
-        incw r14
-        lde  r7, @rr14
-        decw r14
-        ; add t.12.1{r0}, param.d{r6}
-        add  r1, r7
-        adc  r0, r6
-        ; addrof memVarAddr{r14}, e
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%12
-        adc  r14, #%00
+        ; move t.14.1{r0}, param.a{r16}
+        ld   r0, %30
+        ld   r1, %31
+        ; add t.14.1{r0}, param.b{r18}
+        add  r1, %33
+        adc  r0, %32
+        ; add t.13.1{r0}, param.c{r20}
+        add  r1, %35
+        adc  r0, %34
+        ; add t.12.1{r0}, param.d{r22}
+        add  r1, %37
+        adc  r0, %36
         ; load e{r2}, [memVarAddr{r14}]
         lde  r2, @rr14
         incw r14
@@ -316,6 +211,14 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
         add  r1, r9
         adc  r0, r8
         ; restore clobbered non-volatile registers
+        pop  %37
+        pop  %36
+        pop  %35
+        pop  %34
+        pop  %33
+        pop  %32
+        pop  %31
+        pop  %30
         pop  r15
         pop  r14
         pop  r13
@@ -324,12 +227,6 @@ printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16:
         pop  r10
         pop  r9
         pop  r8
-        ld   %40, SPH
-        ld   %41, SPL
-        add  %41, #%08
-        adc  %40, #%00
-        ld   SPL, %41
-        ld   SPH, %40
         ret
 
         ; void main

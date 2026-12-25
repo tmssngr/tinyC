@@ -588,14 +588,7 @@ if_38_end:
         ret
 
         ; void main
-        ; var d.1 (i16): SP+8
-        ; var t.1 (bool): SP+10
-        ; var f.1 (bool): SP+11
 main:
-        decw SPH
-        decw SPH
-        decw SPH
-        decw SPH
         ; save clobbered non-volatile registers
         push r8
         push r9
@@ -605,6 +598,8 @@ main:
         push r13
         push r14
         push r15
+        push %30
+        push %31
         ; const t.9.1{r0}, [string-7]
         ld   r0, #hi(string_7)
         ld   r1, #lo(string_7)
@@ -619,37 +614,13 @@ main:
         ; const c.1{r12}, 2
         ld   r12, #%00
         ld   r13, #%02
-        ; const d.1{r0}, 3
-        ld   r0, #%00
-        ld   r1, #%03
-        ; addrof memVarAddr{r14}, d.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], d.1{r0}
-        lde  @rr14, r0
-        incw r14
-        lde  @rr14, r1
-        decw r14
-        ; const t.1{r0}, 1
-        ld   r0, #%01
-        ; addrof memVarAddr{r14}, t.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], t.1{r0}
-        lde  @rr14, r0
-        ; const f.1{r0}, 0
-        ld   r0, #%00
-        ; addrof memVarAddr{r14}, f.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0b
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], f.1{r0}
-        lde  @rr14, r0
+        ; const d.1{r14}, 3
+        ld   r14, #%00
+        ld   r15, #%03
+        ; const t.1{r16}, 1
+        ld   %30, #%01
+        ; const f.1{r17}, 0
+        ld   %31, #%00
         ; move t.10.1{r0}, a.1{r8}
         ld   r0, r8
         ld   r1, r9
@@ -793,15 +764,8 @@ if_41_then:
 if_41_end:
         ; 88:23 logic or
         ; 88:17 logic and
-        ; addrof memVarAddr{r14}, t.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; load t.1{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        ; move t.29.1{r1}, t.1{r0}
-        ld   r1, r0
+        ; move t.29.1{r0}, t.1{r16}
+        ld   r0, %30
         ; notlog t.28.1{r0}, t.29.2{r0}
         or   r0, r0
         ld   r0, #0  ; false
@@ -812,15 +776,8 @@ if_41_end:
         cp   r0, #%00
         jr   ne, or_next_45
         ; 88:30 logic and
-        ; addrof memVarAddr{r14}, f.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0b
-        adc  r14, #%00
-        ; load f.1{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        ; move t.30.1{r1}, f.1{r0}
-        ld   r1, r0
+        ; move t.30.1{r0}, f.1{r17}
+        ld   r0, %31
         ; notlog t.28.3{r0}, t.30.2{r0}
         or   r0, r0
         ld   r0, #0  ; false
@@ -861,30 +818,18 @@ or_next_45:
         ; branch t.34.1{r0} notequals 0: or_next_48
         cp   r0, #%00
         jr   ne, or_next_48
-        ; addrof memVarAddr{r14}, d.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load d.1{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        incw r14
-        lde  r1, @rr14
-        decw r14
-        ; lt t.34.3{r2}, c.1{r12}, d.1{r0}
-        cp   r12, r0
+        ; lt t.34.3{r0}, c.1{r12}, d.1{r14}
+        cp   r12, r14
         jr   lt, .true11
         jr   ne, .false11
-        cp   r13, r1
+        cp   r13, r15
         jr   ult, .true11
 .false11:
-        ld   r2, #0
+        ld   r0, #0
         jr   .11
 .true11:
-        ld   r2, #1
+        ld   r0, #1
 .11:
-        ; move t.34.2{r0}, t.34.3{r2}
-        ld   r0, r2
 or_next_48:
         ; call printIntLf_Pbool[t.34.2{r0}]
         call printIntLf_Pbool
@@ -902,21 +847,11 @@ or_next_48:
         ; branch t.35.1{r0} equals 0: and_next_49
         cp   r0, #%00
         jr   eq, and_next_49
-        ; addrof memVarAddr{r14}, d.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load d.1{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        incw r14
-        lde  r1, @rr14
-        decw r14
-        ; lt t.35.3{r0}, c.1{r12}, d.1{r0}
-        cp   r12, r0
+        ; lt t.35.3{r0}, c.1{r12}, d.1{r14}
+        cp   r12, r14
         jr   lt, .true13
         jr   ne, .false13
-        cp   r13, r1
+        cp   r13, r15
         jr   ult, .true13
 .false13:
         ld   r0, #0
@@ -945,6 +880,8 @@ and_next_49:
         ; call printIntLf_Pu8[t.37.1{r0}]
         call printIntLf_Pu8
         ; restore clobbered non-volatile registers
+        pop  %31
+        pop  %30
         pop  r15
         pop  r14
         pop  r13
@@ -953,10 +890,6 @@ and_next_49:
         pop  r10
         pop  r9
         pop  r8
-        incw SPH
-        incw SPH
-        incw SPH
-        incw SPH
         ret
 
         ; void printString_P_pu8

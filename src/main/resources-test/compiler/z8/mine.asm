@@ -207,17 +207,7 @@ setCell_Pi16_Pi16_Pu8:
         ; u8 getBombCountAround_Pi16_Pi16
         ; arg row (i16): r0
         ; arg column (i16): r2
-        ; var dr.2 (i16): SP+8
-        ; var r.1 (i16): SP+10
-        ; var dc.2 (i16): SP+12
-        ; var c.1 (i16): SP+14
 getBombCountAround_Pi16_Pi16:
-        ld   %40, SPH
-        ld   %41, SPL
-        sub  %41, #%08
-        sbc  %40, #%00
-        ld   SPH, %40
-        ld   SPL, %41
         ; save clobbered non-volatile registers
         push r8
         push r9
@@ -227,6 +217,11 @@ getBombCountAround_Pi16_Pi16:
         push r13
         push r14
         push r15
+        push %30
+        push %31
+        push %32
+        push %33
+        push %34
         ; move param.row{r8}, row{r0}
         ld   r9, r1
         ld   r8, r0
@@ -241,116 +236,52 @@ getBombCountAround_Pi16_Pi16:
         ; 46:2 for dr <= 1
         ; move count.2{r12}, count.1{r0}
         ld   r12, r0
-        ; move dr.2{r0}, dr.1{r1}
-        ld   r0, r1
-        ld   r1, r2
+        ; move dr.2{r13}, dr.1{r1}
+        ld   r14, r2
+        ld   r13, r1
         jr   for_4
 
 for_4_body:
-        ; move r.1{r2}, param.row{r8}
-        ld   r2, r8
-        ld   r3, r9
-        ; add r.1{r2}, dr.2{r0}
-        add  r3, r1
-        adc  r2, r0
-        ; addrof memVarAddr{r14}, dr.2
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], dr.2{r0}
-        lde  @rr14, r0
-        incw r14
-        lde  @rr14, r1
-        decw r14
+        ; move r.1{r15}, param.row{r8}
+        ld   %30, r9
+        ld   r15, r8
+        ; add r.1{r15}, dr.2{r13}
+        add  %30, r14
+        adc  r15, r13
         ; const dc.1{r0}, -1
         ld   r0, #%ff
         ld   r1, #%ff
         ; 48:3 for dc <= 1
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], r.1{r2}
-        lde  @rr14, r2
-        incw r14
-        lde  @rr14, r3
-        decw r14
+        ; move dc.2{r17}, dc.1{r0}
+        ld   %32, r1
+        ld   %31, r0
         jr   for_5
 
 for_5_body:
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; load r.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
-        ; move c.1{r4}, param.column{r10}
-        ld   r4, r10
-        ld   r5, r11
-        ; add c.1{r4}, dc.2{r0}
-        add  r5, r1
-        adc  r4, r0
-        ; addrof memVarAddr{r14}, dc.2
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0c
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], dc.2{r0}
-        lde  @rr14, r0
-        incw r14
-        lde  @rr14, r1
-        decw r14
+        ; move c.1{r19}, param.column{r10}
+        ld   %34, r11
+        ld   %33, r10
+        ; add c.1{r19}, dc.2{r17}
+        add  %34, %32
+        adc  %33, %31
         ; 50:4 if checkCellBounds_Pi16_Pi16([ExprVarAccess[varName=r, index=4, scope=function, type=i16, varIsArray=false, location=50:24], ExprVarAccess[varName=c, index=6, scope=function, type=i16, varIsArray=false, location=50:27]])
-        ; move r.1{r0}, r.1{r2}
-        ld   r0, r2
-        ld   r1, r3
-        ; move c.1{r2}, c.1{r4}
-        ld   r2, r4
-        ld   r3, r5
-        ; addrof memVarAddr{r14}, c.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0e
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], c.1{r4}
-        lde  @rr14, r4
-        incw r14
-        lde  @rr14, r5
-        decw r14
+        ; move r.1{r0}, r.1{r15}
+        ld   r0, r15
+        ld   r1, %30
+        ; move c.1{r2}, c.1{r19}
+        ld   r2, %33
+        ld   r3, %34
         ; call t.8.1{r0} = checkCellBounds_Pi16_Pi16[r.1{r0}, c.1{r2}] -> bool
         call checkCellBounds_Pi16_Pi16
         ; branch t.8.1{r0} equals 0: for_5_continue
         cp   r0, #%00
         jr   eq, for_5_continue
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; load r.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
-        ; move r.1{r0}, r.1{r2}
-        ld   r0, r2
-        ld   r1, r3
-        ; addrof memVarAddr{r14}, c.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0e
-        adc  r14, #%00
-        ; load c.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
+        ; move r.1{r0}, r.1{r15}
+        ld   r0, r15
+        ld   r1, %30
+        ; move c.1{r2}, c.1{r19}
+        ld   r2, %33
+        ld   r3, %34
         ; call cell.1{r0} = getCell_Pi16_Pi16[r.1{r0}, c.1{r2}] -> u8
         call getCell_Pi16_Pi16
         ; 52:5 if isBomb_Pu8([ExprVarAccess[varName=cell, index=7, scope=function, type=u8, varIsArray=false, location=52:16]])
@@ -366,50 +297,47 @@ for_5_body:
         ; move count.4{r12}, count.5{r0}
         ld   r12, r0
 for_5_continue:
-        ; addrof memVarAddr{r14}, dc.2
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0c
-        adc  r14, #%00
-        ; load dc.2{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        incw r14
-        lde  r1, @rr14
-        decw r14
+        ; move dc.4{r0}, dc.2{r17}
+        ld   r0, %31
+        ld   r1, %32
         ; add dc.4{r0}, 1
         incw r0
+        ; move dc.2{r17}, dc.4{r0}
+        ld   %32, r1
+        ld   %31, r0
 for_5:
-        ; branch dc.2{r0} lteq 1: for_5_body
-        cp   r0, #%00
+        ; branch dc.2{r17} lteq 1: for_5_body
+        cp   %31, #%00
         jr   lt, for_5_body
         jr   ne, .lt8
-        cp   r1, #%01
+        cp   %32, #%01
         jr   ule, for_5_body
 .lt8:
-        ; addrof memVarAddr{r14}, dr.2
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load dr.2{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        incw r14
-        lde  r1, @rr14
-        decw r14
+        ; move dr.4{r0}, dr.2{r13}
+        ld   r0, r13
+        ld   r1, r14
         ; add dr.4{r0}, 1
         incw r0
+        ; move dr.2{r13}, dr.4{r0}
+        ld   r14, r1
+        ld   r13, r0
 for_4:
-        ; branch dr.2{r0} lteq 1: for_4_body
-        cp   r0, #%00
+        ; branch dr.2{r13} lteq 1: for_4_body
+        cp   r13, #%00
         jr   lt, for_4_body
         jr   ne, .lt9
-        cp   r1, #%01
+        cp   r14, #%01
         jr   ule, for_4_body
 .lt9:
         ; 58:9 return count
         ; move count.2{r0}, count.2{r12}
         ld   r0, r12
         ; restore clobbered non-volatile registers
+        pop  %34
+        pop  %33
+        pop  %32
+        pop  %31
+        pop  %30
         pop  r15
         pop  r14
         pop  r13
@@ -418,12 +346,6 @@ for_4:
         pop  r10
         pop  r9
         pop  r8
-        ld   %40, SPH
-        ld   %41, SPL
-        add  %41, #%08
-        adc  %40, #%00
-        ld   SPL, %41
-        ld   SPH, %40
         ret
 
         ; u8 getSpacer_Pi16_Pi16_Pi16_Pi16
@@ -1092,13 +1014,7 @@ for_25:
         ; void initField_Pi16_Pi16
         ; arg curr_r (i16): r0
         ; arg curr_c (i16): r2
-        ; var row.1 (i16): SP+8
-        ; var column.1 (i16): SP+10
 initField_Pi16_Pi16:
-        decw SPH
-        decw SPH
-        decw SPH
-        decw SPH
         ; save clobbered non-volatile registers
         push r8
         push r9
@@ -1108,6 +1024,8 @@ initField_Pi16_Pi16:
         push r13
         push r14
         push r15
+        push %30
+        push %31
         ; move param.curr_r{r8}, curr_r{r0}
         ld   r9, r1
         ld   r8, r0
@@ -1126,71 +1044,41 @@ initField_Pi16_Pi16:
 for_27_body:
         ; call t.5.1{r0} = random16[] -> i16
         call random16
-        ; mod row.1{r0}, 20
-        ld   %12, r0
-        ld   %13, r1
+        ; move row.1{r14}, t.5.1{r0}
+        ld   r15, r1
+        ld   r14, r0
+        ; mod row.1{r14}, 20
+        ld   %12, r14
+        ld   %13, r15
         ld   %14, #%00
         ld   %15, #%14
         srp  #%10
         call %011F ; mod
         srp  #%20
-        ld   r0, %12
-        ld   r1, %13
-        ; addrof memVarAddr{r14}, row.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], row.1{r0}
-        lde  @rr14, r0
-        incw r14
-        lde  @rr14, r1
-        decw r14
+        ld   r14, %12
+        ld   r15, %13
         ; call t.6.1{r0} = random16[] -> i16
         call random16
-        ; move column.1{r2}, t.6.1{r0}
-        ld   r3, r1
-        ld   r2, r0
-        ; mod column.1{r2}, 40
-        ld   %12, r2
-        ld   %13, r3
+        ; move column.1{r16}, t.6.1{r0}
+        ld   %31, r1
+        ld   %30, r0
+        ; mod column.1{r16}, 40
+        ld   %12, %30
+        ld   %13, %31
         ld   %14, #%00
         ld   %15, #%28
         srp  #%10
         call %011F ; mod
         srp  #%20
-        ld   r2, %12
-        ld   r3, %13
-        ; addrof memVarAddr{r14}, column.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], column.1{r2}
-        lde  @rr14, r2
-        incw r14
-        lde  @rr14, r3
-        decw r14
+        ld   %30, %12
+        ld   %31, %13
         ; 178:3 if abs_Pi16([ExprBinary[op=-, type=i16, left=ExprVarAccess[varName=row, index=3, scope=function, type=i16, varIsArray=false, location=178:11], right=ExprVarAccess[varName=curr_r, index=0, scope=parameter, type=i16, varIsArray=false, location=178:20], location=178:18]]) > 1 || abs_Pi16([ExprBinary[op=-, type=i16, left=ExprVarAccess[varName=column, index=4, scope=function, type=i16, varIsArray=false, location=179:11], right=ExprVarAccess[varName=curr_c, index=1, scope=parameter, type=i16, varIsArray=false, location=179:20], location=179:18]]) > 1
-        ; addrof memVarAddr{r14}, row.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load row.1{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        incw r14
-        lde  r1, @rr14
-        decw r14
-        ; move t.8.1{r2}, row.1{r0}
-        ld   r3, r1
-        ld   r2, r0
-        ; sub t.8.1{r2}, param.curr_r{r8}
-        sub  r3, r9
-        sbc  r2, r8
-        ; move t.8.1{r0}, t.8.1{r2}
-        ld   r0, r2
-        ld   r1, r3
+        ; move t.8.1{r0}, row.1{r14}
+        ld   r0, r14
+        ld   r1, r15
+        ; sub t.8.1{r0}, param.curr_r{r8}
+        sub  r1, r9
+        sbc  r0, r8
         ; call t.7.1{r0} = abs_Pi16[t.8.1{r0}] -> i16
         call abs_Pi16
         ; branch t.7.1{r0} gt 1: if_28_then
@@ -1200,19 +1088,9 @@ for_27_body:
         cp   r1, #%01
         jr   ugt, if_28_then
 .gt21:
-        ; addrof memVarAddr{r14}, column.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; load column.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
-        ; move t.10.1{r0}, column.1{r2}
-        ld   r0, r2
-        ld   r1, r3
+        ; move t.10.1{r0}, column.1{r16}
+        ld   r0, %30
+        ld   r1, %31
         ; sub t.10.1{r0}, param.curr_c{r10}
         sub  r1, r11
         sbc  r0, r10
@@ -1226,26 +1104,12 @@ for_27_body:
         jr   ule, for_27_continue
 .lt22:
 if_28_then:
-        ; addrof memVarAddr{r14}, row.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load row.1{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        incw r14
-        lde  r1, @rr14
-        decw r14
-        ; addrof memVarAddr{r14}, column.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; load column.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
+        ; move row.1{r0}, row.1{r14}
+        ld   r0, r14
+        ld   r1, r15
+        ; move column.1{r2}, column.1{r16}
+        ld   r2, %30
+        ld   r3, %31
         ; const arg.4.2{r4}, 1
         ld   r4, #%01
         ; call setCell_Pi16_Pi16_Pu8[row.1{r0}, column.1{r2}, arg.4.2{r4}]
@@ -1268,6 +1132,8 @@ for_27:
         jr   ugt, for_27_body
 .gt23:
         ; restore clobbered non-volatile registers
+        pop  %31
+        pop  %30
         pop  r15
         pop  r14
         pop  r13
@@ -1276,26 +1142,12 @@ for_27:
         pop  r10
         pop  r9
         pop  r8
-        incw SPH
-        incw SPH
-        incw SPH
-        incw SPH
         ret
 
         ; void maybeRevealAround_Pi16_Pi16
         ; arg row (i16): r0
         ; arg column (i16): r2
-        ; var r.1 (i16): SP+8
-        ; var dc.2 (i16): SP+10
-        ; var c.1 (i16): SP+12
-        ; var cell.1 (u8): SP+14
 maybeRevealAround_Pi16_Pi16:
-        ld   %40, SPH
-        ld   %41, SPL
-        sub  %41, #%07
-        sbc  %40, #%00
-        ld   SPH, %40
-        ld   SPL, %41
         ; save clobbered non-volatile registers
         push r8
         push r9
@@ -1305,6 +1157,11 @@ maybeRevealAround_Pi16_Pi16:
         push r13
         push r14
         push r15
+        push %30
+        push %31
+        push %32
+        push %33
+        push %34
         ; move param.row{r8}, row{r0}
         ld   r9, r1
         ld   r8, r0
@@ -1327,238 +1184,105 @@ maybeRevealAround_Pi16_Pi16:
         jr   for_31
 
 for_31_body:
-        ; move r.1{r2}, param.row{r8}
-        ld   r2, r8
-        ld   r3, r9
-        ; add r.1{r2}, dr.2{r12}
-        add  r3, r13
-        adc  r2, r12
+        ; move r.1{r14}, param.row{r8}
+        ld   r15, r9
+        ld   r14, r8
+        ; add r.1{r14}, dr.2{r12}
+        add  r15, r13
+        adc  r14, r12
         ; const dc.1{r0}, -1
         ld   r0, #%ff
         ld   r1, #%ff
         ; 192:3 for dc <= 1
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], r.1{r2}
-        lde  @rr14, r2
-        incw r14
-        lde  @rr14, r3
-        decw r14
+        ; move dc.2{r16}, dc.1{r0}
+        ld   %31, r1
+        ld   %30, r0
         jr   for_32
 
 for_32_body:
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load r.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
         ; branch dr.2{r12} notequals 0: if_33_end
         cp   r13, #%00
         jr   ne, if_33_end
         cp   r12, #%00
         jr   ne, if_33_end
-        ; branch dc.2{r0} notequals 0: if_33_end
-        cp   r1, #%00
-        jr   ne, if_33_end
-        cp   r0, #%00
-        jr   ne, if_33_end
-        ; addrof memVarAddr{r14}, dc.2
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], dc.2{r0}
-        lde  @rr14, r0
-        incw r14
-        lde  @rr14, r1
-        decw r14
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        jr   for_32_continue
-
+        ; branch dc.2{r16} equals 0: for_32_continue, if_33_end
+        cp   %31, #%00
+        jr   ne, .notEquals24
+        cp   %30, #%00
+        jr   eq, for_32_continue
+.notEquals24:
 if_33_end:
-        ; move c.1{r4}, param.column{r10}
-        ld   r4, r10
-        ld   r5, r11
-        ; add c.1{r4}, dc.2{r0}
-        add  r5, r1
-        adc  r4, r0
-        ; addrof memVarAddr{r14}, dc.2
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], dc.2{r0}
-        lde  @rr14, r0
-        incw r14
-        lde  @rr14, r1
-        decw r14
+        ; move c.1{r18}, param.column{r10}
+        ld   %33, r11
+        ld   %32, r10
+        ; add c.1{r18}, dc.2{r16}
+        add  %33, %31
+        adc  %32, %30
         ; 198:4 if !checkCellBounds_Pi16_Pi16([ExprVarAccess[varName=r, index=3, scope=function, type=i16, varIsArray=false, location=198:25], ExprVarAccess[varName=c, index=5, scope=function, type=i16, varIsArray=false, location=198:28]])
-        ; move r.1{r0}, r.1{r2}
-        ld   r0, r2
-        ld   r1, r3
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], r.1{r2}
-        lde  @rr14, r2
-        incw r14
-        lde  @rr14, r3
-        decw r14
-        ; move c.1{r2}, c.1{r4}
-        ld   r2, r4
-        ld   r3, r5
-        ; addrof memVarAddr{r14}, c.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0c
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], c.1{r4}
-        lde  @rr14, r4
-        incw r14
-        lde  @rr14, r5
-        decw r14
+        ; move r.1{r0}, r.1{r14}
+        ld   r0, r14
+        ld   r1, r15
+        ; move c.1{r2}, c.1{r18}
+        ld   r2, %32
+        ld   r3, %33
         ; call t.8.1{r0} = checkCellBounds_Pi16_Pi16[r.1{r0}, c.1{r2}] -> bool
         call checkCellBounds_Pi16_Pi16
         ; branch t.8.1{r0} equals 0: for_32_continue
         cp   r0, #%00
         jr   eq, for_32_continue
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load r.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
-        ; move r.1{r0}, r.1{r2}
-        ld   r0, r2
-        ld   r1, r3
-        ; addrof memVarAddr{r14}, c.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0c
-        adc  r14, #%00
-        ; load c.1{r4}, [memVarAddr{r14}]
-        lde  r4, @rr14
-        incw r14
-        lde  r5, @rr14
-        decw r14
-        ; move c.1{r2}, c.1{r4}
-        ld   r2, r4
-        ld   r3, r5
+        ; move r.1{r0}, r.1{r14}
+        ld   r0, r14
+        ld   r1, r15
+        ; move c.1{r2}, c.1{r18}
+        ld   r2, %32
+        ld   r3, %33
         ; call cell.1{r0} = getCell_Pi16_Pi16[r.1{r0}, c.1{r2}] -> u8
         call getCell_Pi16_Pi16
-        ; move cell.1{r1}, cell.1{r0}
-        ld   r1, r0
+        ; move cell.1{r20}, cell.1{r0}
+        ld   %34, r0
         ; 203:4 if isOpen_Pu8([ExprVarAccess[varName=cell, index=6, scope=function, type=u8, varIsArray=false, location=203:15]])
-        ; addrof memVarAddr{r14}, cell.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0e
-        adc  r14, #%00
-        ; store [memVarAddr{r14}], cell.1{r1}
-        lde  @rr14, r1
         ; call t.9.1{r0} = isOpen_Pu8[cell.1{r0}] -> bool
         call isOpen_Pu8
         ; branch t.9.1{r0} notequals 0: for_32_continue
         cp   r0, #%00
         jr   ne, for_32_continue
-        ; load cell.1{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        ; move t.10.1{r4}, cell.1{r0}
-        ld   r4, r0
+        ; move t.10.1{r4}, cell.1{r20}
+        ld   r4, %34
         ; or t.10.1{r4}, 2
         or  r4, #%02
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load r.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
-        ; move r.1{r0}, r.1{r2}
-        ld   r0, r2
-        ld   r1, r3
-        ; addrof memVarAddr{r14}, c.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0c
-        adc  r14, #%00
-        ; load c.1{r5}, [memVarAddr{r14}]
-        lde  r5, @rr14
-        incw r14
-        lde  r6, @rr14
-        decw r14
-        ; move c.1{r2}, c.1{r5}
-        ld   r2, r5
-        ld   r3, r6
+        ; move r.1{r0}, r.1{r14}
+        ld   r0, r14
+        ld   r1, r15
+        ; move c.1{r2}, c.1{r18}
+        ld   r2, %32
+        ld   r3, %33
         ; call setCell_Pi16_Pi16_Pu8[r.1{r0}, c.1{r2}, t.10.1{r4}]
         call setCell_Pi16_Pi16_Pu8
-        ; addrof memVarAddr{r14}, r.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%08
-        adc  r14, #%00
-        ; load r.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
-        ; move r.1{r0}, r.1{r2}
-        ld   r0, r2
-        ld   r1, r3
-        ; addrof memVarAddr{r14}, c.1
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0c
-        adc  r14, #%00
-        ; load c.1{r2}, [memVarAddr{r14}]
-        lde  r2, @rr14
-        incw r14
-        lde  r3, @rr14
-        decw r14
+        ; move r.1{r0}, r.1{r14}
+        ld   r0, r14
+        ld   r1, r15
+        ; move c.1{r2}, c.1{r18}
+        ld   r2, %32
+        ld   r3, %33
         ; call maybeRevealAround_Pi16_Pi16[r.1{r0}, c.1{r2}]
         call maybeRevealAround_Pi16_Pi16
 for_32_continue:
-        ; addrof memVarAddr{r14}, dc.2
-        ld   r14, SPH
-        ld   r15, SPL
-        add  r15, #%0a
-        adc  r14, #%00
-        ; load dc.2{r0}, [memVarAddr{r14}]
-        lde  r0, @rr14
-        incw r14
-        lde  r1, @rr14
-        decw r14
+        ; move dc.5{r0}, dc.2{r16}
+        ld   r0, %30
+        ld   r1, %31
         ; add dc.5{r0}, 1
         incw r0
+        ; move dc.2{r16}, dc.5{r0}
+        ld   %31, r1
+        ld   %30, r0
 for_32:
-        ; branch dc.2{r0} lteq 1: for_32_body
-        cp   r0, #%00
+        ; branch dc.2{r16} lteq 1: for_32_body
+        cp   %30, #%00
         jr   lt, for_32_body
-        jr   ne, .lt24
-        cp   r1, #%01
+        jr   ne, .lt25
+        cp   %31, #%01
         jr   ule, for_32_body
-.lt24:
+.lt25:
         ; move dr.4{r0}, dr.2{r12}
         ld   r0, r12
         ld   r1, r13
@@ -1571,12 +1295,17 @@ for_31:
         ; branch dr.2{r12} lteq 1: for_31_body, maybeRevealAround_Pi16_Pi16_ret
         cp   r12, #%00
         jr   lt, for_31_body
-        jr   ne, .lt25
+        jr   ne, .lt26
         cp   r13, #%01
         jr   ule, for_31_body
-.lt25:
+.lt26:
 maybeRevealAround_Pi16_Pi16_ret:
         ; restore clobbered non-volatile registers
+        pop  %34
+        pop  %33
+        pop  %32
+        pop  %31
+        pop  %30
         pop  r15
         pop  r14
         pop  r13
@@ -1585,12 +1314,6 @@ maybeRevealAround_Pi16_Pi16_ret:
         pop  r10
         pop  r9
         pop  r8
-        ld   %40, SPH
-        ld   %41, SPL
-        add  %41, #%07
-        adc  %40, #%00
-        ld   SPL, %41
-        ld   SPH, %40
         ret
 
         ; void main
@@ -1648,16 +1371,16 @@ if_38_end:
         ; 231:3 if chr == 27
         ; branch chr.1{r0} equals 27: main_ret
         cp   r1, #%1b
-        jr   ne, .notEquals26
-        cp   r0, #%00
-        jr   eq, main_ret
-.notEquals26:
-        ; branch chr.1{r0} equals 3: if_41_then
-        cp   r1, #%03
         jr   ne, .notEquals27
         cp   r0, #%00
-        jr   eq, if_41_then
+        jr   eq, main_ret
 .notEquals27:
+        ; branch chr.1{r0} equals 3: if_41_then
+        cp   r1, #%03
+        jr   ne, .notEquals28
+        cp   r0, #%00
+        jr   eq, if_41_then
+.notEquals28:
         ; branch chr.1{r0} notequals 4: if_42_else, if_42_then
         cp   r1, #%04
         jr   ne, if_42_else

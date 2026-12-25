@@ -128,7 +128,7 @@ public interface LSArchitecture {
 
 		@Override
 		public int registerCount() {
-			return 16;
+			return 32;
 		}
 
 		@Override

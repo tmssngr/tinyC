@@ -671,6 +671,9 @@ final class Z8AsmWriter extends AsmWriter {
 	@Override
 	protected void writeMemLoad(int targetReg, Type type, int addrReg) throws IOException {
 		Utils.assertTrue((addrReg & 1) == 0);
+		Utils.assertTrue(Utils.isInInterval(targetReg, 0, 15));
+		Utils.assertTrue(Utils.isInInterval(addrReg, 0, 15));
+
 		final int byteCount = getByteCount(type);
 		for (int i = 0; i < byteCount; i++, targetReg++) {
 			if (i > 0) {
@@ -693,6 +696,9 @@ final class Z8AsmWriter extends AsmWriter {
 	@Override
 	protected void writeMemStore(int addrReg, int valueReg, Type type) throws IOException {
 		Utils.assertTrue((addrReg & 1) == 0);
+		Utils.assertTrue(Utils.isInInterval(addrReg, 0, 15));
+		Utils.assertTrue(Utils.isInInterval(valueReg, 0, 15));
+
 		final int byteCount = getByteCount(type);
 		for (int i = 0; i < byteCount; i++, valueReg++) {
 			if (i > 0) {
@@ -1151,7 +1157,12 @@ final class Z8AsmWriter extends AsmWriter {
 	}
 
 	private String regName(int reg) {
-		return "r" + reg;
+		Utils.assertTrue(reg >= 0);
+		Utils.assertTrue(reg < 32);
+		if (reg < 16) {
+			return "r" + reg;
+		}
+		return '%' + Utils.toHex(reg + 0x20, 2);
 	}
 
 	private int getByteCount(Type type) {
