@@ -374,6 +374,15 @@ final class LSInterval {
 		return false;
 	}
 
+	@Nullable
+	public LSInterval getNextSplit() {
+		return nextSplit;
+	}
+
+	public int getFreeUntil(LSInterval interval) {
+		return LSRange.getIntersectionFreeUntil(ranges, interval.ranges);
+	}
+
 	@NotNull
 	private Pair<IRVar, IRVar> createTransition(int registerFrom, int registerTo, @NotNull IRVar var) {
 		Utils.assertTrue(registerFrom != registerTo);
@@ -398,15 +407,6 @@ final class LSInterval {
 
 	private boolean isBetweenFromAndTo(int pos) {
 		return getFrom() <= pos && pos <= getTo();
-	}
-
-	@Nullable
-	public LSInterval getNextSplit() {
-		return nextSplit;
-	}
-
-	public int getFreeUntil(LSInterval interval) {
-		return LSRange.getIntersectionFreeUntil(ranges, interval.ranges);
 	}
 
 	private boolean isFixed() {
