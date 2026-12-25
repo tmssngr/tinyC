@@ -27,12 +27,14 @@ final class LSAlgorithm {
 	private final Map<IRVar, LSInterval> varIntervals;
 	private final LSAlgorithmLogger logger;
 	private final int registerCount;
+	private final int workingRegisterCount;
 	@Nullable private final Type pointerIntType;
 
 	private LSAlgorithm(@NotNull Map<IRVar, LSInterval> varIntervals, @NotNull List<LSInterval> fixedIntervals, int registerCount, @Nullable Type pointerIntType, @NotNull LSAlgorithmLogger logger) {
 		Utils.assertTrue(registerCount > 1);
 		this.varIntervals = varIntervals;
 		this.registerCount = registerCount;
+		this.workingRegisterCount = pointerIntType != null ? Math.min(16, registerCount) : registerCount;
 		this.pointerIntType = pointerIntType;
 		this.logger = logger;
 
@@ -111,7 +113,7 @@ final class LSAlgorithm {
 	}
 
 	private boolean tryAllocateFree(LSInterval current) {
-		final RegisterPositions registersFreeUntil = new RegisterPositions(registerCount);
+		final RegisterPositions registersFreeUntil = newRegisterPositions(current);
 		prepareFreeUntil(current, registersFreeUntil);
 		registersFreeUntil.log("free until:", logger);
 
@@ -266,8 +268,8 @@ final class LSAlgorithm {
 	 * this frees a register as long as possible.
 	 */
 	private void allocateBlockedReg(LSInterval current) {
-		final RegisterPositions registersUsedNext = new RegisterPositions(registerCount);
-		final RegisterPositions registersBlockedNext = new RegisterPositions(registerCount);
+		final RegisterPositions registersUsedNext = newRegisterPositions(current);
+		final RegisterPositions registersBlockedNext = newRegisterPositions(current);
 
 		final int registerAmount = getRegisterAmount(current);
 		final RegisterAffinity affinity = affinityFor(current);
@@ -464,6 +466,11 @@ final class LSAlgorithm {
 		return null;
 	}
 
+	private RegisterPositions newRegisterPositions(LSInterval current) {
+		final int limit = current.requiresWorkingRegister() ? workingRegisterCount : registerCount;
+		return new RegisterPositions(registerCount, limit);
+	}
+
 	private void addToUnhandled(LSInterval split) {
 		split.setRegister(-1);
 
@@ -490,6 +497,9 @@ final class LSAlgorithm {
 
 		if (affinityFor(current) == RegisterAffinity.EVEN) {
 			Utils.assertTrue((reg & 1) == 0);
+		}
+		if (current.requiresWorkingRegister()) {
+			Utils.assertTrue(reg + getRegisterAmount(current) <= workingRegisterCount);
 		}
 
 		logger.log(current.getName() + ": assigned r" + reg);
@@ -520,9 +530,15 @@ final class LSAlgorithm {
 
 	static final class RegisterPositions {
 		private final int[] positions;
+		private final int limit;
 
 		public RegisterPositions(int registerCount) {
+			this(registerCount, registerCount);
+		}
+
+		public RegisterPositions(int registerCount, int limit) {
 			positions = new int[registerCount];
+			this.limit = limit;
 			Arrays.fill(positions, Integer.MAX_VALUE);
 		}
 
@@ -532,19 +548,21 @@ final class LSAlgorithm {
 		}
 
 		public void setMinPos(int pos, int register, int registerAmount) {
-			for (; registerAmount > 0; registerAmount--, register++) {
+			for (; registerAmount > 0 && register < limit; registerAmount--, register++) {
 				final int prev = positions[register];
 				positions[register] = Math.min(pos, prev);
 			}
 		}
 
 		public int get(int register, int registerAmount) {
-			Utils.assertTrue(register <= positions.length - registerAmount);
+			if (register < 0 || register >= limit || registerAmount > limit - register) {
+				return -1;
+			}
 
 			int minPos = positions[register];
 			while (--registerAmount > 0) {
 				register++;
-				if (register >= positions.length) {
+				if (register >= limit) {
 					return -1;
 				}
 				minPos = Math.min(minPos, positions[register]);
@@ -553,7 +571,7 @@ final class LSAlgorithm {
 		}
 
 		public int getExact(int to, int registerAmount, boolean onlyEvenRegisters) {
-			for (int reg = 0, amount = registerAmount; reg < positions.length; reg++) {
+			for (int reg = 0, amount = registerAmount; reg < limit; reg++) {
 				final int pos = positions[reg];
 				if (pos != to) {
 					amount = registerAmount;
@@ -576,7 +594,7 @@ final class LSAlgorithm {
 		}
 
 		public int getFirstFit(int to, int registerAmount, boolean onlyEvenRegisters) {
-			final int highestReg = positions.length - registerAmount;
+			final int highestReg = limit - registerAmount;
 			for (int reg = 0; reg <= highestReg; reg += onlyEvenRegisters ? 2 : 1) {
 				if (get(reg, registerAmount) >= to) {
 					return reg;
@@ -586,7 +604,7 @@ final class LSAlgorithm {
 		}
 
 		public int getMax(int registerAmount, boolean onlyEvenRegisters) {
-			final int highestReg = positions.length - registerAmount;
+			final int highestReg = limit - registerAmount;
 			int maxReg = -1;
 			int max = 0;
 			for (int reg = 0; reg <= highestReg; reg += onlyEvenRegisters ? 2 : 1) {
