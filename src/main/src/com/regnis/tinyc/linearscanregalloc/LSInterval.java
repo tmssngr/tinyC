@@ -267,6 +267,30 @@ final class LSInterval {
 		return null;
 	}
 
+	/**
+	 * The position of the first use that requires an even working register, or -1 if none.
+	 */
+	public int firstEvenUsePos() {
+		for (LSUse use : uses) {
+			if (use.constraint() == LSUse.RegisterConstraint.EVEN_WORKING) {
+				return use.pos();
+			}
+		}
+		return -1;
+	}
+
+	/**
+	 * The position of the first use with a register constraint, or -1 if none.
+	 */
+	public int firstConstrainedUsePos() {
+		for (LSUse use : uses) {
+			if (use.constraint() != LSUse.RegisterConstraint.NONE) {
+				return use.pos();
+			}
+		}
+		return -1;
+	}
+
 	public void truncateFirstRangeTo(int pos) {
 		Utils.assertTrue(pos >= 0);
 		Utils.assertTrue(ranges.size() > 0);
@@ -384,6 +408,35 @@ final class LSInterval {
 
 	public int getFreeUntil(LSInterval interval) {
 		return LSRange.getIntersectionFreeUntil(ranges, interval.ranges);
+	}
+
+	/**
+	 * Whether this interval must start at an even register, e.g. to hold a pointer (an address).
+	 *
+	 * <p>The even-boundary split makes every even use the first use of its own interval, so the
+	 * first use alone usually decides the even requirement. The exception is an even use that sits
+	 * at the very end of the interval: it cannot be split off into its own node, so it forces the
+	 * whole interval to be even.
+	 */
+	public boolean requiresEvenRegister() {
+		final LSUse firstUse = getUsedNext(0);
+		if (firstUse != null && firstUse.constraint() == LSUse.RegisterConstraint.EVEN_WORKING) {
+			return true;
+		}
+		final int firstEvenUse = firstEvenUsePos();
+		return firstEvenUse >= getTo();
+	}
+
+	/**
+	 * Whether this interval must use one of the working registers 0-15.
+	 */
+	public boolean requiresWorkingRegister() {
+		final LSUse firstUse = getUsedNext(0);
+		if (firstUse != null && firstUse.constraint() != LSUse.RegisterConstraint.NONE) {
+			return true;
+		}
+		final int firstConstrainedUse = firstConstrainedUsePos();
+		return firstConstrainedUse >= getTo();
 	}
 
 	@NotNull

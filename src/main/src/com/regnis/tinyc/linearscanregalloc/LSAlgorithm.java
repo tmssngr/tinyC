@@ -73,6 +73,10 @@ final class LSAlgorithm {
 			logger.log("Inactive:", inactive);
 			logger.log("Current '" + current.toDebugString() + ":", current);
 
+			final LSInterval registerPart = splitRegisterBoundary(current);
+			if (registerPart != null) {
+				addToUnhandled(registerPart);
+			}
 			if (!tryAllocateFree(current)) {
 				allocateBlockedReg(current);
 			}
@@ -114,10 +118,10 @@ final class LSAlgorithm {
 		final int currentTo = current.getTo();
 
 		final int registerAmount = getRegisterAmount(current);
-		final boolean onlyEvenRegisters = isOnlyEvenRegisters(current.var());
+		final RegisterAffinity affinity = affinityFor(current);
 
 		final int registerHint = current.getRegisterHint();
-		int reg = getIdealRegister(registerHint, currentTo, registerAmount, registersFreeUntil, onlyEvenRegisters);
+		int reg = getIdealRegister(registerHint, currentTo, registerAmount, registersFreeUntil, affinity);
 		if (reg < 0) {
 			return false;
 		}
@@ -143,7 +147,7 @@ final class LSAlgorithm {
 		}
 
 		final int splitEnd = getIdealSplitEnd(current, maxFreeUntil);
-		reg = getIdealRegister(registerHint, splitEnd, registerAmount, registersFreeUntil, onlyEvenRegisters);
+		reg = getIdealRegister(registerHint, splitEnd, registerAmount, registersFreeUntil, affinity);
 		Utils.assertTrue(reg >= 0);
 		setRegister(current, reg);
 		final LSInterval split = truncateAndSplit(current, splitEnd);
@@ -157,30 +161,74 @@ final class LSAlgorithm {
 		return true;
 	}
 
-	private boolean isOnlyEvenRegisters(IRVar var) {
-		final Type type = var.type();
-		return pointerIntType != null && type.isPointer();
+	private RegisterAffinity affinityFor(@NotNull LSInterval interval) {
+		if (pointerIntType == null) {
+			return RegisterAffinity.ANY;
+		}
+		if (interval.requiresEvenRegister()) {
+			return RegisterAffinity.EVEN;
+		}
+		if (interval.var().type().isPointer()) {
+			return RegisterAffinity.PREFER_EVEN;
+		}
+		return RegisterAffinity.ANY;
 	}
 
-	private int getIdealRegister(int registerHint, int endExclusive, int registerAmount, RegisterPositions registersFreeUntil, boolean onlyEvenRegisters) {
+	private int getIdealRegister(int registerHint, int endExclusive, int registerAmount, RegisterPositions registersFreeUntil, RegisterAffinity affinity) {
 		if (registerHint >= 0) {
-			Utils.assertTrue(!onlyEvenRegisters || (registerHint & 1) == 0);
+			if (affinity == RegisterAffinity.EVEN) {
+				Utils.assertTrue((registerHint & 1) == 0);
+			}
 			if (registersFreeUntil.get(registerHint, registerAmount) >= endExclusive) {
 				return registerHint;
 			}
 		}
 
+		// For EVEN and PREFER_EVEN, first look for an even register that fits.
+		if (affinity == RegisterAffinity.EVEN || affinity == RegisterAffinity.PREFER_EVEN) {
+			final int evenReg = findFittingRegister(registersFreeUntil, endExclusive, registerAmount, true);
+			if (evenReg >= 0) {
+				return evenReg;
+			}
+		}
+
+		if (affinity == RegisterAffinity.EVEN) {
+			// EVEN-only: fall back to the even max (may not fit, triggering a split).
+			return registersFreeUntil.getMax(registerAmount, true);
+		}
+
+		// ANY, or the PREFER_EVEN fallback: prefer the lowest any-parity register.
+		final int anyReg = findFittingRegister(registersFreeUntil, endExclusive, registerAmount, false);
+		if (anyReg >= 0) {
+			return anyReg;
+		}
+		return registersFreeUntil.getMax(registerAmount, false);
+	}
+
+	/**
+	 * Returns a register that fits until endExclusive (exact fit, then first fit),
+	 * or -1 if none fits. Scans even starts only when onlyEvenRegisters is set.
+	 */
+	private int findFittingRegister(RegisterPositions registersFreeUntil, int endExclusive, int registerAmount, boolean onlyEvenRegisters) {
 		final int exactReg = registersFreeUntil.getExact(endExclusive, registerAmount, onlyEvenRegisters);
 		if (exactReg >= 0) {
 			return exactReg;
 		}
+		return registersFreeUntil.getFirstFit(endExclusive, registerAmount, onlyEvenRegisters);
+	}
 
-		final int firstFitReg = registersFreeUntil.getFirstFit(endExclusive, registerAmount, onlyEvenRegisters);
-		if (firstFitReg >= 0) {
-			return firstFitReg;
+	/**
+	 * The least-used register (max free-until) for spilling.
+	 * Prefers an even start for EVEN and PREFER_EVEN affinities.
+	 */
+	private int maxRegister(RegisterPositions positions, int registerAmount, RegisterAffinity affinity) {
+		if (affinity == RegisterAffinity.EVEN || affinity == RegisterAffinity.PREFER_EVEN) {
+			final int evenReg = positions.getMax(registerAmount, true);
+			if (evenReg >= 0) {
+				return evenReg;
+			}
 		}
-
-		return registersFreeUntil.getMax(registerAmount, onlyEvenRegisters);
+		return positions.getMax(registerAmount, false);
 	}
 
 	private void prepareFreeUntil(LSInterval current, RegisterPositions registersFreeUntil) {
@@ -222,7 +270,7 @@ final class LSAlgorithm {
 		final RegisterPositions registersBlockedNext = new RegisterPositions(registerCount);
 
 		final int registerAmount = getRegisterAmount(current);
-		final boolean onlyEvenRegisters = isOnlyEvenRegisters(current.var());
+		final RegisterAffinity affinity = affinityFor(current);
 		final int from = current.getFrom();
 		prepareUseAndBlockPos(current, registersUsedNext, registersBlockedNext);
 
@@ -232,7 +280,7 @@ final class LSAlgorithm {
 		Utils.assertTrue(firstUse != null);
 
 		final int currentNextUse = firstUse.pos();
-		final int reg = Math.max(registersUsedNext.getMax(registerAmount, onlyEvenRegisters), 0);
+		final int reg = Math.max(maxRegister(registersUsedNext, registerAmount, affinity), 0);
 		final int regUsedNextAt = registersUsedNext.get(reg, registerAmount);
 		if (regUsedNextAt < currentNextUse) {
 			// all active and inactive intervals are used before current, so it is best to spill current
@@ -387,6 +435,35 @@ final class LSAlgorithm {
 		return split;
 	}
 
+	/**
+	 * Splits before the first use that needs a stronger register constraint than the first use.
+	 * Thus an unconstrained head may use absolute registers, while memory operands remain in
+	 * the working-register range. Constraints only get stronger within an interval.
+	 */
+	@Nullable
+	private LSInterval splitRegisterBoundary(@NotNull LSInterval current) {
+		if (current.uses().isEmpty()) {
+			return null;
+		}
+
+		final LSUse firstUse = current.uses().getFirst();
+		final LSUse.RegisterConstraint firstConstraint = firstUse.constraint();
+		for (int i = 1; i < current.uses().size(); i++) {
+			final LSUse use = current.uses().get(i);
+			if (use.constraint().ordinal() > firstConstraint.ordinal()) {
+				if (use.pos() >= current.getTo()) {
+					return null;
+				}
+				final int splitPos = use.pos() - 1;
+				if (splitPos <= current.getFrom()) {
+					return truncateAndSplit(current, use.pos());
+				}
+				return truncateAndSplit(current, splitPos);
+			}
+		}
+		return null;
+	}
+
 	private void addToUnhandled(LSInterval split) {
 		split.setRegister(-1);
 
@@ -411,7 +488,7 @@ final class LSAlgorithm {
 	private void setRegister(LSInterval current, int reg) {
 		Utils.assertTrue(reg >= 0);
 
-		if (isOnlyEvenRegisters(current.var())) {
+		if (affinityFor(current) == RegisterAffinity.EVEN) {
 			Utils.assertTrue((reg & 1) == 0);
 		}
 
@@ -428,6 +505,17 @@ final class LSAlgorithm {
 		    || prevInterval.getFrom() >= interval.getFrom()) {
 			varToInterval.put(var, interval);
 		}
+	}
+
+	/**
+	 * How an interval should be placed relative to even registers:
+	 * ANY allows any start, PREFER_EVEN tries an even start first then falls back to odd,
+	 * EVEN allows an even start only.
+	 */
+	enum RegisterAffinity {
+		ANY,
+		PREFER_EVEN,
+		EVEN
 	}
 
 	static final class RegisterPositions {
