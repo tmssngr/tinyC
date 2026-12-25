@@ -67,7 +67,7 @@ public final class LSRegAlloc {
 			varToInterval = LSAlgorithm.perform(intervalFactory.getVarIntervals(), intervalFactory.getFixedIntervals(), registerCount, z8PointerIntType, logger);
 		}
 		IRVar spillHelper = null;
-		if (varToInterval == null || containsSpills(varToInterval)) {
+		if (varToInterval == null || containsSpills(varToInterval) || needsSpillHelperForStackArguments(varToInterval)) {
 			final IRLocalVarFactory tempVarFactory = new IRLocalVarFactory(varInfos, pointerIntType);
 			spillHelper = tempVarFactory.createPointerVar(MEM_VAR_ADDRESS)
 					.asRegister(spillHelperRegister);
@@ -510,6 +510,30 @@ public final class LSRegAlloc {
 		Utils.assertTrue(target.scope() == VariableScope.register);
 		Utils.assertTrue(source.scope() != VariableScope.register);
 		return new IRAddrOf(target, source, location);
+	}
+
+	private static boolean needsSpillHelperForStackArguments(Map<IRVar, LSInterval> intervals) {
+		for (Map.Entry<IRVar, LSInterval> entry : intervals.entrySet()) {
+			final IRVar var = entry.getKey();
+			if (var.scope() != VariableScope.parameter) {
+				continue;
+			}
+
+			final LSInterval interval = entry.getValue();
+			if (interval.getFrom() > 0) {
+				continue;
+			}
+
+			final LSUse nextUse = interval.getUsedNext(0);
+			if (nextUse == null || nextUse.pos() == 0) {
+				continue;
+			}
+
+			if (interval.register() >= 0) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static boolean containsSpills(Map<IRVar, LSInterval> intervals) {

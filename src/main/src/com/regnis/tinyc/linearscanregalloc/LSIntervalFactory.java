@@ -108,6 +108,17 @@ final class LSIntervalFactory {
 		for (Block block : blocksWithLabels.reversed()) {
 			handleBlock(block.name, block.instructions, block.liveAfter);
 		}
+
+		if (pointerIntType != null) {
+			// Stack parameters can be loaded into their assigned register after
+			// allocation. The load target must be a working register, so keep
+			// parameters that are live from function entry in the working window.
+			for (LSInterval interval : varIntervals) {
+				if (interval.var().scope() == VariableScope.parameter && interval.getFrom() == 0) {
+					interval.constrainUses(RegisterConstraint.WORKING);
+				}
+			}
+		}
 	}
 
 	public void printVarIntervals(int max) {

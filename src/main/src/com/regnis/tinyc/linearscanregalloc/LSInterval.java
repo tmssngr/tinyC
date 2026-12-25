@@ -324,6 +324,13 @@ final class LSInterval {
 		uses.addFirst(LSUse.write(pos, constraint));
 	}
 
+	public void constrainUses(LSUse.RegisterConstraint constraint) {
+		for (int i = 0; i < uses.size(); i++) {
+			final LSUse use = uses.get(i);
+			uses.set(i, new LSUse(use.pos(), use.read(), use.write(), use.constraint().combine(constraint)));
+		}
+	}
+
 	public int getRegisterHint() {
 		return registerHint;
 	}
