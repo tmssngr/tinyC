@@ -339,6 +339,9 @@ final class LSInterval {
 				break;
 			}
 			if (pos == nextFrom) {
+				if (prev.register == next.register) {
+					return null;
+				}
 				return createTransition(prev.register, next.register, var);
 			}
 		}

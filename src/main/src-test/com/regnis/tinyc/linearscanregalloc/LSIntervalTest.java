@@ -121,6 +121,22 @@ public class LSIntervalTest {
 		}
 	}
 
+	@Test
+	public void testGetTransitionAtSameRegister() {
+		// Two contiguous parts that both land in the same register (e.g. a free piece
+		// coalesced with an adjacent even piece) must not produce a transition.
+		final IRVar var = new IRVar("a", 0, VariableScope.function, Type.I16);
+		final LSInterval i0 = LSInterval.testVar(var,
+		                                         List.of(new LSRange(0, 8)),
+		                                         List.of(write(0), read(8)));
+		final LSInterval i1 = i0.truncateAndSplit(4);
+		i0.setRegister(2);
+		i1.setRegister(2);
+		for (int i = 0; i < 9; i++) {
+			assertGetTransitionAt(null, i, i0, var);
+		}
+	}
+
 	private void assertGetSubInterval(@Nullable LSInterval expectedReadInterval, @Nullable LSInterval expectedWriteInterval, int pos, LSInterval i0) {
 		assertSame(expectedReadInterval, i0.getSubInterval(pos, true, false));
 		assertSame(expectedWriteInterval, i0.getSubInterval(pos, false, true));
