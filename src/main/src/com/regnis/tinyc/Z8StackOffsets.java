@@ -19,11 +19,10 @@ final class Z8StackOffsets {
 		final Map<IRVar, Integer> stackArgToOffset = new HashMap<>();
 		final int callArgSpace = determineSpaceForCallArgs(callsArgs, stackArgToOffset, callingConventionProvider);
 
-		//    pushed argument n
-		//    pushed argument n + 1
+		//    incoming stack arguments, staged by the caller
 		//  2 return address
 		//    local vars
-		//    pushed clobbered non-volatile regs
+		//    pushed callee-saved registers
 		//    space for call arguments                                           callArgSpace
 
 		final int localVarAreaBegin = callArgSpace + pushedNonvolatileRegisterCount;

@@ -88,10 +88,6 @@ getBombCountAround_Pi16_Pi16:
  Local variables
 	arg 0: row (i16/2)
 	arg 1: column (i16/2)
-	var 2: dr.2 (i16/2)
-	var 3: r.1 (i16/2)
-	var 4: dc.2 (i16/2)
-	var 5: c.1 (i16/2)
 
 	move param.row{r8}, row{r0}
 	move param.column{r10}, column{r2}
@@ -99,37 +95,25 @@ getBombCountAround_Pi16_Pi16:
 	const dr.1{r1}, -1
 	; 46:2 for dr <= 1
 	move count.2{r12}, count.1{r0}
-	move dr.2{r0}, dr.1{r1}
+	move dr.2{r13}, dr.1{r1}
 	jump for_4
 for_4_body:
-	move r.1{r2}, param.row{r8}
-	add r.1{r2}, dr.2{r0}
-	addrof memVarAddr{r14}, dr.2
-	store [memVarAddr{r14}], dr.2{r0}
+	move r.1{r15}, param.row{r8}
+	add r.1{r15}, dr.2{r13}
 	const dc.1{r0}, -1
 	; 48:3 for dc <= 1
-	addrof memVarAddr{r14}, r.1
-	store [memVarAddr{r14}], r.1{r2}
+	move dc.2{r17}, dc.1{r0}
 	jump for_5
 for_5_body:
-	addrof memVarAddr{r14}, r.1
-	load r.1{r2}, [memVarAddr{r14}]
-	move c.1{r4}, param.column{r10}
-	add c.1{r4}, dc.2{r0}
-	addrof memVarAddr{r14}, dc.2
-	store [memVarAddr{r14}], dc.2{r0}
+	move c.1{r19}, param.column{r10}
+	add c.1{r19}, dc.2{r17}
 	; 50:4 if checkCellBounds_Pi16_Pi16([ExprVarAccess[varName=r, index=4, scope=function, type=i16, varIsArray=false, location=50:24], ExprVarAccess[varName=c, index=6, scope=function, type=i16, varIsArray=false, location=50:27]])
-	move r.1{r0}, r.1{r2}
-	move c.1{r2}, c.1{r4}
-	addrof memVarAddr{r14}, c.1
-	store [memVarAddr{r14}], c.1{r4}
+	move r.1{r0}, r.1{r15}
+	move c.1{r2}, c.1{r19}
 	call t.8.1{r0} = checkCellBounds_Pi16_Pi16[r.1{r0}, c.1{r2}] -> bool
 	branch t.8.1{r0} equals 0: for_5_continue
-	addrof memVarAddr{r14}, r.1
-	load r.1{r2}, [memVarAddr{r14}]
-	move r.1{r0}, r.1{r2}
-	addrof memVarAddr{r14}, c.1
-	load c.1{r2}, [memVarAddr{r14}]
+	move r.1{r0}, r.1{r15}
+	move c.1{r2}, c.1{r19}
 	call cell.1{r0} = getCell_Pi16_Pi16[r.1{r0}, c.1{r2}] -> u8
 	; 52:5 if isBomb_Pu8([ExprVarAccess[varName=cell, index=7, scope=function, type=u8, varIsArray=false, location=52:16]])
 	call t.9.1{r0} = isBomb_Pu8[cell.1{r0}] -> bool
@@ -138,16 +122,16 @@ for_5_body:
 	add count.5{r0}, 1
 	move count.4{r12}, count.5{r0}
 for_5_continue:
-	addrof memVarAddr{r14}, dc.2
-	load dc.2{r0}, [memVarAddr{r14}]
+	move dc.4{r0}, dc.2{r17}
 	add dc.4{r0}, 1
+	move dc.2{r17}, dc.4{r0}
 for_5:
-	branch dc.2{r0} lteq 1: for_5_body
-	addrof memVarAddr{r14}, dr.2
-	load dr.2{r0}, [memVarAddr{r14}]
+	branch dc.2{r17} lteq 1: for_5_body
+	move dr.4{r0}, dr.2{r13}
 	add dr.4{r0}, 1
+	move dr.2{r13}, dr.4{r0}
 for_4:
-	branch dr.2{r0} lteq 1: for_4_body
+	branch dr.2{r13} lteq 1: for_4_body
 	; 58:9 return count
 	move count.2{r0}, count.2{r12}
 
@@ -415,8 +399,6 @@ initField_Pi16_Pi16:
  Local variables
 	arg 0: curr_r (i16/2)
 	arg 1: curr_c (i16/2)
-	var 2: row.1 (i16/2)
-	var 3: column.1 (i16/2)
 
 	move param.curr_r{r8}, curr_r{r0}
 	move param.curr_c{r10}, curr_c{r2}
@@ -426,33 +408,23 @@ initField_Pi16_Pi16:
 	jump for_27
 for_27_body:
 	call t.5.1{r0} = random16[] -> i16
-	mod row.1{r0}, 20
-	addrof memVarAddr{r14}, row.1
-	store [memVarAddr{r14}], row.1{r0}
+	move row.1{r14}, t.5.1{r0}
+	mod row.1{r14}, 20
 	call t.6.1{r0} = random16[] -> i16
-	move column.1{r2}, t.6.1{r0}
-	mod column.1{r2}, 40
-	addrof memVarAddr{r14}, column.1
-	store [memVarAddr{r14}], column.1{r2}
+	move column.1{r16}, t.6.1{r0}
+	mod column.1{r16}, 40
 	; 178:3 if abs_Pi16([ExprBinary[op=-, type=i16, left=ExprVarAccess[varName=row, index=3, scope=function, type=i16, varIsArray=false, location=178:11], right=ExprVarAccess[varName=curr_r, index=0, scope=parameter, type=i16, varIsArray=false, location=178:20], location=178:18]]) > 1 || abs_Pi16([ExprBinary[op=-, type=i16, left=ExprVarAccess[varName=column, index=4, scope=function, type=i16, varIsArray=false, location=179:11], right=ExprVarAccess[varName=curr_c, index=1, scope=parameter, type=i16, varIsArray=false, location=179:20], location=179:18]]) > 1
-	addrof memVarAddr{r14}, row.1
-	load row.1{r0}, [memVarAddr{r14}]
-	move t.8.1{r2}, row.1{r0}
-	sub t.8.1{r2}, param.curr_r{r8}
-	move t.8.1{r0}, t.8.1{r2}
+	move t.8.1{r0}, row.1{r14}
+	sub t.8.1{r0}, param.curr_r{r8}
 	call t.7.1{r0} = abs_Pi16[t.8.1{r0}] -> i16
 	branch t.7.1{r0} gt 1: if_28_then
-	addrof memVarAddr{r14}, column.1
-	load column.1{r2}, [memVarAddr{r14}]
-	move t.10.1{r0}, column.1{r2}
+	move t.10.1{r0}, column.1{r16}
 	sub t.10.1{r0}, param.curr_c{r10}
 	call t.9.1{r0} = abs_Pi16[t.10.1{r0}] -> i16
 	branch t.9.1{r0} lteq 1: for_27_continue, if_28_then
 if_28_then:
-	addrof memVarAddr{r14}, row.1
-	load row.1{r0}, [memVarAddr{r14}]
-	addrof memVarAddr{r14}, column.1
-	load column.1{r2}, [memVarAddr{r14}]
+	move row.1{r0}, row.1{r14}
+	move column.1{r2}, column.1{r16}
 	const arg.4.2{r4}, 1
 	call setCell_Pi16_Pi16_Pu8[row.1{r0}, column.1{r2}, arg.4.2{r4}]
 for_27_continue:
@@ -466,10 +438,6 @@ maybeRevealAround_Pi16_Pi16:
  Local variables
 	arg 0: row (i16/2)
 	arg 1: column (i16/2)
-	var 2: r.1 (i16/2)
-	var 3: dc.2 (i16/2)
-	var 4: c.1 (i16/2)
-	var 5: cell.1 (u8/1)
 
 	move param.row{r8}, row{r0}
 	move param.column{r10}, column{r2}
@@ -481,71 +449,44 @@ maybeRevealAround_Pi16_Pi16:
 	move dr.2{r12}, dr.1{r0}
 	jump for_31
 for_31_body:
-	move r.1{r2}, param.row{r8}
-	add r.1{r2}, dr.2{r12}
+	move r.1{r14}, param.row{r8}
+	add r.1{r14}, dr.2{r12}
 	const dc.1{r0}, -1
 	; 192:3 for dc <= 1
-	addrof memVarAddr{r14}, r.1
-	store [memVarAddr{r14}], r.1{r2}
+	move dc.2{r16}, dc.1{r0}
 	jump for_32
 for_32_body:
-	addrof memVarAddr{r14}, r.1
-	load r.1{r2}, [memVarAddr{r14}]
 	branch dr.2{r12} notequals 0: if_33_end
-	branch dc.2{r0} notequals 0: if_33_end
-	addrof memVarAddr{r14}, dc.2
-	store [memVarAddr{r14}], dc.2{r0}
-	addrof memVarAddr{r14}, r.1
-	jump for_32_continue
+	branch dc.2{r16} equals 0: for_32_continue, if_33_end
 if_33_end:
-	move c.1{r4}, param.column{r10}
-	add c.1{r4}, dc.2{r0}
-	addrof memVarAddr{r14}, dc.2
-	store [memVarAddr{r14}], dc.2{r0}
+	move c.1{r18}, param.column{r10}
+	add c.1{r18}, dc.2{r16}
 	; 198:4 if !checkCellBounds_Pi16_Pi16([ExprVarAccess[varName=r, index=3, scope=function, type=i16, varIsArray=false, location=198:25], ExprVarAccess[varName=c, index=5, scope=function, type=i16, varIsArray=false, location=198:28]])
-	move r.1{r0}, r.1{r2}
-	addrof memVarAddr{r14}, r.1
-	store [memVarAddr{r14}], r.1{r2}
-	move c.1{r2}, c.1{r4}
-	addrof memVarAddr{r14}, c.1
-	store [memVarAddr{r14}], c.1{r4}
+	move r.1{r0}, r.1{r14}
+	move c.1{r2}, c.1{r18}
 	call t.8.1{r0} = checkCellBounds_Pi16_Pi16[r.1{r0}, c.1{r2}] -> bool
 	branch t.8.1{r0} equals 0: for_32_continue
-	addrof memVarAddr{r14}, r.1
-	load r.1{r2}, [memVarAddr{r14}]
-	move r.1{r0}, r.1{r2}
-	addrof memVarAddr{r14}, c.1
-	load c.1{r4}, [memVarAddr{r14}]
-	move c.1{r2}, c.1{r4}
+	move r.1{r0}, r.1{r14}
+	move c.1{r2}, c.1{r18}
 	call cell.1{r0} = getCell_Pi16_Pi16[r.1{r0}, c.1{r2}] -> u8
-	move cell.1{r1}, cell.1{r0}
+	move cell.1{r20}, cell.1{r0}
 	; 203:4 if isOpen_Pu8([ExprVarAccess[varName=cell, index=6, scope=function, type=u8, varIsArray=false, location=203:15]])
-	addrof memVarAddr{r14}, cell.1
-	store [memVarAddr{r14}], cell.1{r1}
 	call t.9.1{r0} = isOpen_Pu8[cell.1{r0}] -> bool
 	branch t.9.1{r0} notequals 0: for_32_continue
-	load cell.1{r0}, [memVarAddr{r14}]
-	move t.10.1{r4}, cell.1{r0}
+	move t.10.1{r4}, cell.1{r20}
 	or t.10.1{r4}, 2
-	addrof memVarAddr{r14}, r.1
-	load r.1{r2}, [memVarAddr{r14}]
-	move r.1{r0}, r.1{r2}
-	addrof memVarAddr{r14}, c.1
-	load c.1{r5}, [memVarAddr{r14}]
-	move c.1{r2}, c.1{r5}
+	move r.1{r0}, r.1{r14}
+	move c.1{r2}, c.1{r18}
 	call setCell_Pi16_Pi16_Pu8[r.1{r0}, c.1{r2}, t.10.1{r4}]
-	addrof memVarAddr{r14}, r.1
-	load r.1{r2}, [memVarAddr{r14}]
-	move r.1{r0}, r.1{r2}
-	addrof memVarAddr{r14}, c.1
-	load c.1{r2}, [memVarAddr{r14}]
+	move r.1{r0}, r.1{r14}
+	move c.1{r2}, c.1{r18}
 	call maybeRevealAround_Pi16_Pi16[r.1{r0}, c.1{r2}]
 for_32_continue:
-	addrof memVarAddr{r14}, dc.2
-	load dc.2{r0}, [memVarAddr{r14}]
+	move dc.5{r0}, dc.2{r16}
 	add dc.5{r0}, 1
+	move dc.2{r16}, dc.5{r0}
 for_32:
-	branch dc.2{r0} lteq 1: for_32_body
+	branch dc.2{r16} lteq 1: for_32_body
 	move dr.4{r0}, dr.2{r12}
 	add dr.4{r0}, 1
 	move dr.2{r12}, dr.4{r0}

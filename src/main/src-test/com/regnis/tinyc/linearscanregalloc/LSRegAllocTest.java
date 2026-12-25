@@ -138,11 +138,69 @@ public class LSRegAllocTest {
 				                                           )),
 				                                           new IRRetValue(value)
 		                                           ));
-		final List<IRInstruction> instructions = LSRegAlloc.process(function, new LSArchitecture.Z8()).instructions();
+		// Keep this test's forced-spill scenario independent of the target's register
+		// count: with 32 registers the value survives the call in r15/r16 and no spill
+		// is needed. Explicitly use 16 registers so the spill path is still exercised.
+		final List<IRInstruction> instructions = LSRegAlloc.process(function, null, false, 14, 16,
+		                                                           Z8CallingConventionProvider.INSTANCE, Type.I16).instructions();
 		final IRUnary inversion = instructions.stream().filter(IRUnary.class::isInstance).map(IRUnary.class::cast).findFirst().orElseThrow();
 		final IRMemStore spill = instructions.stream().filter(IRMemStore.class::isInstance).map(IRMemStore.class::cast).findFirst().orElseThrow();
 		assertTrue("The spill must preserve the original value",
 		           instructions.indexOf(spill) < instructions.indexOf(inversion) || spill.value().index() >= 2);
+	}
+
+	@Test
+	public void testZ8MemStoreValueStaysInWorkingRegistersAfterSplit() {
+		final IRVar value = new IRVar("value", 0, VariableScope.function, Type.I16);
+		final IRVar inverted = new IRVar("inverted", 0, VariableScope.register, Type.I16);
+		final IRVar result = new IRVar("result", 1, VariableScope.function, Type.I32);
+		final IRVar addr = new IRVar("addr", 2, VariableScope.function, Type.pointer(Type.U8));
+		final IRVarInfos globalVarInfos = new IRVarInfos(List.of(), Set.of(), null);
+		final IRFunction function = new IRFunction("memStoreAcrossCall", Type.I32,
+		                                           new IRVarInfos(List.of(
+			                                           new IRVarDef(value, 2),
+			                                           new IRVarDef(result, 4),
+			                                           new IRVarDef(addr, 2)
+		                                           ), Set.of(), globalVarInfos),
+		                                           List.of(
+			                                           new IRMove(value, 7),
+			                                           new IRUnary(IRUnary.Op.Not, inverted, value),
+			                                           new IRCall(null, Type.VOID, "clobber", List.of(
+				                                           new IRValue(0, Type.I32),
+				                                           new IRValue(0, Type.I16),
+				                                           new IRValue(0, Type.U8),
+				                                           new IRValue(0, Type.I64)
+			                                           )),
+			                                           new IRMove(addr, 0),
+			                                           new IRMemStore(addr, value),
+			                                           new IRRetValue(value)
+		                                           ));
+		final List<IRInstruction> instructions = LSRegAlloc.process(function, new LSArchitecture.Z8()).instructions();
+		final IRMemStore store = instructions.stream()
+				.filter(IRMemStore.class::isInstance)
+				.map(IRMemStore.class::cast)
+				.findFirst()
+				.orElseThrow();
+		final int valueReg = store.value().index();
+		final int addrReg = store.addr().index();
+
+		assertTrue("store value must start in a working register", valueReg >= 0 && valueReg < 16);
+		assertTrue("store value must fit in working registers", valueReg + 1 < 16);
+		assertTrue("store address must be an even working register", addrReg >= 0 && addrReg < 16 && addrReg % 2 == 0);
+		assertTrue("store address must fit in working registers", addrReg + 1 < 16);
+		assertNotEquals("store value and address must not share a register", valueReg, addrReg);
+
+		final int storeIndex = instructions.indexOf(store);
+		final IRMove copy = instructions.subList(0, storeIndex).stream()
+				.filter(IRMove.class::isInstance)
+				.map(IRMove.class::cast)
+				.filter(move -> move.target().index() == valueReg)
+				.reduce((first, second) -> second)
+				.orElseThrow(() -> new AssertionError("no copy into the store value register"));
+		final IRVar copySource = copy.source().var();
+		assertNotNull("copy source must be a register", copySource);
+		assertNotEquals("copy source and target must differ", copySource.index(), valueReg);
+		assertNotEquals("copy must not overwrite the store address", valueReg, addrReg);
 	}
 
 	@Test

@@ -79,15 +79,9 @@ public class Z8StackOffsetsTest {
 		Assert.assertEquals(-1, offsets.getOffset(arg1)); // rr0
 		Assert.assertEquals(-3, offsets.getOffset(arg2)); // rr2
 
-		// 8 args
-		//  8h arg8
-		//  8h arg7
-		// -- aligned to 10h
-		//  8h return address
-		//  8h free space for alignment
-		//  0h local vars, including arg1..arg6 not stored in registers
-		//  0h pushed clobbered non-volatile regs
-		// -- aligned to 10h
+		// 8 args, 6 pushed registers. Offsets: pushed registers 0-5,
+		// local vars var1 at 6 and var2 at 8, return address 10-11,
+		// stack arguments arg5-arg8 at 12, 14, 16, 18. No alignment padding.
 		offsets = run(List.of(
 				new IRVarDef(arg1, 2),
 				new IRVarDef(arg2, 2),
