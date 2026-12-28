@@ -151,6 +151,41 @@ public final class AsmWriterTest {
 	}
 
 	@Test
+	public void testZ8ReservesCallArgSpaceAfterSavingRegisters() throws IOException {
+		final IRVarInfos globalVarInfo = new IRVarInfos(List.of(), Set.of(), null);
+		final List<IRValue> args = new ArrayList<>();
+		for (int index = 0; index < 8; index++) {
+			args.add(new IRValue(new IRVar("arg" + index, index, VariableScope.register, Type.U8)));
+		}
+		final IRVar stackArg = new IRVar("stackArg", 0, VariableScope.function, Type.U8);
+		args.add(new IRValue(stackArg));
+
+		final IRVarInfos varInfos = new IRVarInfos(
+				List.of(new IRVarDef(stackArg, 1)), Set.of(), globalVarInfo);
+		final IRFunction function = new IRFunction("fn", Type.VOID, varInfos, List.of(
+				new IRMove(new IRVar("value", 8, VariableScope.register, Type.U8), 1),
+				new IRCall(null, Type.VOID, "callee", args)
+		));
+		final IRProgram program = new IRProgram(List.of(function), List.of(), globalVarInfo, List.of());
+
+		final StringWriter output = new StringWriter();
+		try (final BufferedWriter writer = new BufferedWriter(output)) {
+			new Z8AsmWriter(writer, Z8CallingConventionProvider.INSTANCE, new X86CanonicalNameProvider()).write(program);
+		}
+		final String assembly = output.toString();
+
+		final int push = assembly.indexOf("push r8");
+		Assert.assertTrue(assembly, push >= 0);
+		final int reserve = assembly.indexOf("decw SPH", push);
+		final int call = assembly.indexOf("call callee");
+		Assert.assertTrue(assembly, reserve > push && reserve < call);
+
+		final int restore = assembly.indexOf("incw SPH");
+		final int pop = assembly.indexOf("pop  r8");
+		Assert.assertTrue(assembly, restore >= 0 && restore < pop && pop > call);
+	}
+
+	@Test
 	public void testCompareZ8() throws IOException {
 		final IRVarInfos globalVarInfo = new IRVarInfos(List.of(), Set.of(), null);
 		final IRVar b1 = new IRVar("b1", 0, VariableScope.function, Type.U8);

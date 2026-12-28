@@ -347,6 +347,12 @@ main:
         push r13
         push r14
         push r15
+        ld   %40, SPH
+        ld   %41, SPL
+        sub  %41, #%08
+        sbc  %40, #%00
+        ld   SPH, %40
+        ld   SPL, %41
         ; const argLit.0.4{r0}, 5
         ld   r0, #%00
         ld   r1, #%05
@@ -413,6 +419,12 @@ main:
         call printAndSum_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16_Pi16
         ; call printIntLf_Pi16[sum.1{r0}]
         call printIntLf_Pi16
+        ld   %40, SPH
+        ld   %41, SPL
+        add  %41, #%08
+        adc  %40, #%00
+        ld   SPL, %41
+        ld   SPH, %40
         ; restore clobbered non-volatile registers
         pop  r15
         pop  r14

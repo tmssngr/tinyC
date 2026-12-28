@@ -60,13 +60,11 @@ final class Z8AsmWriter extends AsmWriter {
 		writeVarOffsetAsComments(localVars);
 
 		writeLabel(function.name());
-//		writeFunctionProlog(rspOffset, nonvolatileRegistersToPushPop, callArgSpace);
-		writeFunctionProlog(localVarSpace, firstNonVolatileRegister, globberedNonVolatileRegisterCount);
+		writeFunctionProlog(localVarSpace, firstNonVolatileRegister, globberedNonVolatileRegisterCount, callArgSpace);
 
 		writeInstructions(instructions);
 
-//		writeFunctionEpilog(rspOffset, nonvolatileRegistersToPushPop, callArgSpace);
-		writeFunctionEpilog(localVarSpace, firstNonVolatileRegister, globberedNonVolatileRegisterCount);
+		writeFunctionEpilog(localVarSpace, firstNonVolatileRegister, globberedNonVolatileRegisterCount, callArgSpace);
 		stackOffsets = null;
 	}
 
@@ -1067,72 +1065,74 @@ final class Z8AsmWriter extends AsmWriter {
 		}
 	}
 
-	private void writeFunctionProlog(int localVarSpace, int firstNonVolatileRegister, int count) throws IOException {
-		if (localVarSpace > 0) {
-			if (localVarSpace > 6) {
-				writeIndented("ld   %40, SPH");
-				writeIndented("ld   %41, SPL");
-				writeIndented("sub  %41, #%" + byteToHex(localVarSpace));
-				localVarSpace >>= 8;
-				writeIndented("sbc  %40, #%" + byteToHex(localVarSpace));
-				// order matters! if an overflow in SPH happened, better let an
-				// interrupt overwrite something further below in the stack than
-				// in the active stack area
-				writeIndented("ld   SPH, %40");
-				writeIndented("ld   SPL, %41");
-			}
-			else {
-				for (int i = 0; i < localVarSpace; i++) {
-					writeIndented("decw SPH");
-				}
-			}
-		}
+	private void writeFunctionProlog(int localVarSpace, int firstNonVolatileRegister, int count, int callArgSpace) throws IOException {
+		writeStackPointerDecrement(localVarSpace);
 		if (count > 0) {
 			writeComment("save clobbered non-volatile registers");
 			for (int reg = firstNonVolatileRegister; count-- > 0; reg++) {
 				writeIndented("push " + regName(reg));
 			}
 		}
-/*
-		if (callArgSpace > 0) {
-			writeIndented("sub rsp, " + callArgSpace);
-		}
-*/
+		writeStackPointerDecrement(callArgSpace);
 	}
 
-	private void writeFunctionEpilog(int localVarSpace, int firstNonVolatileRegister, int count) throws IOException {
-/*
-		if (callArgSpace > 0) {
-			writeIndented("add rsp, " + callArgSpace);
-		}
-*/
+	private void writeFunctionEpilog(int localVarSpace, int firstNonVolatileRegister, int count, int callArgSpace) throws IOException {
+		writeStackPointerIncrement(callArgSpace);
 		if (count > 0) {
 			writeComment("restore clobbered non-volatile registers");
 			for (int reg = firstNonVolatileRegister + count - 1; count-- > 0; reg--) {
 				writeIndented("pop  " + regName(reg));
 			}
 		}
-		if (localVarSpace > 0) {
-			if (localVarSpace > 6) {
-				writeIndented("ld   %40, SPH");
-				writeIndented("ld   %41, SPL");
-				writeIndented("add  %41, #%" + byteToHex(localVarSpace));
-				localVarSpace >>= 8;
-				writeIndented("adc  %40, #%" + byteToHex(localVarSpace));
-				// if SPH is unchanged, the order does not matter
-				// but if it changed, it will be higher, so the worst that
-				// can happen by an interrupt is overwriting stack memory
-				// which is discarded anyway
-				writeIndented("ld   SPL, %41");
-				writeIndented("ld   SPH, %40");
-			}
-			else {
-				for (int i = 0; i < localVarSpace; i++) {
-					writeIndented("incw SPH");
-				}
+		writeStackPointerIncrement(localVarSpace);
+		writeIndented("ret");
+	}
+
+	private void writeStackPointerDecrement(int amount) throws IOException {
+		if (amount <= 0) {
+			return;
+		}
+		if (amount > 6) {
+			writeIndented("ld   %40, SPH");
+			writeIndented("ld   %41, SPL");
+			writeIndented("sub  %41, #%" + byteToHex(amount));
+			amount >>= 8;
+			writeIndented("sbc  %40, #%" + byteToHex(amount));
+			// order matters! if an overflow in SPH happened, better let an
+			// interrupt overwrite something further below in the stack than
+			// in the active stack area
+			writeIndented("ld   SPH, %40");
+			writeIndented("ld   SPL, %41");
+		}
+		else {
+			for (int i = 0; i < amount; i++) {
+				writeIndented("decw SPH");
 			}
 		}
-		writeIndented("ret");
+	}
+
+	private void writeStackPointerIncrement(int amount) throws IOException {
+		if (amount <= 0) {
+			return;
+		}
+		if (amount > 6) {
+			writeIndented("ld   %40, SPH");
+			writeIndented("ld   %41, SPL");
+			writeIndented("add  %41, #%" + byteToHex(amount));
+			amount >>= 8;
+			writeIndented("adc  %40, #%" + byteToHex(amount));
+			// if SPH is unchanged, the order does not matter
+			// but if it changed, it will be higher, so the worst that
+			// can happen by an interrupt is overwriting stack memory
+			// which is discarded anyway
+			writeIndented("ld   SPL, %41");
+			writeIndented("ld   SPH, %40");
+		}
+		else {
+			for (int i = 0; i < amount; i++) {
+				writeIndented("incw SPH");
+			}
+		}
 	}
 
 	private void decAddrReg(int addrReg, int byteCount) throws IOException {
