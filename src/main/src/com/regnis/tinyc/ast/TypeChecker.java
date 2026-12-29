@@ -664,6 +664,8 @@ public final class TypeChecker {
 		final Type rightType = right.typeNotNull();
 		final Location rightLocation = right.location();
 
+		final boolean leftIsInt = leftType.isInt();
+		final boolean rightIsInt = rightType.isInt();
 		if (leftType.isPointer() || rightType.isPointer()) {
 			if (op == ExprBinary.Op.Equals
 			    || op == ExprBinary.Op.NotEquals) {
@@ -674,7 +676,7 @@ public final class TypeChecker {
 			else if (op == ExprBinary.Op.Add
 			         || op == ExprBinary.Op.Sub) {
 				final Type toType = leftType.toType();
-				if (toType != null && rightType.isInt()) {
+				if (toType != null && rightIsInt) {
 					final int size = getTypeSize(toType);
 					right = autoCastTo(pointerIntType, right, rightLocation);
 					if (size > 1) {
@@ -698,7 +700,25 @@ public final class TypeChecker {
 			return new ExprBinary(op, Type.BOOL, left, right, location);
 		}
 
-		if (!leftType.isInt() || !rightType.isInt()) {
+		if (op == ExprBinary.Op.Equals || op == ExprBinary.Op.NotEquals) {
+			if (!Objects.equals(leftType, rightType)) {
+				if (leftIsInt && right instanceof ExprIntLiteral) {
+					right = simpleCast(leftType, right, right.location());
+				}
+				else if (left instanceof ExprIntLiteral && rightIsInt) {
+					left = simpleCast(rightType, left, left.location());
+				}
+				else if (leftIsInt && rightIsInt) {
+					throw new SyntaxException(Messages.needExplicitCast(leftType, rightType), location);
+				}
+				else {
+					throw new SyntaxException(Messages.operationNotSupportedForTypes(op, leftType, rightType), location);
+				}
+			}
+			return new ExprBinary(op, Type.BOOL, left, right, location);
+		}
+
+		if (!leftIsInt || !rightIsInt) {
 			throw new SyntaxException(Messages.operationNotSupportedForTypes(op, leftType, rightType), location);
 		}
 

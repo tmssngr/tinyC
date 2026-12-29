@@ -296,6 +296,24 @@ public class TypeCheckerTest {
 	}
 
 	@Test
+	public void testEqualComparison() {
+		checkType("""
+				          void main() {
+				            bool a = true
+				            bool b = false
+				            bool c = a == b
+				            bool d = a != b
+				          }""");
+		checkType("""
+				          void main() {
+				            u8 a = 0
+				            u8 b = 1
+				            bool c = a == b
+				            bool d = a != b
+				          }""");
+	}
+
+	@Test
 	public void testInvalidLValue() {
 		testIllegalStatement(Messages.expectedLValue(), 0, "1 = ptr1;");
 		testIllegalStatement(Messages.expected("=, +=, -=, ..."), 5, "ptr1 + 1 = ptr2;");
