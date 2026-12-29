@@ -311,6 +311,24 @@ public class TypeCheckerTest {
 				            bool c = a == b
 				            bool d = a != b
 				          }""");
+
+		checkBoolComparison("true == true", "true");
+		checkBoolComparison("true == false", "false");
+		checkBoolComparison("false == true", "false");
+		checkBoolComparison("false == false", "true");
+		checkBoolComparison("true != true", "false");
+		checkBoolComparison("true != false", "true");
+		checkBoolComparison("false != true", "true");
+		checkBoolComparison("false != false", "false");
+
+		checkBoolComparison("boolVar == true", "boolVar");
+		checkBoolComparison("boolVar == false", "!boolVar");
+		checkBoolComparison("boolVar != true", "!boolVar");
+		checkBoolComparison("boolVar != false", "boolVar");
+		checkBoolComparison("true == boolVar", "boolVar");
+		checkBoolComparison("false == boolVar", "!boolVar");
+		checkBoolComparison("true != boolVar", "!boolVar");
+		checkBoolComparison("false != boolVar", "boolVar");
 	}
 
 	@Test
@@ -918,6 +936,16 @@ public class TypeCheckerTest {
 		catch (SyntaxException ex) {
 			Assert.assertEquals(loc(row, column) + " " + expectedMessage, ex.toString());
 		}
+	}
+
+	private void checkBoolComparison(String expression, String expected) {
+		final Program program = checkType("""
+				                                  void main() {
+				                                    bool boolVar = true;
+				                                    bool result = %s;
+				                                  }""".formatted(expression));
+		final StmtAssign assignment = (StmtAssign)program.functions().getFirst().statements().get(1);
+		Assert.assertEquals(expected, assignment.right().toUserString());
 	}
 
 	@NotNull

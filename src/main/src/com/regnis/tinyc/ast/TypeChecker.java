@@ -715,6 +715,21 @@ public final class TypeChecker {
 					throw new SyntaxException(Messages.operationNotSupportedForTypes(op, leftType, rightType), location);
 				}
 			}
+			if (left instanceof ExprBoolLiteral leftLiteral) {
+				if (right instanceof ExprBoolLiteral rightLiteral) {
+					return new ExprBoolLiteral((leftLiteral.value() == rightLiteral.value()) == (op == ExprBinary.Op.Equals), location);
+				}
+				if (leftLiteral.value() != (op == ExprBinary.Op.Equals)) {
+					return new ExprUnary(ExprUnary.Op.NotLog, right, Type.BOOL, location);
+				}
+				return right;
+			}
+			else if (right instanceof ExprBoolLiteral rightLiteral) {
+				if (rightLiteral.value() != (op == ExprBinary.Op.Equals)) {
+					return new ExprUnary(ExprUnary.Op.NotLog, left, Type.BOOL, location);
+				}
+				return left;
+			}
 			return new ExprBinary(op, Type.BOOL, left, right, location);
 		}
 
