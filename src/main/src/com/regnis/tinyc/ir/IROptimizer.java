@@ -65,7 +65,8 @@ public class IROptimizer {
 		IRInstruction prevInstruction = null;
 		for (IRInstruction instruction : instructions) {
 			if (prevInstruction instanceof IRLabel(String label)
-			    && instruction instanceof IRJump(String jumpTarget)) {
+			    && instruction instanceof IRJump(String jumpTarget)
+			    && !label.equals(jumpTarget)) {
 				final String prev = oldToNewTarget.put(label, jumpTarget);
 				Utils.assertTrue(prev == null);
 				obsoleteLabels.add(label);

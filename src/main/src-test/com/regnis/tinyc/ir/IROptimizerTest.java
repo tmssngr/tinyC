@@ -60,4 +60,13 @@ public class IROptimizerTest {
 		assertEquals(new IRMove(varA, varB), it.next());
 		assertFalse(it.hasNext());
 	}
+
+	@Test
+	public void testPossibleEndlessLoop() {
+		IROptimizer.removeObsoleteLabelJump(List.of(
+				new IRMove(new IRVar("name", 0, VariableScope.function, Type.U8), 0),
+				new IRLabel("loop"),
+				new IRJump("loop")
+		));
+	}
 }
