@@ -777,11 +777,30 @@ public final class Parser {
 	}
 
 	@NotNull
-	private ExprUnary getUnary(ExprUnary.Op op, Location location) {
+	private Expression getUnary(ExprUnary.Op op, Location location) {
 		consume();
+		if (op == ExprUnary.Op.Neg && token.type() == TokenType.INT_LITERAL) {
+			return getNegativeIntLiteral(location);
+		}
 		final Location exprLocation = token.location();
 		final Expression expression = getExpressionPrimaryNotNull(exprLocation);
 		return new ExprUnary(op, expression, location);
+	}
+
+	@NotNull
+	private Expression getNegativeIntLiteral(Location location) {
+		final int value = token.intValue();
+		final String text = token.text();
+		final Location literalLocation = token.location();
+		consume(false);
+		if (text.isEmpty()) {
+			return new ExprIntLiteral(-value, location);
+		}
+		final Type type = Type.getIntType(text);
+		if (type == null) {
+			throw new SyntaxException(Messages.noValidTypeSuffix(text), literalLocation);
+		}
+		return ExprIntLiteral.of(-value, type, location);
 	}
 
 	@NotNull

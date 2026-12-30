@@ -143,21 +143,15 @@ public class ParserTest {
 		                                    locS(0, 0)),
 		             parseStatement("i16 foo = 1 - 2 + 3"));
 
-		assertEquals(new StmtVarDeclaration("i16", "foo", new ExprUnary(ExprUnary.Op.Neg,
-		                                                                intLit(2, locS(0, 11)),
-		                                                                locS(0, 10)),
+		assertEquals(new StmtVarDeclaration("i16", "foo", new ExprIntLiteral(-2, locS(0, 10)),
 		                                    locS(0, 0)),
 		             parseStatement("i16 foo = -2;"));
 
-		assertEquals(new StmtVarDeclaration("i16", "foo", new ExprUnary(ExprUnary.Op.Neg,
-		                                                                intLit(2, locS(0, 11)),
-		                                                                locS(0, 10)),
+		assertEquals(new StmtVarDeclaration("i16", "foo", new ExprIntLiteral(-2, locS(0, 10)),
 		                                    locS(0, 0)),
 		             parseStatement("i16 foo = -2"));
 
-		assertEquals(new StmtVarDeclaration("i16", "foo", new ExprUnary(ExprUnary.Op.Neg,
-		                                                                intLit(2, locS(1, 0)),
-		                                                                locS(0, 10)),
+		assertEquals(new StmtVarDeclaration("i16", "foo", new ExprIntLiteral(-2, locS(0, 10)),
 		                                    locS(0, 0)),
 		             parseStatement("i16 foo = -\n2"));
 
@@ -1351,6 +1345,33 @@ public class ParserTest {
 		            "u8 foo = 256u8");
 		testIllegal(Messages.integerLiteralDoesNotFit(32768, Type.I16), loc(0, 10),
 		            "i16 foo = 32768i16");
+	}
+
+	@Test
+	public void testNegativeLiteralFolding() {
+		assertEquals(new StmtVarDeclaration("i16", "foo",
+		                                    new ExprIntLiteral(-2, locS(0, 10)),
+		                                    locS(0, 0)),
+		             parseStatement("i16 foo = - 2"));
+		assertEquals(new StmtVarDeclaration("i16", "foo",
+		                                    new ExprIntLiteral(-1, Type.I16, locS(0, 10)),
+		                                    locS(0, 0)),
+		             parseStatement("i16 foo = -1i16"));
+		assertEquals(new StmtVarDeclaration("i16", "foo",
+		                                    new ExprIntLiteral(-32768, Type.I16, locS(0, 10)),
+		                                    locS(0, 0)),
+		             parseStatement("i16 foo = -32768i16"));
+		assertEquals(new StmtVarDeclaration("i16", "foo",
+		                                    new ExprBinary(ExprBinary.Op.Sub,
+		                                                   new ExprIntLiteral(1, locS(0, 10)),
+		                                                   new ExprIntLiteral(2, locS(0, 12)),
+		                                                   locS(0, 11)),
+		                                    locS(0, 0)),
+		             parseStatement("i16 foo = 1-2"));
+		testIllegal(Messages.integerLiteralDoesNotFit(-32769, Type.I16), loc(0, 10),
+		            "i16 foo = -32769i16");
+		testIllegal(Messages.integerLiteralDoesNotFit(-1, Type.U8), loc(0, 9),
+		            "u8 foo = -1u8");
 	}
 
 	@Test
