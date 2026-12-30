@@ -479,6 +479,14 @@ public final class AsmWriterTest {
 		                                        "        ld   %13, r0",
 		                                        "        clr  %14",
 		                                        "        ld   %15, r1"});
+		testZ8Arithmetic(Type.I8, new String[] {"        ld   %12, r0",
+		                                        "        rl   %12",
+		                                        "        sbc  %12, %12",
+		                                        "        ld   %13, r0",
+		                                        "        ld   %14, r1",
+		                                        "        rl   %14",
+		                                        "        sbc  %14, %14",
+		                                        "        ld   %15, r1"});
 		testZ8Arithmetic(Type.I16, new String[] {
 				"        ld   %12, r0",
 				"        ld   %13, r1",
@@ -489,6 +497,12 @@ public final class AsmWriterTest {
 		                                             "        ld   %13, r0",
 		                                             "        ld   %14, #%00",
 		                                             "        ld   %15, #%ff"});
+		testZ8Arithmetic(Type.I8, -128, new String[] {"        ld   %12, r0",
+		                                              "        rl   %12",
+		                                              "        sbc  %12, %12",
+		                                              "        ld   %13, r0",
+		                                              "        ld   %14, #%ff",
+		                                              "        ld   %15, #%80"});
 		testZ8Arithmetic(Type.I16, -2, new String[] {"        ld   %12, r0",
 		                                             "        ld   %13, r1",
 		                                             "        ld   %14, #%ff",

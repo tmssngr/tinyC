@@ -262,8 +262,14 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 		final int sourceSize = getTypeSize(sourceType);
 		final int targetSize = getTypeSize(targetType);
 		if (targetSize > sourceSize) {
-			if (sourceType == Type.U8) {
-				writeIndented("movzx " + registers.getRegName(targetReg, targetSize) + ", " + registers.getRegName(sourceReg, sourceSize));
+			if (sourceType.isUnsignedInt()) {
+				if (sourceSize == 4) {
+					// A 32-bit move clears the upper half of a 64-bit register.
+					writeIndented("mov " + registers.getRegName(targetReg, 4) + ", " + registers.getRegName(sourceReg, 4));
+				}
+				else {
+					writeIndented("movzx " + registers.getRegName(targetReg, targetSize) + ", " + registers.getRegName(sourceReg, sourceSize));
+				}
 			}
 			else if (sourceSize == 4) {
 				writeIndented("movsxd " + registers.getRegName(targetReg, targetSize) + ", " + registers.getRegName(sourceReg, sourceSize));

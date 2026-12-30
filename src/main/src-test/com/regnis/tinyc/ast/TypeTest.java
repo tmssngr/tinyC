@@ -15,8 +15,8 @@ public class TypeTest {
 		assertEquals(Type.I32, Type.integerTypeFor(-32769));
 		assertEquals(Type.I16, Type.integerTypeFor(-32768));
 		assertEquals(Type.I16, Type.integerTypeFor(-129));
-		assertEquals(Type.I16, Type.integerTypeFor(-128));
-		assertEquals(Type.I16, Type.integerTypeFor(-1));
+		assertEquals(Type.I8, Type.integerTypeFor(-128));
+		assertEquals(Type.I8, Type.integerTypeFor(-1));
 		assertEquals(Type.U8, Type.integerTypeFor(0));
 		assertEquals(Type.U8, Type.integerTypeFor(128));
 		assertEquals(Type.U8, Type.integerTypeFor(255));

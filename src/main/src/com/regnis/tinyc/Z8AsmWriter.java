@@ -918,6 +918,21 @@ final class Z8AsmWriter extends AsmWriter {
 			writeIndented("srp  #%20");
 			writeIndented("ld   " + regName(leftReg) + ", %13");
 		}
+		else if (leftType == Type.I8) {
+			// Sign-extend both 8-bit operands to 16 bits.
+			writeIndented("ld   %12, " + regName(leftReg));
+			writeIndented("rl   %12");
+			writeIndented("sbc  %12, %12");
+			writeIndented("ld   %13, " + regName(leftReg));
+			writeIndented("ld   %14, " + regName(rightReg));
+			writeIndented("rl   %14");
+			writeIndented("sbc  %14, %14");
+			writeIndented("ld   %15, " + regName(rightReg));
+			writeIndented("srp  #%10");
+			writeIndented(call);
+			writeIndented("srp  #%20");
+			writeIndented("ld   " + regName(leftReg) + ", %13");
+		}
 		else if (leftType == Type.I16) {
 			writeIndented("ld   %12, " + regName(leftReg));
 			writeIndented("ld   %13, " + regName(leftReg + 1));
@@ -939,6 +954,20 @@ final class Z8AsmWriter extends AsmWriter {
 			writeIndented("clr  %12");
 			writeIndented("ld   %13, " + regName(leftReg));
 			final int[] bytes = toBytes(rightValue, 2);
+			writeIndented("ld   %14, #%" + byteToHex(bytes[0]));
+			writeIndented("ld   %15, #%" + byteToHex(bytes[1]));
+			writeIndented("srp  #%10");
+			writeIndented(call);
+			writeIndented("srp  #%20");
+			writeIndented("ld   " + regName(leftReg) + ", %13");
+		}
+		else if (leftType == Type.I8) {
+			// Sign-extend the left operand and the literal's low byte.
+			writeIndented("ld   %12, " + regName(leftReg));
+			writeIndented("rl   %12");
+			writeIndented("sbc  %12, %12");
+			writeIndented("ld   %13, " + regName(leftReg));
+			final int[] bytes = toBytes((byte) rightValue, 2);
 			writeIndented("ld   %14, #%" + byteToHex(bytes[0]));
 			writeIndented("ld   %15, #%" + byteToHex(bytes[1]));
 			writeIndented("srp  #%10");

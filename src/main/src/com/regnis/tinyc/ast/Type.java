@@ -11,6 +11,7 @@ public record Type(@NotNull String name, @Nullable Type toType, @NotNull Categor
 	public static final Type VOID = createOtherType("void");
 	public static final Type BOOL = createOtherType("bool");
 	public static final Type U8 = createIntegerType("u8", 0xFF);
+	public static final Type I8 = createIntegerType("i8", -128, 127);
 	public static final Type I16 = createIntegerType("i16", -32768, 0x7fff);
 	public static final Type I32 = createIntegerType("i32", Integer.MIN_VALUE, Integer.MAX_VALUE);
 	public static final Type I64 = createIntegerType("i64", Long.MIN_VALUE, Long.MAX_VALUE);
@@ -32,7 +33,7 @@ public record Type(@NotNull String name, @Nullable Type toType, @NotNull Categor
 		if (type == VOID) {
 			return 0;
 		}
-		if (type == U8 || type == BOOL) {
+		if (type == U8 || type == I8 || type == BOOL) {
 			return 1;
 		}
 		if (type == I16) {
@@ -51,6 +52,7 @@ public record Type(@NotNull String name, @Nullable Type toType, @NotNull Categor
 	public static Type getIntType(@NotNull String type) {
 		return switch (type) {
 			case "u8" -> U8;
+			case "i8" -> I8;
 			case "i16" -> I16;
 			case "i32" -> I32;
 			case "i64" -> I64;
@@ -76,6 +78,9 @@ public record Type(@NotNull String name, @Nullable Type toType, @NotNull Categor
 		final Type type;
 		if (U8.min() <= value && value <= U8.max()) {
 			type = U8;
+		}
+		else if (I8.min() <= value && value <= I8.max()) {
+			type = I8;
 		}
 		else if (I16.min() <= value && value <= I16.max()) {
 			type = I16;

@@ -94,7 +94,7 @@ void main() {
 	printIntLf(b10 & b6 | b1)
 	printIntLf(b == c || c < d)
 	printIntLf(b == c && c < d)
-	printIntLf(-1)
+	printIntLf(-1i16)
 	printIntLf(-b)
 	printIntLf(~b1)
 }

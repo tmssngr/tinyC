@@ -287,6 +287,9 @@ public class ArithmeticSimplifier {
 			if (type == Type.U8) {
 				value &= 0xFF;
 			}
+			else if (type == Type.I8) {
+				value = (byte) value;
+			}
 			else if (type == Type.I16) {
 				value = (value & 0x8000) != 0 ? value | 0xFFFF_0000 : value;
 			}

@@ -39,12 +39,21 @@ public class ArithmeticSimplifierTest {
 
 	@Test
 	public void testCast() {
+		testCase(0, Type.I8, 0, Type.U8);
 		testCase(0, Type.I16, 0, Type.U8);
 		testCase(0, Type.I32, 0, Type.U8);
 		testCase(0, Type.I64, 0, Type.U8);
 
+		testCase(1, Type.I8, 1, Type.U8);
 		testCase(1, Type.I16, 1, Type.U8);
+		testCase(-128, Type.I8, 128, Type.U8);
+		testCase(0, Type.I8, 256, Type.I16);
+		testCase(1, Type.I8, 257, Type.I16);
+		testCase(0, Type.I8, -256, Type.I16);
+		testCase(127, Type.I8, -129, Type.I16);
+		testCase(128, Type.U8, -128, Type.I8);
 		testCase(0, Type.U8, 256, Type.I16);
+		testCase(255, Type.U8, -1, Type.I8);
 		testCase(255, Type.U8, -1, Type.I16);
 		testCase(-15536, Type.I16, 50000, Type.I32);
 

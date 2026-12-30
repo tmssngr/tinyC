@@ -155,7 +155,7 @@ public class LexerTest {
 	public void testIntegerLiteralBoundaries() {
 		new LexerTester("""
 				                0 007 -1
-				                0b1_01u8 0xF_fi16
+				                0b1_01u8 0xF_fi16 -1i16
 				                2_147_483_647 0x7fff_ffff
 				                0b111_1111_1111_1111_1111_1111_1111_1111""") {
 			@Override
@@ -170,7 +170,10 @@ public class LexerTest {
 				nextIntValue(5, "u8", 1, 0);
 				nextWhitespace(" ", 1, 8);
 				nextIntValue(255, "i16", 1, 9);
-				nextLineBreak(1, 17);
+				nextWhitespace(" ", 1, 17);
+				nextType(TokenType.MINUS, 1, 18);
+				nextIntValue(1, "i16", 1, 19);
+				nextLineBreak(1, 23);
 				nextIntValue(Integer.MAX_VALUE, 2, 0);
 				nextWhitespace(" ", 2, 13);
 				nextIntValue(Integer.MAX_VALUE, 2, 14);

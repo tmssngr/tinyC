@@ -1353,6 +1353,10 @@ public class ParserTest {
 		                                    new ExprIntLiteral(-2, locS(0, 10)),
 		                                    locS(0, 0)),
 		             parseStatement("i16 foo = - 2"));
+		assertEquals(new StmtVarDeclaration("i8", "foo",
+		                                    new ExprIntLiteral(-128, Type.I8, locS(0, 9)),
+		                                    locS(0, 0)),
+		             parseStatement("i8 foo = -128i8"));
 		assertEquals(new StmtVarDeclaration("i16", "foo",
 		                                    new ExprIntLiteral(-1, Type.I16, locS(0, 10)),
 		                                    locS(0, 0)),

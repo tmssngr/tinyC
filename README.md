@@ -96,7 +96,7 @@ The built-in value types are:
 
 - `bool` — Boolean values (`true` and `false`)
 - `u8` — unsigned 8-bit integer
-- `i16`, `i32` and `i64` — signed 16-, 32- and 64-bit integers
+- `i8`, `i16`, `i32` and `i64` — signed 8-, 16-, 32- and 64-bit integers
 
 Functions can also return `void`.
 Pointers, arrays and user-defined struct types are supported.

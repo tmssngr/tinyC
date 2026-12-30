@@ -95,6 +95,14 @@ public class TypeCheckerTest {
 				          void main() {
 				            foo(255);
 				          }""");
+		checkType("""
+				          void foo(u8 a) {
+				          }
+				          void foo(i16 a) {
+				          }
+				          void main() {
+				            foo(-1i16);
+				          }""");
 		testIllegal(Messages.integerLiteralDoesNotFit(256, Type.U8), 3, 6,
 		            """
 				             void foo(u8 a) {
