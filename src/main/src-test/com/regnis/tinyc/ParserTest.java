@@ -1375,6 +1375,18 @@ public class ParserTest {
 	}
 
 	@Test
+	public void testTypedLiteralUpperBounds() {
+		assertEquals(new StmtVarDeclaration("u8", "foo",
+		                                    new ExprIntLiteral(255, Type.U8, locS(0, 9)),
+		                                    locS(0, 0)),
+		             parseStatement("u8 foo = 255u8;"));
+		assertEquals(new StmtVarDeclaration("i16", "foo",
+		                                    new ExprIntLiteral(32767, Type.I16, locS(0, 10)),
+		                                    locS(0, 0)),
+		             parseStatement("i16 foo = 32767i16;"));
+	}
+
+	@Test
 	public void testFailures() {
 		testIllegal(Messages.expectedRootElement(), loc(0, 0),
 		            "&");

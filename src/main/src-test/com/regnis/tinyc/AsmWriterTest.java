@@ -8,6 +8,7 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 
+import org.jetbrains.annotations.*;
 import org.junit.*;
 
 /**
@@ -470,6 +471,79 @@ public final class AsmWriterTest {
 						               ))
 				),
 				List.of(), globalVarInfo, List.of()));
+	}
+
+	@Test
+	public void testZ8ArithmeticRegisterOperands() throws IOException {
+		testZ8Arithmetic(Type.U8, new String[] {"        clr  %12",
+		                                        "        ld   %13, r0",
+		                                        "        clr  %14",
+		                                        "        ld   %15, r1"});
+		testZ8Arithmetic(Type.I16, new String[] {
+				"        ld   %12, r0",
+				"        ld   %13, r1",
+				"        ld   %14, r2",
+				"        ld   %15, r3"});
+
+		testZ8Arithmetic(Type.U8, 255, new String[] {"        clr  %12",
+		                                             "        ld   %13, r0",
+		                                             "        ld   %14, #%00",
+		                                             "        ld   %15, #%ff"});
+		testZ8Arithmetic(Type.I16, -2, new String[] {"        ld   %12, r0",
+		                                             "        ld   %13, r1",
+		                                             "        ld   %14, #%ff",
+		                                             "        ld   %15, #%fe"});
+	}
+
+	private void testZ8Arithmetic(Type type, String[] expectedRegisterInstructions) throws IOException {
+		final String expectedLines = String.join(System.lineSeparator(), expectedRegisterInstructions);
+
+		String assembly = renderZ8Arithmetic(type, IRBinary.Op.Mul, null);
+		Assert.assertTrue(assembly, assembly.contains(expectedLines));
+		Assert.assertTrue(assembly, assembly.contains("call %00BA ; mul"));
+
+		assembly = renderZ8Arithmetic(type, IRBinary.Op.Div, null);
+		Assert.assertTrue(assembly, assembly.contains(expectedLines));
+		Assert.assertTrue(assembly, assembly.contains("call %00E0 ; div"));
+
+		assembly = renderZ8Arithmetic(type, IRBinary.Op.Mod, null);
+		Assert.assertTrue(assembly, assembly.contains(expectedLines));
+		Assert.assertTrue(assembly, assembly.contains("call %011F ; mod"));
+	}
+
+	private void testZ8Arithmetic(Type type, int value, String[] expectedValueInstructions) throws IOException {
+		final String expectedLines = String.join(System.lineSeparator(), expectedValueInstructions);
+
+		String assembly = renderZ8Arithmetic(type, IRBinary.Op.Mul, value);
+		Assert.assertTrue(assembly, assembly.contains(expectedLines));
+		Assert.assertTrue(assembly, assembly.contains("call %00BA ; mul"));
+
+		assembly = renderZ8Arithmetic(type, IRBinary.Op.Div, value);
+		Assert.assertTrue(assembly, assembly.contains(expectedLines));
+		Assert.assertTrue(assembly, assembly.contains("call %00E0 ; div"));
+
+		assembly = renderZ8Arithmetic(type, IRBinary.Op.Mod, value);
+		Assert.assertTrue(assembly, assembly.contains(expectedLines));
+		Assert.assertTrue(assembly, assembly.contains("call %011F ; mod"));
+	}
+
+	private String renderZ8Arithmetic(Type type, IRBinary.Op op, @Nullable Integer rightValue) throws IOException {
+		final IRVarInfos globalVarInfo = new IRVarInfos(List.of(), Set.of(), null);
+		final int size = Type.getSize(type, Z8CallingConventionProvider.POINTER_INT_TYPE);
+		final IRVar left = new IRVar("left", 0, VariableScope.function, type);
+		final IRVar right = new IRVar("right", 1, VariableScope.function, type);
+		final IRValue rightOperand = rightValue == null
+				? new IRValue(right.asRegister(size))
+				: new IRValue(rightValue, type);
+		final IRFunction function = new IRFunction("fn", Type.VOID,
+		                                           new IRVarInfos(List.of(new IRVarDef(left, size), new IRVarDef(right, size)), Set.of(), globalVarInfo),
+		                                           List.of(new IRBinary(left.asRegister(0), op, left.asRegister(0), rightOperand)));
+		final StringWriter output = new StringWriter();
+		try (final BufferedWriter writer = new BufferedWriter(output)) {
+			new Z8AsmWriter(writer, Z8CallingConventionProvider.INSTANCE, new X86CanonicalNameProvider()).write(
+					new IRProgram(List.of(function), List.of(), globalVarInfo, List.of()));
+		}
+		return output.toString();
 	}
 
 	private void write(String name, IRProgram program) throws IOException {
