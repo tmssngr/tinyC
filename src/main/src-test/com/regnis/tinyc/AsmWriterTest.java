@@ -205,24 +205,24 @@ public final class AsmWriterTest {
 								               new IRVarDef(i2, 2)
 						               ), Set.of(), globalVarInfo),
 						               List.of(
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, b1.asRegister(1), b2.asRegister(2)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, i1.asRegister(2), i2.asRegister(4)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, w1.asRegister(2), w2.asRegister(6)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, b1.asRegister(1), b2.asRegister(2)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, i1.asRegister(2), i2.asRegister(4)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, w1.asRegister(2), w2.asRegister(6)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, b1.asRegister(1), b2.asRegister(2)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, i1.asRegister(2), i2.asRegister(4)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, w1.asRegister(2), w2.asRegister(6)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, b1.asRegister(1), b2.asRegister(2)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, i1.asRegister(2), i2.asRegister(4)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, w1.asRegister(2), w2.asRegister(6)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, b1.asRegister(1), b2.asRegister(2)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, i1.asRegister(2), i2.asRegister(4)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, w1.asRegister(2), w2.asRegister(6)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, b1.asRegister(1), b2.asRegister(2)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, i1.asRegister(2), i2.asRegister(4)),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, w1.asRegister(2), w2.asRegister(6))
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, b1.asRegister(1), b2.asRegister(2)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, i1.asRegister(2), i2.asRegister(4)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, w1.asRegister(2), w2.asRegister(6)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, b1.asRegister(1), b2.asRegister(2)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, i1.asRegister(2), i2.asRegister(4)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, w1.asRegister(2), w2.asRegister(6)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, b1.asRegister(1), b2.asRegister(2)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, i1.asRegister(2), i2.asRegister(4)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, w1.asRegister(2), w2.asRegister(6)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, b1.asRegister(1), b2.asRegister(2)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, i1.asRegister(2), i2.asRegister(4)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, w1.asRegister(2), w2.asRegister(6)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, b1.asRegister(1), b2.asRegister(2)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, i1.asRegister(2), i2.asRegister(4)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, w1.asRegister(2), w2.asRegister(6)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, b1.asRegister(1), b2.asRegister(2)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, i1.asRegister(2), i2.asRegister(4)),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, w1.asRegister(2), w2.asRegister(6))
 						               )),
 						new IRFunction("regLit", Type.VOID,
 						               new IRVarInfos(List.of(
@@ -232,24 +232,24 @@ public final class AsmWriterTest {
 								               new IRVarDef(i2, 2)
 						               ), Set.of(), globalVarInfo),
 						               List.of(
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, b1.asRegister(1), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, i1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, w1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, b1.asRegister(1), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, i1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, w1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, b1.asRegister(1), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, i1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, w1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, b1.asRegister(1), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, i1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, w1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, b1.asRegister(1), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, i1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, w1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, b1.asRegister(1), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, i1.asRegister(2), 42, Location.DUMMY),
-											   new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, w1.asRegister(2), 42, Location.DUMMY)
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, b1.asRegister(1), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, i1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Equals, w1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, b1.asRegister(1), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, i1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.NotEquals, w1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, b1.asRegister(1), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, i1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Lt, w1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, b1.asRegister(1), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, i1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.LtEq, w1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, b1.asRegister(1), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, i1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.GtEq, w1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, b1.asRegister(1), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, i1.asRegister(2), 42, Location.DUMMY),
+								               new IRCompare(vB.asRegister(0), IRCompare.Op.Gt, w1.asRegister(2), 42, Location.DUMMY)
 						               ))
 				),
 				List.of(), globalVarInfo, List.of()));
@@ -276,24 +276,24 @@ public final class AsmWriterTest {
 								               new IRVarDef(w2, 4)
 						               ), Set.of(), globalVarInfo),
 						               List.of(
-											   new IRBranch(IRCompare.Op.Equals, b1.asRegister(0), b2.asRegister(1), "target", "next"),
-											   new IRBranch(IRCompare.Op.Equals, i1.asRegister(0), i2.asRegister(2), "target", "next"),
-											   new IRBranch(IRCompare.Op.Equals, w1.asRegister(0), w2.asRegister(4), "target", "next"),
-											   new IRBranch(IRCompare.Op.NotEquals, b1.asRegister(0), b2.asRegister(1), "target", "next"),
-											   new IRBranch(IRCompare.Op.NotEquals, i1.asRegister(0), i2.asRegister(2), "target", "next"),
-											   new IRBranch(IRCompare.Op.NotEquals, w1.asRegister(0), w2.asRegister(4), "target", "next"),
-											   new IRBranch(IRCompare.Op.Lt, b1.asRegister(0), b2.asRegister(1), "target", "next"),
-											   new IRBranch(IRCompare.Op.Lt, i1.asRegister(0), i2.asRegister(2), "target", "next"),
-											   new IRBranch(IRCompare.Op.Lt, w1.asRegister(0), w2.asRegister(4), "target", "next"),
-											   new IRBranch(IRCompare.Op.LtEq, b1.asRegister(0), b2.asRegister(1), "target", "next"),
-											   new IRBranch(IRCompare.Op.LtEq, i1.asRegister(0), i2.asRegister(2), "target", "next"),
-											   new IRBranch(IRCompare.Op.LtEq, w1.asRegister(0), w2.asRegister(4), "target", "next"),
-											   new IRBranch(IRCompare.Op.GtEq, b1.asRegister(0), b2.asRegister(1), "target", "next"),
-											   new IRBranch(IRCompare.Op.GtEq, i1.asRegister(0), i2.asRegister(2), "target", "next"),
-											   new IRBranch(IRCompare.Op.GtEq, w1.asRegister(0), w2.asRegister(4), "target", "next"),
-											   new IRBranch(IRCompare.Op.Gt, b1.asRegister(0), b2.asRegister(1), "target", "next"),
-											   new IRBranch(IRCompare.Op.Gt, i1.asRegister(0), i2.asRegister(2), "target", "next"),
-											   new IRBranch(IRCompare.Op.Gt, w1.asRegister(0), w2.asRegister(4), "target", "next")
+								               new IRBranch(IRCompare.Op.Equals, b1.asRegister(0), b2.asRegister(1), "target", "next"),
+								               new IRBranch(IRCompare.Op.Equals, i1.asRegister(0), i2.asRegister(2), "target", "next"),
+								               new IRBranch(IRCompare.Op.Equals, w1.asRegister(0), w2.asRegister(4), "target", "next"),
+								               new IRBranch(IRCompare.Op.NotEquals, b1.asRegister(0), b2.asRegister(1), "target", "next"),
+								               new IRBranch(IRCompare.Op.NotEquals, i1.asRegister(0), i2.asRegister(2), "target", "next"),
+								               new IRBranch(IRCompare.Op.NotEquals, w1.asRegister(0), w2.asRegister(4), "target", "next"),
+								               new IRBranch(IRCompare.Op.Lt, b1.asRegister(0), b2.asRegister(1), "target", "next"),
+								               new IRBranch(IRCompare.Op.Lt, i1.asRegister(0), i2.asRegister(2), "target", "next"),
+								               new IRBranch(IRCompare.Op.Lt, w1.asRegister(0), w2.asRegister(4), "target", "next"),
+								               new IRBranch(IRCompare.Op.LtEq, b1.asRegister(0), b2.asRegister(1), "target", "next"),
+								               new IRBranch(IRCompare.Op.LtEq, i1.asRegister(0), i2.asRegister(2), "target", "next"),
+								               new IRBranch(IRCompare.Op.LtEq, w1.asRegister(0), w2.asRegister(4), "target", "next"),
+								               new IRBranch(IRCompare.Op.GtEq, b1.asRegister(0), b2.asRegister(1), "target", "next"),
+								               new IRBranch(IRCompare.Op.GtEq, i1.asRegister(0), i2.asRegister(2), "target", "next"),
+								               new IRBranch(IRCompare.Op.GtEq, w1.asRegister(0), w2.asRegister(4), "target", "next"),
+								               new IRBranch(IRCompare.Op.Gt, b1.asRegister(0), b2.asRegister(1), "target", "next"),
+								               new IRBranch(IRCompare.Op.Gt, i1.asRegister(0), i2.asRegister(2), "target", "next"),
+								               new IRBranch(IRCompare.Op.Gt, w1.asRegister(0), w2.asRegister(4), "target", "next")
 						               )),
 						new IRFunction("branchRegLit", Type.VOID,
 						               new IRVarInfos(List.of(
@@ -305,24 +305,24 @@ public final class AsmWriterTest {
 								               new IRVarDef(w2, 4)
 						               ), Set.of(), globalVarInfo),
 						               List.of(
-											   new IRBranch(IRCompare.Op.Equals, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.Equals, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.Equals, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.NotEquals, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.NotEquals, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.NotEquals, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.Lt, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.Lt, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.Lt, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.LtEq, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.LtEq, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.LtEq, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.GtEq, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.GtEq, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.GtEq, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.Gt, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.Gt, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
-											   new IRBranch(IRCompare.Op.Gt, w1.asRegister(0), 42, "target", "next", Location.DUMMY)
+								               new IRBranch(IRCompare.Op.Equals, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.Equals, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.Equals, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.NotEquals, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.NotEquals, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.NotEquals, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.Lt, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.Lt, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.Lt, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.LtEq, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.LtEq, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.LtEq, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.GtEq, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.GtEq, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.GtEq, w1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.Gt, b1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.Gt, i1.asRegister(0), 42, "target", "next", Location.DUMMY),
+								               new IRBranch(IRCompare.Op.Gt, w1.asRegister(0), 42, "target", "next", Location.DUMMY)
 						               ))
 				),
 				List.of(), globalVarInfo, List.of()));
@@ -428,10 +428,10 @@ public final class AsmWriterTest {
 								               new IRVarDef(i16, 2)
 						               ), Set.of(), globalVarInfo),
 						               List.of(
-											   new IRMove(i16.asRegister(0), i16.asRegister(2)),
-											   new IRMove(i16.asRegister(2), i16.asRegister(0)),
-											   new IRMove(i16.asRegister(1), i16.asRegister(2)),
-											   new IRMove(i16.asRegister(2), i16.asRegister(1))
+								               new IRMove(i16.asRegister(0), i16.asRegister(2)),
+								               new IRMove(i16.asRegister(2), i16.asRegister(0)),
+								               new IRMove(i16.asRegister(1), i16.asRegister(2)),
+								               new IRMove(i16.asRegister(2), i16.asRegister(1))
 						               ))
 				),
 				List.of(), globalVarInfo, List.of()));
@@ -496,7 +496,7 @@ public final class AsmWriterTest {
 		final IRVarInfos varInfos = new IRVarInfos(arguments, Set.of(), globalVarInfo);
 		final IRFunction function = new IRFunction("fn", Type.U8, varInfos,
 		                                           List.of(
-														   new IRMove(new IRVar("value", register, VariableScope.register, Type.U8), 1)
+				                                           new IRMove(new IRVar("value", register, VariableScope.register, Type.U8), 1)
 		                                           ));
 		final IRProgram program = new IRProgram(List.of(function), List.of(), globalVarInfo, List.of());
 
