@@ -98,6 +98,7 @@ final class Z8AsmWriter extends AsmWriter {
 		Utils.assertTrue(targetReg == leftReg);
 		switch (op) {
 		case Add -> {
+			Utils.assertTrue(leftType.isInt() || leftType.isPointer());
 			final int byteCount = getByteCount(leftType);
 			Utils.assertTrue(byteCount == getByteCount(rightType));
 			Utils.assertTrue(!isRegisterOverlap(targetReg, rightReg, byteCount));
@@ -112,6 +113,7 @@ final class Z8AsmWriter extends AsmWriter {
 			}
 		}
 		case Sub -> {
+			Utils.assertTrue(leftType.isInt());
 			final int byteCount = getByteCount(leftType);
 			Utils.assertTrue(byteCount == getByteCount(rightType));
 			Utils.assertTrue(!isRegisterOverlap(targetReg, rightReg, byteCount));
@@ -125,10 +127,20 @@ final class Z8AsmWriter extends AsmWriter {
 				              + regName(rightReg));
 			}
 		}
-		case And -> logic("and", targetReg, leftReg, rightReg, leftType, rightType);
-		case Or -> logic("or ", targetReg, leftReg, rightReg, leftType, rightType);
-		case Xor -> logic("xor", targetReg, leftReg, rightReg, leftType, rightType);
+		case And -> {
+			Utils.assertTrue(leftType.isInt());
+			logic("and", targetReg, leftReg, rightReg, leftType, rightType);
+		}
+		case Or -> {
+			Utils.assertTrue(leftType.isInt());
+			logic("or ", targetReg, leftReg, rightReg, leftType, rightType);
+		}
+		case Xor -> {
+			Utils.assertTrue(leftType.isInt());
+			logic("xor", targetReg, leftReg, rightReg, leftType, rightType);
+		}
 		case ShiftLeft -> {
+			Utils.assertTrue(leftType.isInt());
 			final int localJumpIndex = ++this.localJumpIndex;
 			final String nextLabel = ".next" + localJumpIndex;
 			final String shiftLabel = ".shift" + localJumpIndex;
@@ -148,7 +160,7 @@ final class Z8AsmWriter extends AsmWriter {
 			writeLabel(nextLabel);
 		}
 		case ShiftRight -> {
-			final boolean signed = leftType != Type.U8;
+			Utils.assertTrue(leftType.isInt());
 			final int localJumpIndex = ++this.localJumpIndex;
 			final String nextLabel = ".next" + localJumpIndex;
 			final String shiftLabel = ".shift" + localJumpIndex;
@@ -159,11 +171,11 @@ final class Z8AsmWriter extends AsmWriter {
 			writeIndented("jr   z, " + nextLabel);
 			writeIndented("push " + rightRegName);
 			writeLabel(shiftLabel);
-			if (!signed) {
+			if (leftType.isUnsignedInt()) {
 				writeIndented("rcf");
 			}
 			for (int i = 0; i < byteCount; i++) {
-				if (signed && i == 0) {
+				if (leftType.isSignedInt() && i == 0) {
 					writeIndented("sra  " + regName(targetReg + i));
 				}
 				else {
@@ -174,9 +186,18 @@ final class Z8AsmWriter extends AsmWriter {
 			writeIndented("pop  " + rightRegName);
 			writeLabel(nextLabel);
 		}
-		case Mul -> mulDivMod("call %00BA ; mul", leftReg, leftType, rightReg, rightType);
-		case Div -> mulDivMod("call %00E0 ; div", leftReg, leftType, rightReg, rightType);
-		case Mod -> mulDivMod("call %011F ; mod", leftReg, leftType, rightReg, rightType);
+		case Mul -> {
+			Utils.assertTrue(leftType.isInt());
+			mulDivMod("call %00BA ; mul", leftReg, leftType, rightReg, rightType);
+		}
+		case Div -> {
+			Utils.assertTrue(leftType.isInt());
+			mulDivMod("call %00E0 ; div", leftReg, leftType, rightReg, rightType);
+		}
+		case Mod -> {
+			Utils.assertTrue(leftType.isInt());
+			mulDivMod("call %011F ; mod", leftReg, leftType, rightReg, rightType);
+		}
 		}
 	}
 
@@ -185,6 +206,7 @@ final class Z8AsmWriter extends AsmWriter {
 		Utils.assertTrue(targetReg == leftReg);
 		switch (op) {
 		case Add -> {
+			Utils.assertTrue(leftType.isInt() || leftType.isPointer());
 			final int byteCount = getByteCount(leftType);
 			if (byteCount == 1) {
 				if (value == 1) {
@@ -217,6 +239,7 @@ final class Z8AsmWriter extends AsmWriter {
 			}
 		}
 		case Sub -> {
+			Utils.assertTrue(leftType.isInt());
 			final int byteCount = getByteCount(leftType);
 			if (byteCount == 1) {
 				if (value == 1) {
@@ -249,6 +272,7 @@ final class Z8AsmWriter extends AsmWriter {
 			}
 		}
 		case And -> {
+			Utils.assertTrue(leftType.isInt());
 			new LogicLiteral() {
 				@Override
 				protected String getCommand(String regName, int byteValue) {
@@ -263,6 +287,7 @@ final class Z8AsmWriter extends AsmWriter {
 			}.write(targetReg, leftReg, leftType, value);
 		}
 		case Or -> {
+			Utils.assertTrue(leftType.isInt());
 			new LogicLiteral() {
 				@Override
 				protected String getCommand(String regName, int byteValue) {
@@ -277,6 +302,7 @@ final class Z8AsmWriter extends AsmWriter {
 			}.write(targetReg, leftReg, leftType, value);
 		}
 		case Xor -> {
+			Utils.assertTrue(leftType.isInt());
 			new LogicLiteral() {
 				@Override
 				protected String getCommand(String regName, int byteValue) {
@@ -291,6 +317,7 @@ final class Z8AsmWriter extends AsmWriter {
 			}.write(targetReg, leftReg, leftType, value);
 		}
 		case ShiftLeft -> {
+			Utils.assertTrue(leftType.isInt());
 			final int byteCount = getByteCount(leftType);
 			if (value == 8) {
 				for (int i = 0; i < byteCount; i++, targetReg++) {
@@ -322,12 +349,12 @@ final class Z8AsmWriter extends AsmWriter {
 			}
 		}
 		case ShiftRight -> {
-			final boolean isSigned = leftType != Type.U8;
+			Utils.assertTrue(leftType.isInt());
 			final int byteCount = getByteCount(leftType);
 			if (value == 8) {
 				for (int reg = targetReg + byteCount; reg-- > targetReg; ) {
 					if (reg == targetReg) {
-						if (isSigned) {
+						if (leftType.isSignedInt()) {
 							writeIndented("rl   " + regName(targetReg));
 							writeIndented("sbc  " + regName(targetReg) + ", " + regName(targetReg));
 						}
@@ -347,13 +374,12 @@ final class Z8AsmWriter extends AsmWriter {
 				return;
 			}
 
-			final boolean signed = leftType != Type.U8;
 			for (; value > 0; value--) {
-				if (!signed) {
+				if (leftType.isUnsignedInt()) {
 					writeIndented("rcf");
 				}
 				for (int i = 0; i < byteCount; i++) {
-					if (signed && i == 0) {
+					if (i == 0 && leftType.isSignedInt()) {
 						writeIndented("sra  " + regName(targetReg + i));
 					}
 					else {
@@ -362,34 +388,60 @@ final class Z8AsmWriter extends AsmWriter {
 				}
 			}
 		}
-		case Mul -> mulDivMod("call %00BA ; mul", leftReg, leftType, value);
-		case Div -> mulDivMod("call %00E0 ; div", leftReg, leftType, value);
-		case Mod -> mulDivMod("call %011F ; mod", leftReg, leftType, value);
+		case Mul -> {
+			Utils.assertTrue(leftType.isInt());
+			mulDivMod("call %00BA ; mul", leftReg, leftType, value);
+		}
+		case Div -> {
+			Utils.assertTrue(leftType.isInt());
+			mulDivMod("call %00E0 ; div", leftReg, leftType, value);
+		}
+		case Mod -> {
+			Utils.assertTrue(leftType.isInt());
+			mulDivMod("call %011F ; mod", leftReg, leftType, value);
+		}
 		}
 	}
 
 	@Override
 	protected void writeBranchRegReg(IRCompare.Op op, int leftReg, int rightReg, Type leftRightType, String targetLabel) throws IOException {
-		final boolean signed = leftRightType != Type.U8;
 		final int byteCount = getByteCount(leftRightType);
 
 		if (byteCount == 1) {
+			Utils.assertTrue(op == IRCompare.Op.Equals || op == IRCompare.Op.NotEquals || leftRightType.isInt());
 			writeIndented("cp   " + regName(leftReg) + ", " + regName(rightReg));
 
+			final boolean signed = leftRightType.isSignedInt();
 			final String condition = compareOpToJumpCondition(op, signed);
 			writeIndented("jr   " + condition + ", " + targetLabel);
 			return;
 		}
 
 		switch (op) {
-		case Lt -> writeBranchRegReg(signed ? "lt" : "ult", "ult", "ult",
+		case Lt -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeBranchRegReg(signed ? "lt" : "ult", "ult", "ult",
 		                             leftReg, rightReg, byteCount, targetLabel);
-		case LtEq -> writeBranchRegReg(signed ? "lt" : "ult", "ult", "ule",
+		}
+		case LtEq -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeBranchRegReg(signed ? "lt" : "ult", "ult", "ule",
 		                               leftReg, rightReg, byteCount, targetLabel);
-		case GtEq -> writeBranchRegReg(signed ? "gt" : "ugt", "ugt", "uge",
+		}
+		case GtEq -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeBranchRegReg(signed ? "gt" : "ugt", "ugt", "uge",
 		                               leftReg, rightReg, byteCount, targetLabel);
-		case Gt -> writeBranchRegReg(signed ? "gt" : "ugt", "ugt", "ugt",
+		}
+		case Gt -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeBranchRegReg(signed ? "gt" : "ugt", "ugt", "ugt",
 		                             leftReg, rightReg, byteCount, targetLabel);
+		}
 		case Equals -> {
 			final int localJumpIndex = ++this.localJumpIndex;
 			final String nextLabel = ".notEquals" + localJumpIndex;
@@ -425,12 +477,13 @@ final class Z8AsmWriter extends AsmWriter {
 
 	@Override
 	protected void writeBranchRegValue(IRCompare.Op op, int leftReg, int rightValue, Type leftType, String targetLabel) throws IOException {
-		final boolean signed = leftType != Type.U8;
 		final int byteCount = getByteCount(leftType);
 
 		if (byteCount == 1) {
+			Utils.assertTrue(op == IRCompare.Op.Equals || op == IRCompare.Op.NotEquals || leftType.isInt());
 			writeIndented("cp   " + regName(leftReg) + ", #%" + byteToHex(rightValue));
 
+			final boolean signed = leftType.isSignedInt();
 			final String condition = compareOpToJumpCondition(op, signed);
 			writeIndented("jr   " + condition + ", " + targetLabel);
 			return;
@@ -439,14 +492,30 @@ final class Z8AsmWriter extends AsmWriter {
 		final int[] bytes = toBytes(rightValue, byteCount);
 
 		switch (op) {
-		case Lt -> writeBranchRegLit(signed ? "lt" : "ult", "ult", "ult",
+		case Lt -> {
+			Utils.assertTrue(leftType.isInt());
+			final boolean signed = leftType.isSignedInt();
+			writeBranchRegLit(signed ? "lt" : "ult", "ult", "ult",
 		                             leftReg, byteCount, targetLabel, bytes);
-		case LtEq -> writeBranchRegLit(signed ? "lt" : "ult", "ult", "ule",
+		}
+		case LtEq -> {
+			Utils.assertTrue(leftType.isInt());
+			final boolean signed = leftType.isSignedInt();
+			writeBranchRegLit(signed ? "lt" : "ult", "ult", "ule",
 		                               leftReg, byteCount, targetLabel, bytes);
-		case GtEq -> writeBranchRegLit(signed ? "gt" : "ugt", "ugt", "uge",
+		}
+		case GtEq -> {
+			Utils.assertTrue(leftType.isInt());
+			final boolean signed = leftType.isSignedInt();
+			writeBranchRegLit(signed ? "gt" : "ugt", "ugt", "uge",
 		                               leftReg, byteCount, targetLabel, bytes);
-		case Gt -> writeBranchRegLit(signed ? "gt" : "ugt", "ugt", "ugt",
+		}
+		case Gt -> {
+			Utils.assertTrue(leftType.isInt());
+			final boolean signed = leftType.isSignedInt();
+			writeBranchRegLit(signed ? "gt" : "ugt", "ugt", "ugt",
 		                             leftReg, byteCount, targetLabel, bytes);
+		}
 		case Equals -> {
 			final int localJumpIndex = ++this.localJumpIndex;
 			final String nextLabel = ".notEquals" + localJumpIndex;
@@ -485,6 +554,8 @@ final class Z8AsmWriter extends AsmWriter {
 
 	@Override
 	protected void writeCast(int targetReg, Type targetType, int sourceReg, Type sourceType) throws IOException {
+		Utils.assertTrue(targetType.isInt());
+		Utils.assertTrue(sourceType.isInt());
 		final int targetByteCount = getByteCount(targetType);
 		final int sourceByteCount = getByteCount(sourceType);
 		final int equalByteCount = Math.min(targetByteCount, sourceByteCount);
@@ -495,8 +566,7 @@ final class Z8AsmWriter extends AsmWriter {
 		if (targetByteCount > sourceByteCount) {
 			int zeroCount = targetByteCount - sourceByteCount;
 			int reg = equalTargetReg - 1;
-			final boolean signed = sourceType != Type.U8;
-			if (signed) {
+			if (sourceType.isSignedInt()) {
 				writeLd(reg, equalTargetReg);
 				writeIndented("rl   " + regName(reg));
 				for (; zeroCount-- > 0; reg--) {
@@ -513,17 +583,18 @@ final class Z8AsmWriter extends AsmWriter {
 
 	@Override
 	protected void writeCompareRegReg(IRCompare.Op op, int targetReg, int leftReg, int rightReg, Type leftRightType) throws IOException {
-		final boolean signed = leftRightType != Type.U8;
 		final int byteCount = getByteCount(leftRightType);
 		Utils.assertTrue(!isRegisterOverlap(leftReg, rightReg, byteCount));
 
 		if (byteCount == 1) {
+			Utils.assertTrue(op == IRCompare.Op.Equals || op == IRCompare.Op.NotEquals || leftRightType.isInt());
 			writeIndented("cp   " + regName(leftReg) + ", " + regName(rightReg));
 
 			final int localJumpIndex = ++this.localJumpIndex;
 			final String trueLabel = ".true" + localJumpIndex;
 			final String nextLabel = "." + localJumpIndex;
 
+			final boolean signed = leftRightType.isSignedInt();
 			final String condition = compareOpToJumpCondition(op, signed);
 			writeIndented("jr   " + condition + ", " + trueLabel);
 
@@ -538,14 +609,30 @@ final class Z8AsmWriter extends AsmWriter {
 		}
 
 		switch (op) {
-		case Lt -> writeCompareRegReg(signed ? "lt" : "ult", "ult", "ult",
+		case Lt -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeCompareRegReg(signed ? "lt" : "ult", "ult", "ult",
 		                              targetReg, leftReg, rightReg, byteCount);
-		case LtEq -> writeCompareRegReg(signed ? "lt" : "ult", "ult", "ule",
+		}
+		case LtEq -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeCompareRegReg(signed ? "lt" : "ult", "ult", "ule",
 		                                targetReg, leftReg, rightReg, byteCount);
-		case GtEq -> writeCompareRegReg(signed ? "gt" : "ugt", "ugt", "uge",
+		}
+		case GtEq -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeCompareRegReg(signed ? "gt" : "ugt", "ugt", "uge",
 		                                targetReg, leftReg, rightReg, byteCount);
-		case Gt -> writeCompareRegReg(signed ? "gt" : "ugt", "ugt", "ugt",
+		}
+		case Gt -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeCompareRegReg(signed ? "gt" : "ugt", "ugt", "ugt",
 		                              targetReg, leftReg, rightReg, byteCount);
+		}
 		case Equals -> {
 			final int localJumpIndex = ++this.localJumpIndex;
 			final String falseLabel = ".ne" + localJumpIndex;
@@ -585,12 +672,13 @@ final class Z8AsmWriter extends AsmWriter {
 
 	@Override
 	protected void writeCompareRegValue(IRCompare.Op op, int targetReg, int leftReg, Type leftRightType, int rightValue) throws IOException {
-		final boolean signed = leftRightType != Type.U8;
 		final int byteCount = getByteCount(leftRightType);
 
 		if (byteCount == 1) {
+			Utils.assertTrue(op == IRCompare.Op.Equals || op == IRCompare.Op.NotEquals || leftRightType.isInt());
 			writeIndented("cp   " + regName(leftReg) + ", #%" + byteToHex(rightValue));
 
+			final boolean signed = leftRightType.isSignedInt();
 			final String condition = compareOpToJumpCondition(op, signed);
 			final int localJumpIndex = ++this.localJumpIndex;
 			final String trueLabel = "." + condition + localJumpIndex;
@@ -606,14 +694,30 @@ final class Z8AsmWriter extends AsmWriter {
 
 		final int[] bytes = toBytes(rightValue, byteCount);
 		switch (op) {
-		case Lt -> writeCompareRegLit(signed ? "lt" : "ult", "ult", "ult",
+		case Lt -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeCompareRegLit(signed ? "lt" : "ult", "ult", "ult",
 		                              targetReg, leftReg, byteCount, bytes);
-		case LtEq -> writeCompareRegLit(signed ? "lt" : "ult", "ult", "ule",
+		}
+		case LtEq -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeCompareRegLit(signed ? "lt" : "ult", "ult", "ule",
 		                                targetReg, leftReg, byteCount, bytes);
-		case GtEq -> writeCompareRegLit(signed ? "gt" : "ugt", "ugt", "uge",
+		}
+		case GtEq -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeCompareRegLit(signed ? "gt" : "ugt", "ugt", "uge",
 		                                targetReg, leftReg, byteCount, bytes);
-		case Gt -> writeCompareRegLit(signed ? "gt" : "ugt", "ugt", "ugt",
+		}
+		case Gt -> {
+			Utils.assertTrue(leftRightType.isInt());
+			final boolean signed = leftRightType.isSignedInt();
+			writeCompareRegLit(signed ? "gt" : "ugt", "ugt", "ugt",
 		                              targetReg, leftReg, byteCount, bytes);
+		}
 		case Equals -> {
 			final int localJumpIndex = ++this.localJumpIndex;
 			final String falseLabel = ".ne" + localJumpIndex;

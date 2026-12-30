@@ -10,7 +10,7 @@ import org.jetbrains.annotations.*;
 public record Type(@NotNull String name, @Nullable Type toType, @NotNull Category category, long min, long max) {
 	public static final Type VOID = createOtherType("void");
 	public static final Type BOOL = createOtherType("bool");
-	public static final Type U8 = createIntegerType("u8", 0, 0xFF);
+	public static final Type U8 = createIntegerType("u8", 0xFF);
 	public static final Type I16 = createIntegerType("i16", -32768, 0x7fff);
 	public static final Type I32 = createIntegerType("i32", Integer.MIN_VALUE, Integer.MAX_VALUE);
 	public static final Type I64 = createIntegerType("i64", Long.MIN_VALUE, Long.MAX_VALUE);
@@ -109,7 +109,15 @@ public record Type(@NotNull String name, @Nullable Type toType, @NotNull Categor
 	}
 
 	public boolean isInt() {
-		return category == Category.Integer;
+		return category == Category.SignedInteger || category == Category.UnsignedInteger;
+	}
+
+	public boolean isSignedInt() {
+		return category == Category.SignedInteger;
+	}
+
+	public boolean isUnsignedInt() {
+		return category == Category.UnsignedInteger;
 	}
 
 	public boolean isStruct() {
@@ -122,11 +130,16 @@ public record Type(@NotNull String name, @Nullable Type toType, @NotNull Categor
 	}
 
 	@NotNull
+	private static Type createIntegerType(String name, long max) {
+		return new Type(name, null, Category.UnsignedInteger, 0, max);
+	}
+
+	@NotNull
 	private static Type createIntegerType(String name, long min, long max) {
-		return new Type(name, null, Category.Integer, min, max);
+		return new Type(name, null, Category.SignedInteger, min, max);
 	}
 
 	private enum Category {
-		Integer, Pointer, Struct, Other
+		SignedInteger, UnsignedInteger, Pointer, Struct, Other
 	}
 }

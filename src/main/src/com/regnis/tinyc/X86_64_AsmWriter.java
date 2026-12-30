@@ -56,11 +56,17 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 
 	@Override
 	protected void writeBinaryRegReg(IRBinary.Op op, int targetReg, int leftReg, Type leftType, int rightReg, Type rightType) throws IOException {
-		final boolean signed = leftType != Type.U8;
 		switch (op) {
-		case Add -> writeBinary("add", targetReg, leftReg, leftType, rightReg, rightType);
-		case Sub -> writeBinary("sub", targetReg, leftReg, leftType, rightReg, rightType);
+		case Add -> {
+			Utils.assertTrue(leftType.isInt() || leftType.isPointer());
+			writeBinary("add", targetReg, leftReg, leftType, rightReg, rightType);
+		}
+		case Sub -> {
+			Utils.assertTrue(leftType.isInt());
+			writeBinary("sub", targetReg, leftReg, leftType, rightReg, rightType);
+		}
 		case Mul -> {
+			Utils.assertTrue(leftType.isInt());
 			final String leftRegName = registers.getRegName(leftReg);
 			final String rightRegName = registers.getRegName(rightReg);
 			final String targetRegName = registers.getRegName(targetReg);
@@ -83,6 +89,7 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 			}
 		}
 		case Div, Mod -> {
+			Utils.assertTrue(leftType.isInt());
 			final Type type = leftType;
 			Utils.assertTrue(Objects.equals(type, rightType));
 			final int size = getTypeSize(type);
@@ -101,6 +108,7 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 
 			Utils.assertTrue("rdx".equals(registers.getRegName(registers.rdx())));
 			if (size != 8) {
+				final boolean signed = leftType.isSignedInt();
 				writeMovx("rax", leftReg, leftType, signed);
 				writeMovx(rightRegName, rightReg, rightType, signed);
 			}
@@ -109,6 +117,8 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 		}
 
 		case ShiftLeft, ShiftRight -> {
+			Utils.assertTrue(leftType.isInt());
+			final boolean signed = leftType.isSignedInt();
 			final String opName = op == IRBinary.Op.ShiftRight
 					? signed ? "sar" : "shr"
 					: signed ? "sal" : "shl";
@@ -122,9 +132,18 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 			writeIndented(opName + " " + leftRegName + ", cl");
 		}
 
-		case And -> writeBinary("and", targetReg, leftReg, leftType, rightReg, rightType);
-		case Or -> writeBinary("or", targetReg, leftReg, leftType, rightReg, rightType);
-		case Xor -> writeBinary("xor", targetReg, leftReg, leftType, rightReg, rightType);
+		case And -> {
+			Utils.assertTrue(leftType.isInt());
+			writeBinary("and", targetReg, leftReg, leftType, rightReg, rightType);
+		}
+		case Or -> {
+			Utils.assertTrue(leftType.isInt());
+			writeBinary("or", targetReg, leftReg, leftType, rightReg, rightType);
+		}
+		case Xor -> {
+			Utils.assertTrue(leftType.isInt());
+			writeBinary("xor", targetReg, leftReg, leftType, rightReg, rightType);
+		}
 
 		default -> throw new UnsupportedOperationException(String.valueOf(op));
 		}
@@ -132,11 +151,17 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 
 	@Override
 	protected void writeBinaryRegValue(IRBinary.Op op, int targetReg, int leftReg, Type leftType, int value) throws IOException {
-		final boolean signed = leftType != Type.U8;
 		switch (op) {
-		case Add -> writeBinary("add", targetReg, leftReg, leftType, value);
-		case Sub -> writeBinary("sub", targetReg, leftReg, leftType, value);
+		case Add -> {
+			Utils.assertTrue(leftType.isInt() || leftType.isPointer());
+			writeBinary("add", targetReg, leftReg, leftType, value);
+		}
+		case Sub -> {
+			Utils.assertTrue(leftType.isInt());
+			writeBinary("sub", targetReg, leftReg, leftType, value);
+		}
 		case Mul -> {
+			Utils.assertTrue(leftType.isInt());
 			final String leftRegName = registers.getRegName(leftReg);
 			final String targetRegName = registers.getRegName(targetReg);
 			if (getTypeSize(leftType) != 8) {
@@ -154,6 +179,7 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 			}
 		}
 		case Div, Mod -> {
+			Utils.assertTrue(leftType.isInt());
 			final Type type = leftType;
 			final int size = getTypeSize(type);
 			// https://www.felixcloutier.com/x86/idiv
@@ -169,6 +195,7 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 
 			Utils.assertTrue("rdx".equals(registers.getRegName(registers.rdx())));
 			if (size != 8) {
+				final boolean signed = leftType.isSignedInt();
 				writeMovx("rax", leftReg, leftType, signed);
 			}
 			writeIndented("cqo"); // rdx := signbit(rax)
@@ -177,6 +204,8 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 		}
 
 		case ShiftLeft, ShiftRight -> {
+			Utils.assertTrue(leftType.isInt());
+			final boolean signed = leftType.isSignedInt();
 			final String opName = op == IRBinary.Op.ShiftRight
 					? signed ? "sar" : "shr"
 					: signed ? "sal" : "shl";
@@ -187,9 +216,18 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 			writeIndented(opName + " " + leftRegName + ", " + value);
 		}
 
-		case And -> writeBinary("and", targetReg, leftReg, leftType, value);
-		case Or -> writeBinary("or", targetReg, leftReg, leftType, value);
-		case Xor -> writeBinary("xor", targetReg, leftReg, leftType, value);
+		case And -> {
+			Utils.assertTrue(leftType.isInt());
+			writeBinary("and", targetReg, leftReg, leftType, value);
+		}
+		case Or -> {
+			Utils.assertTrue(leftType.isInt());
+			writeBinary("or", targetReg, leftReg, leftType, value);
+		}
+		case Xor -> {
+			Utils.assertTrue(leftType.isInt());
+			writeBinary("xor", targetReg, leftReg, leftType, value);
+		}
 
 		default -> throw new UnsupportedOperationException(String.valueOf(op));
 		}
@@ -328,14 +366,26 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 
 	@NotNull
 	private String getCompareCommand(IRCompare.Op op, Type leftRightType) {
-		final boolean signed = leftRightType != Type.U8;
+		final boolean signed = leftRightType.isSignedInt();
 		return switch (op) {
-			case Lt -> signed ? "setl" : "setb"; // setb (below) = setc (carry)
-			case LtEq -> signed ? "setle" : "setbe";
+			case Lt -> {
+				Utils.assertTrue(leftRightType.isInt());
+				yield signed ? "setl" : "setb"; // setb (below) = setc (carry)
+			}
+			case LtEq -> {
+				Utils.assertTrue(leftRightType.isInt());
+				yield signed ? "setle" : "setbe";
+			}
 			case Equals -> "sete";
 			case NotEquals -> "setne";
-			case GtEq -> signed ? "setge" : "setae"; // setae (above or equal) = setnc (not carry)
-			case Gt -> signed ? "setg" : "seta"; // seta (above)
+			case GtEq -> {
+				Utils.assertTrue(leftRightType.isInt());
+				yield signed ? "setge" : "setae"; // setae (above or equal) = setnc (not carry)
+			}
+			case Gt -> {
+				Utils.assertTrue(leftRightType.isInt());
+				yield signed ? "setg" : "seta"; // seta (above)
+			}
 		};
 	}
 
@@ -443,14 +493,26 @@ public abstract class X86_64_AsmWriter extends AsmWriter {
 
 	@NotNull
 	private static String getBranchJumpCommand(@NotNull IRCompare.Op op, @NotNull Type type) {
-		final boolean signed = type != Type.U8;
+		final boolean signed = type.isSignedInt();
 		return switch (op) {
-			case Lt -> signed ? "jl" : "jb"; // setb (below) = setc (carry)
-			case LtEq -> signed ? "jle" : "jbe";
+			case Lt -> {
+				Utils.assertTrue(type.isInt());
+				yield signed ? "jl" : "jb"; // setb (below) = setc (carry)
+			}
+			case LtEq -> {
+				Utils.assertTrue(type.isInt());
+				yield signed ? "jle" : "jbe";
+			}
 			case Equals -> "je";
 			case NotEquals -> "jne";
-			case GtEq -> signed ? "jge" : "jae"; // setae (above or equal) = setnc (not carry)
-			case Gt -> signed ? "jg" : "ja"; // seta (above)
+			case GtEq -> {
+				Utils.assertTrue(type.isInt());
+				yield signed ? "jge" : "jae"; // setae (above or equal) = setnc (not carry)
+			}
+			case Gt -> {
+				Utils.assertTrue(type.isInt());
+				yield signed ? "jg" : "ja"; // seta (above)
+			}
 		};
 	}
 
