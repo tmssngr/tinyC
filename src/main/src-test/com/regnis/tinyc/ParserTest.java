@@ -888,7 +888,7 @@ public class ParserTest {
 		assertEquals(new StmtCompound(List.of(
 				             new StmtVarDeclaration("u8", "i", intLit(5, locS(1, 7)),
 				                                    locS(1, 0)),
-				             new StmtLoop(ExprIntLiteral.autoType(1, locS(2, 0)),
+				             new StmtLoop(new ExprBoolLiteral(true, locS(2, 0)),
 				                          List.of(
 						                          printStmt(new ExprVarAccess("i", locS(3, 8)),
 						                                    locS(3, 2)),
@@ -914,7 +914,7 @@ public class ParserTest {
 		assertEquals(new StmtCompound(List.of(
 				             new StmtVarDeclaration("u8", "i", intLit(5, locS(1, 7)),
 				                                    locS(1, 0)),
-				             new StmtLoop(ExprIntLiteral.autoType(1, locS(2, 0)),
+				             new StmtLoop(new ExprBoolLiteral(true, locS(2, 0)),
 				                          List.of(
 						                          printStmt(new ExprVarAccess("i", locS(3, 8)),
 						                                    locS(3, 2)),

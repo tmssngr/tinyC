@@ -572,7 +572,7 @@ public final class Parser {
 		consume(TokenType.SEMI, true);
 		final Expression condition;
 		if (isConsume(TokenType.SEMI)) {
-			condition = ExprIntLiteral.autoType(1, location);
+			condition = new ExprBoolLiteral(true, location);
 		}
 		else {
 			condition = getExpression();
