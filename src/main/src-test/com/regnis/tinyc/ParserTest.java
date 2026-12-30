@@ -1324,6 +1324,12 @@ public class ParserTest {
 		testIllegal(Messages.unknownConstant("BAR"), loc(0, 12),
 		            "const FOO = BAR + 1;");
 
+		testIllegal(Messages.divisionByZero(), loc(0, 17),
+		            "const FOO = 10 / 0");
+
+		testIllegal(Messages.divisionByZero(), loc(0, 17),
+		            "const FOO = 10 % 0");
+
 		testIllegal(Messages.constantAlreadyDefinedAt("FOO", loc(0, 12)), loc(1, 6),
 		            """
 				            const FOO = 1;
