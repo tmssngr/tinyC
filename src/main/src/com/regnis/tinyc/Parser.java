@@ -203,12 +203,12 @@ public final class Parser {
 		switch (unary.op()) {
 		case Com -> {
 			if (expr instanceof ExprIntLiteral literal) {
-				return ExprIntLiteral.autoType(~literal.value(), literal.location());
+				return new ExprIntLiteral(~literal.value(), literal.location());
 			}
 		}
 		case Neg -> {
 			if (expr instanceof ExprIntLiteral literal) {
-				return ExprIntLiteral.autoType(-literal.value(), literal.location());
+				return new ExprIntLiteral(-literal.value(), literal.location());
 			}
 		}
 		case NotLog -> {
@@ -229,13 +229,13 @@ public final class Parser {
 		    && right instanceof ExprIntLiteral rightLit) {
 			switch (binary.op()) {
 			case Add -> {
-				return ExprIntLiteral.autoType(leftLit.value() + rightLit.value(), location);
+				return new ExprIntLiteral(leftLit.value() + rightLit.value(), location);
 			}
 			case Sub -> {
-				return ExprIntLiteral.autoType(leftLit.value() - rightLit.value(), location);
+				return new ExprIntLiteral(leftLit.value() - rightLit.value(), location);
 			}
 			case Multiply -> {
-				return ExprIntLiteral.autoType(leftLit.value() * rightLit.value(), location);
+				return new ExprIntLiteral(leftLit.value() * rightLit.value(), location);
 			}
 			case Divide -> {
 				final int leftValue = leftLit.value();
@@ -243,7 +243,7 @@ public final class Parser {
 				if (rightValue == 0) {
 					throw new SyntaxException(Messages.divisionByZero(), rightLit.location());
 				}
-				return ExprIntLiteral.autoType(leftValue / rightValue, location);
+				return new ExprIntLiteral(leftValue / rightValue, location);
 			}
 			case Mod -> {
 				final int leftValue = leftLit.value();
@@ -251,16 +251,16 @@ public final class Parser {
 				if (rightValue == 0) {
 					throw new SyntaxException(Messages.divisionByZero(), rightLit.location());
 				}
-				return ExprIntLiteral.autoType(leftValue % rightValue, location);
+				return new ExprIntLiteral(leftValue % rightValue, location);
 			}
 			case And -> {
-				return ExprIntLiteral.autoType(leftLit.value() & rightLit.value(), location);
+				return new ExprIntLiteral(leftLit.value() & rightLit.value(), location);
 			}
 			case Or -> {
-				return ExprIntLiteral.autoType(leftLit.value() | rightLit.value(), location);
+				return new ExprIntLiteral(leftLit.value() | rightLit.value(), location);
 			}
 			case Xor -> {
-				return ExprIntLiteral.autoType(leftLit.value() ^ rightLit.value(), location);
+				return new ExprIntLiteral(leftLit.value() ^ rightLit.value(), location);
 			}
 			case Lt -> {
 				return new ExprBoolLiteral(leftLit.value() < rightLit.value(), location);
@@ -736,17 +736,14 @@ public final class Parser {
 				final String text = token.text();
 				consume(false);
 				if (text.isEmpty()) {
-					yield ExprIntLiteral.autoType(value, location);
+					yield new ExprIntLiteral(value, location);
 				}
 
 				final Type type = Type.getIntType(text);
 				if (type == null) {
 					throw new SyntaxException(Messages.noValidTypeSuffix(text), location);
 				}
-				if (value < type.min() || value > type.max()) {
-					throw new SyntaxException(Messages.integerLiteralDoesNotFit(value, type), location);
-				}
-				yield new ExprIntLiteral(value, type, location);
+				yield ExprIntLiteral.of(value, type, location);
 			}
 			case TRUE, FALSE -> {
 				final boolean value = token.type() == TokenType.TRUE;
@@ -823,7 +820,7 @@ public final class Parser {
 		if (constantExpression != null) {
 			return switch (constantExpression) {
 				case ExprBoolLiteral literal -> new ExprBoolLiteral(literal.value(), location);
-				case ExprIntLiteral literal -> ExprIntLiteral.autoType(literal.value(), location);
+				case ExprIntLiteral literal -> new ExprIntLiteral(literal.value(), location);
 				case ExprCast cast -> ExprCast.cast(cast.typeString(), cast.expression(), location);
 				default -> throw new IllegalStateException(String.valueOf(constantExpression));
 			};

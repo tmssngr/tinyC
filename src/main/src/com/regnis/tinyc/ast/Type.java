@@ -89,6 +89,11 @@ public record Type(@NotNull String name, @Nullable Type toType, @NotNull Categor
 		return type;
 	}
 
+	public static boolean isWithinBounds(int value, @NotNull Type intType) {
+		Utils.assertTrue(intType.isInt());
+		return value >= intType.min && value <= intType.max;
+	}
+
 	public Type {
 		if (category == Category.Pointer) {
 			Utils.assertTrue(toType != null);

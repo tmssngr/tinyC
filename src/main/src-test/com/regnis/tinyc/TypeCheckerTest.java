@@ -69,10 +69,19 @@ public class TypeCheckerTest {
 				          void main() {
 				            u8 a = 255;
 				          }""");
+		checkType("""
+				          void main() {
+				            i16 a = -1;
+				          }""");
 		testIllegal(Messages.integerLiteralDoesNotFit(256, Type.U8), 1, 9,
 		            """
 				            void main() {
 				              u8 a = 256;
+				            }""");
+		testIllegal(Messages.integerLiteralDoesNotFit(-1, Type.U8), 1, 10,
+		            """
+				            void main() {
+				              i16 a = -1u8;
 				            }""");
 		testIllegal(Messages.integerLiteralDoesNotFit(-1, Type.U8), 1, 9,
 		            """
@@ -562,7 +571,7 @@ public class TypeCheckerTest {
 						                                                       loc(1, 2)),
 						                                                new StmtIf(new ExprBinary(ExprBinary.Op.Gt, Type.BOOL,
 						                                                                          new ExprVarAccess("a", 0, VariableScope.function, Type.U8, false, loc(2, 6)),
-						                                                                          ExprIntLiteral.autoType(0, loc(2, 10)),
+						                                                                          new ExprIntLiteral(0, Type.U8, loc(2, 10)),
 						                                                                          loc(2, 8)),
 						                                                           List.of(
 								                                                           assign("b", 1, VariableScope.function, Type.U8,

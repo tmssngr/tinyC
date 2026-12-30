@@ -448,7 +448,13 @@ public final class TypeChecker {
 	@NotNull
 	private Expression processExpression(Expression expression) {
 		return switch (expression) {
-			case ExprIntLiteral ignored -> expression;
+			case ExprIntLiteral literal -> {
+				if (literal.type() != null) {
+					yield  literal;
+				}
+				final int value = literal.value();
+				yield new ExprIntLiteral(value, Type.integerTypeFor(value), literal.location());
+			}
 			case ExprBoolLiteral ignored -> expression;
 			case ExprStringLiteral literal -> processStringLiteral(literal);
 			case ExprCast cast -> processCast(cast);
@@ -595,7 +601,15 @@ public final class TypeChecker {
 				throw new SyntaxException(Messages.expectedIntegerExpression(), expression.location());
 			}
 			if (expression instanceof ExprIntLiteral literal) {
-				return ExprIntLiteral.autoType(-literal.value(), location);
+				final int value = -literal.value();
+				if (unary.expression() instanceof ExprIntLiteral origLit) {
+					final Type litType = origLit.type();
+					if (litType != null) {
+						return ExprIntLiteral.of(value, litType, location);
+					}
+				}
+				final Type resultType = Type.integerTypeFor(value);
+				return ExprIntLiteral.of(value, resultType, location);
 			}
 		}
 		case Com -> {
@@ -681,7 +695,7 @@ public final class TypeChecker {
 					right = autoCastTo(pointerIntType, right, rightLocation);
 					if (size > 1) {
 						right = new ExprBinary(ExprBinary.Op.Multiply, pointerIntType, right,
-						                       autoCastTo(pointerIntType, ExprIntLiteral.autoType(size, rightLocation),
+						                       autoCastTo(pointerIntType, new ExprIntLiteral(size, Type.integerTypeFor(size), rightLocation),
 						                                  rightLocation),
 						                       rightLocation);
 					}

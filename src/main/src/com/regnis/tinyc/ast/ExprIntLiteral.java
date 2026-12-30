@@ -11,9 +11,15 @@ import org.jetbrains.annotations.*;
  */
 public record ExprIntLiteral(int value, @Nullable Type type, @NotNull Location location) implements Expression {
 
-	public static ExprIntLiteral autoType(int value, @NotNull Location location) {
-		final Type type = Type.integerTypeFor(value);
+	public static ExprIntLiteral of(int value, @NotNull Type type, @NotNull Location location) {
+		if (!Type.isWithinBounds(value, type)) {
+			throw new SyntaxException(Messages.integerLiteralDoesNotFit(value, type), location);
+		}
 		return new ExprIntLiteral(value, type, location);
+	}
+
+	public ExprIntLiteral(int value, @NotNull Location location) {
+		this(value, null, location);
 	}
 
 	@NotNull

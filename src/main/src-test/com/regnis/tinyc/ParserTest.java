@@ -289,10 +289,10 @@ public class ParserTest {
 
 		assertEquals(assignStmt(new ExprVarAccess("foo", locS(0, 0)),
 		                        new ExprBinary(ExprBinary.Op.Multiply,
-		                                       ExprIntLiteral.autoType(2, locS(0, 6)),
+		                                       intLit(2, locS(0, 6)),
 		                                       new ExprBinary(ExprBinary.Op.Add,
 		                                                      new ExprVarAccess("bar", locS(0, 11)),
-		                                                      ExprIntLiteral.autoType(1, locS(0, 17)),
+		                                                      intLit(1, locS(0, 17)),
 		                                                      locS(0, 15)),
 		                                       locS(0, 8)),
 		                        locS(0, 4)),
@@ -300,10 +300,10 @@ public class ParserTest {
 
 		assertEquals(assignStmt(new ExprVarAccess("foo", locS(0, 0)),
 		                        new ExprBinary(ExprBinary.Op.Multiply,
-		                                       ExprIntLiteral.autoType(2, locS(0, 6)),
+		                                       intLit(2, locS(0, 6)),
 		                                       new ExprBinary(ExprBinary.Op.Add,
 		                                                      new ExprVarAccess("bar", locS(0, 11)),
-		                                                      ExprIntLiteral.autoType(1, locS(0, 17)),
+		                                                      intLit(1, locS(0, 17)),
 		                                                      locS(0, 15)),
 		                                       locS(0, 8)),
 		                        locS(0, 4)),
@@ -326,7 +326,7 @@ public class ParserTest {
 		assertEquals(assignStmt(new ExprUnary(ExprUnary.Op.Deref,
 		                                      new ExprBinary(ExprBinary.Op.Add,
 		                                                     new ExprVarAccess("foo", locS(0, 2)),
-		                                                     ExprIntLiteral.autoType(2, locS(0, 8)),
+		                                                     intLit(2, locS(0, 8)),
 		                                                     locS(0, 6)),
 		                                      locS(0, 0)),
 		                        new ExprVarAccess("bar", locS(0, 13)),
@@ -425,14 +425,14 @@ public class ParserTest {
 	public void testCall() {
 		assertEquals(new StmtExpr(new ExprFuncCall("print",
 		                                           List.of(
-				                                           new ExprIntLiteral(1, Type.U8, locS(0, 6))
+				                                           new ExprIntLiteral(1, locS(0, 6))
 		                                           ),
 		                                           locS(0, 0))),
 		             parseStatement("print(1);"));
 
 		assertEquals(new StmtExpr(new ExprFuncCall("print",
 		                                           List.of(
-				                                           new ExprIntLiteral(1, Type.U8, locS(0, 6))
+				                                           new ExprIntLiteral(1, locS(0, 6))
 		                                           ),
 		                                           locS(0, 0))),
 		             parseStatement("print(1)"));
@@ -547,9 +547,9 @@ public class ParserTest {
 		assertEquals(new StmtIf(new ExprBinary(ExprBinary.Op.Equals,
 		                                       new ExprBinary(ExprBinary.Op.And,
 		                                                      new ExprVarAccess("i", locS(0, 4)),
-		                                                      new ExprIntLiteral(15, Type.U8, locS(0, 8)),
+		                                                      new ExprIntLiteral(15, locS(0, 8)),
 		                                                      locS(0, 6)),
-		                                       new ExprIntLiteral(0, Type.U8, locS(0, 16)),
+		                                       new ExprIntLiteral(0, locS(0, 16)),
 		                                       locS(0, 13)),
 		                        List.of(), List.of(), locS(0, 0)),
 		             parseStatement("""
@@ -657,9 +657,9 @@ public class ParserTest {
 		assertEquals(new StmtLoop(new ExprBinary(ExprBinary.Op.Equals,
 		                                         new ExprBinary(ExprBinary.Op.And,
 		                                                        new ExprVarAccess("i", locS(0, 7)),
-		                                                        new ExprIntLiteral(15, Type.U8, locS(0, 11)),
+		                                                        new ExprIntLiteral(15, locS(0, 11)),
 		                                                        locS(0, 9)),
-		                                         new ExprIntLiteral(0, Type.U8, locS(0, 19)),
+		                                         new ExprIntLiteral(0, locS(0, 19)),
 		                                         locS(0, 16)),
 		                          List.of(),
 		                          List.of(),
@@ -974,7 +974,7 @@ public class ParserTest {
 						                                                                        loc(1, 4)),
 						                                                 new StmtIf(new ExprBinary(ExprBinary.Op.Equals,
 						                                                                           new ExprVarAccess("i", loc(2, 8)),
-						                                                                           ExprIntLiteral.autoType(0, loc(2, 13)),
+						                                                                           intLit(0, loc(2, 13)),
 						                                                                           loc(2, 10)),
 						                                                            List.of(
 								                                                            new StmtReturn(null, loc(3, 8))
@@ -987,7 +987,7 @@ public class ParserTest {
 				                                                 loc(0, 0)),
 				                         Function.createInstance("one", "u8", List.of(),
 				                                                 List.of(
-						                                                 new StmtReturn(ExprIntLiteral.autoType(1, loc(8, 10)),
+						                                                 new StmtReturn(intLit(1, loc(8, 10)),
 						                                                                loc(8, 3))
 				                                                 ),
 				                                                 loc(7, 0))
@@ -1013,7 +1013,7 @@ public class ParserTest {
 		assertEquals(new Program(List.of(),
 		                         List.of(
 				                         new StmtVarDeclaration("i16", "space",
-				                                                new ExprIntLiteral(32, Type.U8, loc(0, 12)),
+				                                                new ExprIntLiteral(32, loc(0, 12)),
 				                                                loc(0, 0))
 		                         ),
 		                         List.of(),
@@ -1026,7 +1026,7 @@ public class ParserTest {
 		assertEquals(new Program(List.of(),
 		                         List.of(
 				                         new StmtVarDeclaration("i16", "space",
-				                                                new ExprIntLiteral(32, Type.U8, loc(0, 12)),
+				                                                new ExprIntLiteral(32, loc(0, 12)),
 				                                                loc(0, 0))
 		                         ),
 		                         List.of(),
@@ -1064,7 +1064,7 @@ public class ParserTest {
 		                        new ExprArrayAccess(new ExprVarAccess("buffer", locS(0, 12)),
 		                                            new ExprBinary(ExprBinary.Op.Add,
 		                                                           new ExprVarAccess("i", locS(0, 19)),
-		                                                           ExprIntLiteral.autoType(1, locS(0, 23)),
+		                                                           intLit(1, locS(0, 23)),
 		                                                           locS(0, 21))),
 		                        locS(0, 10)),
 		             parseStatement("buffer[i] = buffer[i + 1];"));
@@ -1074,7 +1074,7 @@ public class ParserTest {
 		                        new ExprArrayAccess(new ExprVarAccess("buffer", locS(0, 12)),
 		                                            new ExprBinary(ExprBinary.Op.Add,
 		                                                           new ExprVarAccess("i", locS(0, 19)),
-		                                                           ExprIntLiteral.autoType(1, locS(0, 23)),
+		                                                           intLit(1, locS(0, 23)),
 		                                                           locS(0, 21))),
 		                        locS(0, 10)),
 		             parseStatement("buffer[i] = buffer[i + 1]"));
@@ -1184,11 +1184,11 @@ public class ParserTest {
 				                                                 List.of(
 						                                                 new StmtArrayDeclaration("Foo", "foos", 10, loc(3, 2)),
 						                                                 assignStmt(new ExprMemberAccess(new ExprArrayAccess(new ExprVarAccess("foos", loc(4, 2)),
-						                                                                                                     ExprIntLiteral.autoType(0, loc(4, 7))),
+						                                                                                                     intLit(0, loc(4, 7))),
 						                                                                                 "x",
 						                                                                                 null,
 						                                                                                 loc(4, 10)),
-						                                                            ExprIntLiteral.autoType(1, loc(4, 14)),
+						                                                            intLit(1, loc(4, 14)),
 						                                                            loc(4, 12))
 				                                                 ),
 				                                                 loc(2, 0)
@@ -1216,11 +1216,11 @@ public class ParserTest {
 				                                                 List.of(
 						                                                 new StmtArrayDeclaration("Foo", "foos", 10, loc(3, 2)),
 						                                                 assignStmt(new ExprMemberAccess(new ExprArrayAccess(new ExprVarAccess("foos", loc(4, 2)),
-						                                                                                                     ExprIntLiteral.autoType(0, loc(4, 7))),
+						                                                                                                     intLit(0, loc(4, 7))),
 						                                                                                 "x",
 						                                                                                 null,
 						                                                                                 loc(4, 10)),
-						                                                            ExprIntLiteral.autoType(1, loc(4, 14)),
+						                                                            intLit(1, loc(4, 14)),
 						                                                            loc(4, 12))
 				                                                 ),
 				                                                 loc(2, 0)
@@ -1262,7 +1262,7 @@ public class ParserTest {
 		assertEquals(new Program(List.of(), List.of(),
 		                         List.of(
 				                         Function.createInstance("zero", "i64", List.of(), List.of(
-						                                                 new StmtReturn(ExprIntLiteral.autoType(0, loc(3, 9)),
+						                                                 new StmtReturn(intLit(0, loc(3, 9)),
 						                                                                loc(3, 2)
 						                                                 )
 				                                                 ),
@@ -1282,7 +1282,7 @@ public class ParserTest {
 		assertEquals(new Program(List.of(), List.of(),
 		                         List.of(
 				                         Function.createInstance("zero", "i64", List.of(), List.of(
-						                                                 new StmtReturn(ExprIntLiteral.autoType(0, loc(3, 9)),
+						                                                 new StmtReturn(intLit(0, loc(3, 9)),
 						                                                                loc(3, 2)
 						                                                 )
 				                                                 ),
@@ -1341,7 +1341,7 @@ public class ParserTest {
 
 	@Test
 	public void testTypedLiterals() {
-		assertEquals(new StmtVarDeclaration("u8", "foo", new ExprIntLiteral(1, Type.U8, locS(0, 9)),
+		assertEquals(new StmtVarDeclaration("u8", "foo", new ExprIntLiteral(1, locS(0, 9)),
 		                                    locS(0, 0)),
 		             parseStatement("u8 foo = 1;"));
 		assertEquals(new StmtVarDeclaration("u8", "foo", new ExprIntLiteral(1, Type.I16, locS(0, 9)),
@@ -1497,7 +1497,7 @@ public class ParserTest {
 		assertEquals(new Program(List.of(),
 		                         List.of(
 				                         new StmtVarDeclaration("u8", "a",
-				                                                new ExprIntLiteral(3, Type.U8, loc(10, 11)),
+				                                                new ExprIntLiteral(3, loc(10, 11)),
 				                                                loc(10, 4))
 		                         ),
 		                         List.of(),
@@ -1508,7 +1508,7 @@ public class ParserTest {
 		assertEquals(new Program(List.of(),
 		                         List.of(
 				                         new StmtVarDeclaration("u8", "a",
-				                                                new ExprIntLiteral(1, Type.U8, loc(4, 11)),
+				                                                new ExprIntLiteral(1, loc(4, 11)),
 				                                                loc(4, 4))
 		                         ),
 		                         List.of(),
@@ -1519,7 +1519,7 @@ public class ParserTest {
 		assertEquals(new Program(List.of(),
 		                         List.of(
 				                         new StmtVarDeclaration("u8", "a",
-				                                                new ExprIntLiteral(0, Type.U8, loc(2, 11)),
+				                                                new ExprIntLiteral(0, loc(2, 11)),
 				                                                loc(2, 4))
 		                         ),
 		                         List.of(),
@@ -1530,7 +1530,7 @@ public class ParserTest {
 		assertEquals(new Program(List.of(),
 		                         List.of(
 				                         new StmtVarDeclaration("u8", "a",
-				                                                new ExprIntLiteral(2, Type.U8, loc(8, 11)),
+				                                                new ExprIntLiteral(2, loc(8, 11)),
 				                                                loc(8, 4))
 		                         ),
 		                         List.of(),
@@ -1608,22 +1608,22 @@ public class ParserTest {
 		final Program program = Parser.parse(SNIPPET_STATEMENTS_FOLLOW_RETURN, Set.of());
 		assertEquals(new Program(List.of(), List.of(), List.of(
 				new Function("f1", "void", null, List.of(), List.of(), List.of(
-						new StmtVarDeclaration("i16", "a", new ExprIntLiteral(1, Type.U8, loc(1, 10)), loc(1, 2)),
+						new StmtVarDeclaration("i16", "a", new ExprIntLiteral(1, loc(1, 10)), loc(1, 2)),
 						new StmtReturn(null, loc(2, 2)),
 						assignStmt(new ExprVarAccess("a", loc(3, 2)),
-						           new ExprIntLiteral(2, Type.U8, loc(3, 6)),
+						           new ExprIntLiteral(2, loc(3, 6)),
 						           loc(3, 4))
 				), List.of(), loc(0, 0)),
 				new Function("f2", "void", null, List.of(), List.of(), List.of(
-						new StmtVarDeclaration("i16", "a", new ExprIntLiteral(1, Type.U8, loc(6, 10)), loc(6, 2)),
+						new StmtVarDeclaration("i16", "a", new ExprIntLiteral(1, loc(6, 10)), loc(6, 2)),
 						new StmtCompound(List.of(
 								new StmtReturn(null, loc(8, 4)),
 								assignStmt(new ExprVarAccess("a", loc(9, 4)),
-								           new ExprIntLiteral(2, Type.U8, loc(9, 8)),
+								           new ExprIntLiteral(2, loc(9, 8)),
 								           loc(9, 6))
 						), loc(7, 2)),
 						assignStmt(new ExprVarAccess("a", loc(11, 2)),
-						           new ExprIntLiteral(3, Type.U8, loc(11, 6)),
+						           new ExprIntLiteral(3, loc(11, 6)),
 						           loc(11, 4))
 				), List.of(), loc(5, 0))
 		), List.of(), List.of()), program);
@@ -1684,7 +1684,7 @@ public class ParserTest {
 	}
 
 	private static ExprIntLiteral intLit(int value, Location location) {
-		return ExprIntLiteral.autoType(value, location);
+		return new ExprIntLiteral(value, null, location);
 	}
 
 	private static void assertEquals(@NotNull Function expectedFunction, @NotNull Function currentFunction) {
