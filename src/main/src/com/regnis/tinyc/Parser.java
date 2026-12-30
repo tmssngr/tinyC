@@ -863,7 +863,9 @@ public final class Parser {
 	}
 
 	private void consumeSemiOrLineBreak() {
-		if (token.type() != TokenType.SEMI && token.type() != TokenType.LINEBREAK) {
+		if (token.type() != TokenType.SEMI
+		    && token.type() != TokenType.LINEBREAK
+		    && token.type() != TokenType.EOF) {
 			throw new SyntaxException("Expected line-break or semicolon but got " + token, token.location());
 		}
 		consume();
