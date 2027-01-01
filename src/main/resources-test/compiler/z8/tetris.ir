@@ -1,0 +1,2069 @@
+printUint_Pi16:
+ Local variables
+	arg 0: number (i16/2)
+	var 1: t.1 (i32/4)
+
+	cast t.1(i32), number(i16)
+	call printUint_Pi32[t.1]
+printUint_Pi16_ret:
+
+shapeCell_Pu8_Pu8_Pu8:
+ Local variables
+	arg 0: piece (u8/1)
+	arg 1: rotation (u8/1)
+	arg 2: index (u8/1)
+	var 3: cell (u8/1)
+	var 4: row (u8/1)
+	var 5: column (u8/1)
+	var 6: turn (u8/1)
+	var 7: oldRow (u8/1)
+	var 8: t.8 (u8/1)
+	var 9: t.9 (u8*/2)
+	var 10: t.10 (i16/2)
+	var 11: t.11 (u8/1)
+	var 12: t.12 (u8/1)
+	var 13: a.13 (u8**/2)
+	var 14: t.14 (u8/1)
+	var 15: t.15 (u8/1)
+	var 16: t.16 (u8/1)
+
+	shiftleft t.12, piece, 2
+	add t.11, t.12, index
+	cast t.10(i16), t.11(u8)
+	addrof a.13, shapeData
+	load t.9, [a.13]
+	add t.9, t.10
+	load t.8, [t.9]
+	sub cell, t.8, 1
+	shiftright row, cell, 2
+	and column, cell, 3
+	const turn, 0
+for_1:
+	branch turn gteq rotation: for_1_break, for_1_body
+for_1_body:
+	move oldRow, row
+	move row, column
+	const t.14, 3
+	sub column, t.14, oldRow
+for_1_continue:
+	add turn, 1
+	jump for_1
+for_1_break:
+	shiftleft t.16, row, 2
+	or t.15, t.16, column
+	ret t.15
+	jump shapeCell_Pu8_Pu8_Pu8_ret
+shapeCell_Pu8_Pu8_Pu8_ret:
+
+lowestRow_Pu8_Pu8:
+ Local variables
+	arg 0: piece (u8/1)
+	arg 1: rotation (u8/1)
+	var 2: lowest (i8/1)
+	var 3: index (u8/1)
+	var 4: row (i8/1)
+	var 5: t.5 (u8/1)
+	var 6: t.6 (u8/1)
+
+	const lowest, 0
+	const index, 0
+for_2:
+	branch index gteq 4: for_2_break, for_2_body
+for_2_body:
+	call t.6 = shapeCell_Pu8_Pu8_Pu8[piece, rotation, index] -> u8
+	shiftright t.5, t.6, 2
+	cast row(i8), t.5(u8)
+	branch row lteq lowest: for_2_continue, if_3_then
+if_3_then:
+	move lowest, row
+for_2_continue:
+	add index, 1
+	jump for_2
+for_2_break:
+	ret lowest
+	jump lowestRow_Pu8_Pu8_ret
+lowestRow_Pu8_Pu8_ret:
+
+canPlace_Pu8_Pu8_Pi8_Pi8:
+ Local variables
+	arg 0: piece (u8/1)
+	arg 1: rotation (u8/1)
+	arg 2: x (i8/1)
+	arg 3: y (i8/1)
+	var 4: width (i8/1)
+	var 5: height (i8/1)
+	var 6: index (u8/1)
+	var 7: cell (u8/1)
+	var 8: cellRow (i8/1)
+	var 9: cellColumn (i8/1)
+	var 10: boardX (i8/1)
+	var 11: boardY (i8/1)
+	var 12: t.12 (u8/1)
+	var 13: t.13 (u8/1)
+	var 14: t.14 (u8/1)
+	var 15: t.15 (u8*/2)
+	var 16: t.16 (i16/2)
+	var 17: t.17 (u8/1)
+	var 18: t.18 (u8/1)
+	var 19: t.19 (u8/1)
+	var 20: t.20 (u8/1)
+
+	const width, 10
+	const height, 16
+	const index, 0
+for_4:
+	branch index gteq 4: for_4_break, for_4_body
+for_4_body:
+	call cell = shapeCell_Pu8_Pu8_Pu8[piece, rotation, index] -> u8
+	shiftright t.12, cell, 2
+	cast cellRow(i8), t.12(u8)
+	and t.13, cell, 3
+	cast cellColumn(i8), t.13(u8)
+	add boardX, x, cellColumn
+	add boardY, y, cellRow
+	branch boardX lt 0: if_5_then, or_7
+or_7:
+	branch boardX gteq width: if_5_then, or_6
+or_6:
+	branch boardY lt height: if_5_end, if_5_then
+if_5_then:
+	ret 0
+	jump canPlace_Pu8_Pu8_Pi8_Pi8_ret
+if_5_end:
+	branch boardY lt 0: for_4_continue, if_8_then
+if_8_then:
+	cast t.19(u8), boardY(i8)
+	mul t.18, t.19, 10
+	cast t.20(u8), boardX(i8)
+	add t.17, t.18, t.20
+	cast t.16(i16), t.17(u8)
+	addrof t.15, board
+	add t.15, t.16
+	load t.14, [t.15]
+	branch t.14 equals 0: for_4_continue, if_9_then
+if_9_then:
+	ret 0
+	jump canPlace_Pu8_Pu8_Pi8_Pi8_ret
+for_4_continue:
+	add index, 1
+	jump for_4
+for_4_break:
+	ret 1
+	jump canPlace_Pu8_Pu8_Pi8_Pi8_ret
+canPlace_Pu8_Pu8_Pi8_Pi8_ret:
+
+visibleCell_Pi8_Pi8:
+ Local variables
+	arg 0: row (i8/1)
+	arg 1: column (i8/1)
+	var 2: t.2 (bool/1)
+
+	gteq t.2, row, 0
+	branch t.2 equals 0: and_next_12, and_2nd_12
+and_2nd_12:
+	lt t.2, row, 16
+and_next_12:
+	branch t.2 equals 0: and_next_11, and_2nd_11
+and_2nd_11:
+	gteq t.2, column, 0
+and_next_11:
+	branch t.2 equals 0: and_next_10, and_2nd_10
+and_2nd_10:
+	lt t.2, column, 10
+and_next_10:
+	ret t.2
+	jump visibleCell_Pi8_Pi8_ret
+visibleCell_Pi8_Pi8_ret:
+
+dropPositionY:
+ Local variables
+	var 0: y (i8/1)
+	var 1: a.1 (i8*/2)
+	var 2: t.2 (bool/1)
+	var 3: a.3 (u8*/2)
+	var 4: t.4 (u8/1)
+	var 5: a.5 (u8*/2)
+	var 6: t.6 (u8/1)
+	var 7: a.7 (i8*/2)
+	var 8: t.8 (i8/1)
+	var 9: t.9 (i8/1)
+
+	addrof a.1, pieceY
+	load y, [a.1]
+while_13:
+	addrof a.3, currentPiece
+	load t.4, [a.3]
+	addrof a.5, currentRotation
+	load t.6, [a.5]
+	addrof a.7, pieceX
+	load t.8, [a.7]
+	add t.9, y, 1
+	call t.2 = canPlace_Pu8_Pu8_Pi8_Pi8[t.4, t.6, t.8, t.9] -> bool
+	branch t.2 equals 0: while_13_break, while_13_body
+while_13_body:
+	add y, 1
+	jump while_13
+while_13_break:
+	ret y
+	jump dropPositionY_ret
+dropPositionY_ret:
+
+printCell_Pu8:
+ Local variables
+	arg 0: value (u8/1)
+	var 1: chr (u8/1)
+
+	const chr, 32
+	branch value equals 0: if_14_end, if_14_then
+if_14_then:
+	add chr, value, 48
+if_14_end:
+	call printChar_Pu8[chr]
+printCell_Pu8_ret:
+
+clearScreenRow_Pi16:
+ Local variables
+	arg 0: row (i16/2)
+	var 1: column (u8/1)
+
+	call setCursor_Pi16_Pi16[row, 0]
+	const column, 0
+for_15:
+	branch column gteq 40: clearScreenRow_Pi16_ret, for_15_body
+for_15_body:
+	call printChar_Pu8[32]
+for_15_continue:
+	add column, 1
+	jump for_15
+clearScreenRow_Pi16_ret:
+
+drawBoard:
+ Local variables
+	var 0: row (u8/1)
+	var 1: column (u8/1)
+	var 2: t.2 (i16/2)
+	var 3: t.3 (u8/1)
+	var 4: t.4 (u8/1)
+	var 5: t.5 (u8*/2)
+	var 6: t.6 (i16/2)
+	var 7: t.7 (u8/1)
+	var 8: t.8 (u8/1)
+	var 9: t.9 (u8*/2)
+
+	const row, 0
+for_16:
+	branch row gteq 16: for_16_break, for_16_body
+for_16_body:
+	add t.3, row, 3
+	cast t.2(i16), t.3(u8)
+	call setCursor_Pi16_Pi16[t.2, 14]
+	call printChar_Pu8[124]
+	const column, 0
+for_17:
+	branch column gteq 10: for_17_break, for_17_body
+for_17_body:
+	mul t.8, row, 10
+	add t.7, t.8, column
+	cast t.6(i16), t.7(u8)
+	addrof t.5, board
+	add t.5, t.6
+	load t.4, [t.5]
+	call printCell_Pu8[t.4]
+for_17_continue:
+	add column, 1
+	jump for_17
+for_17_break:
+	call printChar_Pu8[124]
+for_16_continue:
+	add row, 1
+	jump for_16
+for_16_break:
+	call setCursor_Pi16_Pi16[19, 14]
+	const t.9, [string-1]
+	call printString_P_pu8[t.9]
+drawBoard_ret:
+
+drawActive:
+ Local variables
+	var 0: index (u8/1)
+	var 1: cell (u8/1)
+	var 2: row (i8/1)
+	var 3: column (i8/1)
+	var 4: a.4 (bool*/2)
+	var 5: t.5 (bool/1)
+	var 6: a.6 (u8*/2)
+	var 7: t.7 (u8/1)
+	var 8: a.8 (u8*/2)
+	var 9: t.9 (u8/1)
+	var 10: a.10 (i8*/2)
+	var 11: t.11 (i8/1)
+	var 12: t.12 (i8/1)
+	var 13: t.13 (u8/1)
+	var 14: a.14 (i8*/2)
+	var 15: t.15 (i8/1)
+	var 16: t.16 (i8/1)
+	var 17: t.17 (u8/1)
+	var 18: t.18 (bool/1)
+	var 19: t.19 (i16/2)
+	var 20: t.20 (i8/1)
+	var 21: t.21 (i16/2)
+	var 22: t.22 (i8/1)
+	var 23: t.23 (i8/1)
+	var 24: t.24 (u8/1)
+	var 25: a.25 (u8*/2)
+	var 26: t.26 (u8/1)
+
+	addrof a.4, gameOver
+	load t.5, [a.4]
+	branch t.5 equals 0: if_18_end, if_18_then
+if_18_then:
+	jump drawActive_ret
+if_18_end:
+	const index, 0
+for_19:
+	branch index gteq 4: drawActive_ret, for_19_body
+for_19_body:
+	addrof a.6, currentPiece
+	load t.7, [a.6]
+	addrof a.8, currentRotation
+	load t.9, [a.8]
+	call cell = shapeCell_Pu8_Pu8_Pu8[t.7, t.9, index] -> u8
+	addrof a.10, pieceY
+	load t.11, [a.10]
+	shiftright t.13, cell, 2
+	cast t.12(i8), t.13(u8)
+	add row, t.11, t.12
+	addrof a.14, pieceX
+	load t.15, [a.14]
+	and t.17, cell, 3
+	cast t.16(i8), t.17(u8)
+	add column, t.15, t.16
+	call t.18 = visibleCell_Pi8_Pi8[row, column] -> bool
+	branch t.18 equals 0: for_19_continue, if_20_then
+if_20_then:
+	add t.20, row, 3
+	cast t.19(i16), t.20(i8)
+	add t.23, column, 14
+	add t.22, t.23, 1
+	cast t.21(i16), t.22(i8)
+	call setCursor_Pi16_Pi16[t.19, t.21]
+	addrof a.25, currentPiece
+	load t.26, [a.25]
+	add t.24, t.26, 1
+	call printCell_Pu8[t.24]
+for_19_continue:
+	add index, 1
+	jump for_19
+drawActive_ret:
+
+drawNext:
+ Local variables
+	var 0: row (u8/1)
+	var 1: index (u8/1)
+	var 2: cell (u8/1)
+	var 3: row (i8/1)
+	var 4: column (i8/1)
+	var 5: t.5 (u8*/2)
+	var 6: t.6 (i16/2)
+	var 7: t.7 (u8/1)
+	var 8: t.8 (u8*/2)
+	var 9: a.9 (u8*/2)
+	var 10: t.10 (u8/1)
+	var 11: t.11 (i8/1)
+	var 12: t.12 (u8/1)
+	var 13: t.13 (i8/1)
+	var 14: t.14 (u8/1)
+	var 15: t.15 (i16/2)
+	var 16: t.16 (i16/2)
+	var 17: t.17 (u8/1)
+	var 18: a.18 (u8*/2)
+	var 19: t.19 (u8/1)
+
+	call setCursor_Pi16_Pi16[2, 28]
+	const t.5, [string-2]
+	call printString_P_pu8[t.5]
+	const row, 0
+for_21:
+	branch row gteq 4: for_21_break, for_21_body
+for_21_body:
+	add t.7, row, 3
+	cast t.6(i16), t.7(u8)
+	call setCursor_Pi16_Pi16[t.6, 28]
+	const t.8, [string-3]
+	call printString_P_pu8[t.8]
+for_21_continue:
+	add row, 1
+	jump for_21
+for_21_break:
+	const index, 0
+for_22:
+	branch index gteq 4: drawNext_ret, for_22_body
+for_22_body:
+	addrof a.9, nextPiece
+	load t.10, [a.9]
+	call cell = shapeCell_Pu8_Pu8_Pu8[t.10, 0, index] -> u8
+	shiftright t.12, cell, 2
+	cast t.11(i8), t.12(u8)
+	add row, t.11, 3
+	and t.14, cell, 3
+	cast t.13(i8), t.14(u8)
+	add column, t.13, 28
+	cast t.15(i16), row(i8)
+	cast t.16(i16), column(i8)
+	call setCursor_Pi16_Pi16[t.15, t.16]
+	addrof a.18, nextPiece
+	load t.19, [a.18]
+	add t.17, t.19, 1
+	call printCell_Pu8[t.17]
+for_22_continue:
+	add index, 1
+	jump for_22
+drawNext_ret:
+
+decimalDigits_Pi16:
+ Local variables
+	arg 0: value (i16/2)
+	var 1: digits (u8/1)
+
+	const digits, 1
+while_23:
+	branch value lt 10: while_23_break, while_23_body
+while_23_body:
+	div value, 10
+	add digits, 1
+	jump while_23
+while_23_break:
+	ret digits
+	jump decimalDigits_Pi16_ret
+decimalDigits_Pi16_ret:
+
+redraw:
+	call drawBoard[]
+	call drawActive[]
+redraw_ret:
+
+rememberDrawnActive:
+ Local variables
+	var 0: t.0 (i8/1)
+	var 1: a.1 (i8*/2)
+	var 2: a.2 (i8*/2)
+	var 3: t.3 (i8/1)
+	var 4: a.4 (i8*/2)
+	var 5: a.5 (i8*/2)
+	var 6: t.6 (u8/1)
+	var 7: a.7 (u8*/2)
+	var 8: a.8 (u8*/2)
+	var 9: t.9 (u8/1)
+	var 10: a.10 (u8*/2)
+	var 11: a.11 (u8*/2)
+	var 12: t.12 (bool/1)
+	var 13: a.13 (bool*/2)
+
+	addrof a.1, pieceX
+	load t.0, [a.1]
+	addrof a.2, drawnX
+	store [a.2], t.0
+	addrof a.4, pieceY
+	load t.3, [a.4]
+	addrof a.5, drawnY
+	store [a.5], t.3
+	addrof a.7, currentRotation
+	load t.6, [a.7]
+	addrof a.8, drawnRotation
+	store [a.8], t.6
+	addrof a.10, currentPiece
+	load t.9, [a.10]
+	addrof a.11, drawnPiece
+	store [a.11], t.9
+	const t.12, 1
+	addrof a.13, drawnValid
+	store [a.13], t.12
+rememberDrawnActive_ret:
+
+redrawActive:
+ Local variables
+	var 0: index (u8/1)
+	var 1: cell (u8/1)
+	var 2: row (i8/1)
+	var 3: column (i8/1)
+	var 4: a.4 (bool*/2)
+	var 5: t.5 (bool/1)
+	var 6: a.6 (bool*/2)
+	var 7: t.7 (bool/1)
+	var 8: t.8 (bool/1)
+	var 9: a.9 (bool*/2)
+	var 10: a.10 (u8*/2)
+	var 11: t.11 (u8/1)
+	var 12: a.12 (u8*/2)
+	var 13: t.13 (u8/1)
+	var 14: a.14 (i8*/2)
+	var 15: t.15 (i8/1)
+	var 16: t.16 (i8/1)
+	var 17: t.17 (u8/1)
+	var 18: a.18 (i8*/2)
+	var 19: t.19 (i8/1)
+	var 20: t.20 (i8/1)
+	var 21: t.21 (u8/1)
+	var 22: t.22 (bool/1)
+	var 23: t.23 (i16/2)
+	var 24: t.24 (i8/1)
+	var 25: t.25 (i16/2)
+	var 26: t.26 (i8/1)
+	var 27: t.27 (i8/1)
+	var 28: t.28 (u8/1)
+	var 29: t.29 (u8*/2)
+	var 30: t.30 (i16/2)
+	var 31: t.31 (u8/1)
+	var 32: t.32 (u8/1)
+	var 33: t.33 (u8/1)
+	var 34: t.34 (u8/1)
+
+	addrof a.4, drawnValid
+	load t.5, [a.4]
+	branch t.5 equals 0: if_24_then, or_25
+or_25:
+	addrof a.6, boardDirty
+	load t.7, [a.6]
+	branch t.7 equals 0: if_24_else, if_24_then
+if_24_then:
+	call redraw[]
+	const t.8, 0
+	addrof a.9, boardDirty
+	store [a.9], t.8
+	jump if_24_end
+if_24_else:
+	const index, 0
+for_26:
+	branch index gteq 4: for_26_break, for_26_body
+for_26_body:
+	addrof a.10, drawnPiece
+	load t.11, [a.10]
+	addrof a.12, drawnRotation
+	load t.13, [a.12]
+	call cell = shapeCell_Pu8_Pu8_Pu8[t.11, t.13, index] -> u8
+	addrof a.14, drawnY
+	load t.15, [a.14]
+	shiftright t.17, cell, 2
+	cast t.16(i8), t.17(u8)
+	add row, t.15, t.16
+	addrof a.18, drawnX
+	load t.19, [a.18]
+	and t.21, cell, 3
+	cast t.20(i8), t.21(u8)
+	add column, t.19, t.20
+	call t.22 = visibleCell_Pi8_Pi8[row, column] -> bool
+	branch t.22 equals 0: for_26_continue, if_27_then
+if_27_then:
+	add t.24, row, 3
+	cast t.23(i16), t.24(i8)
+	add t.27, column, 14
+	add t.26, t.27, 1
+	cast t.25(i16), t.26(i8)
+	call setCursor_Pi16_Pi16[t.23, t.25]
+	cast t.33(u8), row(i8)
+	mul t.32, t.33, 10
+	cast t.34(u8), column(i8)
+	add t.31, t.32, t.34
+	cast t.30(i16), t.31(u8)
+	addrof t.29, board
+	add t.29, t.30
+	load t.28, [t.29]
+	call printCell_Pu8[t.28]
+for_26_continue:
+	add index, 1
+	jump for_26
+for_26_break:
+	call drawActive[]
+if_24_end:
+	call rememberDrawnActive[]
+redrawActive_ret:
+
+drawRightAligned_Pi16_P_pu8_Pu8_Pi16:
+ Local variables
+	arg 0: row (i16/2)
+	arg 1: label (u8*/2)
+	arg 2: labelLength (u8/1)
+	arg 3: value (i16/2)
+	var 4: length (u8/1)
+	var 5: t.5 (u8/1)
+	var 6: t.6 (i16/2)
+	var 7: t.7 (u8/1)
+	var 8: t.8 (u8/1)
+
+	call t.5 = decimalDigits_Pi16[value] -> u8
+	add length, labelLength, t.5
+	const t.8, 40
+	sub t.7, t.8, length
+	cast t.6(i16), t.7(u8)
+	call setCursor_Pi16_Pi16[row, t.6]
+	call printString_P_pu8[label]
+	call printUint_Pi16[value]
+drawRightAligned_Pi16_P_pu8_Pu8_Pi16_ret:
+
+drawScore:
+ Local variables
+	var 0: row (u8/1)
+	var 1: column (u8/1)
+	var 2: t.2 (u8*/2)
+	var 3: t.3 (i16/2)
+	var 4: t.4 (i16/2)
+	var 5: t.5 (u8*/2)
+	var 6: a.6 (i16*/2)
+	var 7: t.7 (i16/2)
+	var 8: t.8 (u8*/2)
+	var 9: a.9 (i16*/2)
+	var 10: t.10 (i16/2)
+	var 11: t.11 (bool/1)
+	var 12: a.12 (bool*/2)
+
+	call setCursor_Pi16_Pi16[0, 14]
+	const t.2, [string-4]
+	call printString_P_pu8[t.2]
+	const row, 0
+for_28:
+	branch row gteq 2: for_28_break, for_28_body
+for_28_body:
+	const column, 20
+for_29:
+	branch column gteq 40: for_28_continue, for_29_body
+for_29_body:
+	cast t.3(i16), row(u8)
+	cast t.4(i16), column(u8)
+	call setCursor_Pi16_Pi16[t.3, t.4]
+	call printChar_Pu8[32]
+for_29_continue:
+	add column, 1
+	jump for_29
+for_28_continue:
+	add row, 1
+	jump for_28
+for_28_break:
+	const t.5, [string-5]
+	addrof a.6, score
+	load t.7, [a.6]
+	call drawRightAligned_Pi16_P_pu8_Pu8_Pi16[0, t.5, 7, t.7]
+	const t.8, [string-6]
+	addrof a.9, highscore
+	load t.10, [a.9]
+	call drawRightAligned_Pi16_P_pu8_Pu8_Pi16[1, t.8, 11, t.10]
+	const t.11, 0
+	addrof a.12, scoreDirty
+	store [a.12], t.11
+drawScore_ret:
+
+drawStatus:
+ Local variables
+	var 0: a.0 (bool*/2)
+	var 1: t.1 (bool/1)
+	var 2: t.2 (u8*/2)
+	var 3: a.3 (bool*/2)
+	var 4: t.4 (bool/1)
+	var 5: t.5 (u8*/2)
+	var 6: t.6 (u8*/2)
+	var 7: a.7 (i16*/2)
+	var 8: t.8 (i16/2)
+	var 9: t.9 (bool/1)
+	var 10: a.10 (bool*/2)
+
+	call clearScreenRow_Pi16[20]
+	call setCursor_Pi16_Pi16[20, 0]
+	addrof a.0, gameOver
+	load t.1, [a.0]
+	branch t.1 equals 0: if_30_else, if_30_then
+if_30_then:
+	const t.2, [string-7]
+	call printString_P_pu8[t.2]
+	jump if_30_end
+if_30_else:
+	addrof a.3, paused
+	load t.4, [a.3]
+	branch t.4 equals 0: if_31_else, if_31_then
+if_31_then:
+	const t.5, [string-8]
+	call printString_P_pu8[t.5]
+	jump if_30_end
+if_31_else:
+	const t.6, [string-9]
+	call printString_P_pu8[t.6]
+	addrof a.7, level
+	load t.8, [a.7]
+	call printUint_Pi16[t.8]
+if_30_end:
+	const t.9, 0
+	addrof a.10, statusDirty
+	store [a.10], t.9
+drawStatus_ret:
+
+clearLines:
+ Local variables
+	var 0: cleared (u8/1)
+	var 1: width (i8/1)
+	var 2: row (i8/1)
+	var 3: full (bool/1)
+	var 4: column (i8/1)
+	var 5: target (i8/1)
+	var 6: column (i8/1)
+	var 7: column (i8/1)
+	var 8: t.8 (u8/1)
+	var 9: t.9 (u8*/2)
+	var 10: t.10 (i16/2)
+	var 11: t.11 (u8/1)
+	var 12: t.12 (u8/1)
+	var 13: t.13 (u8/1)
+	var 14: t.14 (u8/1)
+	var 15: t.15 (u8/1)
+	var 16: t.16 (u8*/2)
+	var 17: t.17 (i16/2)
+	var 18: t.18 (u8/1)
+	var 19: t.19 (u8/1)
+	var 20: t.20 (u8/1)
+	var 21: t.21 (i8/1)
+	var 22: t.22 (u8/1)
+	var 23: t.23 (u8*/2)
+	var 24: t.24 (i16/2)
+	var 25: t.25 (u8/1)
+	var 26: t.26 (u8/1)
+	var 27: t.27 (u8/1)
+	var 28: t.28 (u8/1)
+	var 29: t.29 (u8/1)
+	var 30: t.30 (u8*/2)
+	var 31: t.31 (i16/2)
+	var 32: t.32 (u8/1)
+
+	const cleared, 0
+	const width, 10
+	const row, 15
+while_32:
+	branch row lt 0: while_32_break, while_32_body
+while_32_body:
+	const full, 1
+	const column, 0
+for_33:
+	branch column gteq width: for_33_break, for_33_body
+for_33_body:
+	cast t.13(u8), row(i8)
+	mul t.12, t.13, 10
+	cast t.14(u8), column(i8)
+	add t.11, t.12, t.14
+	cast t.10(i16), t.11(u8)
+	addrof t.9, board
+	add t.9, t.10
+	load t.8, [t.9]
+	branch t.8 notequals 0: for_33_continue, if_34_then
+if_34_then:
+	const full, 0
+	jump for_33_break
+for_33_continue:
+	add column, 1
+	jump for_33
+for_33_break:
+	branch full equals 0: if_35_end, if_35_then
+if_35_then:
+	move target, row
+while_36:
+	branch target lteq 0: while_36_break, while_36_body
+while_36_body:
+	const column, 0
+for_37:
+	branch column gteq width: for_37_break, for_37_body
+for_37_body:
+	sub t.21, target, 1
+	cast t.20(u8), t.21(i8)
+	mul t.19, t.20, 10
+	cast t.22(u8), column(i8)
+	add t.18, t.19, t.22
+	cast t.17(i16), t.18(u8)
+	addrof t.16, board
+	add t.16, t.17
+	load t.15, [t.16]
+	cast t.27(u8), target(i8)
+	mul t.26, t.27, 10
+	cast t.28(u8), column(i8)
+	add t.25, t.26, t.28
+	cast t.24(i16), t.25(u8)
+	addrof t.23, board
+	add t.23, t.24
+	store [t.23], t.15
+for_37_continue:
+	add column, 1
+	jump for_37
+for_37_break:
+	sub target, 1
+	jump while_36
+while_36_break:
+	const column, 0
+for_38:
+	branch column gteq width: for_38_break, for_38_body
+for_38_body:
+	const t.29, 0
+	cast t.32(u8), column(i8)
+	cast t.31(i16), t.32(u8)
+	addrof t.30, board
+	add t.30, t.31
+	store [t.30], t.29
+for_38_continue:
+	add column, 1
+	jump for_38
+for_38_break:
+	add cleared, 1
+	add row, 1
+if_35_end:
+	sub row, 1
+	jump while_32
+while_32_break:
+	ret cleared
+	jump clearLines_ret
+clearLines_ret:
+
+randomPiece:
+ Local variables
+	var 0: t.0 (u8/1)
+	var 1: t.1 (i16/2)
+	var 2: t.2 (i16/2)
+
+	call t.2 = random16[] -> i16
+	mod t.1, t.2, 7
+	cast t.0(u8), t.1(i16)
+	ret t.0
+	jump randomPiece_ret
+randomPiece_ret:
+
+spawnPiece:
+ Local variables
+	var 0: t.0 (u8/1)
+	var 1: a.1 (u8*/2)
+	var 2: a.2 (u8*/2)
+	var 3: t.3 (u8/1)
+	var 4: a.4 (u8*/2)
+	var 5: t.5 (u8/1)
+	var 6: a.6 (u8*/2)
+	var 7: t.7 (i8/1)
+	var 8: a.8 (i8*/2)
+	var 9: t.9 (i8/1)
+	var 10: a.10 (i8*/2)
+	var 11: t.11 (bool/1)
+	var 12: a.12 (u8*/2)
+	var 13: t.13 (u8/1)
+	var 14: a.14 (u8*/2)
+	var 15: t.15 (u8/1)
+	var 16: a.16 (i8*/2)
+	var 17: t.17 (i8/1)
+	var 18: a.18 (i8*/2)
+	var 19: t.19 (i8/1)
+	var 20: t.20 (bool/1)
+	var 21: a.21 (bool*/2)
+	var 22: t.22 (bool/1)
+	var 23: a.23 (bool*/2)
+
+	addrof a.1, nextPiece
+	load t.0, [a.1]
+	addrof a.2, currentPiece
+	store [a.2], t.0
+	call t.3 = randomPiece[] -> u8
+	addrof a.4, nextPiece
+	store [a.4], t.3
+	const t.5, 0
+	addrof a.6, currentRotation
+	store [a.6], t.5
+	const t.7, 3
+	addrof a.8, pieceX
+	store [a.8], t.7
+	const t.9, 0
+	addrof a.10, pieceY
+	store [a.10], t.9
+	addrof a.12, currentPiece
+	load t.13, [a.12]
+	addrof a.14, currentRotation
+	load t.15, [a.14]
+	addrof a.16, pieceX
+	load t.17, [a.16]
+	addrof a.18, pieceY
+	load t.19, [a.18]
+	call t.11 = canPlace_Pu8_Pu8_Pi8_Pi8[t.13, t.15, t.17, t.19] -> bool
+	branch t.11 notequals 0: if_39_end, if_39_then
+if_39_then:
+	const t.20, 1
+	addrof a.21, gameOver
+	store [a.21], t.20
+	const t.22, 1
+	addrof a.23, statusDirty
+	store [a.23], t.22
+if_39_end:
+	call drawNext[]
+spawnPiece_ret:
+
+lockActive:
+ Local variables
+	var 0: index (u8/1)
+	var 1: cell (u8/1)
+	var 2: row (i8/1)
+	var 3: column (i8/1)
+	var 4: cleared (u8/1)
+	var 5: newLevel (i16/2)
+	var 6: t.6 (bool/1)
+	var 7: a.7 (bool*/2)
+	var 8: t.8 (i16/2)
+	var 9: a.9 (i16*/2)
+	var 10: t.10 (i16/2)
+	var 11: a.11 (i16*/2)
+	var 12: t.12 (bool/1)
+	var 13: a.13 (bool*/2)
+	var 14: a.14 (u8*/2)
+	var 15: t.15 (u8/1)
+	var 16: a.16 (u8*/2)
+	var 17: t.17 (u8/1)
+	var 18: a.18 (i8*/2)
+	var 19: t.19 (i8/1)
+	var 20: t.20 (i8/1)
+	var 21: t.21 (u8/1)
+	var 22: a.22 (i8*/2)
+	var 23: t.23 (i8/1)
+	var 24: t.24 (i8/1)
+	var 25: t.25 (u8/1)
+	var 26: t.26 (bool/1)
+	var 27: t.27 (u8/1)
+	var 28: a.28 (u8*/2)
+	var 29: t.29 (u8/1)
+	var 30: t.30 (u8*/2)
+	var 31: t.31 (i16/2)
+	var 32: t.32 (u8/1)
+	var 33: t.33 (u8/1)
+	var 34: t.34 (u8/1)
+	var 35: t.35 (u8/1)
+	var 36: t.36 (i16/2)
+	var 37: a.37 (i16*/2)
+	var 38: t.38 (i16/2)
+	var 39: a.39 (i16*/2)
+	var 40: t.40 (i16/2)
+	var 41: a.41 (i16*/2)
+	var 42: t.42 (i16/2)
+	var 43: a.43 (i16*/2)
+	var 44: t.44 (i16/2)
+	var 45: a.45 (i16*/2)
+	var 46: t.46 (i16/2)
+	var 47: a.47 (i16*/2)
+	var 48: t.48 (i16/2)
+	var 49: a.49 (i16*/2)
+	var 50: t.50 (i16/2)
+	var 51: a.51 (i16*/2)
+	var 52: t.52 (i16/2)
+	var 53: a.53 (i16*/2)
+	var 54: t.54 (i16/2)
+	var 55: t.55 (i16/2)
+	var 56: a.56 (i16*/2)
+	var 57: t.57 (i16/2)
+	var 58: a.58 (i16*/2)
+	var 59: t.59 (i16/2)
+	var 60: a.60 (i16*/2)
+	var 61: t.61 (i16/2)
+	var 62: t.62 (i16/2)
+	var 63: a.63 (i16*/2)
+	var 64: t.64 (bool/1)
+	var 65: a.65 (bool*/2)
+	var 66: a.66 (i16*/2)
+	var 67: t.67 (i16/2)
+	var 68: a.68 (i16*/2)
+	var 69: t.69 (i16/2)
+	var 70: t.70 (i16/2)
+	var 71: a.71 (i16*/2)
+	var 72: a.72 (i16*/2)
+
+	const t.6, 1
+	addrof a.7, boardDirty
+	store [a.7], t.6
+	addrof a.9, score
+	load t.10, [a.9]
+	add t.8, t.10, 1
+	addrof a.11, score
+	store [a.11], t.8
+	const t.12, 1
+	addrof a.13, scoreDirty
+	store [a.13], t.12
+	const index, 0
+for_40:
+	branch index gteq 4: for_40_break, for_40_body
+for_40_body:
+	addrof a.14, currentPiece
+	load t.15, [a.14]
+	addrof a.16, currentRotation
+	load t.17, [a.16]
+	call cell = shapeCell_Pu8_Pu8_Pu8[t.15, t.17, index] -> u8
+	addrof a.18, pieceY
+	load t.19, [a.18]
+	shiftright t.21, cell, 2
+	cast t.20(i8), t.21(u8)
+	add row, t.19, t.20
+	addrof a.22, pieceX
+	load t.23, [a.22]
+	and t.25, cell, 3
+	cast t.24(i8), t.25(u8)
+	add column, t.23, t.24
+	call t.26 = visibleCell_Pi8_Pi8[row, column] -> bool
+	branch t.26 equals 0: for_40_continue, if_41_then
+if_41_then:
+	addrof a.28, currentPiece
+	load t.29, [a.28]
+	add t.27, t.29, 1
+	cast t.34(u8), row(i8)
+	mul t.33, t.34, 10
+	cast t.35(u8), column(i8)
+	add t.32, t.33, t.35
+	cast t.31(i16), t.32(u8)
+	addrof t.30, board
+	add t.30, t.31
+	store [t.30], t.27
+for_40_continue:
+	add index, 1
+	jump for_40
+for_40_break:
+	call cleared = clearLines[] -> u8
+	branch cleared notequals 1: if_42_else, if_42_then
+if_42_then:
+	addrof a.37, score
+	load t.38, [a.37]
+	add t.36, t.38, 100
+	addrof a.39, score
+	store [a.39], t.36
+	jump if_42_end
+if_42_else:
+	branch cleared notequals 2: if_43_else, if_43_then
+if_43_then:
+	addrof a.41, score
+	load t.42, [a.41]
+	add t.40, t.42, 300
+	addrof a.43, score
+	store [a.43], t.40
+	jump if_42_end
+if_43_else:
+	branch cleared notequals 3: if_44_else, if_44_then
+if_44_then:
+	addrof a.45, score
+	load t.46, [a.45]
+	add t.44, t.46, 500
+	addrof a.47, score
+	store [a.47], t.44
+	jump if_42_end
+if_44_else:
+	branch cleared notequals 4: if_42_end, if_45_then
+if_45_then:
+	addrof a.49, score
+	load t.50, [a.49]
+	add t.48, t.50, 800
+	addrof a.51, score
+	store [a.51], t.48
+if_42_end:
+	branch cleared lteq 0: if_46_end, if_46_then
+if_46_then:
+	addrof a.53, linesCleared
+	load t.54, [a.53]
+	cast t.55(i16), cleared(u8)
+	add t.52, t.54, t.55
+	addrof a.56, linesCleared
+	store [a.56], t.52
+	addrof a.58, linesCleared
+	load t.59, [a.58]
+	div t.57, t.59, 10
+	add newLevel, t.57, 1
+	addrof a.60, level
+	load t.61, [a.60]
+	branch newLevel lteq t.61: if_46_end, if_47_then
+if_47_then:
+	move t.62, newLevel
+	addrof a.63, level
+	store [a.63], t.62
+	const t.64, 1
+	addrof a.65, statusDirty
+	store [a.65], t.64
+if_46_end:
+	addrof a.66, score
+	load t.67, [a.66]
+	addrof a.68, highscore
+	load t.69, [a.68]
+	branch t.67 lteq t.69: if_48_end, if_48_then
+if_48_then:
+	addrof a.71, score
+	load t.70, [a.71]
+	addrof a.72, highscore
+	store [a.72], t.70
+if_48_end:
+	call spawnPiece[]
+lockActive_ret:
+
+tryMove_Pbool:
+ Local variables
+	arg 0: move (bool/1)
+	var 1: x (i8/1)
+	var 2: a.2 (i8*/2)
+	var 3: t.3 (bool/1)
+	var 4: a.4 (u8*/2)
+	var 5: t.5 (u8/1)
+	var 6: a.6 (u8*/2)
+	var 7: t.7 (u8/1)
+	var 8: a.8 (i8*/2)
+	var 9: t.9 (i8/1)
+	var 10: t.10 (i8/1)
+	var 11: a.11 (i8*/2)
+
+	addrof a.2, pieceX
+	load x, [a.2]
+	branch move equals 0: if_49_else, if_49_then
+if_49_then:
+	sub x, 1
+	jump if_49_end
+if_49_else:
+	add x, 1
+if_49_end:
+	addrof a.4, currentPiece
+	load t.5, [a.4]
+	addrof a.6, currentRotation
+	load t.7, [a.6]
+	addrof a.8, pieceY
+	load t.9, [a.8]
+	call t.3 = canPlace_Pu8_Pu8_Pi8_Pi8[t.5, t.7, x, t.9] -> bool
+	branch t.3 notequals 0: if_50_end, if_50_then
+if_50_then:
+	ret 0
+	jump tryMove_Pbool_ret
+if_50_end:
+	move t.10, x
+	addrof a.11, pieceX
+	store [a.11], t.10
+	ret 1
+	jump tryMove_Pbool_ret
+tryMove_Pbool_ret:
+
+rotateWithKicks_Pu8:
+ Local variables
+	arg 0: nextRotation (u8/1)
+	var 1: nextY (i8/1)
+	var 2: yOffset (i8/1)
+	var 3: xOffset (i8/1)
+	var 4: x (i8/1)
+	var 5: y (i8/1)
+	var 6: t.6 (i8/1)
+	var 7: a.7 (i8*/2)
+	var 8: t.8 (i8/1)
+	var 9: t.9 (i8/1)
+	var 10: a.10 (u8*/2)
+	var 11: t.11 (u8/1)
+	var 12: a.12 (u8*/2)
+	var 13: t.13 (u8/1)
+	var 14: t.14 (i8/1)
+	var 15: a.15 (u8*/2)
+	var 16: t.16 (u8/1)
+	var 17: t.17 (bool/1)
+	var 18: a.18 (u8*/2)
+	var 19: t.19 (u8/1)
+	var 20: a.20 (i8*/2)
+	var 21: t.21 (i8/1)
+	var 22: t.22 (u8/1)
+	var 23: a.23 (u8*/2)
+	var 24: t.24 (i8/1)
+	var 25: a.25 (i8*/2)
+	var 26: a.26 (i8*/2)
+	var 27: t.27 (i8/1)
+	var 28: t.28 (bool/1)
+	var 29: a.29 (u8*/2)
+	var 30: t.30 (u8/1)
+	var 31: t.31 (u8/1)
+	var 32: a.32 (u8*/2)
+	var 33: t.33 (i8/1)
+	var 34: a.34 (i8*/2)
+	var 35: t.35 (i8/1)
+	var 36: a.36 (i8*/2)
+
+	addrof a.7, pieceY
+	load t.8, [a.7]
+	addrof a.10, currentPiece
+	load t.11, [a.10]
+	addrof a.12, currentRotation
+	load t.13, [a.12]
+	call t.9 = lowestRow_Pu8_Pu8[t.11, t.13] -> i8
+	add t.6, t.8, t.9
+	addrof a.15, currentPiece
+	load t.16, [a.15]
+	call t.14 = lowestRow_Pu8_Pu8[t.16, nextRotation] -> i8
+	sub nextY, t.6, t.14
+	addrof a.18, currentPiece
+	load t.19, [a.18]
+	addrof a.20, pieceX
+	load t.21, [a.20]
+	call t.17 = canPlace_Pu8_Pu8_Pi8_Pi8[t.19, nextRotation, t.21, nextY] -> bool
+	branch t.17 equals 0: if_51_end, if_51_then
+if_51_then:
+	move t.22, nextRotation
+	addrof a.23, currentRotation
+	store [a.23], t.22
+	move t.24, nextY
+	addrof a.25, pieceY
+	store [a.25], t.24
+	ret 1
+	jump rotateWithKicks_Pu8_ret
+if_51_end:
+	const yOffset, -1
+for_52:
+	branch yOffset gt 1: for_52_break, for_52_body
+for_52_body:
+	const xOffset, -1
+for_53:
+	branch xOffset gt 1: for_52_continue, for_53_body
+for_53_body:
+	branch xOffset notequals 0: if_54_then, or_55
+or_55:
+	branch yOffset equals 0: for_53_continue, if_54_then
+if_54_then:
+	addrof a.26, pieceX
+	load t.27, [a.26]
+	add x, t.27, xOffset
+	add y, nextY, yOffset
+	addrof a.29, currentPiece
+	load t.30, [a.29]
+	call t.28 = canPlace_Pu8_Pu8_Pi8_Pi8[t.30, nextRotation, x, y] -> bool
+	branch t.28 equals 0: for_53_continue, if_56_then
+if_56_then:
+	move t.31, nextRotation
+	addrof a.32, currentRotation
+	store [a.32], t.31
+	move t.33, x
+	addrof a.34, pieceX
+	store [a.34], t.33
+	move t.35, y
+	addrof a.36, pieceY
+	store [a.36], t.35
+	ret 1
+	jump rotateWithKicks_Pu8_ret
+for_53_continue:
+	add xOffset, 1
+	jump for_53
+for_52_continue:
+	add yOffset, 1
+	jump for_52
+for_52_break:
+	ret 0
+	jump rotateWithKicks_Pu8_ret
+rotateWithKicks_Pu8_ret:
+
+tryRotate:
+ Local variables
+	var 0: t.0 (bool/1)
+	var 1: t.1 (u8/1)
+	var 2: t.2 (u8/1)
+	var 3: a.3 (u8*/2)
+	var 4: t.4 (u8/1)
+
+	addrof a.3, currentRotation
+	load t.4, [a.3]
+	add t.2, t.4, 3
+	and t.1, t.2, 3
+	call t.0 = rotateWithKicks_Pu8[t.1] -> bool
+	ret t.0
+	jump tryRotate_ret
+tryRotate_ret:
+
+tryRotateClockwise:
+ Local variables
+	var 0: t.0 (bool/1)
+	var 1: t.1 (u8/1)
+	var 2: t.2 (u8/1)
+	var 3: a.3 (u8*/2)
+	var 4: t.4 (u8/1)
+
+	addrof a.3, currentRotation
+	load t.4, [a.3]
+	add t.2, t.4, 1
+	and t.1, t.2, 3
+	call t.0 = rotateWithKicks_Pu8[t.1] -> bool
+	ret t.0
+	jump tryRotateClockwise_ret
+tryRotateClockwise_ret:
+
+gravity:
+ Local variables
+	var 0: t.0 (bool/1)
+	var 1: a.1 (u8*/2)
+	var 2: t.2 (u8/1)
+	var 3: a.3 (u8*/2)
+	var 4: t.4 (u8/1)
+	var 5: a.5 (i8*/2)
+	var 6: t.6 (i8/1)
+	var 7: t.7 (i8/1)
+	var 8: a.8 (i8*/2)
+	var 9: t.9 (i8/1)
+	var 10: t.10 (i8/1)
+	var 11: a.11 (i8*/2)
+	var 12: t.12 (i8/1)
+	var 13: a.13 (i8*/2)
+
+	addrof a.1, currentPiece
+	load t.2, [a.1]
+	addrof a.3, currentRotation
+	load t.4, [a.3]
+	addrof a.5, pieceX
+	load t.6, [a.5]
+	addrof a.8, pieceY
+	load t.9, [a.8]
+	add t.7, t.9, 1
+	call t.0 = canPlace_Pu8_Pu8_Pi8_Pi8[t.2, t.4, t.6, t.7] -> bool
+	branch t.0 equals 0: if_57_else, if_57_then
+if_57_then:
+	addrof a.11, pieceY
+	load t.12, [a.11]
+	add t.10, t.12, 1
+	addrof a.13, pieceY
+	store [a.13], t.10
+	jump gravity_ret
+if_57_else:
+	call lockActive[]
+gravity_ret:
+
+hardDrop:
+ Local variables
+	var 0: t.0 (i8/1)
+	var 1: a.1 (i8*/2)
+
+	call t.0 = dropPositionY[] -> i8
+	addrof a.1, pieceY
+	store [a.1], t.0
+	call lockActive[]
+hardDrop_ret:
+
+fallDelay:
+ Local variables
+	var 0: delay (i16/2)
+	var 1: t.1 (i16/2)
+	var 2: a.2 (i16*/2)
+	var 3: t.3 (i16/2)
+
+	const t.1, 400
+	addrof a.2, level
+	load t.3, [a.2]
+	div delay, t.1, t.3
+	branch delay gteq 1: if_58_end, if_58_then
+if_58_then:
+	const delay, 1
+if_58_end:
+	ret delay
+	jump fallDelay_ret
+fallDelay_ret:
+
+clearBoard:
+ Local variables
+	var 0: index (u8/1)
+	var 1: t.1 (u8/1)
+	var 2: t.2 (u8*/2)
+	var 3: t.3 (i16/2)
+
+	const index, 0
+for_59:
+	branch index gteq 160: clearBoard_ret, for_59_body
+for_59_body:
+	const t.1, 0
+	cast t.3(i16), index(u8)
+	addrof t.2, board
+	add t.2, t.3
+	store [t.2], t.1
+for_59_continue:
+	add index, 1
+	jump for_59
+clearBoard_ret:
+
+getCharWithRepeat:
+ Local variables
+	var 0: key (i16/2)
+	var 1: t.1 (i16/2)
+	var 2: a.2 (i16*/2)
+	var 3: a.3 (i16*/2)
+	var 4: t.4 (i16/2)
+	var 5: t.5 (i16/2)
+	var 6: a.6 (i16*/2)
+	var 7: t.7 (u8/1)
+	var 8: a.8 (u8*/2)
+	var 9: t.9 (u8/1)
+	var 10: a.10 (u8*/2)
+	var 11: a.11 (u8*/2)
+	var 12: t.12 (u8/1)
+	var 13: t.13 (u8/1)
+	var 14: a.14 (u8*/2)
+	var 15: t.15 (u8/1)
+	var 16: a.16 (u8*/2)
+	var 17: t.17 (u8/1)
+	var 18: a.18 (u8*/2)
+
+	call key = getCharNonBlocking[] -> i16
+	branch key notequals 0: if_60_end, if_60_then
+if_60_then:
+	const t.1, 0
+	addrof a.2, previousKey
+	store [a.2], t.1
+	ret 0
+	jump getCharWithRepeat_ret
+if_60_end:
+	addrof a.3, previousKey
+	load t.4, [a.3]
+	branch key equals t.4: if_61_end, if_61_then
+if_61_then:
+	move t.5, key
+	addrof a.6, previousKey
+	store [a.6], t.5
+	const t.7, 80
+	addrof a.8, repeatCounter
+	store [a.8], t.7
+	ret key
+	jump getCharWithRepeat_ret
+if_61_end:
+	branch key equals 80: if_62_then, or_63
+or_63:
+	branch key notequals 112: if_62_end, if_62_then
+if_62_then:
+	const t.9, 80
+	addrof a.10, repeatCounter
+	store [a.10], t.9
+	ret 0
+	jump getCharWithRepeat_ret
+if_62_end:
+	addrof a.11, repeatCounter
+	load t.12, [a.11]
+	branch t.12 lteq 0: if_64_end, if_64_then
+if_64_then:
+	addrof a.14, repeatCounter
+	load t.15, [a.14]
+	sub t.13, t.15, 1
+	addrof a.16, repeatCounter
+	store [a.16], t.13
+	ret 0
+	jump getCharWithRepeat_ret
+if_64_end:
+	const t.17, 80
+	addrof a.18, repeatCounter
+	store [a.18], t.17
+	ret key
+	jump getCharWithRepeat_ret
+getCharWithRepeat_ret:
+
+menuLoop:
+ Local variables
+	var 0: key (i16/2)
+	var 1: a.1 (bool*/2)
+	var 2: t.2 (bool/1)
+
+while_65:
+	call key = getChar[] -> i16
+	branch key equals 81: if_66_then, or_67
+or_67:
+	branch key notequals 113: if_66_end, if_66_then
+if_66_then:
+	ret 0
+	jump menuLoop_ret
+if_66_end:
+	branch key equals 32: if_68_then, or_70
+or_70:
+	branch key equals 13: if_68_then, or_69
+or_69:
+	branch key notequals 10: if_68_end, if_68_then
+if_68_then:
+	ret 1
+	jump menuLoop_ret
+if_68_end:
+	addrof a.1, gameOver
+	load t.2, [a.1]
+	branch t.2 equals 0: while_65, and_72
+and_72:
+	branch key equals 82: if_71_then, or_73
+or_73:
+	branch key notequals 114: while_65, if_71_then
+if_71_then:
+	ret 1
+	jump menuLoop_ret
+menuLoop_ret:
+
+gameLoop:
+ Local variables
+	var 0: fallCounter (i16/2)
+	var 1: redrawNeeded (bool/1)
+	var 2: key (i16/2)
+	var 3: acted (bool/1)
+	var 4: t.4 (u8*/2)
+	var 5: t.5 (i16/2)
+	var 6: a.6 (i16*/2)
+	var 7: t.7 (i16/2)
+	var 8: a.8 (i16*/2)
+	var 9: t.9 (i16/2)
+	var 10: a.10 (i16*/2)
+	var 11: t.11 (bool/1)
+	var 12: a.12 (bool*/2)
+	var 13: t.13 (bool/1)
+	var 14: a.14 (bool*/2)
+	var 15: t.15 (bool/1)
+	var 16: a.16 (bool*/2)
+	var 17: t.17 (bool/1)
+	var 18: a.18 (bool*/2)
+	var 19: t.19 (bool/1)
+	var 20: a.20 (bool*/2)
+	var 21: t.21 (u8/1)
+	var 22: a.22 (u8*/2)
+	var 23: a.23 (bool*/2)
+	var 24: t.24 (bool/1)
+	var 25: a.25 (bool*/2)
+	var 26: t.26 (bool/1)
+	var 27: t.27 (i16/2)
+	var 28: a.28 (bool*/2)
+	var 29: t.29 (bool/1)
+	var 30: t.30 (bool/1)
+	var 31: a.31 (bool*/2)
+	var 32: t.32 (bool/1)
+	var 33: a.33 (bool*/2)
+	var 34: t.34 (bool/1)
+	var 35: a.35 (bool*/2)
+	var 36: a.36 (bool*/2)
+	var 37: t.37 (bool/1)
+	var 38: a.38 (bool*/2)
+	var 39: t.39 (bool/1)
+	var 40: t.40 (bool/1)
+	var 41: t.41 (bool/1)
+	var 42: t.42 (bool/1)
+	var 43: t.43 (bool/1)
+	var 44: t.44 (bool/1)
+	var 45: t.45 (bool/1)
+	var 46: a.46 (bool*/2)
+	var 47: t.47 (bool/1)
+	var 48: a.48 (bool*/2)
+	var 49: t.49 (bool/1)
+	var 50: a.50 (bool*/2)
+	var 51: t.51 (bool/1)
+
+	call setCursor_Pi16_Pi16[2, 14]
+	const t.4, [string-1]
+	call printString_P_pu8[t.4]
+	call clearScreenRow_Pi16[21]
+	call clearScreenRow_Pi16[22]
+	call clearBoard[]
+	const t.5, 0
+	addrof a.6, score
+	store [a.6], t.5
+	const t.7, 1
+	addrof a.8, level
+	store [a.8], t.7
+	const t.9, 0
+	addrof a.10, linesCleared
+	store [a.10], t.9
+	const t.11, 0
+	addrof a.12, gameOver
+	store [a.12], t.11
+	const t.13, 0
+	addrof a.14, paused
+	store [a.14], t.13
+	const t.15, 1
+	addrof a.16, boardDirty
+	store [a.16], t.15
+	const t.17, 1
+	addrof a.18, scoreDirty
+	store [a.18], t.17
+	const t.19, 1
+	addrof a.20, statusDirty
+	store [a.20], t.19
+	call t.21 = randomPiece[] -> u8
+	addrof a.22, nextPiece
+	store [a.22], t.21
+	call spawnPiece[]
+	call redrawActive[]
+	call drawScore[]
+	call drawStatus[]
+	const fallCounter, 0
+while_74:
+	addrof a.23, gameOver
+	load t.24, [a.23]
+	branch t.24 notequals 0: while_74_break, while_74_body
+while_74_body:
+	const redrawNeeded, 0
+	call key = getCharWithRepeat[] -> i16
+	branch key notequals 0: if_75_end, and_76
+and_76:
+	addrof a.25, paused
+	load t.26, [a.25]
+	branch t.26 notequals 0: if_75_end, if_75_then
+if_75_then:
+	add fallCounter, 1
+	call t.27 = fallDelay[] -> i16
+	branch fallCounter lt t.27: if_75_end, if_77_then
+if_77_then:
+	const fallCounter, 0
+	addrof a.28, gameOver
+	load t.29, [a.28]
+	branch t.29 notequals 0: if_75_end, if_78_then
+if_78_then:
+	call gravity[]
+	const redrawNeeded, 1
+if_75_end:
+	branch key equals 81: if_79_then, or_80
+or_80:
+	branch key notequals 113: if_79_end, if_79_then
+if_79_then:
+	ret 0
+	jump gameLoop_ret
+if_79_end:
+	branch key lt 97: if_81_end, and_82
+and_82:
+	branch key gt 122: if_81_end, if_81_then
+if_81_then:
+	sub key, 32
+if_81_end:
+	branch key notequals 80: if_83_end, if_83_then
+if_83_then:
+	addrof a.31, paused
+	load t.32, [a.31]
+	notlog t.30, t.32
+	addrof a.33, paused
+	store [a.33], t.30
+	const fallCounter, 0
+	const t.34, 1
+	addrof a.35, statusDirty
+	store [a.35], t.34
+if_83_end:
+	const acted, 0
+	branch key equals 0: if_84_end, and_86
+and_86:
+	addrof a.36, gameOver
+	load t.37, [a.36]
+	branch t.37 notequals 0: if_84_end, and_85
+and_85:
+	addrof a.38, paused
+	load t.39, [a.38]
+	branch t.39 notequals 0: if_84_end, if_84_then
+if_84_then:
+	branch key equals 1: if_87_then, or_88
+or_88:
+	branch key notequals 65: if_87_else, if_87_then
+if_87_then:
+	const t.41, 1
+	call t.40 = tryMove_Pbool[t.41] -> bool
+	branch t.40 equals 0: if_84_end, if_89_then
+if_89_then:
+	const acted, 1
+	jump if_84_end
+if_87_else:
+	branch key equals 2: if_90_then, or_91
+or_91:
+	branch key notequals 68: if_90_else, if_90_then
+if_90_then:
+	const t.43, 0
+	call t.42 = tryMove_Pbool[t.43] -> bool
+	branch t.42 equals 0: if_84_end, if_92_then
+if_92_then:
+	const acted, 1
+	jump if_84_end
+if_90_else:
+	branch key equals 3: if_93_then, or_94
+or_94:
+	branch key notequals 87: if_93_else, if_93_then
+if_93_then:
+	call t.44 = tryRotate[] -> bool
+	branch t.44 equals 0: if_84_end, if_95_then
+if_95_then:
+	const acted, 1
+	jump if_84_end
+if_93_else:
+	branch key notequals 69: if_96_else, if_96_then
+if_96_then:
+	call t.45 = tryRotateClockwise[] -> bool
+	branch t.45 equals 0: if_84_end, if_97_then
+if_97_then:
+	const acted, 1
+	jump if_84_end
+if_96_else:
+	branch key equals 4: if_98_then, or_99
+or_99:
+	branch key notequals 83: if_98_else, if_98_then
+if_98_then:
+	call gravity[]
+	const acted, 1
+	jump if_84_end
+if_98_else:
+	branch key equals 32: if_100_then, or_102
+or_102:
+	branch key equals 13: if_100_then, or_101
+or_101:
+	branch key notequals 10: if_84_end, if_100_then
+if_100_then:
+	call hardDrop[]
+	const acted, 1
+if_84_end:
+	branch acted equals 0: if_103_end, if_103_then
+if_103_then:
+	const redrawNeeded, 1
+	const fallCounter, 0
+if_103_end:
+	branch redrawNeeded equals 0: if_104_end, if_104_then
+if_104_then:
+	call redrawActive[]
+if_104_end:
+	addrof a.46, scoreDirty
+	load t.47, [a.46]
+	branch t.47 equals 0: if_105_end, if_105_then
+if_105_then:
+	call drawScore[]
+if_105_end:
+	addrof a.48, statusDirty
+	load t.49, [a.48]
+	branch t.49 equals 0: if_106_end, if_106_then
+if_106_then:
+	call drawStatus[]
+if_106_end:
+	addrof a.50, gameOver
+	load t.51, [a.50]
+	branch t.51 notequals 0: while_74, if_107_then
+if_107_then:
+	call waitFrame[]
+	jump while_74
+while_74_break:
+	ret 1
+	jump gameLoop_ret
+gameLoop_ret:
+
+drawMenu:
+ Local variables
+	var 0: row (u8/1)
+	var 1: t.1 (u8*/2)
+	var 2: t.2 (u8*/2)
+
+	call printChar_Pu8[12]
+	call setCursor_Pi16_Pi16[0, 0]
+	const t.1, [string-4]
+	call printString_P_pu8[t.1]
+	call setCursor_Pi16_Pi16[2, 14]
+	const t.2, [string-1]
+	call printString_P_pu8[t.2]
+	call clearBoard[]
+	call drawBoard[]
+drawMenu_ret:
+
+main:
+ Local variables
+	var 0: t.0 (u8*/2)
+	var 1: a.1 (u8**/2)
+	var 2: t.2 (u8/1)
+	var 3: a.3 (u8*/2)
+	var 4: t.4 (u8/1)
+	var 5: a.5 (u8*/2)
+	var 6: t.6 (u8/1)
+	var 7: a.7 (u8*/2)
+	var 8: t.8 (i8/1)
+	var 9: a.9 (i8*/2)
+	var 10: t.10 (i8/1)
+	var 11: a.11 (i8*/2)
+	var 12: t.12 (i16/2)
+	var 13: a.13 (i16*/2)
+	var 14: t.14 (i16/2)
+	var 15: a.15 (i16*/2)
+	var 16: t.16 (i16/2)
+	var 17: a.17 (i16*/2)
+	var 18: t.18 (i16/2)
+	var 19: a.19 (i16*/2)
+	var 20: t.20 (bool/1)
+	var 21: a.21 (bool*/2)
+	var 22: t.22 (bool/1)
+	var 23: a.23 (bool*/2)
+	var 24: t.24 (i8/1)
+	var 25: a.25 (i8*/2)
+	var 26: t.26 (i8/1)
+	var 27: a.27 (i8*/2)
+	var 28: t.28 (u8/1)
+	var 29: a.29 (u8*/2)
+	var 30: t.30 (u8/1)
+	var 31: a.31 (u8*/2)
+	var 32: t.32 (bool/1)
+	var 33: a.33 (bool*/2)
+	var 34: t.34 (bool/1)
+	var 35: a.35 (bool*/2)
+	var 36: t.36 (bool/1)
+	var 37: a.37 (bool*/2)
+	var 38: t.38 (bool/1)
+	var 39: a.39 (bool*/2)
+	var 40: t.40 (i16/2)
+	var 41: a.41 (i16*/2)
+	var 42: t.42 (u8/1)
+	var 43: a.43 (u8*/2)
+	var 44: t.44 (i16/2)
+	var 45: a.45 (i16*/2)
+	var 46: t.46 (u8*/2)
+	var 47: t.47 (u8*/2)
+	var 48: t.48 (bool/1)
+	var 49: t.49 (bool/1)
+
+	const t.0, [string-0]
+	addrof a.1, shapeData
+	store [a.1], t.0
+	const t.2, 0
+	addrof a.3, currentPiece
+	store [a.3], t.2
+	const t.4, 0
+	addrof a.5, nextPiece
+	store [a.5], t.4
+	const t.6, 0
+	addrof a.7, currentRotation
+	store [a.7], t.6
+	const t.8, 0
+	addrof a.9, pieceX
+	store [a.9], t.8
+	const t.10, 0
+	addrof a.11, pieceY
+	store [a.11], t.10
+	const t.12, 0
+	addrof a.13, score
+	store [a.13], t.12
+	const t.14, 0
+	addrof a.15, highscore
+	store [a.15], t.14
+	const t.16, 0
+	addrof a.17, level
+	store [a.17], t.16
+	const t.18, 0
+	addrof a.19, linesCleared
+	store [a.19], t.18
+	const t.20, 0
+	addrof a.21, gameOver
+	store [a.21], t.20
+	const t.22, 0
+	addrof a.23, paused
+	store [a.23], t.22
+	const t.24, 0
+	addrof a.25, drawnX
+	store [a.25], t.24
+	const t.26, 0
+	addrof a.27, drawnY
+	store [a.27], t.26
+	const t.28, 0
+	addrof a.29, drawnRotation
+	store [a.29], t.28
+	const t.30, 0
+	addrof a.31, drawnPiece
+	store [a.31], t.30
+	const t.32, 0
+	addrof a.33, drawnValid
+	store [a.33], t.32
+	const t.34, 0
+	addrof a.35, boardDirty
+	store [a.35], t.34
+	const t.36, 0
+	addrof a.37, scoreDirty
+	store [a.37], t.36
+	const t.38, 0
+	addrof a.39, statusDirty
+	store [a.39], t.38
+	const t.40, 0
+	addrof a.41, previousKey
+	store [a.41], t.40
+	const t.42, 0
+	addrof a.43, repeatCounter
+	store [a.43], t.42
+	const t.44, 0
+	addrof a.45, highscore
+	store [a.45], t.44
+	call initRandom_Pi32[7439742]
+	call drawMenu[]
+while_108:
+	call setCursor_Pi16_Pi16[21, 0]
+	const t.46, [string-10]
+	call printString_P_pu8[t.46]
+	call setCursor_Pi16_Pi16[22, 0]
+	const t.47, [string-11]
+	call printString_P_pu8[t.47]
+	call t.48 = menuLoop[] -> bool
+	branch t.48 equals 0: while_108_break, if_109_end
+if_109_end:
+	call t.49 = gameLoop[] -> bool
+	branch t.49 notequals 0: while_108, while_108_break
+while_108_break:
+	call setCursor_Pi16_Pi16[23, 0]
+main_ret:
+
+printString_P_pu8:
+	ld   r2, r0
+	ld   r3, r1
+	jr   .loop
+	.print:
+	call printChar_Pu8
+	incw r2
+	.loop:
+	lde  r0, @rr2
+	or   r0, r0
+	jr   nz, .print
+	ret
+
+printChar_Pu8:
+	cp    r0, #%0a
+	jr    ne, .1
+	ld    r0, #%0d
+	.1:
+	ld    %15, r0
+	jp    %0818
+
+printUint_Pi32:
+	ld   r4, #1
+	ld   r5, #%28
+	ld   r6, #8
+	.push:
+	push @r5
+	inc  r5
+	djnz r6, .push
+	; result
+	clr     r11
+	clr     r12
+	clr     r13
+	clr     r14
+	clr     r15
+	; summand (bcd-shifted power of 2)
+	clr     r6
+	clr     r7
+	clr     r8
+	clr     r9
+	ld      r10, #1
+	; counter
+	ld      r5, #%20
+	.1:
+	sra     r0
+	rrc     r1
+	rrc     r2
+	rrc     r3
+	jr      nc, .2
+	add     r15, r10
+	da      r15
+	adc     r14, r9
+	da      r14
+	adc     r13, r8
+	da      r13
+	adc     r12, r7
+	da      r12
+	adc     r11, r6
+	da      r11
+	.2:
+	add     r10, r10
+	da      r10
+	adc     r9, r9
+	da      r9
+	adc     r8, r8
+	da      r8
+	adc     r7, r7
+	da      r7
+	adc     r6, r6
+	da      r6
+	djnz    r5, .1
+	ld      r6, #%2b
+	; counter
+	ld      r7, #10
+	.loop:
+	ld      r5, @r6
+	tm      r7, #1
+	jr      nz, .4
+	swap    r5
+	.4:
+	and     r5, #%0f
+	or      r4, r4
+	jr      z, .5
+	cp      r7, #1
+	jr      eq, .5
+	or      r5, r5
+	jr      z, .6
+	clr     r4
+	.5:
+	ld      %15, r5
+	add     %15, #'0'
+	call    %0818
+	.6:
+	tm      r7, #1
+	jr      z, .7
+	inc     r6
+	.7:
+	djnz    r7, .loop
+	ld   r5, #%2f
+	ld   r6, #8
+	.pop:
+	pop  @r5
+	dec  r5
+	djnz r6, .pop
+	ret
+
+setCursor_Pi16_Pi16:
+	ld   %5b, r3
+	ld   %5c, r1
+	ret
+
+getChar:
+	call %081e
+	ld   r0, #0
+	ld   r1, %13
+	ret
+
+getCharNonBlocking:
+	call %081b
+	ld   r0, #0
+	ld   r1, %6d
+	ret
+
+initRandom_Pi32:
+	ld   %74, r0
+	ld   %75, r1
+	ld   %76, r2
+	ld   %77, r3
+	ld   r0, #%F7
+	ld   r1, #%A8
+	ld   r2, #%74
+	ld   r3, #4
+	.1:
+	ldei @rr0, @r2
+	djnz r3, .1
+	ret
+
+random16:
+	call %0836
+	ld   r0, %74
+	ld   r1, %75
+	and  r0, #%7f
+	ret
+
+waitFrame:
+	ld    r1, #%02
+	.outer:
+	ld    r0, #%60
+	.inner:
+	djnz  r0, .inner
+	djnz  r1, .outer
+	ret
+
+Global variables
+	0: board[] (u8*/160)
+	1: shapeData (u8*/2)
+	2: currentPiece (u8/1)
+	3: nextPiece (u8/1)
+	4: currentRotation (u8/1)
+	5: pieceX (i8/1)
+	6: pieceY (i8/1)
+	7: score (i16/2)
+	8: highscore (i16/2)
+	9: level (i16/2)
+	10: linesCleared (i16/2)
+	11: gameOver (bool/1)
+	12: paused (bool/1)
+	13: drawnX (i8/1)
+	14: drawnY (i8/1)
+	15: drawnRotation (u8/1)
+	16: drawnPiece (u8/1)
+	17: drawnValid (bool/1)
+	18: boardDirty (bool/1)
+	19: scoreDirty (bool/1)
+	20: statusDirty (bool/1)
+	21: previousKey (i16/2)
+	22: repeatCounter (u8/1)
+
+String literals
+	string lit 0 "\u0005\u0006\u0007\u0008\u0006\u0007\n\u000b\u0001\u0002\u0003\u0006\u0002\u0003\u0005\u0006\u0001\u0002\u0006\u0007\u0001\u0005\u0006\u0007\u0003\u0005\u0006\u0007\0"
+	string lit 1 "+----------+\0"
+	string lit 2 "Next\0"
+	string lit 3 "    \0"
+	string lit 4 "Tetris\0"
+	string lit 5 "Score: \0"
+	string lit 6 "Highscore: \0"
+	string lit 7 "Game over!\0"
+	string lit 8 "Paused\0"
+	string lit 9 "Level \0"
+	string lit 10 "Space/Enter: start\0"
+	string lit 11 "Q: quit\0"

@@ -184,6 +184,12 @@ public class CompilerTest {
 	}
 
 	@Test
+	public void testTetris() throws IOException, InterruptedException {
+		final Path inputFile = absolutePath("tetris.tc");
+		Compiler.compile(inputFile);
+	}
+
+	@Test
 	public void testOperators() throws IOException, InterruptedException {
 		assertEquals("""
 				             Bit-&:

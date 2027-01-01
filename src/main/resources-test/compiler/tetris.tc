@@ -1,0 +1,643 @@
+#include "io.tc"
+#include "random.tc"
+
+#ifdef Z8
+const CLEAR_SCREEN = true
+#else
+const CLEAR_SCREEN = false
+#endif
+
+const BOARD_WIDTH = 10
+const BOARD_HEIGHT = 16
+const BOARD_CELLS = BOARD_WIDTH * BOARD_HEIGHT
+const SCREEN_WIDTH = 40
+const BOARD_TOP = 3
+// Center the 12-character board, including borders, on a 40-column screen.
+const BOARD_LEFT = (SCREEN_WIDTH - BOARD_WIDTH - 2) / 2
+const PIECE_COUNT = 7
+const PREVIEW_COLUMN = BOARD_LEFT + BOARD_WIDTH + 4
+const RIGHT_CLEAR_COLUMN = 20
+#ifdef Z8
+// Base delay for level 2; level 1 uses twice this delay.
+const FALL_FRAMES = 200
+// About 184 ms before the first repeat, then about 92 ms between repeats.
+const REPEAT_DELAY = 80
+const REPEAT_RATE = 40
+#else
+// Base delay for level 2; level 1 uses twice this delay.
+const FALL_FRAMES = 20
+#endif
+
+// Each piece has four cells in a 4 by 4 box. A cell is row * 4 + column.
+// shapeData stores each cell plus one, so no byte is zero. Piece order: I, O, T, S, Z, J, L.
+u8 board[BOARD_CELLS]
+u8* shapeData = "\x05\x06\x07\x08\x06\x07\x0a\x0b\x01\x02\x03\x06\x02\x03\x05\x06\x01\x02\x06\x07\x01\x05\x06\x07\x03\x05\x06\x07"
+u8 currentPiece
+u8 nextPiece
+u8 currentRotation
+i8 pieceX
+i8 pieceY
+i16 score
+i16 highscore
+i16 level
+i16 linesCleared
+bool gameOver
+bool paused
+i8 drawnX
+i8 drawnY
+u8 drawnRotation
+u8 drawnPiece
+bool drawnValid
+bool boardDirty
+bool scoreDirty
+bool statusDirty
+
+
+u8 shapeCell(u8 piece, u8 rotation, u8 index) {
+	u8 cell = (shapeData[piece * 4 + index] - 1) as u8
+	u8 row = cell >> 2
+	u8 column = cell & 3
+	for u8 turn = 0; turn < rotation; turn += 1 {
+		u8 oldRow = row
+		row = column
+		column = 3 - oldRow
+	}
+	return (row << 2) | column
+}
+
+i8 lowestRow(u8 piece, u8 rotation) {
+	i8 lowest = 0
+	for u8 index = 0; index < 4; index += 1 {
+		i8 row = (shapeCell(piece, rotation, index) >> 2) as i8
+		if row > lowest {
+			lowest = row
+		}
+	}
+	return lowest
+}
+
+bool canPlace(u8 piece, u8 rotation, i8 x, i8 y) {
+	i8 width = BOARD_WIDTH as i8
+	i8 height = BOARD_HEIGHT as i8
+	for u8 index = 0; index < 4; index += 1 {
+		u8 cell = shapeCell(piece, rotation, index)
+		i8 cellRow = (cell >> 2) as i8
+		i8 cellColumn = (cell & 3) as i8
+		i8 boardX = x + cellColumn
+		i8 boardY = y + cellRow
+		// Cells above the board are allowed and are clipped when drawn or locked.
+		if boardX < 0 || boardX >= width || boardY >= height {
+			return false
+		}
+		if boardY >= 0 {
+			if board[(boardY as u8) * BOARD_WIDTH + (boardX as u8)] != 0 {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+bool visibleCell(i8 row, i8 column) {
+	return row >= 0 && row < BOARD_HEIGHT && column >= 0 && column < BOARD_WIDTH
+}
+
+i8 dropPositionY() {
+	i8 y = pieceY
+	while canPlace(currentPiece, currentRotation, pieceX, y + 1) {
+		y += 1
+	}
+	return y
+}
+
+void printCell(u8 value) {
+	u8 chr = ' '
+	if value != 0 {
+		chr = '0' + value
+	}
+	printChar(chr)
+}
+
+void clearScreenRow(i16 row) {
+	setCursor(row, 0i16)
+	for u8 column = 0; column < SCREEN_WIDTH; column += 1 {
+		printChar(' ')
+	}
+}
+
+void drawBoard() {
+	for u8 row = 0; row < BOARD_HEIGHT; row += 1 {
+		setCursor((row + BOARD_TOP) as i16, BOARD_LEFT as i16)
+		printChar('|')
+		for u8 column = 0; column < BOARD_WIDTH; column += 1 {
+			printCell(board[row * BOARD_WIDTH + column])
+		}
+		printChar('|')
+	}
+	setCursor((BOARD_TOP + BOARD_HEIGHT) as i16, BOARD_LEFT as i16)
+	printString("+----------+")
+}
+
+void drawActive() {
+	if gameOver {
+		return
+	}
+	for u8 index = 0; index < 4; index += 1 {
+		u8 cell = shapeCell(currentPiece, currentRotation, index)
+		i8 row = pieceY + ((cell >> 2) as i8)
+		i8 column = pieceX + ((cell & 3) as i8)
+		if visibleCell(row, column) {
+			setCursor((row + (BOARD_TOP as i8)) as i16, ((BOARD_LEFT as i8) + column + 1) as i16)
+			printCell(currentPiece + 1)
+		}
+	}
+}
+
+void drawNext() {
+	setCursor((BOARD_TOP - 1) as i16, PREVIEW_COLUMN)
+	printString("Next")
+	for u8 row = 0; row < 4; row += 1 {
+		setCursor((BOARD_TOP + row) as i16, PREVIEW_COLUMN)
+		printString("    ")
+	}
+	for u8 index = 0; index < 4; index += 1 {
+		u8 cell = shapeCell(nextPiece, 0, index)
+		i8 row = (BOARD_TOP as i8) + ((cell >> 2) as i8)
+		i8 column = (PREVIEW_COLUMN as i8) + ((cell & 3) as i8)
+		setCursor(row as i16, column as i16)
+		printCell(nextPiece + 1)
+	}
+}
+
+u8 decimalDigits(i16 value) {
+	u8 digits = 1
+	while value >= 10 {
+		value /= 10
+		digits += 1
+	}
+	return digits
+}
+
+void redraw() {
+	drawBoard()
+	drawActive()
+}
+
+void rememberDrawnActive() {
+	drawnX = pieceX
+	drawnY = pieceY
+	drawnRotation = currentRotation
+	drawnPiece = currentPiece
+	drawnValid = true
+}
+
+void redrawActive() {
+	if !drawnValid || boardDirty {
+		redraw()
+		boardDirty = false
+	}
+	else {
+		// Restore the old active cells from the board before drawing the new position.
+		for u8 index = 0; index < 4; index += 1 {
+			u8 cell = shapeCell(drawnPiece, drawnRotation, index)
+			i8 row = drawnY + ((cell >> 2) as i8)
+			i8 column = drawnX + ((cell & 3) as i8)
+			if visibleCell(row, column) {
+				setCursor((row + (BOARD_TOP as i8)) as i16, ((BOARD_LEFT as i8) + column + 1) as i16)
+				printCell(board[(row as u8) * BOARD_WIDTH + (column as u8)])
+			}
+		}
+		drawActive()
+	}
+	rememberDrawnActive()
+}
+
+void drawRightAligned(i16 row, u8* label, u8 labelLength, i16 value) {
+	u8 length = labelLength + decimalDigits(value)
+	setCursor(row, (SCREEN_WIDTH - length) as i16)
+	printString(label)
+	printUint(value)
+}
+
+void drawScore() {
+	setCursor(0i16, BOARD_LEFT as i16)
+	printString("Tetris")
+	for u8 row = 0; row < 2; row += 1 {
+		for u8 column = RIGHT_CLEAR_COLUMN; column < SCREEN_WIDTH; column += 1 {
+			setCursor(row as i16, column as i16)
+			printChar(' ')
+		}
+	}
+	drawRightAligned(0i16, "Score: ", 7, score)
+	drawRightAligned(1i16, "Highscore: ", 11, highscore)
+	scoreDirty = false
+}
+
+void drawStatus() {
+	clearScreenRow((BOARD_TOP + BOARD_HEIGHT + 1) as i16)
+	setCursor((BOARD_TOP + BOARD_HEIGHT + 1) as i16, 0i16)
+	if gameOver {
+		printString("Game over!")
+	}
+	else if paused {
+		printString("Paused")
+	}
+	else {
+		printString("Level ")
+		printUint(level)
+	}
+	statusDirty = false
+}
+
+u8 clearLines() {
+	u8 cleared = 0
+	i8 width = BOARD_WIDTH as i8
+	i8 row = (BOARD_HEIGHT as i8) - 1
+	while row >= 0 {
+		bool full = true
+		for i8 column = 0; column < width; column += 1 {
+			if board[(row as u8) * BOARD_WIDTH + (column as u8)] == 0 {
+				full = false
+				break
+			}
+		}
+		if full {
+			i8 target = row
+			while target > 0 {
+				for i8 column = 0; column < width; column += 1 {
+					board[(target as u8) * BOARD_WIDTH + (column as u8)] = board[((target - 1) as u8) * BOARD_WIDTH + (column as u8)]
+				}
+				target -= 1
+			}
+			for i8 column = 0; column < width; column += 1 {
+				board[column as u8] = 0
+			}
+			cleared += 1
+			// The row above has moved into this row, so check it again.
+			row += 1
+		}
+		row -= 1
+	}
+	return cleared
+}
+
+u8 randomPiece() {
+	return (random16() % (PIECE_COUNT as i16)) as u8
+}
+
+void spawnPiece() {
+	currentPiece = nextPiece
+	nextPiece = randomPiece()
+	currentRotation = 0
+	pieceX = 3
+	pieceY = 0
+	if !canPlace(currentPiece, currentRotation, pieceX, pieceY) {
+		gameOver = true
+		statusDirty = true
+	}
+	drawNext()
+}
+
+void lockActive() {
+	// Locking changes the board and awards one point even when no line is cleared.
+	boardDirty = true
+	score += 1
+	scoreDirty = true
+	for u8 index = 0; index < 4; index += 1 {
+		u8 cell = shapeCell(currentPiece, currentRotation, index)
+		i8 row = pieceY + ((cell >> 2) as i8)
+		i8 column = pieceX + ((cell & 3) as i8)
+		if visibleCell(row, column) {
+			board[(row as u8) * BOARD_WIDTH + (column as u8)] = currentPiece + 1
+		}
+	}
+
+	u8 cleared = clearLines()
+	if cleared == 1 {
+		score += 100
+	}
+	else if cleared == 2 {
+		score += 300
+	}
+	else if cleared == 3 {
+		score += 500
+	}
+	else if cleared == 4 {
+		score += 800
+	}
+	if cleared > 0 {
+		linesCleared += (cleared as i16)
+		i16 newLevel = (linesCleared / 10) + 1
+		if newLevel > level {
+			level = newLevel
+			statusDirty = true
+		}
+	}
+	if score > highscore {
+		highscore = score
+	}
+	spawnPiece()
+}
+
+const MOVE_LEFT = true
+const MOVE_RIGHT = false
+
+bool tryMove(bool move) {
+	i8 x = pieceX
+	if move == MOVE_LEFT {
+		x -= 1
+	}
+	else {
+		x += 1
+	}
+	if !canPlace(currentPiece, currentRotation, x, pieceY) {
+		return false
+	}
+	pieceX = x
+	return true
+}
+
+bool rotateWithKicks(u8 nextRotation) {
+	// Keep the lowest occupied row at the same board level before trying kicks.
+	i8 nextY = pieceY + lowestRow(currentPiece, currentRotation) - lowestRow(currentPiece, nextRotation)
+	if canPlace(currentPiece, nextRotation, pieceX, nextY) {
+		currentRotation = nextRotation
+		pieceY = nextY
+		return true
+	}
+	// Try nearby positions for wall and floor kicks.
+	for i8 yOffset = -1; yOffset <= 1; yOffset += 1 {
+		for i8 xOffset = -1; xOffset <= 1; xOffset += 1 {
+			if xOffset != 0 || yOffset != 0 {
+				i8 x = pieceX + xOffset
+				i8 y = nextY + yOffset
+				if canPlace(currentPiece, nextRotation, x, y) {
+					currentRotation = nextRotation
+					pieceX = x
+					pieceY = y
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+bool tryRotate() {
+	// Cursor-up/W rotates counter-clockwise.
+	return rotateWithKicks((currentRotation + 3) & 3)
+}
+
+bool tryRotateClockwise() {
+	// E rotates clockwise.
+	return rotateWithKicks((currentRotation + 1) & 3)
+}
+
+void gravity() {
+	if canPlace(currentPiece, currentRotation, pieceX, pieceY + 1) {
+		pieceY += 1
+	}
+	else {
+		lockActive()
+	}
+}
+
+void hardDrop() {
+	pieceY = dropPositionY()
+	lockActive()
+}
+
+i16 fallDelay() {
+	// Level 1 uses twice FALL_FRAMES, level 2 uses FALL_FRAMES, then the delay falls as 2 * FALL_FRAMES / level.
+	i16 delay = ((FALL_FRAMES as i16) * 2) / level
+	if delay < 1 {
+		delay = 1
+	}
+	return delay
+}
+
+void clearBoard() {
+	for u8 index = 0; index < BOARD_CELLS; index += 1 {
+		board[index] = 0
+	}
+}
+
+#ifdef Z8
+i16 previousKey
+u8 repeatCounter
+
+i16 getCharWithRepeat() {
+	i16 key = getCharNonBlocking()
+	if key == 0 {
+		previousKey = 0;
+		return 0
+	}
+	if key != previousKey {
+		previousKey = key
+		repeatCounter = REPEAT_DELAY
+		return key
+	}
+	// Pause is a toggle, not a repeating movement key.
+	if key == 'P' || key == 'p' {
+		repeatCounter = REPEAT_DELAY
+		return 0
+	}
+	if repeatCounter > 0 {
+		repeatCounter -= 1
+		return 0
+	}
+	repeatCounter = REPEAT_DELAY
+	return key
+}
+#endif
+
+void waitFrame() asm {
+#ifdef Z8
+	// Each inner loop waits about 1.152 ms; two loops give about 2.3 ms.
+	"ld    r1, #%02"
+	".outer:"
+	"ld    r0, #%60"
+	".inner:"
+	"djnz  r0, .inner"
+	"djnz  r1, .outer"
+	"ret"
+#else
+  #ifdef __WINDOWS
+	"sub  rsp, 28h"
+	"mov  ecx, 25"
+	"call [Sleep]"
+	"add  rsp, 28h"
+	"ret"
+  #else
+	"sub  rsp, 10h"
+	"mov  qword [rsp], 0"
+	"mov  qword [rsp+8], 25000000"
+	"mov  rdi, rsp"
+	"xor  esi, esi"
+	"mov  eax, 35"
+	"syscall"
+	"add  rsp, 10h"
+	"ret"
+  #endif
+#endif
+}
+
+// Returns true to start a game, or false to quit.
+bool menuLoop() {
+	while true {
+		i16 key = getChar()
+		if key == 'Q' || key == 'q' {
+			return false
+		}
+		if key == 0x20 || key == 0x0d || key == 0x0a {
+			return true
+		}
+		if gameOver && (key == 'R' || key == 'r') {
+			return true
+		}
+	}
+}
+
+// Returns true after game over, or false when the player quits.
+bool gameLoop() {
+	setCursor((BOARD_TOP - 1) as i16, BOARD_LEFT as i16)
+	printString("+----------+")
+	// Remove the menu shortcuts before gameplay starts.
+	clearScreenRow((BOARD_TOP + BOARD_HEIGHT + 2) as i16)
+	clearScreenRow((BOARD_TOP + BOARD_HEIGHT + 3) as i16)
+	clearBoard()
+
+	score = 0
+	level = 1
+	linesCleared = 0
+	gameOver = false
+	paused = false
+	boardDirty = true
+	scoreDirty = true
+	statusDirty = true
+	nextPiece = randomPiece()
+	spawnPiece()
+	redrawActive()
+	drawScore()
+	drawStatus()
+
+	i16 fallCounter = 0
+	while !gameOver {
+		bool redrawNeeded = false
+#ifdef Z8
+		i16 key = getCharWithRepeat()
+#else
+		i16 key = getCharNonBlocking()
+#endif
+		if key == 0 && !paused {
+			fallCounter += 1
+			if fallCounter >= fallDelay() {
+				fallCounter = 0
+				if !gameOver {
+					gravity()
+					redrawNeeded = true
+				}
+			}
+		}
+		if key == 'Q' || key == 'q' {
+			return false
+		}
+		if key >= 'a' && key <= 'z' {
+			key -= ('a' - 'A') as i16
+		}
+		if key == 'P' {
+			paused = !paused
+			fallCounter = 0
+			statusDirty = true
+		}
+
+		bool acted = false
+		if key != 0 && !gameOver && !paused {
+			if key == CURSOR_LEFT || key == 'A' {
+				if tryMove(MOVE_LEFT) {
+					acted = true
+				}
+			}
+			else if key == CURSOR_RIGHT || key == 'D' {
+				if tryMove(MOVE_RIGHT) {
+					acted = true
+				}
+			}
+			else if key == CURSOR_UP || key == 'W' {
+				if tryRotate() {
+					acted = true
+				}
+			}
+			else if key == 'E' {
+				if tryRotateClockwise() {
+					acted = true
+				}
+			}
+			else if key == CURSOR_DOWN || key == 'S' {
+				gravity()
+				acted = true
+			}
+			else if key == 0x20 || key == 0x0d || key == 0x0a {
+				hardDrop()
+				acted = true
+			}
+		}
+
+		if acted {
+			redrawNeeded = true
+			fallCounter = 0
+		}
+		if redrawNeeded {
+			redrawActive()
+		}
+		if scoreDirty {
+			drawScore()
+		}
+		if statusDirty {
+			drawStatus()
+		}
+		if !gameOver {
+			waitFrame()
+		}
+	}
+	return true
+}
+
+void drawMenu() {
+	if CLEAR_SCREEN {
+		printChar(0x0C)
+	}
+	else {
+		for u8 row = 0; row < 24; row += 1 {
+			clearScreenRow(row as i16)
+		}
+	}
+	setCursor(0i16, 0i16)
+	printString("Tetris")
+
+	setCursor((BOARD_TOP - 1) as i16, BOARD_LEFT as i16)
+	printString("+----------+")
+
+	clearBoard()
+	drawBoard()
+}
+
+void main() {
+	highscore = 0
+	initRandom(7439742)
+
+	drawMenu()
+	while true {
+		setCursor((BOARD_TOP + BOARD_HEIGHT + 2) as i16, 0i16)
+		printString("Space/Enter: start")
+		setCursor((BOARD_TOP + BOARD_HEIGHT + 3) as i16, 0i16)
+		printString("Q: quit")
+		if (!menuLoop()) {
+			break
+		}
+		if (!gameLoop()) {
+			break
+		}
+	}
+	setCursor((BOARD_TOP + BOARD_HEIGHT + 4) as i16, 0i16)
+}

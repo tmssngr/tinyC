@@ -1,0 +1,818 @@
+u8 nonBlockingEscapeState;
+i32 __random__;
+u8* board[160];
+u8* shapeData;
+u8 currentPiece;
+u8 nextPiece;
+u8 currentRotation;
+i8 pieceX;
+i8 pieceY;
+i16 score;
+i16 highscore;
+i16 level;
+i16 linesCleared;
+bool gameOver;
+bool paused;
+i8 drawnX;
+i8 drawnY;
+u8 drawnRotation;
+u8 drawnPiece;
+bool drawnValid;
+bool boardDirty;
+bool scoreDirty;
+bool statusDirty;
+
+void _printStringLength@@u8@i64(u8* str, i64 length) asm {
+}
+
+i16 _getChar() {
+	i16 c;
+
+	while (true) {
+		c = _____getChar();
+		if (c != 27) {
+			return c;
+		}
+		c = _____getChar();
+		if (c == 27) {
+			return c;
+		}
+		if (c != 91) {
+			continue;
+		}
+		c = _____getChar();
+		if (c == 65) {
+			return -8120;
+		}
+		if (c == 66) {
+			return -8112;
+		}
+		if (c == 67) {
+			return -8115;
+		}
+		if (c == 68) {
+			return -8117;
+		}
+	}
+}
+
+i16 _getCharNonBlocking() {
+	i16 c;
+
+	while (true) {
+		c = _____getCharNonBlocking();
+		if (c == -1) {
+			return 0;
+		}
+		if (nonBlockingEscapeState == 1) {
+			nonBlockingEscapeState = 0;
+			if (c == 27) {
+				return c;
+			}
+			if (c != 91) {
+				return c;
+			}
+			nonBlockingEscapeState = 2;
+			continue;
+		}
+		if (nonBlockingEscapeState == 2) {
+			nonBlockingEscapeState = 0;
+			if (c == 65) {
+				return -8120;
+			}
+			if (c == 66) {
+				return -8112;
+			}
+			if (c == 67) {
+				return -8115;
+			}
+			if (c == 68) {
+				return -8117;
+			}
+			return c;
+		}
+		if (c == 27) {
+			nonBlockingEscapeState = 1;
+			continue;
+		}
+		return c;
+	}
+}
+
+i16 _____getChar() asm {
+}
+
+i16 _____getCharNonBlocking() asm {
+}
+
+void _setCursor@i16@i16(i16 row, i16 column) {
+	_printString@@u8("\u001b[");
+	_printUint@i16(row);
+	_printChar@u8(59);
+	_printUint@i16(column);
+	_printChar@u8(72);
+}
+
+void _printString@@u8(u8* str) {
+	i64 length;
+
+	length = _strlen@@u8(str);
+	_printStringLength@@u8@i64(str, length);
+}
+
+void _printChar@u8(u8 chr) {
+	_printStringLength@@u8@u8(&chr, 1);
+}
+
+void _printUint@i16(i16 number) {
+	_printUint@i64(number as i64);
+}
+
+void _printUint@i64(i64 number) {
+	u8* buffer[20];
+	u8 pos;
+	i64 remainder;
+	u8 digit;
+
+	pos = 20;
+	while (true) {
+		pos = pos - 1;
+		remainder = number % 10;
+		number = number / 10;
+		digit = (remainder as u8) + 48;
+		buffer[pos as i64] = digit;
+		if (number == 0) {
+			break;
+		}
+	}
+	_printStringLength@@u8@u8(&buffer[pos as i64], 20 - pos);
+}
+
+i64 _strlen@@u8(u8* str) {
+	i64 length;
+
+	length = 0;
+	for (; (*str) != 0; str = str + 1) {
+		length = length + 1;
+	}
+	return length;
+}
+
+void _printStringLength@@u8@u8(u8* str, u8 length) {
+	_printStringLength@@u8@i64(str, length as i64);
+}
+
+void _initRandom@i32(i32 salt) {
+	__random__ = salt;
+}
+
+i32 _random() {
+	i32 r;
+	i32 b;
+	i32 c;
+	i32 d;
+	i32 e;
+
+	r = __random__;
+	b = (r & 524287) * 48271;
+	c = (r >> 15) * 48271;
+	d = (c & 65535) << 15;
+	e = ((c >> 16) + b) + d;
+	__random__ = (e & 2147483647) + (e >> 31);
+	return __random__;
+}
+
+i16 _random16() {
+	return ((_random()) as i16) & 32767;
+}
+
+u8 _shapeCell@u8@u8@u8(u8 piece, u8 rotation, u8 index) {
+	u8 cell;
+	u8 row;
+	u8 column;
+	u8 turn;
+	u8 oldRow;
+
+	cell = shapeData[((piece << 2) + index) as i64] - 1;
+	row = cell >> 2;
+	column = cell & 3;
+	turn = 0;
+	for (; turn < rotation; turn = turn + 1) {
+		oldRow = row;
+		row = column;
+		column = 3 - oldRow;
+	}
+	return (row << 2) | column;
+}
+
+i8 _lowestRow@u8@u8(u8 piece, u8 rotation) {
+	i8 lowest;
+	u8 index;
+	i8 row;
+
+	lowest = 0;
+	index = 0;
+	for (; index < 4; index = index + 1) {
+		row = ((_shapeCell@u8@u8@u8(piece, rotation, index)) >> 2) as i8;
+		if (row > lowest) {
+			lowest = row;
+		}
+	}
+	return lowest;
+}
+
+bool _canPlace@u8@u8@i8@i8(u8 piece, u8 rotation, i8 x, i8 y) {
+	i8 width;
+	i8 height;
+	u8 index;
+	u8 cell;
+	i8 cellRow;
+	i8 cellColumn;
+	i8 boardX;
+	i8 boardY;
+
+	width = 10;
+	height = 16;
+	index = 0;
+	for (; index < 4; index = index + 1) {
+		cell = _shapeCell@u8@u8@u8(piece, rotation, index);
+		cellRow = (cell >> 2) as i8;
+		cellColumn = (cell & 3) as i8;
+		boardX = x + cellColumn;
+		boardY = y + cellRow;
+		if (((boardX < 0) || (boardX >= width)) || (boardY >= height)) {
+			return false;
+		}
+		if (boardY >= 0) {
+			if (board[(((boardY as u8) * 10) + (boardX as u8)) as i64] != 0) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+bool _visibleCell@i8@i8(i8 row, i8 column) {
+	return (((row >= 0) && (row < 16)) && (column >= 0)) && (column < 10);
+}
+
+i8 _dropPositionY() {
+	i8 y;
+
+	y = pieceY;
+	while (_canPlace@u8@u8@i8@i8(currentPiece, currentRotation, pieceX, y + 1)) {
+		y = y + 1;
+	}
+	return y;
+}
+
+void _printCell@u8(u8 value) {
+	u8 chr;
+
+	chr = 32;
+	if (value != 0) {
+		chr = value + 48;
+	}
+	_printChar@u8(chr);
+}
+
+void _clearScreenRow@i16(i16 row) {
+	u8 column;
+
+	_setCursor@i16@i16(row, 0);
+	column = 0;
+	for (; column < 40; column = column + 1) {
+		_printChar@u8(32);
+	}
+}
+
+void _drawBoard() {
+	u8 row;
+	u8 column;
+
+	row = 0;
+	for (; row < 16; row = row + 1) {
+		_setCursor@i16@i16((row + 3) as i16, 14);
+		_printChar@u8(124);
+		column = 0;
+		for (; column < 10; column = column + 1) {
+			_printCell@u8(board[((row * 10) + column) as i64]);
+		}
+		_printChar@u8(124);
+	}
+	_setCursor@i16@i16(19, 14);
+	_printString@@u8("+----------+");
+}
+
+void _drawActive() {
+	u8 index;
+	u8 cell;
+	i8 row;
+	i8 column;
+
+	if (gameOver) {
+		return;
+	}
+	index = 0;
+	for (; index < 4; index = index + 1) {
+		cell = _shapeCell@u8@u8@u8(currentPiece, currentRotation, index);
+		row = pieceY + ((cell >> 2) as i8);
+		column = pieceX + ((cell & 3) as i8);
+		if (_visibleCell@i8@i8(row, column)) {
+			_setCursor@i16@i16((row + 3) as i16, ((column + 14) + 1) as i16);
+			_printCell@u8(currentPiece + 1);
+		}
+	}
+}
+
+void _drawNext() {
+	u8 row;
+	u8 index;
+	u8 cell;
+	i8 row;
+	i8 column;
+
+	_setCursor@i16@i16(2, 28);
+	_printString@@u8("Next");
+	row = 0;
+	for (; row < 4; row = row + 1) {
+		_setCursor@i16@i16((row + 3) as i16, 28);
+		_printString@@u8("    ");
+	}
+	index = 0;
+	for (; index < 4; index = index + 1) {
+		cell = _shapeCell@u8@u8@u8(nextPiece, 0, index);
+		row = ((cell >> 2) as i8) + 3;
+		column = ((cell & 3) as i8) + 28;
+		_setCursor@i16@i16(row as i16, column as i16);
+		_printCell@u8(nextPiece + 1);
+	}
+}
+
+u8 _decimalDigits@i16(i16 value) {
+	u8 digits;
+
+	digits = 1;
+	while (value >= 10) {
+		value = value / 10;
+		digits = digits + 1;
+	}
+	return digits;
+}
+
+void _redraw() {
+	_drawBoard();
+	_drawActive();
+}
+
+void _rememberDrawnActive() {
+	drawnX = pieceX;
+	drawnY = pieceY;
+	drawnRotation = currentRotation;
+	drawnPiece = currentPiece;
+	drawnValid = true;
+}
+
+void _redrawActive() {
+	u8 index;
+	u8 cell;
+	i8 row;
+	i8 column;
+
+	if ((!drawnValid) || boardDirty) {
+		_redraw();
+		boardDirty = false;
+	}
+	else {
+		index = 0;
+		for (; index < 4; index = index + 1) {
+			cell = _shapeCell@u8@u8@u8(drawnPiece, drawnRotation, index);
+			row = drawnY + ((cell >> 2) as i8);
+			column = drawnX + ((cell & 3) as i8);
+			if (_visibleCell@i8@i8(row, column)) {
+				_setCursor@i16@i16((row + 3) as i16, ((column + 14) + 1) as i16);
+				_printCell@u8(board[(((row as u8) * 10) + (column as u8)) as i64]);
+			}
+		}
+		_drawActive();
+	}
+	_rememberDrawnActive();
+}
+
+void _drawRightAligned@i16@@u8@u8@i16(i16 row, u8* label, u8 labelLength, i16 value) {
+	u8 length;
+
+	length = labelLength + (_decimalDigits@i16(value));
+	_setCursor@i16@i16(row, (40 - length) as i16);
+	_printString@@u8(label);
+	_printUint@i16(value);
+}
+
+void _drawScore() {
+	u8 row;
+	u8 column;
+
+	_setCursor@i16@i16(0, 14);
+	_printString@@u8("Tetris");
+	row = 0;
+	for (; row < 2; row = row + 1) {
+		column = 20;
+		for (; column < 40; column = column + 1) {
+			_setCursor@i16@i16(row as i16, column as i16);
+			_printChar@u8(32);
+		}
+	}
+	_drawRightAligned@i16@@u8@u8@i16(0, "Score: ", 7, score);
+	_drawRightAligned@i16@@u8@u8@i16(1, "Highscore: ", 11, highscore);
+	scoreDirty = false;
+}
+
+void _drawStatus() {
+	_clearScreenRow@i16(20);
+	_setCursor@i16@i16(20, 0);
+	if (gameOver) {
+		_printString@@u8("Game over!");
+	}
+	else {
+		if (paused) {
+			_printString@@u8("Paused");
+		}
+		else {
+			_printString@@u8("Level ");
+			_printUint@i16(level);
+		}
+	}
+	statusDirty = false;
+}
+
+u8 _clearLines() {
+	u8 cleared;
+	i8 width;
+	i8 row;
+	bool full;
+	i8 column;
+	i8 target;
+	i8 column;
+	i8 column;
+
+	cleared = 0;
+	width = 10;
+	row = 15;
+	while (row >= 0) {
+		full = true;
+		column = 0;
+		for (; column < width; column = column + 1) {
+			if (board[(((row as u8) * 10) + (column as u8)) as i64] == 0) {
+				full = false;
+				break;
+			}
+		}
+		if (full) {
+			target = row;
+			while (target > 0) {
+				column = 0;
+				for (; column < width; column = column + 1) {
+					board[(((target as u8) * 10) + (column as u8)) as i64] = board[((((target - 1) as u8) * 10) + (column as u8)) as i64];
+				}
+				target = target - 1;
+			}
+			column = 0;
+			for (; column < width; column = column + 1) {
+				board[(column as u8) as i64] = 0;
+			}
+			cleared = cleared + 1;
+			row = row + 1;
+		}
+		row = row - 1;
+	}
+	return cleared;
+}
+
+u8 _randomPiece() {
+	return ((_random16()) % 7) as u8;
+}
+
+void _spawnPiece() {
+	currentPiece = nextPiece;
+	nextPiece = _randomPiece();
+	currentRotation = 0;
+	pieceX = 3;
+	pieceY = 0;
+	if (!(_canPlace@u8@u8@i8@i8(currentPiece, currentRotation, pieceX, pieceY))) {
+		gameOver = true;
+		statusDirty = true;
+	}
+	_drawNext();
+}
+
+void _lockActive() {
+	u8 index;
+	u8 cell;
+	i8 row;
+	i8 column;
+	u8 cleared;
+	i16 newLevel;
+
+	boardDirty = true;
+	score = score + 1;
+	scoreDirty = true;
+	index = 0;
+	for (; index < 4; index = index + 1) {
+		cell = _shapeCell@u8@u8@u8(currentPiece, currentRotation, index);
+		row = pieceY + ((cell >> 2) as i8);
+		column = pieceX + ((cell & 3) as i8);
+		if (_visibleCell@i8@i8(row, column)) {
+			board[(((row as u8) * 10) + (column as u8)) as i64] = currentPiece + 1;
+		}
+	}
+	cleared = _clearLines();
+	if (cleared == 1) {
+		score = score + 100;
+	}
+	else {
+		if (cleared == 2) {
+			score = score + 300;
+		}
+		else {
+			if (cleared == 3) {
+				score = score + 500;
+			}
+			else {
+				if (cleared == 4) {
+					score = score + 800;
+				}
+			}
+		}
+	}
+	if (cleared > 0) {
+		linesCleared = linesCleared + (cleared as i16);
+		newLevel = (linesCleared / 10) + 1;
+		if (newLevel > level) {
+			level = newLevel;
+			statusDirty = true;
+		}
+	}
+	if (score > highscore) {
+		highscore = score;
+	}
+	_spawnPiece();
+}
+
+bool _tryMove@bool(bool move) {
+	i8 x;
+
+	x = pieceX;
+	if (move) {
+		x = x - 1;
+	}
+	else {
+		x = x + 1;
+	}
+	if (!(_canPlace@u8@u8@i8@i8(currentPiece, currentRotation, x, pieceY))) {
+		return false;
+	}
+	pieceX = x;
+	return true;
+}
+
+bool _rotateWithKicks@u8(u8 nextRotation) {
+	i8 nextY;
+	i8 yOffset;
+	i8 xOffset;
+	i8 x;
+	i8 y;
+
+	nextY = (pieceY + (_lowestRow@u8@u8(currentPiece, currentRotation))) - (_lowestRow@u8@u8(currentPiece, nextRotation));
+	if (_canPlace@u8@u8@i8@i8(currentPiece, nextRotation, pieceX, nextY)) {
+		currentRotation = nextRotation;
+		pieceY = nextY;
+		return true;
+	}
+	yOffset = -1;
+	for (; yOffset <= 1; yOffset = yOffset + 1) {
+		xOffset = -1;
+		for (; xOffset <= 1; xOffset = xOffset + 1) {
+			if ((xOffset != 0) || (yOffset != 0)) {
+				x = pieceX + xOffset;
+				y = nextY + yOffset;
+				if (_canPlace@u8@u8@i8@i8(currentPiece, nextRotation, x, y)) {
+					currentRotation = nextRotation;
+					pieceX = x;
+					pieceY = y;
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+bool _tryRotate() {
+	return _rotateWithKicks@u8((currentRotation + 3) & 3);
+}
+
+bool _tryRotateClockwise() {
+	return _rotateWithKicks@u8((currentRotation + 1) & 3);
+}
+
+void _gravity() {
+	if (_canPlace@u8@u8@i8@i8(currentPiece, currentRotation, pieceX, pieceY + 1)) {
+		pieceY = pieceY + 1;
+	}
+	else {
+		_lockActive();
+	}
+}
+
+void _hardDrop() {
+	pieceY = _dropPositionY();
+	_lockActive();
+}
+
+i16 _fallDelay() {
+	i16 delay;
+
+	delay = 40 / level;
+	if (delay < 1) {
+		delay = 1;
+	}
+	return delay;
+}
+
+void _clearBoard() {
+	u8 index;
+
+	index = 0;
+	for (; index < 160; index = index + 1) {
+		board[index as i64] = 0;
+	}
+}
+
+void _waitFrame() asm {
+}
+
+bool _menuLoop() {
+	i16 key;
+
+	while (true) {
+		key = _getChar();
+		if ((key == 81) || (key == 113)) {
+			return false;
+		}
+		if (((key == 32) || (key == 13)) || (key == 10)) {
+			return true;
+		}
+		if (gameOver && ((key == 82) || (key == 114))) {
+			return true;
+		}
+	}
+}
+
+bool _gameLoop() {
+	i16 fallCounter;
+	bool redrawNeeded;
+	i16 key;
+	bool acted;
+
+	_setCursor@i16@i16(2, 14);
+	_printString@@u8("+----------+");
+	_clearScreenRow@i16(21);
+	_clearScreenRow@i16(22);
+	_clearBoard();
+	score = 0;
+	level = 1;
+	linesCleared = 0;
+	gameOver = false;
+	paused = false;
+	boardDirty = true;
+	scoreDirty = true;
+	statusDirty = true;
+	nextPiece = _randomPiece();
+	_spawnPiece();
+	_redrawActive();
+	_drawScore();
+	_drawStatus();
+	fallCounter = 0;
+	while (!gameOver) {
+		redrawNeeded = false;
+		key = _getCharNonBlocking();
+		if ((key == 0) && (!paused)) {
+			fallCounter = fallCounter + 1;
+			if (fallCounter >= (_fallDelay())) {
+				fallCounter = 0;
+				if (!gameOver) {
+					_gravity();
+					redrawNeeded = true;
+				}
+			}
+		}
+		if ((key == 81) || (key == 113)) {
+			return false;
+		}
+		if ((key >= 97) && (key <= 122)) {
+			key = key - 32;
+		}
+		if (key == 80) {
+			paused = !paused;
+			fallCounter = 0;
+			statusDirty = true;
+		}
+		acted = false;
+		if (((key != 0) && (!gameOver)) && (!paused)) {
+			if ((key == -8117) || (key == 65)) {
+				if (_tryMove@bool(true)) {
+					acted = true;
+				}
+			}
+			else {
+				if ((key == -8115) || (key == 68)) {
+					if (_tryMove@bool(false)) {
+						acted = true;
+					}
+				}
+				else {
+					if ((key == -8120) || (key == 87)) {
+						if (_tryRotate()) {
+							acted = true;
+						}
+					}
+					else {
+						if (key == 69) {
+							if (_tryRotateClockwise()) {
+								acted = true;
+							}
+						}
+						else {
+							if ((key == -8112) || (key == 83)) {
+								_gravity();
+								acted = true;
+							}
+							else {
+								if (((key == 32) || (key == 13)) || (key == 10)) {
+									_hardDrop();
+									acted = true;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		if (acted) {
+			redrawNeeded = true;
+			fallCounter = 0;
+		}
+		if (redrawNeeded) {
+			_redrawActive();
+		}
+		if (scoreDirty) {
+			_drawScore();
+		}
+		if (statusDirty) {
+			_drawStatus();
+		}
+		if (!gameOver) {
+			_waitFrame();
+		}
+	}
+	return true;
+}
+
+void _drawMenu() {
+	u8 row;
+
+	if (false) {
+		_printChar@u8(12);
+	}
+	else {
+		row = 0;
+		for (; row < 24; row = row + 1) {
+			_clearScreenRow@i16(row as i16);
+		}
+	}
+	_setCursor@i16@i16(0, 0);
+	_printString@@u8("Tetris");
+	_setCursor@i16@i16(2, 14);
+	_printString@@u8("+----------+");
+	_clearBoard();
+	_drawBoard();
+}
+
+void _main() {
+	highscore = 0;
+	_initRandom@i32(7439742);
+	_drawMenu();
+	while (true) {
+		_setCursor@i16@i16(21, 0);
+		_printString@@u8("Space/Enter: start");
+		_setCursor@i16@i16(22, 0);
+		_printString@@u8("Q: quit");
+		if (!(_menuLoop())) {
+			break;
+		}
+		if (!(_gameLoop())) {
+			break;
+		}
+	}
+	_setCursor@i16@i16(23, 0);
+}

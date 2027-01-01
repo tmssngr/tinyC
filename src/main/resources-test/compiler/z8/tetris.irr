@@ -1,0 +1,1597 @@
+printUint_Pi16:
+ Local variables
+	arg 0: number (i16/2)
+
+	cast t.1.1{r0}(i32), param.number{r0}(i16)
+	call printUint_Pi32[t.1.1{r0}]
+
+shapeCell_Pu8_Pu8_Pu8:
+ Local variables
+	arg 0: piece (u8/1)
+	arg 1: rotation (u8/1)
+	arg 2: index (u8/1)
+
+	shiftleft t.12.1{r0}, 2
+	add t.11.1{r0}, param.index{r2}
+	cast t.10.1{r2}(i16), t.11.1{r0}(u8)
+	addrof a.13.1{r4}, shapeData
+	load t.9.1{r6}, [a.13.1{r4}]
+	move t.9.2{r4}, t.9.1{r6}
+	add t.9.2{r4}, t.10.1{r2}
+	load t.8.1{r0}, [t.9.2{r4}]
+	sub cell.1{r0}, 1
+	move row.1{r2}, cell.1{r0}
+	shiftright row.1{r2}, 2
+	and column.1{r0}, 3
+	const turn.1{r3}, 0
+	jump for_1
+for_1_body:
+	const t.14.1{r4}, 3
+	sub column.3{r4}, oldRow.1{r2}
+	add turn.3{r3}, 1
+	move row.2{r2}, row.3{r0}
+	move column.2{r0}, column.3{r4}
+for_1:
+	branch turn.2{r3} lt param.rotation{r1}: for_1_body
+	move t.16.1{r1}, row.2{r2}
+	shiftleft t.16.1{r1}, 2
+	or t.15.1{r1}, column.2{r0}
+	move t.15.1{r0}, t.15.1{r1}
+
+lowestRow_Pu8_Pu8:
+ Local variables
+	arg 0: piece (u8/1)
+	arg 1: rotation (u8/1)
+
+	move param.piece{r8}, piece{r0}
+	move param.rotation{r9}, rotation{r1}
+	const lowest.1{r0}, 0
+	const index.1{r1}, 0
+	move lowest.2{r10}, lowest.1{r0}
+	move index.2{r11}, index.1{r1}
+	jump for_2
+for_2_body:
+	move param.piece{r0}, param.piece{r8}
+	move param.rotation{r1}, param.rotation{r9}
+	move index.2{r2}, index.2{r11}
+	call t.6.1{r0} = shapeCell_Pu8_Pu8_Pu8[param.piece{r0}, param.rotation{r1}, index.2{r2}] -> u8
+	shiftright t.5.1{r0}, 2
+	cast row.1{r0}(i8), t.5.1{r0}(u8)
+	branch row.1{r0} gt lowest.2{r10}: for_2_continue
+	move lowest.3{r0}, lowest.2{r10}
+for_2_continue:
+	move index.4{r1}, index.2{r11}
+	add index.4{r1}, 1
+	move lowest.2{r10}, lowest.3{r0}
+	move index.2{r11}, index.4{r1}
+for_2:
+	branch index.2{r11} lt 4: for_2_body
+	move lowest.2{r0}, lowest.2{r10}
+
+canPlace_Pu8_Pu8_Pi8_Pi8:
+ Local variables
+	arg 0: piece (u8/1)
+	arg 1: rotation (u8/1)
+	arg 2: x (i8/1)
+	arg 3: y (i8/1)
+
+	move param.piece{r8}, piece{r0}
+	move param.rotation{r9}, rotation{r1}
+	move param.x{r10}, x{r2}
+	move param.y{r11}, y{r3}
+	const width.1{r12}, 10
+	const height.1{r13}, 16
+	const index.1{r0}, 0
+	move index.2{r16}, index.1{r0}
+	jump for_4
+for_4_body:
+	move param.piece{r0}, param.piece{r8}
+	move param.rotation{r1}, param.rotation{r9}
+	move index.2{r2}, index.2{r16}
+	call cell.1{r0} = shapeCell_Pu8_Pu8_Pu8[param.piece{r0}, param.rotation{r1}, index.2{r2}] -> u8
+	move t.12.1{r1}, cell.1{r0}
+	shiftright t.12.1{r1}, 2
+	cast cellRow.1{r1}(i8), t.12.1{r1}(u8)
+	and t.13.1{r0}, 3
+	cast cellColumn.1{r0}(i8), t.13.1{r0}(u8)
+	move boardX.1{r2}, param.x{r10}
+	add boardX.1{r2}, cellColumn.1{r0}
+	move boardY.1{r0}, param.y{r11}
+	add boardY.1{r0}, cellRow.1{r1}
+	branch boardX.1{r2} lt 0: if_5_then
+	branch boardX.1{r2} gteq width.1{r12}: if_5_then
+	branch boardY.1{r0} gteq height.1{r13}: if_5_then
+	branch boardY.1{r0} lt 0: for_4_continue
+	cast t.19.1{r0}(u8), boardY.1{r0}(i8)
+	mul t.18.1{r0}, 10
+	cast t.20.1{r1}(u8), boardX.1{r2}(i8)
+	add t.17.1{r0}, t.20.1{r1}
+	cast t.16.1{r0}(i16), t.17.1{r0}(u8)
+	addrof t.15.1{r2}, board
+	add t.15.2{r2}, t.16.1{r0}
+	load t.14.1{r0}, [t.15.2{r2}]
+	branch t.14.1{r0} notequals 0: if_9_then, for_4_continue
+for_4_continue:
+	move index.4{r0}, index.2{r16}
+	add index.4{r0}, 1
+	move index.2{r16}, index.4{r0}
+for_4:
+	branch index.2{r16} lt 4: for_4_body
+	const {r0}, 1
+	jump canPlace_Pu8_Pu8_Pi8_Pi8_ret
+if_9_then:
+	const {r0}, 0
+	jump canPlace_Pu8_Pu8_Pi8_Pi8_ret
+if_5_then:
+	const {r0}, 0
+canPlace_Pu8_Pu8_Pi8_Pi8_ret:
+
+visibleCell_Pi8_Pi8:
+ Local variables
+	arg 0: row (i8/1)
+	arg 1: column (i8/1)
+
+	gteq t.2.1{r2}, param.row{r0}, 0
+	branch t.2.1{r2} notequals 0: and_2nd_12
+	move t.2.2{r0}, t.2.1{r2}
+	jump and_next_12
+and_2nd_12:
+	lt t.2.3{r0}, param.row{r0}, 16
+and_next_12:
+	branch t.2.2{r0} equals 0: and_next_11
+	gteq t.2.5{r0}, param.column{r1}, 0
+and_next_11:
+	branch t.2.4{r0} equals 0: visibleCell_Pi8_Pi8_ret
+	lt t.2.7{r0}, param.column{r1}, 10
+visibleCell_Pi8_Pi8_ret:
+
+dropPositionY:
+	addrof a.1.1{r0}, pieceY
+	load y.1{r2}, [a.1.1{r0}]
+	move y.2{r8}, y.1{r2}
+	jump while_13
+while_13_body:
+	move y.3{r0}, y.2{r8}
+	add y.3{r0}, 1
+	move y.2{r8}, y.3{r0}
+while_13:
+	addrof a.3.1{r0}, currentPiece
+	load t.4.1{r2}, [a.3.1{r0}]
+	addrof a.5.1{r0}, currentRotation
+	load t.6.1{r3}, [a.5.1{r0}]
+	addrof a.7.1{r0}, pieceX
+	load t.8.1{r4}, [a.7.1{r0}]
+	move t.9.1{r5}, y.2{r8}
+	add t.9.1{r5}, 1
+	move t.4.1{r0}, t.4.1{r2}
+	move t.6.1{r1}, t.6.1{r3}
+	move t.8.1{r2}, t.8.1{r4}
+	move t.9.1{r3}, t.9.1{r5}
+	call t.2.1{r0} = canPlace_Pu8_Pu8_Pi8_Pi8[t.4.1{r0}, t.6.1{r1}, t.8.1{r2}, t.9.1{r3}] -> bool
+	branch t.2.1{r0} notequals 0: while_13_body
+	move y.2{r0}, y.2{r8}
+
+printCell_Pu8:
+ Local variables
+	arg 0: value (u8/1)
+
+	const chr.1{r1}, 32
+	branch param.value{r0} notequals 0: if_14_then
+	move chr.2{r0}, chr.1{r1}
+	jump if_14_end
+if_14_then:
+	add chr.3{r0}, 48
+if_14_end:
+	call printChar_Pu8[chr.2{r0}]
+
+clearScreenRow_Pi16:
+ Local variables
+	arg 0: row (i16/2)
+
+	const arg.0.1{r2}, 0
+	call setCursor_Pi16_Pi16[param.row{r0}, arg.0.1{r2}]
+	const column.1{r0}, 0
+	move column.2{r8}, column.1{r0}
+	jump for_15
+for_15_body:
+	const arg.1.0{r0}, 32
+	call printChar_Pu8[arg.1.0{r0}]
+	move column.3{r0}, column.2{r8}
+	add column.3{r0}, 1
+	move column.2{r8}, column.3{r0}
+for_15:
+	branch column.2{r8} lt 40: for_15_body
+
+drawBoard:
+	const row.1{r0}, 0
+	move row.2{r8}, row.1{r0}
+	jump for_16
+for_16_body:
+	move t.3.1{r0}, row.2{r8}
+	add t.3.1{r0}, 3
+	cast t.2.1{r0}(i16), t.3.1{r0}(u8)
+	const arg.0.1{r2}, 14
+	call setCursor_Pi16_Pi16[t.2.1{r0}, arg.0.1{r2}]
+	const arg.1.0{r0}, 124
+	call printChar_Pu8[arg.1.0{r0}]
+	const column.1{r0}, 0
+	move column.2{r9}, column.1{r0}
+	jump for_17
+for_17_body:
+	move t.8.1{r0}, row.2{r8}
+	mul t.8.1{r0}, 10
+	add t.7.1{r0}, column.2{r9}
+	cast t.6.1{r0}(i16), t.7.1{r0}(u8)
+	addrof t.5.1{r2}, board
+	add t.5.2{r2}, t.6.1{r0}
+	load t.4.1{r0}, [t.5.2{r2}]
+	call printCell_Pu8[t.4.1{r0}]
+	move column.3{r0}, column.2{r9}
+	add column.3{r0}, 1
+	move column.2{r9}, column.3{r0}
+for_17:
+	branch column.2{r9} lt 10: for_17_body
+	const arg.3.0{r0}, 124
+	call printChar_Pu8[arg.3.0{r0}]
+	move row.4{r0}, row.2{r8}
+	add row.4{r0}, 1
+	move row.2{r8}, row.4{r0}
+for_16:
+	branch row.2{r8} lt 16: for_16_body
+	const arg.4.0{r0}, 19
+	const arg.4.1{r2}, 14
+	call setCursor_Pi16_Pi16[arg.4.0{r0}, arg.4.1{r2}]
+	const t.9.1{r0}, [string-1]
+	call printString_P_pu8[t.9.1{r0}]
+
+drawActive:
+	addrof a.4.1{r0}, gameOver
+	load t.5.1{r2}, [a.4.1{r0}]
+	branch t.5.1{r2} notequals 0: drawActive_ret
+	const index.1{r0}, 0
+	move index.2{r8}, index.1{r0}
+	jump for_19
+for_19_body:
+	addrof a.6.1{r0}, currentPiece
+	load t.7.1{r2}, [a.6.1{r0}]
+	addrof a.8.1{r0}, currentRotation
+	load t.9.1{r3}, [a.8.1{r0}]
+	move t.7.1{r0}, t.7.1{r2}
+	move t.9.1{r1}, t.9.1{r3}
+	move index.2{r2}, index.2{r8}
+	call cell.1{r0} = shapeCell_Pu8_Pu8_Pu8[t.7.1{r0}, t.9.1{r1}, index.2{r2}] -> u8
+	addrof a.10.1{r2}, pieceY
+	load t.11.1{r1}, [a.10.1{r2}]
+	move t.13.1{r2}, cell.1{r0}
+	shiftright t.13.1{r2}, 2
+	cast t.12.1{r2}(i8), t.13.1{r2}(u8)
+	move row.1{r9}, t.11.1{r1}
+	add row.1{r9}, t.12.1{r2}
+	addrof a.14.1{r2}, pieceX
+	load t.15.1{r1}, [a.14.1{r2}]
+	and t.17.1{r0}, 3
+	cast t.16.1{r0}(i8), t.17.1{r0}(u8)
+	move column.1{r10}, t.15.1{r1}
+	add column.1{r10}, t.16.1{r0}
+	move row.1{r0}, row.1{r9}
+	move column.1{r1}, column.1{r10}
+	call t.18.1{r0} = visibleCell_Pi8_Pi8[row.1{r0}, column.1{r1}] -> bool
+	branch t.18.1{r0} equals 0: for_19_continue
+	move t.20.1{r0}, row.1{r9}
+	add t.20.1{r0}, 3
+	cast t.19.1{r0}(i16), t.20.1{r0}(i8)
+	move t.23.1{r2}, column.1{r10}
+	add t.23.1{r2}, 14
+	add t.22.1{r2}, 1
+	cast t.21.1{r2}(i16), t.22.1{r2}(i8)
+	call setCursor_Pi16_Pi16[t.19.1{r0}, t.21.1{r2}]
+	addrof a.25.1{r0}, currentPiece
+	load t.26.1{r2}, [a.25.1{r0}]
+	move t.24.1{r0}, t.26.1{r2}
+	add t.24.1{r0}, 1
+	call printCell_Pu8[t.24.1{r0}]
+for_19_continue:
+	move index.4{r0}, index.2{r8}
+	add index.4{r0}, 1
+	move index.2{r8}, index.4{r0}
+for_19:
+	branch index.2{r8} lt 4: for_19_body, drawActive_ret
+drawActive_ret:
+
+drawNext:
+	const arg.0.0{r0}, 2
+	const arg.0.1{r2}, 28
+	call setCursor_Pi16_Pi16[arg.0.0{r0}, arg.0.1{r2}]
+	const t.5.1{r0}, [string-2]
+	call printString_P_pu8[t.5.1{r0}]
+	const row.1{r0}, 0
+	move row.2{r8}, row.1{r0}
+	jump for_21
+for_21_body:
+	move t.7.1{r0}, row.2{r8}
+	add t.7.1{r0}, 3
+	cast t.6.1{r0}(i16), t.7.1{r0}(u8)
+	const arg.2.1{r2}, 28
+	call setCursor_Pi16_Pi16[t.6.1{r0}, arg.2.1{r2}]
+	const t.8.1{r0}, [string-3]
+	call printString_P_pu8[t.8.1{r0}]
+	move row.3{r0}, row.2{r8}
+	add row.3{r0}, 1
+	move row.2{r8}, row.3{r0}
+for_21:
+	branch row.2{r8} lt 4: for_21_body
+	const index.1{r0}, 0
+	move index.2{r8}, index.1{r0}
+	jump for_22
+for_22_body:
+	addrof a.9.1{r0}, nextPiece
+	load t.10.1{r2}, [a.9.1{r0}]
+	move t.10.1{r0}, t.10.1{r2}
+	move index.2{r2}, index.2{r8}
+	const arg.4.1{r1}, 0
+	call cell.1{r0} = shapeCell_Pu8_Pu8_Pu8[t.10.1{r0}, arg.4.1{r1}, index.2{r2}] -> u8
+	move t.12.1{r1}, cell.1{r0}
+	shiftright t.12.1{r1}, 2
+	cast t.11.1{r1}(i8), t.12.1{r1}(u8)
+	add row.4{r1}, 3
+	and t.14.1{r0}, 3
+	cast t.13.1{r0}(i8), t.14.1{r0}(u8)
+	add column.1{r0}, 28
+	cast t.15.1{r1}(i16), row.4{r1}(i8)
+	cast t.16.1{r3}(i16), column.1{r0}(i8)
+	move t.15.1{r0}, t.15.1{r1}
+	move t.16.1{r2}, t.16.1{r3}
+	call setCursor_Pi16_Pi16[t.15.1{r0}, t.16.1{r2}]
+	addrof a.18.1{r0}, nextPiece
+	load t.19.1{r2}, [a.18.1{r0}]
+	move t.17.1{r0}, t.19.1{r2}
+	add t.17.1{r0}, 1
+	call printCell_Pu8[t.17.1{r0}]
+	move index.3{r0}, index.2{r8}
+	add index.3{r0}, 1
+	move index.2{r8}, index.3{r0}
+for_22:
+	branch index.2{r8} lt 4: for_22_body
+
+decimalDigits_Pi16:
+ Local variables
+	arg 0: value (i16/2)
+
+	const digits.1{r2}, 1
+	jump while_23
+while_23_body:
+	div value.2{r0}, 10
+	add digits.3{r2}, 1
+while_23:
+	branch value.1{r0} gteq 10: while_23_body
+	move digits.2{r0}, digits.2{r2}
+
+redraw:
+	call drawBoard[]
+	call drawActive[]
+
+rememberDrawnActive:
+	addrof a.1.1{r0}, pieceX
+	load t.0.1{r2}, [a.1.1{r0}]
+	addrof a.2.1{r0}, drawnX
+	store [a.2.1{r0}], t.0.1{r2}
+	addrof a.4.1{r0}, pieceY
+	load t.3.1{r2}, [a.4.1{r0}]
+	addrof a.5.1{r0}, drawnY
+	store [a.5.1{r0}], t.3.1{r2}
+	addrof a.7.1{r0}, currentRotation
+	load t.6.1{r2}, [a.7.1{r0}]
+	addrof a.8.1{r0}, drawnRotation
+	store [a.8.1{r0}], t.6.1{r2}
+	addrof a.10.1{r0}, currentPiece
+	load t.9.1{r2}, [a.10.1{r0}]
+	addrof a.11.1{r0}, drawnPiece
+	store [a.11.1{r0}], t.9.1{r2}
+	const t.12.1{r0}, 1
+	addrof a.13.1{r2}, drawnValid
+	store [a.13.1{r2}], t.12.1{r0}
+
+redrawActive:
+	addrof a.4.1{r0}, drawnValid
+	load t.5.1{r2}, [a.4.1{r0}]
+	branch t.5.1{r2} equals 0: if_24_then
+	addrof a.6.1{r0}, boardDirty
+	load t.7.1{r2}, [a.6.1{r0}]
+	branch t.7.1{r2} notequals 0: if_24_then
+	const index.1{r0}, 0
+	move index.2{r8}, index.1{r0}
+	jump for_26
+for_26_body:
+	addrof a.10.1{r0}, drawnPiece
+	load t.11.1{r2}, [a.10.1{r0}]
+	addrof a.12.1{r0}, drawnRotation
+	load t.13.1{r3}, [a.12.1{r0}]
+	move t.11.1{r0}, t.11.1{r2}
+	move t.13.1{r1}, t.13.1{r3}
+	move index.2{r2}, index.2{r8}
+	call cell.1{r0} = shapeCell_Pu8_Pu8_Pu8[t.11.1{r0}, t.13.1{r1}, index.2{r2}] -> u8
+	addrof a.14.1{r2}, drawnY
+	load t.15.1{r1}, [a.14.1{r2}]
+	move t.17.1{r2}, cell.1{r0}
+	shiftright t.17.1{r2}, 2
+	cast t.16.1{r2}(i8), t.17.1{r2}(u8)
+	move row.1{r9}, t.15.1{r1}
+	add row.1{r9}, t.16.1{r2}
+	addrof a.18.1{r2}, drawnX
+	load t.19.1{r1}, [a.18.1{r2}]
+	and t.21.1{r0}, 3
+	cast t.20.1{r0}(i8), t.21.1{r0}(u8)
+	move column.1{r10}, t.19.1{r1}
+	add column.1{r10}, t.20.1{r0}
+	move row.1{r0}, row.1{r9}
+	move column.1{r1}, column.1{r10}
+	call t.22.1{r0} = visibleCell_Pi8_Pi8[row.1{r0}, column.1{r1}] -> bool
+	branch t.22.1{r0} equals 0: for_26_continue
+	move t.24.1{r0}, row.1{r9}
+	add t.24.1{r0}, 3
+	cast t.23.1{r0}(i16), t.24.1{r0}(i8)
+	move t.27.1{r2}, column.1{r10}
+	add t.27.1{r2}, 14
+	add t.26.1{r2}, 1
+	cast t.25.1{r2}(i16), t.26.1{r2}(i8)
+	call setCursor_Pi16_Pi16[t.23.1{r0}, t.25.1{r2}]
+	cast t.33.1{r0}(u8), row.1{r9}(i8)
+	mul t.32.1{r0}, 10
+	cast t.34.1{r1}(u8), column.1{r10}(i8)
+	add t.31.1{r0}, t.34.1{r1}
+	cast t.30.1{r0}(i16), t.31.1{r0}(u8)
+	addrof t.29.1{r2}, board
+	add t.29.2{r2}, t.30.1{r0}
+	load t.28.1{r0}, [t.29.2{r2}]
+	call printCell_Pu8[t.28.1{r0}]
+for_26_continue:
+	move index.4{r0}, index.2{r8}
+	add index.4{r0}, 1
+	move index.2{r8}, index.4{r0}
+for_26:
+	branch index.2{r8} lt 4: for_26_body
+	call drawActive[]
+	jump if_24_end
+if_24_then:
+	call redraw[]
+	const t.8.1{r0}, 0
+	addrof a.9.1{r2}, boardDirty
+	store [a.9.1{r2}], t.8.1{r0}
+if_24_end:
+	call rememberDrawnActive[]
+
+drawRightAligned_Pi16_P_pu8_Pu8_Pi16:
+ Local variables
+	arg 0: row (i16/2)
+	arg 1: label (u8*/2)
+	arg 2: labelLength (u8/1)
+	arg 3: value (i16/2)
+
+	move param.row{r8}, row{r0}
+	move param.label{r10}, label{r2}
+	move param.labelLength{r12}, labelLength{r4}
+	move param.value{r13}, value{r5}
+	move param.value{r0}, param.value{r13}
+	call t.5.1{r0} = decimalDigits_Pi16[param.value{r0}] -> u8
+	move length.1{r1}, param.labelLength{r12}
+	add length.1{r1}, t.5.1{r0}
+	const t.8.1{r0}, 40
+	sub t.7.1{r0}, length.1{r1}
+	cast t.6.1{r2}(i16), t.7.1{r0}(u8)
+	move param.row{r0}, param.row{r8}
+	call setCursor_Pi16_Pi16[param.row{r0}, t.6.1{r2}]
+	move param.label{r0}, param.label{r10}
+	call printString_P_pu8[param.label{r0}]
+	move param.value{r0}, param.value{r13}
+	call printUint_Pi16[param.value{r0}]
+
+drawScore:
+	const arg.0.0{r0}, 0
+	const arg.0.1{r2}, 14
+	call setCursor_Pi16_Pi16[arg.0.0{r0}, arg.0.1{r2}]
+	const t.2.1{r0}, [string-4]
+	call printString_P_pu8[t.2.1{r0}]
+	const row.1{r0}, 0
+	move row.2{r8}, row.1{r0}
+	jump for_28
+for_28_body:
+	const column.1{r0}, 20
+	move column.2{r9}, column.1{r0}
+	jump for_29
+for_29_body:
+	cast t.3.1{r0}(i16), row.2{r8}(u8)
+	cast t.4.1{r2}(i16), column.2{r9}(u8)
+	call setCursor_Pi16_Pi16[t.3.1{r0}, t.4.1{r2}]
+	const arg.3.0{r0}, 32
+	call printChar_Pu8[arg.3.0{r0}]
+	move column.3{r0}, column.2{r9}
+	add column.3{r0}, 1
+	move column.2{r9}, column.3{r0}
+for_29:
+	branch column.2{r9} lt 40: for_29_body
+	move row.4{r0}, row.2{r8}
+	add row.4{r0}, 1
+	move row.2{r8}, row.4{r0}
+for_28:
+	branch row.2{r8} lt 2: for_28_body
+	const t.5.1{r2}, [string-5]
+	addrof a.6.1{r0}, score
+	load t.7.1{r5}, [a.6.1{r0}]
+	const arg.4.0{r0}, 0
+	const arg.4.2{r4}, 7
+	call drawRightAligned_Pi16_P_pu8_Pu8_Pi16[arg.4.0{r0}, t.5.1{r2}, arg.4.2{r4}, t.7.1{r5}]
+	const t.8.1{r2}, [string-6]
+	addrof a.9.1{r0}, highscore
+	load t.10.1{r5}, [a.9.1{r0}]
+	const arg.5.0{r0}, 1
+	const arg.5.2{r4}, 11
+	call drawRightAligned_Pi16_P_pu8_Pu8_Pi16[arg.5.0{r0}, t.8.1{r2}, arg.5.2{r4}, t.10.1{r5}]
+	const t.11.1{r0}, 0
+	addrof a.12.1{r2}, scoreDirty
+	store [a.12.1{r2}], t.11.1{r0}
+
+drawStatus:
+	const arg.0.0{r0}, 20
+	call clearScreenRow_Pi16[arg.0.0{r0}]
+	const arg.1.0{r0}, 20
+	const arg.1.1{r2}, 0
+	call setCursor_Pi16_Pi16[arg.1.0{r0}, arg.1.1{r2}]
+	addrof a.0.1{r0}, gameOver
+	load t.1.1{r2}, [a.0.1{r0}]
+	branch t.1.1{r2} notequals 0: if_30_then
+	addrof a.3.1{r0}, paused
+	load t.4.1{r2}, [a.3.1{r0}]
+	branch t.4.1{r2} equals 0: if_31_else, if_31_then
+	jump if_31_then
+if_30_then:
+	const t.2.1{r0}, [string-7]
+	call printString_P_pu8[t.2.1{r0}]
+	jump if_30_end
+if_31_else:
+	const t.6.1{r0}, [string-9]
+	call printString_P_pu8[t.6.1{r0}]
+	addrof a.7.1{r0}, level
+	load t.8.1{r2}, [a.7.1{r0}]
+	move t.8.1{r0}, t.8.1{r2}
+	call printUint_Pi16[t.8.1{r0}]
+	jump if_30_end
+if_31_then:
+	const t.5.1{r0}, [string-8]
+	call printString_P_pu8[t.5.1{r0}]
+if_30_end:
+	const t.9.1{r0}, 0
+	addrof a.10.1{r2}, statusDirty
+	store [a.10.1{r2}], t.9.1{r0}
+
+clearLines:
+	const cleared.1{r0}, 0
+	const width.1{r1}, 10
+	const row.1{r2}, 15
+	jump while_32
+while_32_body:
+	const full.1{r3}, 1
+	const column.1{r4}, 0
+	jump for_33
+for_33_body:
+	cast t.13.1{r5}(u8), row.2{r2}(i8)
+	mul t.12.1{r5}, 10
+	cast t.14.1{r6}(u8), column.2{r4}(i8)
+	add t.11.1{r5}, t.14.1{r6}
+	cast t.10.1{r5}(i16), t.11.1{r5}(u8)
+	addrof t.9.1{r8}, board
+	add t.9.2{r8}, t.10.1{r5}
+	load t.8.1{r5}, [t.9.2{r8}]
+	branch t.8.1{r5} equals 0: if_34_then
+	add column.3{r4}, 1
+for_33:
+	branch column.2{r4} gteq width.1{r1}: for_33_break, for_33_body
+	jump for_33_body
+if_34_then:
+	const full.4{r3}, 0
+for_33_break:
+	branch full.3{r3} equals 0: if_35_end
+	move target.1{r3}, row.2{r2}
+	jump while_36
+while_36_body:
+	const column.6{r4}, 0
+	jump for_37
+for_37_body:
+	move t.21.1{r5}, target.2{r3}
+	sub t.21.1{r5}, 1
+	cast t.20.1{r5}(u8), t.21.1{r5}(i8)
+	mul t.19.1{r5}, 10
+	cast t.22.1{r6}(u8), column.7{r4}(i8)
+	add t.18.1{r5}, t.22.1{r6}
+	cast t.17.1{r5}(i16), t.18.1{r5}(u8)
+	addrof t.16.1{r8}, board
+	add t.16.2{r8}, t.17.1{r5}
+	load t.15.1{r5}, [t.16.2{r8}]
+	cast t.27.1{r6}(u8), target.2{r3}(i8)
+	mul t.26.1{r6}, 10
+	cast t.28.1{r7}(u8), column.7{r4}(i8)
+	add t.25.1{r6}, t.28.1{r7}
+	cast t.24.1{r6}(i16), t.25.1{r6}(u8)
+	addrof t.23.1{r8}, board
+	add t.23.2{r8}, t.24.1{r6}
+	store [t.23.2{r8}], t.15.1{r5}
+	add column.9{r4}, 1
+for_37:
+	branch column.7{r4} lt width.1{r1}: for_37_body
+	sub target.4{r3}, 1
+while_36:
+	branch target.2{r3} gt 0: while_36_body
+	const column.4{r3}, 0
+	jump for_38
+for_38_body:
+	const t.29.1{r4}, 0
+	cast t.32.1{r5}(u8), column.5{r3}(i8)
+	cast t.31.1{r5}(i16), t.32.1{r5}(u8)
+	addrof t.30.1{r8}, board
+	add t.30.2{r8}, t.31.1{r5}
+	store [t.30.2{r8}], t.29.1{r4}
+	add column.8{r3}, 1
+for_38:
+	branch column.5{r3} lt width.1{r1}: for_38_body
+	add cleared.9{r0}, 1
+	add row.10{r2}, 1
+if_35_end:
+	sub row.7{r2}, 1
+while_32:
+	branch row.2{r2} gteq 0: while_32_body
+
+randomPiece:
+	call t.2.1{r0} = random16[] -> i16
+	mod t.1.1{r0}, 7
+	cast t.0.1{r0}(u8), t.1.1{r0}(i16)
+
+spawnPiece:
+	addrof a.1.1{r0}, nextPiece
+	load t.0.1{r2}, [a.1.1{r0}]
+	addrof a.2.1{r0}, currentPiece
+	store [a.2.1{r0}], t.0.1{r2}
+	call t.3.1{r0} = randomPiece[] -> u8
+	addrof a.4.1{r2}, nextPiece
+	store [a.4.1{r2}], t.3.1{r0}
+	const t.5.1{r0}, 0
+	addrof a.6.1{r2}, currentRotation
+	store [a.6.1{r2}], t.5.1{r0}
+	const t.7.1{r0}, 3
+	addrof a.8.1{r2}, pieceX
+	store [a.8.1{r2}], t.7.1{r0}
+	const t.9.1{r0}, 0
+	addrof a.10.1{r2}, pieceY
+	store [a.10.1{r2}], t.9.1{r0}
+	addrof a.12.1{r0}, currentPiece
+	load t.13.1{r2}, [a.12.1{r0}]
+	addrof a.14.1{r0}, currentRotation
+	load t.15.1{r3}, [a.14.1{r0}]
+	addrof a.16.1{r0}, pieceX
+	load t.17.1{r4}, [a.16.1{r0}]
+	addrof a.18.1{r0}, pieceY
+	load t.19.1{r5}, [a.18.1{r0}]
+	move t.13.1{r0}, t.13.1{r2}
+	move t.15.1{r1}, t.15.1{r3}
+	move t.17.1{r2}, t.17.1{r4}
+	move t.19.1{r3}, t.19.1{r5}
+	call t.11.1{r0} = canPlace_Pu8_Pu8_Pi8_Pi8[t.13.1{r0}, t.15.1{r1}, t.17.1{r2}, t.19.1{r3}] -> bool
+	branch t.11.1{r0} notequals 0: if_39_end
+	const t.20.1{r0}, 1
+	addrof a.21.1{r2}, gameOver
+	store [a.21.1{r2}], t.20.1{r0}
+	addrof a.23.1{r2}, statusDirty
+	store [a.23.1{r2}], t.22.1{r0}
+if_39_end:
+	call drawNext[]
+
+lockActive:
+	const t.6.1{r0}, 1
+	addrof a.7.1{r2}, boardDirty
+	store [a.7.1{r2}], t.6.1{r0}
+	addrof a.9.1{r0}, score
+	load t.10.1{r2}, [a.9.1{r0}]
+	move t.8.1{r0}, t.10.1{r2}
+	add t.8.1{r0}, 1
+	addrof a.11.1{r2}, score
+	store [a.11.1{r2}], t.8.1{r0}
+	const t.12.1{r0}, 1
+	addrof a.13.1{r2}, scoreDirty
+	store [a.13.1{r2}], t.12.1{r0}
+	const index.1{r0}, 0
+	move index.2{r8}, index.1{r0}
+	jump for_40
+for_40_body:
+	addrof a.14.1{r0}, currentPiece
+	load t.15.1{r2}, [a.14.1{r0}]
+	addrof a.16.1{r0}, currentRotation
+	load t.17.1{r3}, [a.16.1{r0}]
+	move t.15.1{r0}, t.15.1{r2}
+	move t.17.1{r1}, t.17.1{r3}
+	move index.2{r2}, index.2{r8}
+	call cell.1{r0} = shapeCell_Pu8_Pu8_Pu8[t.15.1{r0}, t.17.1{r1}, index.2{r2}] -> u8
+	addrof a.18.1{r2}, pieceY
+	load t.19.1{r1}, [a.18.1{r2}]
+	move t.21.1{r2}, cell.1{r0}
+	shiftright t.21.1{r2}, 2
+	cast t.20.1{r2}(i8), t.21.1{r2}(u8)
+	move row.1{r9}, t.19.1{r1}
+	add row.1{r9}, t.20.1{r2}
+	addrof a.22.1{r2}, pieceX
+	load t.23.1{r1}, [a.22.1{r2}]
+	and t.25.1{r0}, 3
+	cast t.24.1{r0}(i8), t.25.1{r0}(u8)
+	move column.1{r10}, t.23.1{r1}
+	add column.1{r10}, t.24.1{r0}
+	move row.1{r0}, row.1{r9}
+	move column.1{r1}, column.1{r10}
+	call t.26.1{r0} = visibleCell_Pi8_Pi8[row.1{r0}, column.1{r1}] -> bool
+	branch t.26.1{r0} equals 0: for_40_continue
+	addrof a.28.1{r0}, currentPiece
+	load t.29.1{r2}, [a.28.1{r0}]
+	move t.27.1{r0}, t.29.1{r2}
+	add t.27.1{r0}, 1
+	cast t.34.1{r1}(u8), row.1{r9}(i8)
+	mul t.33.1{r1}, 10
+	cast t.35.1{r2}(u8), column.1{r10}(i8)
+	add t.32.1{r1}, t.35.1{r2}
+	cast t.31.1{r1}(i16), t.32.1{r1}(u8)
+	addrof t.30.1{r4}, board
+	add t.30.2{r4}, t.31.1{r1}
+	store [t.30.2{r4}], t.27.1{r0}
+for_40_continue:
+	move index.4{r0}, index.2{r8}
+	add index.4{r0}, 1
+	move index.2{r8}, index.4{r0}
+for_40:
+	branch index.2{r8} lt 4: for_40_body
+	call cleared.1{r0} = clearLines[] -> u8
+	branch cleared.1{r0} equals 1: if_42_then
+	branch cleared.1{r0} notequals 2: if_43_else, if_43_then
+	jump if_43_then
+if_42_then:
+	addrof a.37.1{r2}, score
+	load t.38.1{r4}, [a.37.1{r2}]
+	move t.36.1{r1}, t.38.1{r4}
+	add t.36.1{r1}, 100
+	addrof a.39.1{r4}, score
+	store [a.39.1{r4}], t.36.1{r1}
+	jump if_42_end
+if_43_else:
+	branch cleared.1{r0} notequals 3: if_44_else, if_44_then
+	jump if_44_then
+if_43_then:
+	addrof a.41.1{r2}, score
+	load t.42.1{r4}, [a.41.1{r2}]
+	move t.40.1{r1}, t.42.1{r4}
+	add t.40.1{r1}, 300
+	addrof a.43.1{r4}, score
+	store [a.43.1{r4}], t.40.1{r1}
+	jump if_42_end
+if_44_else:
+	branch cleared.1{r0} notequals 4: if_42_end, if_45_then
+	jump if_45_then
+if_44_then:
+	addrof a.45.1{r2}, score
+	load t.46.1{r4}, [a.45.1{r2}]
+	move t.44.1{r1}, t.46.1{r4}
+	add t.44.1{r1}, 500
+	addrof a.47.1{r4}, score
+	store [a.47.1{r4}], t.44.1{r1}
+	jump if_42_end
+if_45_then:
+	addrof a.49.1{r2}, score
+	load t.50.1{r4}, [a.49.1{r2}]
+	move t.48.1{r1}, t.50.1{r4}
+	add t.48.1{r1}, 800
+	addrof a.51.1{r4}, score
+	store [a.51.1{r4}], t.48.1{r1}
+if_42_end:
+	branch cleared.1{r0} lteq 0: if_46_end
+	addrof a.53.1{r2}, linesCleared
+	load t.54.1{r4}, [a.53.1{r2}]
+	cast t.55.1{r0}(i16), cleared.1{r0}(u8)
+	move t.52.1{r2}, t.54.1{r4}
+	add t.52.1{r2}, t.55.1{r0}
+	addrof a.56.1{r0}, linesCleared
+	store [a.56.1{r0}], t.52.1{r2}
+	move t.57.1{r0}, t.59.1{r2}
+	div t.57.1{r0}, 10
+	add newLevel.1{r0}, 1
+	addrof a.60.1{r2}, level
+	load t.61.1{r4}, [a.60.1{r2}]
+	branch newLevel.1{r0} lteq t.61.1{r4}: if_46_end
+	store [a.63.1{r2}], t.62.1{r0}
+	const t.64.1{r0}, 1
+	addrof a.65.1{r2}, statusDirty
+	store [a.65.1{r2}], t.64.1{r0}
+if_46_end:
+	addrof a.66.1{r0}, score
+	load t.67.1{r2}, [a.66.1{r0}]
+	addrof a.68.1{r0}, highscore
+	load t.69.1{r4}, [a.68.1{r0}]
+	branch t.67.1{r2} lteq t.69.1{r4}: if_48_end
+	addrof a.72.1{r0}, highscore
+	store [a.72.1{r0}], t.70.1{r2}
+if_48_end:
+	call spawnPiece[]
+
+tryMove_Pbool:
+ Local variables
+	arg 0: move (bool/1)
+
+	addrof a.2.1{r2}, pieceX
+	load x.1{r1}, [a.2.1{r2}]
+	branch param.move{r0} notequals 0: if_49_then
+	move x.2{r0}, x.1{r1}
+	add x.2{r0}, 1
+	move x.3{r8}, x.2{r0}
+	jump if_49_end
+if_49_then:
+	move x.4{r0}, x.1{r1}
+	sub x.4{r0}, 1
+	move x.3{r8}, x.4{r0}
+if_49_end:
+	addrof a.4.1{r0}, currentPiece
+	load t.5.1{r2}, [a.4.1{r0}]
+	addrof a.6.1{r0}, currentRotation
+	load t.7.1{r3}, [a.6.1{r0}]
+	addrof a.8.1{r0}, pieceY
+	load t.9.1{r4}, [a.8.1{r0}]
+	move t.5.1{r0}, t.5.1{r2}
+	move t.7.1{r1}, t.7.1{r3}
+	move x.3{r2}, x.3{r8}
+	move t.9.1{r3}, t.9.1{r4}
+	call t.3.1{r0} = canPlace_Pu8_Pu8_Pi8_Pi8[t.5.1{r0}, t.7.1{r1}, x.3{r2}, t.9.1{r3}] -> bool
+	branch t.3.1{r0} equals 0: if_50_then
+	move t.10.1{r0}, x.3{r8}
+	addrof a.11.1{r2}, pieceX
+	store [a.11.1{r2}], t.10.1{r0}
+	const {r0}, 1
+	jump tryMove_Pbool_ret
+if_50_then:
+	const {r0}, 0
+tryMove_Pbool_ret:
+
+rotateWithKicks_Pu8:
+ Local variables
+	arg 0: nextRotation (u8/1)
+
+	move param.nextRotation{r8}, nextRotation{r0}
+	addrof a.7.1{r0}, pieceY
+	load t.8.1{r9}, [a.7.1{r0}]
+	addrof a.10.1{r0}, currentPiece
+	load t.11.1{r2}, [a.10.1{r0}]
+	addrof a.12.1{r0}, currentRotation
+	load t.13.1{r3}, [a.12.1{r0}]
+	move t.11.1{r0}, t.11.1{r2}
+	move t.13.1{r1}, t.13.1{r3}
+	call t.9.1{r0} = lowestRow_Pu8_Pu8[t.11.1{r0}, t.13.1{r1}] -> i8
+	add t.6.1{r9}, t.9.1{r0}
+	addrof a.15.1{r0}, currentPiece
+	load t.16.1{r2}, [a.15.1{r0}]
+	move t.16.1{r0}, t.16.1{r2}
+	move param.nextRotation{r1}, param.nextRotation{r8}
+	call t.14.1{r0} = lowestRow_Pu8_Pu8[t.16.1{r0}, param.nextRotation{r1}] -> i8
+	sub nextY.1{r9}, t.14.1{r0}
+	addrof a.18.1{r0}, currentPiece
+	load t.19.1{r2}, [a.18.1{r0}]
+	addrof a.20.1{r0}, pieceX
+	load t.21.1{r3}, [a.20.1{r0}]
+	move t.19.1{r0}, t.19.1{r2}
+	move param.nextRotation{r1}, param.nextRotation{r8}
+	move t.21.1{r2}, t.21.1{r3}
+	move nextY.1{r3}, nextY.1{r9}
+	call t.17.1{r0} = canPlace_Pu8_Pu8_Pi8_Pi8[t.19.1{r0}, param.nextRotation{r1}, t.21.1{r2}, nextY.1{r3}] -> bool
+	branch t.17.1{r0} notequals 0: if_51_then
+	const yOffset.1{r0}, -1
+	move yOffset.2{r10}, yOffset.1{r0}
+	jump for_52
+for_52_body:
+	const xOffset.1{r0}, -1
+	move xOffset.2{r11}, xOffset.1{r0}
+	jump for_53
+for_53_body:
+	branch xOffset.2{r11} notequals 0: if_54_then
+	branch yOffset.2{r10} equals 0: for_53_continue, if_54_then
+if_54_then:
+	addrof a.26.1{r0}, pieceX
+	load t.27.1{r2}, [a.26.1{r0}]
+	move x.1{r12}, t.27.1{r2}
+	add x.1{r12}, xOffset.2{r11}
+	move y.1{r13}, nextY.1{r9}
+	add y.1{r13}, yOffset.2{r10}
+	addrof a.29.1{r0}, currentPiece
+	load t.30.1{r2}, [a.29.1{r0}]
+	move t.30.1{r0}, t.30.1{r2}
+	move param.nextRotation{r1}, param.nextRotation{r8}
+	move x.1{r2}, x.1{r12}
+	move y.1{r3}, y.1{r13}
+	call t.28.1{r0} = canPlace_Pu8_Pu8_Pi8_Pi8[t.30.1{r0}, param.nextRotation{r1}, x.1{r2}, y.1{r3}] -> bool
+	branch t.28.1{r0} notequals 0: if_56_then, for_53_continue
+for_53_continue:
+	move xOffset.5{r0}, xOffset.2{r11}
+	add xOffset.5{r0}, 1
+	move xOffset.2{r11}, xOffset.5{r0}
+for_53:
+	branch xOffset.2{r11} lteq 1: for_53_body
+	move yOffset.4{r0}, yOffset.2{r10}
+	add yOffset.4{r0}, 1
+	move yOffset.2{r10}, yOffset.4{r0}
+	jump for_52
+if_51_then:
+	move t.22.1{r0}, param.nextRotation{r8}
+	addrof a.23.1{r2}, currentRotation
+	store [a.23.1{r2}], t.22.1{r0}
+	move t.24.1{r0}, nextY.1{r9}
+	addrof a.25.1{r2}, pieceY
+	store [a.25.1{r2}], t.24.1{r0}
+	const {r0}, 1
+	jump rotateWithKicks_Pu8_ret
+for_52:
+	branch yOffset.2{r10} lteq 1: for_52_body
+	const {r0}, 0
+	jump rotateWithKicks_Pu8_ret
+if_56_then:
+	move t.31.1{r1}, param.nextRotation{r8}
+	addrof a.32.1{r2}, currentRotation
+	store [a.32.1{r2}], t.31.1{r1}
+	move t.33.1{r1}, x.1{r12}
+	addrof a.34.1{r2}, pieceX
+	store [a.34.1{r2}], t.33.1{r1}
+	move t.35.1{r1}, y.1{r13}
+	addrof a.36.1{r2}, pieceY
+	store [a.36.1{r2}], t.35.1{r1}
+	const {r0}, 1
+rotateWithKicks_Pu8_ret:
+
+tryRotate:
+	addrof a.3.1{r0}, currentRotation
+	load t.4.1{r2}, [a.3.1{r0}]
+	move t.2.1{r0}, t.4.1{r2}
+	add t.2.1{r0}, 3
+	and t.1.1{r0}, 3
+	call t.0.1{r0} = rotateWithKicks_Pu8[t.1.1{r0}] -> bool
+
+tryRotateClockwise:
+	addrof a.3.1{r0}, currentRotation
+	load t.4.1{r2}, [a.3.1{r0}]
+	move t.2.1{r0}, t.4.1{r2}
+	add t.2.1{r0}, 1
+	and t.1.1{r0}, 3
+	call t.0.1{r0} = rotateWithKicks_Pu8[t.1.1{r0}] -> bool
+
+gravity:
+	addrof a.1.1{r0}, currentPiece
+	load t.2.1{r2}, [a.1.1{r0}]
+	addrof a.3.1{r0}, currentRotation
+	load t.4.1{r3}, [a.3.1{r0}]
+	addrof a.5.1{r0}, pieceX
+	load t.6.1{r4}, [a.5.1{r0}]
+	addrof a.8.1{r0}, pieceY
+	load t.9.1{r5}, [a.8.1{r0}]
+	add t.7.1{r5}, 1
+	move t.2.1{r0}, t.2.1{r2}
+	move t.4.1{r1}, t.4.1{r3}
+	move t.6.1{r2}, t.6.1{r4}
+	move t.7.1{r3}, t.7.1{r5}
+	call t.0.1{r0} = canPlace_Pu8_Pu8_Pi8_Pi8[t.2.1{r0}, t.4.1{r1}, t.6.1{r2}, t.7.1{r3}] -> bool
+	branch t.0.1{r0} notequals 0: if_57_then
+	call lockActive[]
+	jump gravity_ret
+if_57_then:
+	addrof a.11.1{r0}, pieceY
+	load t.12.1{r2}, [a.11.1{r0}]
+	move t.10.1{r0}, t.12.1{r2}
+	add t.10.1{r0}, 1
+	addrof a.13.1{r2}, pieceY
+	store [a.13.1{r2}], t.10.1{r0}
+gravity_ret:
+
+hardDrop:
+	call t.0.1{r0} = dropPositionY[] -> i8
+	addrof a.1.1{r2}, pieceY
+	store [a.1.1{r2}], t.0.1{r0}
+	call lockActive[]
+
+fallDelay:
+	const t.1.1{r0}, 400
+	addrof a.2.1{r2}, level
+	load t.3.1{r4}, [a.2.1{r2}]
+	div delay.1{r0}, t.3.1{r4}
+	branch delay.1{r0} gteq 1: if_58_end
+	const delay.3{r0}, 1
+if_58_end:
+
+clearBoard:
+	const index.1{r0}, 0
+	jump for_59
+for_59_body:
+	const t.1.1{r1}, 0
+	cast t.3.1{r2}(i16), index.2{r0}(u8)
+	addrof t.2.1{r4}, board
+	add t.2.2{r4}, t.3.1{r2}
+	store [t.2.2{r4}], t.1.1{r1}
+	add index.3{r0}, 1
+for_59:
+	branch index.2{r0} lt 160: for_59_body
+
+getCharWithRepeat:
+	call key.1{r0} = getCharNonBlocking[] -> i16
+	move key.1{r2}, key.1{r0}
+	branch key.1{r2} equals 0: if_60_then
+	addrof a.3.1{r0}, previousKey
+	load t.4.1{r4}, [a.3.1{r0}]
+	branch key.1{r2} equals t.4.1{r4}: if_61_end, if_61_then
+	jump if_61_then
+if_60_then:
+	const t.1.1{r0}, 0
+	addrof a.2.1{r2}, previousKey
+	store [a.2.1{r2}], t.1.1{r0}
+	jump getCharWithRepeat_ret
+if_61_end:
+	branch key.1{r2} equals 80: if_62_then, or_63
+	jump or_63
+if_61_then:
+	move t.5.1{r4}, key.1{r2}
+	addrof a.6.1{r6}, previousKey
+	store [a.6.1{r6}], t.5.1{r4}
+	const t.7.1{r4}, 80
+	addrof a.8.1{r6}, repeatCounter
+	store [a.8.1{r6}], t.7.1{r4}
+	move key.1{r0}, key.1{r2}
+	jump getCharWithRepeat_ret
+or_63:
+	branch key.1{r2} equals 112: if_62_then
+	addrof a.11.1{r4}, repeatCounter
+	load t.12.1{r6}, [a.11.1{r4}]
+	branch t.12.1{r6} gt 0: if_64_then
+	const t.17.1{r4}, 80
+	addrof a.18.1{r6}, repeatCounter
+	store [a.18.1{r6}], t.17.1{r4}
+	move key.1{r0}, key.1{r2}
+	jump getCharWithRepeat_ret
+if_64_then:
+	addrof a.14.1{r2}, repeatCounter
+	load t.15.1{r4}, [a.14.1{r2}]
+	move t.13.1{r2}, t.15.1{r4}
+	sub t.13.1{r2}, 1
+	addrof a.16.1{r4}, repeatCounter
+	store [a.16.1{r4}], t.13.1{r2}
+	const {r0}, 0
+	jump getCharWithRepeat_ret
+if_62_then:
+	const t.9.1{r2}, 80
+	addrof a.10.1{r4}, repeatCounter
+	store [a.10.1{r4}], t.9.1{r2}
+	const {r0}, 0
+getCharWithRepeat_ret:
+
+menuLoop:
+	jump while_65
+or_67:
+	branch key.1{r8} equals 113: if_66_then
+	branch key.1{r8} equals 32: if_68_then
+	branch key.1{r8} equals 13: if_68_then
+	branch key.1{r8} equals 10: if_68_then
+	addrof a.1.1{r0}, gameOver
+	load t.2.1{r2}, [a.1.1{r0}]
+	branch t.2.1{r2} equals 0: while_65
+	branch key.1{r8} equals 82: if_71_then
+	branch key.1{r8} equals 114: if_71_then, while_65
+while_65:
+	call key.1{r0} = getChar[] -> i16
+	move key.1{r8}, key.1{r0}
+	branch key.1{r8} notequals 81: or_67, if_66_then
+if_66_then:
+	const {r0}, 0
+	jump menuLoop_ret
+if_68_then:
+	const {r0}, 1
+	jump menuLoop_ret
+if_71_then:
+	const {r0}, 1
+menuLoop_ret:
+
+gameLoop:
+	const arg.0.0{r0}, 2
+	const arg.0.1{r2}, 14
+	call setCursor_Pi16_Pi16[arg.0.0{r0}, arg.0.1{r2}]
+	const t.4.1{r0}, [string-1]
+	call printString_P_pu8[t.4.1{r0}]
+	const arg.2.0{r0}, 21
+	call clearScreenRow_Pi16[arg.2.0{r0}]
+	const arg.3.0{r0}, 22
+	call clearScreenRow_Pi16[arg.3.0{r0}]
+	call clearBoard[]
+	const t.5.1{r0}, 0
+	addrof a.6.1{r2}, score
+	store [a.6.1{r2}], t.5.1{r0}
+	const t.7.1{r0}, 1
+	addrof a.8.1{r2}, level
+	store [a.8.1{r2}], t.7.1{r0}
+	const t.9.1{r0}, 0
+	addrof a.10.1{r2}, linesCleared
+	store [a.10.1{r2}], t.9.1{r0}
+	const t.11.1{r0}, 0
+	addrof a.12.1{r2}, gameOver
+	store [a.12.1{r2}], t.11.1{r0}
+	addrof a.14.1{r2}, paused
+	store [a.14.1{r2}], t.13.1{r0}
+	const t.15.1{r0}, 1
+	addrof a.16.1{r2}, boardDirty
+	store [a.16.1{r2}], t.15.1{r0}
+	addrof a.18.1{r2}, scoreDirty
+	store [a.18.1{r2}], t.17.1{r0}
+	addrof a.20.1{r2}, statusDirty
+	store [a.20.1{r2}], t.19.1{r0}
+	call t.21.1{r0} = randomPiece[] -> u8
+	addrof a.22.1{r2}, nextPiece
+	store [a.22.1{r2}], t.21.1{r0}
+	call spawnPiece[]
+	call redrawActive[]
+	call drawScore[]
+	call drawStatus[]
+	const fallCounter.1{r0}, 0
+	move fallCounter.2{r8}, fallCounter.1{r0}
+	jump while_74
+while_74_body:
+	const redrawNeeded.1{r10}, 0
+	call key.1{r0} = getCharWithRepeat[] -> i16
+	move key.1{r11}, key.1{r0}
+	branch key.1{r11} notequals 0: if_75_end
+	addrof a.25.1{r0}, paused
+	load t.26.1{r2}, [a.25.1{r0}]
+	branch t.26.1{r2} notequals 0: if_75_end
+	add fallCounter.4{r8}, 1
+	call t.27.1{r0} = fallDelay[] -> i16
+	branch fallCounter.4{r8} lt t.27.1{r0}: if_75_end
+	const fallCounter.5{r8}, 0
+	addrof a.28.1{r0}, gameOver
+	load t.29.1{r2}, [a.28.1{r0}]
+	branch t.29.1{r2} notequals 0: if_75_end
+	call gravity[]
+	const redrawNeeded.3{r0}, 1
+	move redrawNeeded.2{r10}, redrawNeeded.3{r0}
+if_75_end:
+	branch key.1{r11} equals 81: if_79_then
+	branch key.1{r11} equals 113: if_79_then
+	branch key.1{r11} lt 97: if_81_end
+	branch key.1{r11} gt 122: if_81_end
+	move key.4{r0}, key.1{r11}
+	sub key.4{r0}, 32
+	move key.3{r11}, key.4{r0}
+if_81_end:
+	branch key.3{r11} notequals 80: if_83_end
+	addrof a.31.1{r0}, paused
+	load t.32.1{r2}, [a.31.1{r0}]
+	notlog t.30.1{r0}, t.32.1{r2}
+	addrof a.33.1{r2}, paused
+	store [a.33.1{r2}], t.30.1{r0}
+	const fallCounter.8{r0}, 0
+	const t.34.1{r2}, 1
+	addrof a.35.1{r4}, statusDirty
+	store [a.35.1{r4}], t.34.1{r2}
+	move fallCounter.7{r8}, fallCounter.8{r0}
+if_83_end:
+	const acted.1{r13}, 0
+	branch key.3{r11} notequals 0: and_86
+	move acted.2{r11}, acted.1{r13}
+	jump if_84_end
+and_86:
+	addrof a.36.1{r0}, gameOver
+	load t.37.1{r2}, [a.36.1{r0}]
+	branch t.37.1{r2} equals 0: and_85
+	move acted.2{r11}, acted.1{r13}
+	jump if_84_end
+and_85:
+	addrof a.38.1{r0}, paused
+	load t.39.1{r2}, [a.38.1{r0}]
+	branch t.39.1{r2} equals 0: if_84_then
+	move acted.2{r11}, acted.1{r13}
+	jump if_84_end
+if_84_then:
+	branch key.3{r11} equals 1: if_87_then
+	branch key.3{r11} equals 65: if_87_then
+	branch key.3{r11} equals 2: if_90_then
+	branch key.3{r11} notequals 68: if_90_else, if_90_then
+	jump if_90_then
+if_87_then:
+	const t.41.1{r0}, 1
+	call t.40.1{r0} = tryMove_Pbool[t.41.1{r0}] -> bool
+	branch t.40.1{r0} equals 0: gameLoop.no_critical_edge_66, if_89_then
+	jump if_89_then
+if_90_else:
+	branch key.3{r11} equals 3: if_93_then, or_94
+	jump or_94
+gameLoop.no_critical_edge_66:
+	move acted.2{r11}, acted.1{r13}
+	jump if_84_end
+if_89_then:
+	const acted.4{r0}, 1
+	move acted.2{r11}, acted.4{r0}
+	jump if_84_end
+or_94:
+	branch key.3{r11} notequals 87: if_93_else, if_93_then
+	jump if_93_then
+if_90_then:
+	const t.43.1{r0}, 0
+	call t.42.1{r0} = tryMove_Pbool[t.43.1{r0}] -> bool
+	branch t.42.1{r0} equals 0: gameLoop.no_critical_edge_69, if_92_then
+	jump if_92_then
+if_93_else:
+	branch key.3{r11} notequals 69: if_96_else, if_96_then
+	jump if_96_then
+gameLoop.no_critical_edge_69:
+	move acted.2{r11}, acted.1{r13}
+	jump if_84_end
+if_92_then:
+	const acted.6{r0}, 1
+	move acted.2{r11}, acted.6{r0}
+	jump if_84_end
+if_96_else:
+	branch key.3{r11} equals 4: if_98_then, or_99
+	jump or_99
+if_96_then:
+	call t.45.1{r0} = tryRotateClockwise[] -> bool
+	branch t.45.1{r0} equals 0: gameLoop.no_critical_edge_80, if_97_then
+	jump if_97_then
+if_93_then:
+	call t.44.1{r0} = tryRotate[] -> bool
+	branch t.44.1{r0} equals 0: gameLoop.no_critical_edge_72, if_95_then
+	jump if_95_then
+or_99:
+	branch key.3{r11} notequals 83: if_98_else, if_98_then
+	jump if_98_then
+gameLoop.no_critical_edge_80:
+	move acted.2{r11}, acted.1{r13}
+	jump if_84_end
+if_97_then:
+	const acted.9{r0}, 1
+	move acted.2{r11}, acted.9{r0}
+	jump if_84_end
+gameLoop.no_critical_edge_72:
+	move acted.2{r11}, acted.1{r13}
+	jump if_84_end
+if_95_then:
+	const acted.8{r0}, 1
+	move acted.2{r11}, acted.8{r0}
+	jump if_84_end
+if_98_else:
+	branch key.3{r11} equals 32: if_100_then
+	branch key.3{r11} equals 13: if_100_then, or_101
+	jump or_101
+if_98_then:
+	call gravity[]
+	const acted.10{r0}, 1
+	move acted.2{r11}, acted.10{r0}
+	jump if_84_end
+or_101:
+	branch key.3{r11} equals 10: if_100_then
+	move acted.2{r11}, acted.1{r13}
+	jump if_84_end
+if_100_then:
+	call hardDrop[]
+	const acted.11{r0}, 1
+	move acted.2{r11}, acted.11{r0}
+if_84_end:
+	branch acted.2{r11} notequals 0: if_103_then
+	move redrawNeeded.7{r0}, redrawNeeded.2{r10}
+	jump if_103_end
+if_103_then:
+	const redrawNeeded.8{r0}, 1
+	const fallCounter.11{r1}, 0
+	move fallCounter.10{r8}, fallCounter.11{r1}
+if_103_end:
+	branch redrawNeeded.7{r0} equals 0: if_104_end
+	call redrawActive[]
+if_104_end:
+	addrof a.46.1{r0}, scoreDirty
+	load t.47.1{r2}, [a.46.1{r0}]
+	branch t.47.1{r2} equals 0: if_105_end
+	call drawScore[]
+if_105_end:
+	addrof a.48.1{r0}, statusDirty
+	load t.49.1{r2}, [a.48.1{r0}]
+	branch t.49.1{r2} equals 0: if_106_end
+	call drawStatus[]
+if_106_end:
+	addrof a.50.1{r0}, gameOver
+	load t.51.1{r2}, [a.50.1{r0}]
+	branch t.51.1{r2} notequals 0: while_74
+	call waitFrame[]
+while_74:
+	addrof a.23.1{r0}, gameOver
+	load t.24.1{r2}, [a.23.1{r0}]
+	branch t.24.1{r2} equals 0: while_74_body
+	const {r0}, 1
+	jump gameLoop_ret
+if_79_then:
+	const {r0}, 0
+gameLoop_ret:
+
+drawMenu:
+	const arg.0.0{r0}, 12
+	call printChar_Pu8[arg.0.0{r0}]
+	const arg.1.0{r0}, 0
+	const arg.1.1{r2}, 0
+	call setCursor_Pi16_Pi16[arg.1.0{r0}, arg.1.1{r2}]
+	const t.1.1{r0}, [string-4]
+	call printString_P_pu8[t.1.1{r0}]
+	const arg.3.0{r0}, 2
+	const arg.3.1{r2}, 14
+	call setCursor_Pi16_Pi16[arg.3.0{r0}, arg.3.1{r2}]
+	const t.2.1{r0}, [string-1]
+	call printString_P_pu8[t.2.1{r0}]
+	call clearBoard[]
+	call drawBoard[]
+
+main:
+	const t.0.1{r0}, [string-0]
+	addrof a.1.1{r2}, shapeData
+	store [a.1.1{r2}], t.0.1{r0}
+	const t.2.1{r0}, 0
+	addrof a.3.1{r2}, currentPiece
+	store [a.3.1{r2}], t.2.1{r0}
+	addrof a.5.1{r2}, nextPiece
+	store [a.5.1{r2}], t.4.1{r0}
+	addrof a.7.1{r2}, currentRotation
+	store [a.7.1{r2}], t.6.1{r0}
+	const t.8.1{r0}, 0
+	addrof a.9.1{r2}, pieceX
+	store [a.9.1{r2}], t.8.1{r0}
+	addrof a.11.1{r2}, pieceY
+	store [a.11.1{r2}], t.10.1{r0}
+	const t.12.1{r0}, 0
+	addrof a.13.1{r2}, score
+	store [a.13.1{r2}], t.12.1{r0}
+	addrof a.15.1{r2}, highscore
+	store [a.15.1{r2}], t.14.1{r0}
+	addrof a.17.1{r2}, level
+	store [a.17.1{r2}], t.16.1{r0}
+	addrof a.19.1{r2}, linesCleared
+	store [a.19.1{r2}], t.18.1{r0}
+	const t.20.1{r0}, 0
+	addrof a.21.1{r2}, gameOver
+	store [a.21.1{r2}], t.20.1{r0}
+	addrof a.23.1{r2}, paused
+	store [a.23.1{r2}], t.22.1{r0}
+	const t.24.1{r0}, 0
+	addrof a.25.1{r2}, drawnX
+	store [a.25.1{r2}], t.24.1{r0}
+	addrof a.27.1{r2}, drawnY
+	store [a.27.1{r2}], t.26.1{r0}
+	const t.28.1{r0}, 0
+	addrof a.29.1{r2}, drawnRotation
+	store [a.29.1{r2}], t.28.1{r0}
+	addrof a.31.1{r2}, drawnPiece
+	store [a.31.1{r2}], t.30.1{r0}
+	const t.32.1{r0}, 0
+	addrof a.33.1{r2}, drawnValid
+	store [a.33.1{r2}], t.32.1{r0}
+	addrof a.35.1{r2}, boardDirty
+	store [a.35.1{r2}], t.34.1{r0}
+	addrof a.37.1{r2}, scoreDirty
+	store [a.37.1{r2}], t.36.1{r0}
+	addrof a.39.1{r2}, statusDirty
+	store [a.39.1{r2}], t.38.1{r0}
+	const t.40.1{r0}, 0
+	addrof a.41.1{r2}, previousKey
+	store [a.41.1{r2}], t.40.1{r0}
+	const t.42.1{r0}, 0
+	addrof a.43.1{r2}, repeatCounter
+	store [a.43.1{r2}], t.42.1{r0}
+	const arg.0.0{r0}, 7439742
+	call initRandom_Pi32[arg.0.0{r0}]
+	call drawMenu[]
+	jump while_108
+if_109_end:
+	call t.49.1{r0} = gameLoop[] -> bool
+	branch t.49.1{r0} equals 0: while_108_break, while_108
+while_108:
+	const arg.3.0{r0}, 21
+	const arg.3.1{r2}, 0
+	call setCursor_Pi16_Pi16[arg.3.0{r0}, arg.3.1{r2}]
+	const t.46.1{r0}, [string-10]
+	call printString_P_pu8[t.46.1{r0}]
+	const arg.5.0{r0}, 22
+	const arg.5.1{r2}, 0
+	call setCursor_Pi16_Pi16[arg.5.0{r0}, arg.5.1{r2}]
+	const t.47.1{r0}, [string-11]
+	call printString_P_pu8[t.47.1{r0}]
+	call t.48.1{r0} = menuLoop[] -> bool
+	branch t.48.1{r0} notequals 0: if_109_end, while_108_break
+while_108_break:
+	const arg.8.0{r0}, 23
+	const arg.8.1{r2}, 0
+	call setCursor_Pi16_Pi16[arg.8.0{r0}, arg.8.1{r2}]
+
+printString_P_pu8:
+	ld   r2, r0
+	ld   r3, r1
+	jr   .loop
+	.print:
+	call printChar_Pu8
+	incw r2
+	.loop:
+	lde  r0, @rr2
+	or   r0, r0
+	jr   nz, .print
+	ret
+
+printChar_Pu8:
+	cp    r0, #%0a
+	jr    ne, .1
+	ld    r0, #%0d
+	.1:
+	ld    %15, r0
+	jp    %0818
+
+printUint_Pi32:
+	ld   r4, #1
+	ld   r5, #%28
+	ld   r6, #8
+	.push:
+	push @r5
+	inc  r5
+	djnz r6, .push
+	; result
+	clr     r11
+	clr     r12
+	clr     r13
+	clr     r14
+	clr     r15
+	; summand (bcd-shifted power of 2)
+	clr     r6
+	clr     r7
+	clr     r8
+	clr     r9
+	ld      r10, #1
+	; counter
+	ld      r5, #%20
+	.1:
+	sra     r0
+	rrc     r1
+	rrc     r2
+	rrc     r3
+	jr      nc, .2
+	add     r15, r10
+	da      r15
+	adc     r14, r9
+	da      r14
+	adc     r13, r8
+	da      r13
+	adc     r12, r7
+	da      r12
+	adc     r11, r6
+	da      r11
+	.2:
+	add     r10, r10
+	da      r10
+	adc     r9, r9
+	da      r9
+	adc     r8, r8
+	da      r8
+	adc     r7, r7
+	da      r7
+	adc     r6, r6
+	da      r6
+	djnz    r5, .1
+	ld      r6, #%2b
+	; counter
+	ld      r7, #10
+	.loop:
+	ld      r5, @r6
+	tm      r7, #1
+	jr      nz, .4
+	swap    r5
+	.4:
+	and     r5, #%0f
+	or      r4, r4
+	jr      z, .5
+	cp      r7, #1
+	jr      eq, .5
+	or      r5, r5
+	jr      z, .6
+	clr     r4
+	.5:
+	ld      %15, r5
+	add     %15, #'0'
+	call    %0818
+	.6:
+	tm      r7, #1
+	jr      z, .7
+	inc     r6
+	.7:
+	djnz    r7, .loop
+	ld   r5, #%2f
+	ld   r6, #8
+	.pop:
+	pop  @r5
+	dec  r5
+	djnz r6, .pop
+	ret
+
+setCursor_Pi16_Pi16:
+	ld   %5b, r3
+	ld   %5c, r1
+	ret
+
+getChar:
+	call %081e
+	ld   r0, #0
+	ld   r1, %13
+	ret
+
+getCharNonBlocking:
+	call %081b
+	ld   r0, #0
+	ld   r1, %6d
+	ret
+
+initRandom_Pi32:
+	ld   %74, r0
+	ld   %75, r1
+	ld   %76, r2
+	ld   %77, r3
+	ld   r0, #%F7
+	ld   r1, #%A8
+	ld   r2, #%74
+	ld   r3, #4
+	.1:
+	ldei @rr0, @r2
+	djnz r3, .1
+	ret
+
+random16:
+	call %0836
+	ld   r0, %74
+	ld   r1, %75
+	and  r0, #%7f
+	ret
+
+waitFrame:
+	ld    r1, #%02
+	.outer:
+	ld    r0, #%60
+	.inner:
+	djnz  r0, .inner
+	djnz  r1, .outer
+	ret
+
+Global variables
+	0: board[] (u8*/160)
+	1: shapeData (u8*/2)
+	2: currentPiece (u8/1)
+	3: nextPiece (u8/1)
+	4: currentRotation (u8/1)
+	5: pieceX (i8/1)
+	6: pieceY (i8/1)
+	7: score (i16/2)
+	8: highscore (i16/2)
+	9: level (i16/2)
+	10: linesCleared (i16/2)
+	11: gameOver (bool/1)
+	12: paused (bool/1)
+	13: drawnX (i8/1)
+	14: drawnY (i8/1)
+	15: drawnRotation (u8/1)
+	16: drawnPiece (u8/1)
+	17: drawnValid (bool/1)
+	18: boardDirty (bool/1)
+	19: scoreDirty (bool/1)
+	20: statusDirty (bool/1)
+	21: previousKey (i16/2)
+	22: repeatCounter (u8/1)
+
+String literals
+	string lit 0 "\u0005\u0006\u0007\u0008\u0006\u0007\n\u000b\u0001\u0002\u0003\u0006\u0002\u0003\u0005\u0006\u0001\u0002\u0006\u0007\u0001\u0005\u0006\u0007\u0003\u0005\u0006\u0007\0"
+	string lit 1 "+----------+\0"
+	string lit 2 "Next\0"
+	string lit 3 "    \0"
+	string lit 4 "Tetris\0"
+	string lit 5 "Score: \0"
+	string lit 6 "Highscore: \0"
+	string lit 7 "Game over!\0"
+	string lit 8 "Paused\0"
+	string lit 9 "Level \0"
+	string lit 10 "Space/Enter: start\0"
+	string lit 11 "Q: quit\0"
