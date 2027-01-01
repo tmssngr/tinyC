@@ -179,7 +179,7 @@ _initRandom@i32:
         ; move t.1.1{r0}, salt{r1}
         mov eax, ecx
         ; addrof a.2.1{r1}, __random__
-        lea rcx, [var_0]
+        lea rcx, [var_2]
         ; store [a.2.1{r1}], t.1.1{r0}
         mov [rcx], eax
         add rsp, 8
@@ -189,7 +189,7 @@ _initRandom@i32:
 _random:
         sub rsp, 8
         ; addrof a.5.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_2]
         ; load r.1{r0}, [a.5.1{r0}]
         mov eax, [rax]
         ; move t.6.1{r1}, r.1{r0}
@@ -225,7 +225,7 @@ _random:
         ; add t.11.1{r1}, t.13.1{r0}
         add ecx, eax
         ; addrof a.14.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_2]
         ; store [a.14.1{r0}], t.11.1{r1}
         mov [rax], ecx
         ; 16:9 return __random__
@@ -253,10 +253,22 @@ _main:
         sub rsp, 32
         ; begin initialize global variables
         ; const t.2.1{r0}, 0
-        mov eax, 0
-        ; addrof a.3.1{r1}, __random__
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingExtended
         lea rcx, [var_0]
         ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rcx], al
+        ; const t.4.1{r0}, 0
+        mov al, 0
+        ; addrof a.5.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rcx], al
+        ; const t.6.1{r0}, 0
+        mov eax, 0
+        ; addrof a.7.1{r1}, __random__
+        lea rcx, [var_2]
+        ; store [a.7.1{r1}], t.6.1{r0}
         mov [rcx], eax
         ; end initialize global variables
         ; const arg.0.0{r1}, 7439742
@@ -332,8 +344,12 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
-        ; variable 0: __random__ (i32/4)
-        var_0 rb 4
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
+        ; variable 2: __random__ (i32/4)
+        var_2 rb 4
 
 section '.idata' import data readable writeable
 
@@ -348,4 +364,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

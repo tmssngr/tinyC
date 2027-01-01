@@ -1,3 +1,4 @@
+u8 nonBlockingEscapeState;
 i32 __random__;
 u8* field[800];
 u8* revealStackRows[16];

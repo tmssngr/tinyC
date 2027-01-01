@@ -103,21 +103,27 @@ _printStringLength@@u8@u8:
 	call _printStringLength@@u8@i64[str{r1}, t.2.1{r2}]
 
 _main:
-	const t.2.1{r0}, [string-0]
-	addrof a.3.1{r1}, text
+	const t.2.1{r0}, 0
+	addrof a.3.1{r1}, nonBlockingExtended
 	store [a.3.1{r1}], t.2.1{r0}
-	move a.4.1{r0}, a.4.1{r1}
-	load t.5.1{r1}, [a.4.1{r0}]
-	call _printString@@u8[t.5.1{r1}]
-	call _printLength[]
-	const t.6.1{r0}, 1
+	const t.4.1{r0}, 0
+	addrof a.5.1{r1}, nonBlockingPrefix
+	store [a.5.1{r1}], t.4.1{r0}
+	const t.6.1{r0}, [string-0]
 	addrof a.7.1{r1}, text
-	load second.1{r1}, [a.7.1{r1}]
-	add second.2{r1}, t.6.1{r0}
+	store [a.7.1{r1}], t.6.1{r0}
+	move a.8.1{r0}, a.8.1{r1}
+	load t.9.1{r1}, [a.8.1{r0}]
+	call _printString@@u8[t.9.1{r1}]
+	call _printLength[]
+	const t.10.1{r0}, 1
+	addrof a.11.1{r1}, text
+	load second.1{r1}, [a.11.1{r1}]
+	add second.2{r1}, t.10.1{r0}
 	call _printString@@u8[second.2{r1}]
-	addrof a.8.1{r0}, text
-	load t.9.1{r0}, [a.8.1{r0}]
-	load chr.1{r1}, [t.9.1{r0}]
+	addrof a.12.1{r0}, text
+	load t.13.1{r0}, [a.12.1{r0}]
+	load chr.1{r1}, [t.13.1{r0}]
 	call _printIntLf@u8[chr.1{r1}]
 
 _printLength:
@@ -149,7 +155,9 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: text (u8*/8)
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
+	2: text (u8*/8)
 
 String literals
 	string lit 0 "hello world\n\0"

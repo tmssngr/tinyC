@@ -1,3 +1,4 @@
+u8 nonBlockingEscapeState;
 i32 __random__;
 i16* positions[40];
 u8 dalekCount;

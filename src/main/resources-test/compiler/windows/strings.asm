@@ -234,36 +234,48 @@ _main:
         sub rsp, 8
         sub rsp, 32
         ; begin initialize global variables
-        ; const t.2.1{r0}, [string-0]
-        lea rax, [string_0]
-        ; addrof a.3.1{r1}, text
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingExtended
         lea rcx, [var_0]
         ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rcx], al
+        ; const t.4.1{r0}, 0
+        mov al, 0
+        ; addrof a.5.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rcx], al
+        ; const t.6.1{r0}, [string-0]
+        lea rax, [string_0]
+        ; addrof a.7.1{r1}, text
+        lea rcx, [var_2]
+        ; store [a.7.1{r1}], t.6.1{r0}
         mov [rcx], rax
         ; end initialize global variables
-        ; move a.4.1{r0}, a.4.1{r1}
+        ; move a.8.1{r0}, a.8.1{r1}
         mov rax, rcx
-        ; load t.5.1{r1}, [a.4.1{r0}]
+        ; load t.9.1{r1}, [a.8.1{r0}]
         mov rcx, [rax]
-        ; call _printString@@u8[t.5.1{r1}]
+        ; call _printString@@u8[t.9.1{r1}]
         call _printString@@u8
         ; call _printLength[]
         call _printLength
-        ; const t.6.1{r0}, 1
+        ; const t.10.1{r0}, 1
         mov rax, 1
-        ; addrof a.7.1{r1}, text
-        lea rcx, [var_0]
-        ; load second.1{r1}, [a.7.1{r1}]
+        ; addrof a.11.1{r1}, text
+        lea rcx, [var_2]
+        ; load second.1{r1}, [a.11.1{r1}]
         mov rcx, [rcx]
-        ; add second.2{r1}, t.6.1{r0}
+        ; add second.2{r1}, t.10.1{r0}
         add rcx, rax
         ; call _printString@@u8[second.2{r1}]
         call _printString@@u8
-        ; addrof a.8.1{r0}, text
-        lea rax, [var_0]
-        ; load t.9.1{r0}, [a.8.1{r0}]
+        ; addrof a.12.1{r0}, text
+        lea rax, [var_2]
+        ; load t.13.1{r0}, [a.12.1{r0}]
         mov rax, [rax]
-        ; load chr.1{r1}, [t.9.1{r0}]
+        ; load chr.1{r1}, [t.13.1{r0}]
         mov cl, [rax]
         ; call _printIntLf@u8[chr.1{r1}]
         call _printIntLf@u8
@@ -278,7 +290,7 @@ _printLength:
         ; const length.1{r0}, 0
         mov ax, 0
         ; addrof a.2.1{r1}, text
-        lea rcx, [var_0]
+        lea rcx, [var_2]
         ; load ptr.1{r1}, [a.2.1{r1}]
         mov rcx, [rcx]
         ; 16:2 for *ptr != 0
@@ -343,8 +355,12 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
-        ; variable 0: text (u8*/8)
-        var_0 rb 8
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
+        ; variable 2: text (u8*/8)
+        var_2 rb 8
 
 section '.data' data readable
         string_0 db 'hello world', 0x0a, 0x00
@@ -362,4 +378,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

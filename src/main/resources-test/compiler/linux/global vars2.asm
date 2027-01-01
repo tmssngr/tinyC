@@ -60,7 +60,7 @@ for_1:
 _next:
         sub rsp, 8
         ; addrof a.1.1{r0}, global
-        lea rax, [var_0]
+        lea rax, [var_1]
         ; load copy.1{r0}, [a.1.1{r0}]
         mov al, [rax]
         ; move t.4.1{r1}, t.4.1{r0}
@@ -68,7 +68,7 @@ _next:
         ; add t.2.1{r1}, 1
         add dil, 1
         ; addrof a.5.1{r2}, global
-        lea rsi, [var_0]
+        lea rsi, [var_1]
         ; store [a.5.1{r2}], t.2.1{r1}
         mov [rsi], dil
         ; 8:9 return copy
@@ -84,9 +84,13 @@ _main:
         ; begin initialize global variables
         ; const t.1.1{r0}, 0
         mov al, 0
-        ; addrof a.2.1{r1}, global
+        ; addrof a.2.1{r1}, nonBlockingEscapeState
         lea rdi, [var_0]
         ; store [a.2.1{r1}], t.1.1{r0}
+        mov [rdi], al
+        ; addrof a.4.1{r1}, global
+        lea rdi, [var_1]
+        ; store [a.4.1{r1}], t.3.1{r0}
         mov [rdi], al
         ; end initialize global variables
         ; 12:2 while true
@@ -95,14 +99,14 @@ if_3_end:
         ; branch n.1{r8} gteq 2: while_2
         cmp bl, 2
         jae while_2
-        ; const t.4.1{r1}, [string-2]
+        ; const t.6.1{r1}, [string-2]
         lea rdi, [string_2]
-        ; call _printString@@u8[t.4.1{r1}]
+        ; call _printString@@u8[t.6.1{r1}]
         call _printString@@u8
 while_2:
-        ; const t.3.1{r1}, [string-1]
+        ; const t.5.1{r1}, [string-1]
         lea rdi, [string_1]
-        ; call _printString@@u8[t.3.1{r1}]
+        ; call _printString@@u8[t.5.1{r1}]
         call _printString@@u8
         ; call n.1{r0} = _next[] -> u8
         call _next
@@ -128,8 +132,10 @@ _printStringLength@@u8@i64:
         ret
 
 segment readable writable
-        ; variable 0: global (u8/1)
+        ; variable 0: nonBlockingEscapeState (u8/1)
         var_0 rb 1
+        ; variable 1: global (u8/1)
+        var_1 rb 1
 
 segment readable
         string_1 db 'loop', 0x0a, 0x00

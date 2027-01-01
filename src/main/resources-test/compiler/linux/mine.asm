@@ -20,7 +20,7 @@ if_2_end:
         call _____getChar
         ; move c.2{r8}, c.2{r0}
         mov bx, ax
-        ; 37:3 if c == 27
+        ; 39:3 if c == 27
         ; branch c.2{r8} equals 27: if_3_then
         cmp bx, 27
         je if_3_then
@@ -29,7 +29,7 @@ if_2_end:
         jne while_1
         ; call c.3{r0} = _____getChar[] -> i16
         call _____getChar
-        ; 45:3 if c == 65
+        ; 47:3 if c == 65
         ; branch c.3{r0} equals 65: if_5_then
         cmp ax, 65
         je if_5_then
@@ -45,14 +45,14 @@ if_2_end:
 while_1:
         ; call c.1{r0} = _____getChar[] -> i16
         call _____getChar
-        ; 32:3 if c != 27
+        ; 34:3 if c != 27
         ; branch c.1{r0} equals 27: if_2_end
         cmp ax, 27
         je if_2_end
-        ; 33:11 return c
+        ; 35:11 return c
         jmp _getChar_ret
 if_3_then:
-        ; 38:11 return c
+        ; 40:11 return c
         ; move c.2{r0}, c.2{r8}
         mov ax, bx
         jmp _getChar_ret
@@ -289,7 +289,7 @@ _initRandom@i32:
         ; move t.1.1{r0}, salt{r1}
         mov eax, edi
         ; addrof a.2.1{r1}, __random__
-        lea rdi, [var_0]
+        lea rdi, [var_1]
         ; store [a.2.1{r1}], t.1.1{r0}
         mov [rdi], eax
         add rsp, 8
@@ -299,7 +299,7 @@ _initRandom@i32:
 _random:
         sub rsp, 8
         ; addrof a.5.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_1]
         ; load r.1{r0}, [a.5.1{r0}]
         mov eax, [rax]
         ; move t.6.1{r1}, r.1{r0}
@@ -335,7 +335,7 @@ _random:
         ; add t.11.1{r1}, t.13.1{r0}
         add edi, eax
         ; addrof a.14.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_1]
         ; store [a.14.1{r0}], t.11.1{r1}
         mov [rax], edi
         ; 16:9 return __random__
@@ -411,7 +411,7 @@ _printCellAt@u8@u8:
         ; cast t.4.1{r0}(i64), t.5.1{r0}(i16)
         movsx rax, ax
         ; addrof t.3.1{r1}, field
-        lea rdi, [var_1]
+        lea rdi, [var_2]
         ; add t.3.2{r1}, t.4.1{r0}
         add rdi, rax
         ; load cell.1{r1}, [t.3.2{r1}]
@@ -540,7 +540,7 @@ if_13_else:
         ; cast t.10.1{r0}(i64), index.1{r0}(i16)
         movsx rax, ax
         ; addrof t.9.1{r1}, field
-        lea rdi, [var_1]
+        lea rdi, [var_2]
         ; add t.9.2{r1}, t.10.1{r0}
         add rdi, rax
         ; load t.8.1{r0}, [t.9.2{r1}]
@@ -651,7 +651,7 @@ for_17_body:
         ; cast t.5.1{r0}(i64), t.6.1{r0}(i16)
         movsx rax, ax
         ; addrof t.4.1{r1}, field
-        lea rdi, [var_1]
+        lea rdi, [var_2]
         ; add t.4.2{r1}, t.5.1{r0}
         add rdi, rax
         ; load cell.1{r1}, [t.4.2{r1}]
@@ -831,7 +831,7 @@ for_21_body:
         ; cast t.4.1{r3}(i64), index.2{r0}(i16)
         movsx rdx, ax
         ; addrof t.3.1{r4}, field
-        lea rcx, [var_1]
+        lea rcx, [var_2]
         ; add t.3.2{r4}, t.4.1{r3}
         add rcx, rdx
         ; store [t.3.2{r4}], t.2.1{r2}
@@ -1046,7 +1046,7 @@ _setBomb@u8@u8:
         ; cast t.14.1{r0}(i64), index.1{r1}(i16)
         movsx rax, di
         ; addrof t.13.1{r2}, field
-        lea rsi, [var_1]
+        lea rsi, [var_2]
         ; add t.13.2{r2}, t.14.1{r0}
         add rsi, rax
         ; load t.12.1{r0}, [t.13.2{r2}]
@@ -1059,7 +1059,7 @@ _setBomb@u8@u8:
         ; cast t.17.1{r2}(i64), index.1{r1}(i16)
         movsx rsi, di
         ; addrof t.16.1{r3}, field
-        lea rdx, [var_1]
+        lea rdx, [var_2]
         ; add t.16.2{r3}, t.17.1{r2}
         add rdx, rsi
         ; store [t.16.2{r3}], t.15.1{r0}
@@ -1183,7 +1183,7 @@ if_33_end:
         ; store [memVarAddr{r9}], row{r8}
         mov [r12], bl
         ; addrof t.18.1{r8}, field
-        lea rbx, [var_1]
+        lea rbx, [var_2]
         ; add t.18.2{r8}, t.19.1{r4}
         add rbx, rcx
         ; load cell.1{r4}, [t.18.2{r8}]
@@ -1213,7 +1213,7 @@ if_35_then:
         ; store [memVarAddr{r9}], rowTo.2{r3}
         mov [r12], dl
         ; addrof t.21.1{r3}, field
-        lea rdx, [var_1]
+        lea rdx, [var_2]
         ; add t.21.2{r3}, t.22.1{r8}
         add rdx, rbx
         ; store [t.21.2{r3}], count.3{r4}
@@ -1304,7 +1304,7 @@ _maybeRevealAround@u8@u8:
         ; cast t.15.1{r1}(i64), index.1{r0}(i16)
         movsx rdi, ax
         ; addrof t.14.1{r2}, field
-        lea rsi, [var_1]
+        lea rsi, [var_2]
         ; add t.14.2{r2}, t.15.1{r1}
         add rsi, rdi
         ; load t.13.1{r1}, [t.14.2{r2}]
@@ -1317,13 +1317,13 @@ _maybeRevealAround@u8@u8:
         ; const t.17.1{r1}, 0
         mov rdi, 0
         ; addrof t.16.1{r2}, revealStackRows
-        lea rsi, [var_2]
+        lea rsi, [var_3]
         ; add t.16.2{r2}, t.17.1{r1}
         add rsi, rdi
         ; store [t.16.2{r2}], row{r8}
         mov [rsi], bl
         ; addrof t.18.1{r2}, revealStackColumns
-        lea rsi, [var_3]
+        lea rsi, [var_4]
         ; add t.18.2{r2}, t.19.1{r1}
         add rsi, rdi
         ; load column{r1}, [memVarAddr{r9}]
@@ -1331,7 +1331,7 @@ _maybeRevealAround@u8@u8:
         ; store [t.18.2{r2}], column{r1}
         mov [rsi], dil
         ; addrof a.20.1{r1}, revealStackIndices
-        lea rdi, [var_4]
+        lea rdi, [var_5]
         ; store [a.20.1{r1}], index.1{r0}
         mov [rdi], ax
         ; move a.22.1{r0}, a.22.1{r1}
@@ -1339,20 +1339,20 @@ _maybeRevealAround@u8@u8:
         ; add t.21.1{r0}, 2
         add rax, 2
         ; addrof a.23.1{r1}, revealStackIndexTop
-        lea rdi, [var_5]
+        lea rdi, [var_6]
         ; store [a.23.1{r1}], t.21.1{r0}
         mov [rdi], rax
         ; const t.24.1{r0}, 1
         mov al, 1
         ; addrof a.25.1{r1}, revealStackSize
-        lea rdi, [var_6]
+        lea rdi, [var_7]
         ; store [a.25.1{r1}], t.24.1{r0}
         mov [rdi], al
         ; 271:2 while revealStackSize > 0
         jmp while_37
 while_37_body:
         ; addrof a.28.1{r0}, revealStackSize
-        lea rax, [var_6]
+        lea rax, [var_7]
         ; load t.29.1{r0}, [a.28.1{r0}]
         mov al, [rax]
         ; sub stackSize.1{r0}, 1
@@ -1360,13 +1360,13 @@ while_37_body:
         ; move t.30.1{r1}, stackSize.1{r0}
         mov dil, al
         ; addrof a.31.1{r2}, revealStackSize
-        lea rsi, [var_6]
+        lea rsi, [var_7]
         ; store [a.31.1{r2}], t.30.1{r1}
         mov [rsi], dil
         ; cast t.33.1{r1}(i64), stackSize.1{r0}(u8)
         movzx rdi, al
         ; addrof t.32.1{r2}, revealStackRows
-        lea rsi, [var_2]
+        lea rsi, [var_3]
         ; add t.32.2{r2}, t.33.1{r1}
         add rsi, rdi
         ; load row.1{r1}, [t.32.2{r2}]
@@ -1374,13 +1374,13 @@ while_37_body:
         ; cast t.35.1{r0}(i64), stackSize.1{r0}(u8)
         movzx rax, al
         ; addrof t.34.1{r2}, revealStackColumns
-        lea rsi, [var_3]
+        lea rsi, [var_4]
         ; add t.34.2{r2}, t.35.1{r0}
         add rsi, rax
         ; load column.1{r2}, [t.34.2{r2}]
         mov sil, [rsi]
         ; addrof a.36.1{r0}, revealStackIndexTop
-        lea rax, [var_5]
+        lea rax, [var_6]
         ; load t.37.1{r0}, [a.36.1{r0}]
         mov rax, [rax]
         ; add stackIndex.1{r0}, -2
@@ -1388,7 +1388,7 @@ while_37_body:
         ; move t.38.1{r3}, stackIndex.1{r0}
         mov rdx, rax
         ; addrof a.39.1{r4}, revealStackIndexTop
-        lea rcx, [var_5]
+        lea rcx, [var_6]
         ; store [a.39.1{r4}], t.38.1{r3}
         mov [rcx], rdx
         ; load index.2{r3}, [stackIndex.1{r0}]
@@ -1397,7 +1397,7 @@ while_37_body:
         call _revealNeighbors@u8@u8@i16
         ; 280:3 if revealStackSize == 255
         ; addrof a.40.1{r0}, revealStackSize
-        lea rax, [var_6]
+        lea rax, [var_7]
         ; load t.41.1{r0}, [a.40.1{r0}]
         mov al, [rax]
         ; branch t.41.1{r0} equals 255: while_37_break, while_37
@@ -1405,7 +1405,7 @@ while_37_body:
         je while_37_break
 while_37:
         ; addrof a.26.1{r0}, revealStackSize
-        lea rax, [var_6]
+        lea rax, [var_7]
         ; load t.27.1{r0}, [a.26.1{r0}]
         mov al, [rax]
         ; branch t.27.1{r0} gt 0: while_37_body, while_37_break
@@ -1414,7 +1414,7 @@ while_37:
 while_37_break:
         ; 284:2 if revealStackSize != 255
         ; addrof a.42.1{r0}, revealStackSize
-        lea rax, [var_6]
+        lea rax, [var_7]
         ; load t.43.1{r0}, [a.42.1{r0}]
         mov al, [rax]
         ; branch t.43.1{r0} notequals 255: _maybeRevealAround@u8@u8_ret
@@ -1464,7 +1464,7 @@ for_42_body:
         ; cast t.45.1{r1}(i64), index.5{r8}(i16)
         movsx rdi, bx
         ; addrof t.44.1{r4}, field
-        lea rcx, [var_1]
+        lea rcx, [var_2]
         ; add t.44.2{r4}, t.45.1{r1}
         add rcx, rdi
         ; load cell.1{r1}, [t.44.2{r4}]
@@ -1504,7 +1504,7 @@ if_43_end:
         ; cast t.51.1{r1}(i64), index.5{r8}(i16)
         movsx rdi, bx
         ; addrof t.50.1{r4}, field
-        lea rcx, [var_1]
+        lea rcx, [var_2]
         ; add t.50.2{r4}, t.51.1{r1}
         add rcx, rdi
         ; load t.49.1{r1}, [t.50.2{r4}]
@@ -1627,7 +1627,7 @@ if_51_end:
         ; cast t.54.1{r1}(i64), index.10{r8}(i16)
         movsx rdi, bx
         ; addrof t.53.1{r4}, field
-        lea rcx, [var_1]
+        lea rcx, [var_2]
         ; add t.53.2{r4}, t.54.1{r1}
         add rcx, rdi
         ; load cell.2{r1}, [t.53.2{r4}]
@@ -1661,7 +1661,7 @@ if_52_end:
         ; cast t.60.1{r1}(i64), index.10{r8}(i16)
         movsx rdi, bx
         ; addrof t.59.1{r4}, field
-        lea rcx, [var_1]
+        lea rcx, [var_2]
         ; add t.59.2{r4}, t.60.1{r1}
         add rcx, rdi
         ; load t.58.1{r1}, [t.59.2{r4}]
@@ -1767,7 +1767,7 @@ _maybeRevealAround@u8@u8_ret:
 _pushReveal@u8@u8@i16:
         sub rsp, 8
         ; addrof a.4.1{r0}, revealStackSize
-        lea rax, [var_6]
+        lea rax, [var_7]
         ; load stackSize.1{r0}, [a.4.1{r0}]
         mov al, [rax]
         ; 345:2 if stackSize >= 16
@@ -1777,7 +1777,7 @@ _pushReveal@u8@u8@i16:
         ; cast t.8.1{r4}(i64), stackSize.1{r0}(u8)
         movzx rcx, al
         ; addrof t.7.1{r5}, revealStackRows
-        lea r8, [var_2]
+        lea r8, [var_3]
         ; add t.7.2{r5}, t.8.1{r4}
         add r8, rcx
         ; store [t.7.2{r5}], row{r1}
@@ -1785,31 +1785,31 @@ _pushReveal@u8@u8@i16:
         ; move t.10.1{r1}, t.10.1{r4}
         mov rdi, rcx
         ; addrof t.9.1{r4}, revealStackColumns
-        lea rcx, [var_3]
+        lea rcx, [var_4]
         ; add t.9.2{r4}, t.10.1{r1}
         add rcx, rdi
         ; store [t.9.2{r4}], column{r2}
         mov [rcx], sil
         ; addrof a.11.1{r1}, revealStackIndexTop
-        lea rdi, [var_5]
+        lea rdi, [var_6]
         ; load t.12.1{r1}, [a.11.1{r1}]
         mov rdi, [rdi]
         ; store [t.12.1{r1}], index{r3}
         mov [rdi], dx
         ; addrof a.14.1{r1}, revealStackIndexTop
-        lea rdi, [var_5]
+        lea rdi, [var_6]
         ; load t.15.1{r1}, [a.14.1{r1}]
         mov rdi, [rdi]
         ; add t.13.1{r1}, 2
         add rdi, 2
         ; addrof a.16.1{r2}, revealStackIndexTop
-        lea rsi, [var_5]
+        lea rsi, [var_6]
         ; store [a.16.1{r2}], t.13.1{r1}
         mov [rsi], rdi
         ; add t.17.1{r0}, 1
         add al, 1
         ; addrof a.18.1{r1}, revealStackSize
-        lea rdi, [var_6]
+        lea rdi, [var_7]
         ; store [a.18.1{r1}], t.17.1{r0}
         mov [rdi], al
         jmp _pushReveal@u8@u8@i16_ret
@@ -1817,7 +1817,7 @@ if_56_then:
         ; const t.5.1{r0}, 255
         mov al, 255
         ; addrof a.6.1{r1}, revealStackSize
-        lea rdi, [var_6]
+        lea rdi, [var_7]
         ; store [a.6.1{r1}], t.5.1{r0}
         mov [rdi], al
         ; 347:3 return
@@ -1967,7 +1967,7 @@ for_62_body:
         ; cast t.12.1{r2}(i64), index.8{r3}(i16)
         movsx rsi, dx
         ; addrof t.11.1{r5}, field
-        lea r8, [var_1]
+        lea r8, [var_2]
         ; add t.11.2{r5}, t.12.1{r2}
         add r8, rsi
         ; load cell.1{r2}, [t.11.2{r5}]
@@ -2007,7 +2007,7 @@ if_63_end:
         ; store [memVarAddr{r9}], index.8{r3}
         mov [r12], dx
         ; addrof t.14.1{r3}, field
-        lea rdx, [var_1]
+        lea rdx, [var_2]
         ; add t.14.2{r3}, t.15.1{r1}
         add rdx, rdi
         ; store [t.14.2{r3}], cell.2{r2}
@@ -2045,7 +2045,7 @@ if_63_end:
         cmp dil, 0
         jne for_62_continue
         ; addrof a.17.1{r1}, revealStackSize
-        lea rdi, [var_6]
+        lea rdi, [var_7]
         ; load t.18.1{r1}, [a.17.1{r1}]
         mov dil, [rdi]
         ; branch t.18.1{r1} notequals 255: if_64_then
@@ -2160,22 +2160,28 @@ _main:
         push r12
         ; begin initialize global variables
         ; const t.8.1{r0}, 0
-        mov eax, 0
-        ; addrof a.9.1{r1}, __random__
+        mov al, 0
+        ; addrof a.9.1{r1}, nonBlockingEscapeState
         lea rdi, [var_0]
         ; store [a.9.1{r1}], t.8.1{r0}
-        mov [rdi], eax
+        mov [rdi], al
         ; const t.10.1{r0}, 0
-        mov rax, 0
-        ; addrof a.11.1{r1}, revealStackIndexTop
-        lea rdi, [var_5]
+        mov eax, 0
+        ; addrof a.11.1{r1}, __random__
+        lea rdi, [var_1]
         ; store [a.11.1{r1}], t.10.1{r0}
-        mov [rdi], rax
+        mov [rdi], eax
         ; const t.12.1{r0}, 0
-        mov al, 0
-        ; addrof a.13.1{r1}, revealStackSize
+        mov rax, 0
+        ; addrof a.13.1{r1}, revealStackIndexTop
         lea rdi, [var_6]
         ; store [a.13.1{r1}], t.12.1{r0}
+        mov [rdi], rax
+        ; const t.14.1{r0}, 0
+        mov al, 0
+        ; addrof a.15.1{r1}, revealStackSize
+        lea rdi, [var_7]
+        ; store [a.15.1{r1}], t.14.1{r0}
         mov [rdi], al
         ; end initialize global variables
         ; const arg.0.0{r1}, 7439742
@@ -2227,13 +2233,13 @@ if_67_end:
         lea r12, [rsp+32]
         ; load row.2{r0}, [memVarAddr{r9}]
         mov al, [r12]
-        ; const t.15.1{r3}, 1
+        ; const t.17.1{r3}, 1
         mov dl, 1
         ; move row.2{r1}, row.2{r0}
         mov dil, al
         ; move col.2{r2}, col.2{r8}
         mov sil, bl
-        ; call _showCursor@u8@u8@bool[row.2{r1}, col.2{r2}, t.15.1{r3}]
+        ; call _showCursor@u8@u8@bool[row.2{r1}, col.2{r2}, t.17.1{r3}]
         call _showCursor@u8@u8@bool
         ; call chr.1{r0} = _getChar[] -> i16
         call _getChar
@@ -2241,7 +2247,7 @@ if_67_end:
         lea r12, [rsp+36]
         ; store [memVarAddr{r9}], chr.1{r0}
         mov [r12], ax
-        ; const t.16.1{r3}, 0
+        ; const t.18.1{r3}, 0
         mov dl, 0
         ; addrof memVarAddr{r9}, row.2
         lea r12, [rsp+32]
@@ -2251,7 +2257,7 @@ if_67_end:
         mov dil, al
         ; move col.2{r2}, col.2{r8}
         mov sil, bl
-        ; call _showCursor@u8@u8@bool[row.2{r1}, col.2{r2}, t.16.1{r3}]
+        ; call _showCursor@u8@u8@bool[row.2{r1}, col.2{r2}, t.18.1{r3}]
         call _showCursor@u8@u8@bool
         ; 416:3 if chr == 27
         ; addrof memVarAddr{r9}, chr.1
@@ -2398,20 +2404,20 @@ if_70_end:
         mov sil, bl
         ; call index.1{r0} = _rowColumnToCell@u8@u8[row.2{r1}, col.2{r2}] -> i16
         call _rowColumnToCell@u8@u8
-        ; cast t.18.1{r1}(i64), index.1{r0}(i16)
+        ; cast t.20.1{r1}(i64), index.1{r0}(i16)
         movsx rdi, ax
-        ; addrof t.17.1{r2}, field
-        lea rsi, [var_1]
-        ; add t.17.2{r2}, t.18.1{r1}
+        ; addrof t.19.1{r2}, field
+        lea rsi, [var_2]
+        ; add t.19.2{r2}, t.20.1{r1}
         add rsi, rdi
-        ; load cell.1{r1}, [t.17.2{r2}]
+        ; load cell.1{r1}, [t.19.2{r2}]
         mov dil, [rsi]
         ; 426:4 if cell & 32 == 0
-        ; move t.19.1{r2}, cell.1{r1}
+        ; move t.21.1{r2}, cell.1{r1}
         mov sil, dil
-        ; and t.19.1{r2}, 32
+        ; and t.21.1{r2}, 32
         and sil, 32
-        ; branch t.19.1{r2} notequals 0: _main.no_critical_edge_43, if_71_then
+        ; branch t.21.1{r2} notequals 0: _main.no_critical_edge_43, if_71_then
         cmp sil, 0
         jne _main.no_critical_edge_43
         jmp if_71_then
@@ -2472,17 +2478,17 @@ if_71_then:
         lea r12, [rsp+32]
         ; load row.2{r2}, [memVarAddr{r9}]
         mov sil, [r12]
-        ; move t.20.1{r3}, cell.1{r1}
+        ; move t.22.1{r3}, cell.1{r1}
         mov dl, dil
-        ; or t.20.1{r3}, 32
+        ; or t.22.1{r3}, 32
         or dl, 32
-        ; cast t.22.1{r0}(i64), index.1{r0}(i16)
+        ; cast t.24.1{r0}(i64), index.1{r0}(i16)
         movsx rax, ax
-        ; addrof t.21.1{r4}, field
-        lea rcx, [var_1]
-        ; add t.21.2{r4}, t.22.1{r0}
+        ; addrof t.23.1{r4}, field
+        lea rcx, [var_2]
+        ; add t.23.2{r4}, t.24.1{r0}
         add rcx, rax
-        ; store [t.21.2{r4}], t.20.1{r3}
+        ; store [t.23.2{r4}], t.22.1{r3}
         mov [rcx], dl
         jmp if_71_end
 if_79_else:
@@ -2543,11 +2549,11 @@ if_78_then:
         jmp while_66
 if_71_end:
         ; 429:4 if cell & 128 != 0
-        ; move t.23.1{r0}, cell.1{r1}
+        ; move t.25.1{r0}, cell.1{r1}
         mov al, dil
-        ; and t.23.1{r0}, 128
+        ; and t.25.1{r0}, 128
         and al, 128
-        ; branch t.23.1{r0} equals 0: if_72_end, if_72_then
+        ; branch t.25.1{r0} equals 0: if_72_end, if_72_then
         cmp al, 0
         je if_72_end
         jmp if_72_then
@@ -2645,20 +2651,20 @@ if_82_then:
         mov sil, bl
         ; call index.2{r0} = _rowColumnToCell@u8@u8[row.2{r1}, col.2{r2}] -> i16
         call _rowColumnToCell@u8@u8
-        ; cast t.26.1{r1}(i64), index.2{r0}(i16)
+        ; cast t.28.1{r1}(i64), index.2{r0}(i16)
         movsx rdi, ax
-        ; addrof t.25.1{r2}, field
-        lea rsi, [var_1]
-        ; add t.25.2{r2}, t.26.1{r1}
+        ; addrof t.27.1{r2}, field
+        lea rsi, [var_2]
+        ; add t.27.2{r2}, t.28.1{r1}
         add rsi, rdi
-        ; load cell.3{r1}, [t.25.2{r2}]
+        ; load cell.3{r1}, [t.27.2{r2}]
         mov dil, [rsi]
         ; 465:5 if cell & 32 == 0
-        ; move t.27.1{r2}, cell.3{r1}
+        ; move t.29.1{r2}, cell.3{r1}
         mov sil, dil
-        ; and t.27.1{r2}, 32
+        ; and t.29.1{r2}, 32
         and sil, 32
-        ; branch t.27.1{r2} equals 0: if_83_then
+        ; branch t.29.1{r2} equals 0: if_83_then
         cmp sil, 0
         je if_83_then
         ; load row.2{r3}, [memVarAddr{r9}]
@@ -2684,11 +2690,11 @@ if_83_then:
         ; xor cell.4{r1}, 64
         xor dil, 64
         ; 467:6 if cell & 128 != 0
-        ; move t.28.1{r4}, cell.4{r1}
+        ; move t.30.1{r4}, cell.4{r1}
         mov cl, dil
-        ; and t.28.1{r4}, 128
+        ; and t.30.1{r4}, 128
         and cl, 128
-        ; branch t.28.1{r4} notequals 0: if_84_then
+        ; branch t.30.1{r4} notequals 0: if_84_then
         cmp cl, 0
         jne if_84_then
         ; addrof memVarAddr{r9}, bombsLeft.6
@@ -2698,11 +2704,11 @@ if_83_then:
         jmp if_84_end
 if_84_then:
         ; 468:7 if cell & 64 != 0
-        ; move t.29.1{r4}, cell.4{r1}
+        ; move t.31.1{r4}, cell.4{r1}
         mov cl, dil
-        ; and t.29.1{r4}, 64
+        ; and t.31.1{r4}, 64
         and cl, 64
-        ; branch t.29.1{r4} notequals 0: if_85_then
+        ; branch t.31.1{r4} notequals 0: if_85_then
         cmp cl, 0
         jne if_85_then
         ; add bombsLeft.7{r2}, 1
@@ -2720,13 +2726,13 @@ if_85_then:
         ; store [memVarAddr{r9}], bombsLeft.6{r2}
         mov [r12], si
 if_84_end:
-        ; cast t.31.1{r0}(i64), index.2{r0}(i16)
+        ; cast t.33.1{r0}(i64), index.2{r0}(i16)
         movsx rax, ax
-        ; addrof t.30.1{r2}, field
-        lea rsi, [var_1]
-        ; add t.30.2{r2}, t.31.1{r0}
+        ; addrof t.32.1{r2}, field
+        lea rsi, [var_2]
+        ; add t.32.2{r2}, t.33.1{r0}
         add rsi, rax
-        ; store [t.30.2{r2}], cell.4{r1}
+        ; store [t.32.2{r2}], cell.4{r1}
         mov [rsi], dil
         ; move row.2{r2}, row.2{r3}
         mov sil, dl
@@ -2748,9 +2754,9 @@ while_66:
         ; branch bombsLeft.2{r0} notequals 0: if_67_end
         cmp ax, 0
         jne if_67_end
-        ; const t.14.1{r1}, [string-2]
+        ; const t.16.1{r1}, [string-2]
         lea rdi, [string_2]
-        ; call _printString@@u8[t.14.1{r1}]
+        ; call _printString@@u8[t.16.1{r1}]
         call _printString@@u8
         jmp _main_ret
 if_72_then:
@@ -2764,9 +2770,9 @@ if_72_then:
         mov sil, bl
         ; call _printCellAt@u8@u8[row.2{r1}, col.2{r2}]
         call _printCellAt@u8@u8
-        ; const t.24.1{r1}, [string-3]
+        ; const t.26.1{r1}, [string-3]
         lea rdi, [string_3]
-        ; call _printString@@u8[t.24.1{r1}]
+        ; call _printString@@u8[t.26.1{r1}]
         call _printString@@u8
 _main_ret:
         ; restore clobbered non-volatile registers
@@ -2821,20 +2827,22 @@ _____getChar:
         ret
 
 segment readable writable
-        ; variable 0: __random__ (i32/4)
-        var_0 rb 4
-        ; variable 1: field[] (u8*/800)
-        var_1 rb 800
-        ; variable 2: revealStackRows[] (u8*/16)
-        var_2 rb 16
-        ; variable 3: revealStackColumns[] (u8*/16)
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
+        ; variable 1: __random__ (i32/4)
+        var_1 rb 4
+        ; variable 2: field[] (u8*/800)
+        var_2 rb 800
+        ; variable 3: revealStackRows[] (u8*/16)
         var_3 rb 16
-        ; variable 4: revealStackIndices[] (i16*/32)
-        var_4 rb 32
-        ; variable 5: revealStackIndexTop (i16*/8)
-        var_5 rb 8
-        ; variable 6: revealStackSize (u8/1)
-        var_6 rb 1
+        ; variable 4: revealStackColumns[] (u8*/16)
+        var_4 rb 16
+        ; variable 5: revealStackIndices[] (i16*/32)
+        var_5 rb 32
+        ; variable 6: revealStackIndexTop (i16*/8)
+        var_6 rb 8
+        ; variable 7: revealStackSize (u8/1)
+        var_7 rb 1
 
 segment readable
         string_0 db 0x1b, '[', 0x00

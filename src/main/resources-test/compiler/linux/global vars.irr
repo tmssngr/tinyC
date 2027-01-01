@@ -72,27 +72,30 @@ _printStringLength@@u8@u8:
 	call _printStringLength@@u8@i64[str{r1}, t.2.1{r2}]
 
 _main:
-	const t.0.1{r0}, 32
-	addrof a.1.1{r1}, space
+	const t.0.1{r0}, 0
+	addrof a.1.1{r1}, nonBlockingEscapeState
 	store [a.1.1{r1}], t.0.1{r0}
-	const t.2.1{r0}, 63
-	addrof a.3.1{r1}, next
+	const t.2.1{r0}, 32
+	addrof a.3.1{r1}, space
 	store [a.3.1{r1}], t.2.1{r0}
-	addrof t.4.1{r0}, space
-	addrof a.5.1{r1}, ptrToSpace
+	const t.4.1{r0}, 63
+	addrof a.5.1{r1}, next
 	store [a.5.1{r1}], t.4.1{r0}
-	addrof a.6.1{r0}, next
-	load t.7.1{r1}, [a.6.1{r0}]
-	call _printIntLf@i16[t.7.1{r1}]
-	addrof a.9.1{r0}, ptrToSpace
-	load t.10.1{r0}, [a.9.1{r0}]
-	add t.8.1{r0}, 2
-	addrof a.11.1{r1}, ptrToSpace
-	store [a.11.1{r1}], t.8.1{r0}
-	move a.13.1{r0}, a.13.1{r1}
-	load t.14.1{r0}, [a.13.1{r0}]
-	load t.12.1{r1}, [t.14.1{r0}]
-	call _printIntLf@i16[t.12.1{r1}]
+	addrof t.6.1{r0}, space
+	addrof a.7.1{r1}, ptrToSpace
+	store [a.7.1{r1}], t.6.1{r0}
+	addrof a.8.1{r0}, next
+	load t.9.1{r1}, [a.8.1{r0}]
+	call _printIntLf@i16[t.9.1{r1}]
+	addrof a.11.1{r0}, ptrToSpace
+	load t.12.1{r0}, [a.11.1{r0}]
+	add t.10.1{r0}, 2
+	addrof a.13.1{r1}, ptrToSpace
+	store [a.13.1{r1}], t.10.1{r0}
+	move a.15.1{r0}, a.15.1{r1}
+	load t.16.1{r0}, [a.15.1{r0}]
+	load t.14.1{r1}, [t.16.1{r0}]
+	call _printIntLf@i16[t.14.1{r1}]
 
 _printStringLength@@u8@i64:
 	mov rdx, rsi
@@ -103,7 +106,8 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: space (i16/2)
-	1: next (i16/2)
-	2: ptrToSpace (i16*/8)
+	0: nonBlockingEscapeState (u8/1)
+	1: space (i16/2)
+	2: next (i16/2)
+	3: ptrToSpace (i16*/8)
 

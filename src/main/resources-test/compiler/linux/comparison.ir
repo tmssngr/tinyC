@@ -116,101 +116,106 @@ _main:
 	var 1: b (i16/2)
 	var 2: c (u8/1)
 	var 3: d (u8/1)
-	var 4: t.4 (u8*/8)
-	var 5: t.5 (bool/1)
-	var 6: t.6 (bool/1)
-	var 7: t.7 (u8*/8)
+	var 4: t.4 (u8/1)
+	var 5: a.5 (u8*/8)
+	var 6: t.6 (u8*/8)
+	var 7: t.7 (bool/1)
 	var 8: t.8 (bool/1)
-	var 9: t.9 (bool/1)
-	var 10: t.10 (u8*/8)
+	var 9: t.9 (u8*/8)
+	var 10: t.10 (bool/1)
 	var 11: t.11 (bool/1)
-	var 12: t.12 (bool/1)
-	var 13: t.13 (u8*/8)
+	var 12: t.12 (u8*/8)
+	var 13: t.13 (bool/1)
 	var 14: t.14 (bool/1)
-	var 15: t.15 (bool/1)
-	var 16: t.16 (u8*/8)
+	var 15: t.15 (u8*/8)
+	var 16: t.16 (bool/1)
 	var 17: t.17 (bool/1)
-	var 18: t.18 (bool/1)
-	var 19: t.19 (u8*/8)
+	var 18: t.18 (u8*/8)
+	var 19: t.19 (bool/1)
 	var 20: t.20 (bool/1)
-	var 21: t.21 (bool/1)
-	var 22: t.22 (u8*/8)
+	var 21: t.21 (u8*/8)
+	var 22: t.22 (bool/1)
 	var 23: t.23 (bool/1)
-	var 24: t.24 (bool/1)
-	var 25: t.25 (u8*/8)
+	var 24: t.24 (u8*/8)
+	var 25: t.25 (bool/1)
 	var 26: t.26 (bool/1)
-	var 27: t.27 (bool/1)
-	var 28: t.28 (u8*/8)
+	var 27: t.27 (u8*/8)
+	var 28: t.28 (bool/1)
 	var 29: t.29 (bool/1)
-	var 30: t.30 (bool/1)
-	var 31: t.31 (u8*/8)
+	var 30: t.30 (u8*/8)
+	var 31: t.31 (bool/1)
 	var 32: t.32 (bool/1)
-	var 33: t.33 (bool/1)
+	var 33: t.33 (u8*/8)
+	var 34: t.34 (bool/1)
+	var 35: t.35 (bool/1)
 
-	const t.4, [string-1]
-	call _printString@@u8[t.4]
+	const t.4, 0
+	addrof a.5, nonBlockingEscapeState
+	store [a.5], t.4
+	const t.6, [string-1]
+	call _printString@@u8[t.6]
 	const a, 1
 	const b, 2
-	lt t.5, a, b
-	call _printIntLf@bool[t.5]
-	lt t.6, b, a
-	call _printIntLf@bool[t.6]
-	const t.7, [string-2]
-	call _printString@@u8[t.7]
+	lt t.7, a, b
+	call _printIntLf@bool[t.7]
+	lt t.8, b, a
+	call _printIntLf@bool[t.8]
+	const t.9, [string-2]
+	call _printString@@u8[t.9]
 	const c, 0
 	const d, 128
-	lt t.8, c, d
-	call _printIntLf@bool[t.8]
-	lt t.9, d, c
-	call _printIntLf@bool[t.9]
-	const t.10, [string-3]
-	call _printString@@u8[t.10]
-	lteq t.11, a, b
+	lt t.10, c, d
+	call _printIntLf@bool[t.10]
+	lt t.11, d, c
 	call _printIntLf@bool[t.11]
-	lteq t.12, b, a
-	call _printIntLf@bool[t.12]
-	const t.13, [string-4]
-	call _printString@@u8[t.13]
-	lteq t.14, c, d
+	const t.12, [string-3]
+	call _printString@@u8[t.12]
+	lteq t.13, a, b
+	call _printIntLf@bool[t.13]
+	lteq t.14, b, a
 	call _printIntLf@bool[t.14]
-	lteq t.15, d, c
-	call _printIntLf@bool[t.15]
-	const t.16, [string-5]
-	call _printString@@u8[t.16]
-	equals t.17, a, b
+	const t.15, [string-4]
+	call _printString@@u8[t.15]
+	lteq t.16, c, d
+	call _printIntLf@bool[t.16]
+	lteq t.17, d, c
 	call _printIntLf@bool[t.17]
-	equals t.18, b, a
-	call _printIntLf@bool[t.18]
-	const t.19, [string-6]
-	call _printString@@u8[t.19]
-	notequals t.20, a, b
+	const t.18, [string-5]
+	call _printString@@u8[t.18]
+	equals t.19, a, b
+	call _printIntLf@bool[t.19]
+	equals t.20, b, a
 	call _printIntLf@bool[t.20]
-	notequals t.21, b, a
-	call _printIntLf@bool[t.21]
-	const t.22, [string-7]
-	call _printString@@u8[t.22]
-	gteq t.23, a, b
+	const t.21, [string-6]
+	call _printString@@u8[t.21]
+	notequals t.22, a, b
+	call _printIntLf@bool[t.22]
+	notequals t.23, b, a
 	call _printIntLf@bool[t.23]
-	gteq t.24, b, a
-	call _printIntLf@bool[t.24]
-	const t.25, [string-8]
-	call _printString@@u8[t.25]
-	gteq t.26, c, d
+	const t.24, [string-7]
+	call _printString@@u8[t.24]
+	gteq t.25, a, b
+	call _printIntLf@bool[t.25]
+	gteq t.26, b, a
 	call _printIntLf@bool[t.26]
-	gteq t.27, d, c
-	call _printIntLf@bool[t.27]
-	const t.28, [string-9]
-	call _printString@@u8[t.28]
-	gt t.29, a, b
+	const t.27, [string-8]
+	call _printString@@u8[t.27]
+	gteq t.28, c, d
+	call _printIntLf@bool[t.28]
+	gteq t.29, d, c
 	call _printIntLf@bool[t.29]
-	gt t.30, b, a
-	call _printIntLf@bool[t.30]
-	const t.31, [string-10]
-	call _printString@@u8[t.31]
-	gt t.32, c, d
+	const t.30, [string-9]
+	call _printString@@u8[t.30]
+	gt t.31, a, b
+	call _printIntLf@bool[t.31]
+	gt t.32, b, a
 	call _printIntLf@bool[t.32]
-	gt t.33, d, c
-	call _printIntLf@bool[t.33]
+	const t.33, [string-10]
+	call _printString@@u8[t.33]
+	gt t.34, c, d
+	call _printIntLf@bool[t.34]
+	gt t.35, d, c
+	call _printIntLf@bool[t.35]
 _main_ret:
 
 _printStringLength@@u8@i64:
@@ -220,6 +225,9 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 
 String literals
 	string lit 0 "\u001b[\0"

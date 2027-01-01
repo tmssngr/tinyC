@@ -80,36 +80,41 @@ _main:
 	var 0: pos (u8/2)
 	var 1: x (u8*/8)
 	var 2: t.2 (u8/1)
-	var 3: t.3 (u8*/8)
+	var 3: a.3 (u8*/8)
 	var 4: t.4 (u8/1)
-	var 5: t.5 (u8/1)
-	var 6: t.6 (u8*/8)
-	var 7: t.7 (u8*/8)
-	var 8: t.8 (u8/1)
+	var 5: t.5 (u8*/8)
+	var 6: t.6 (u8/1)
+	var 7: t.7 (u8/1)
+	var 8: t.8 (u8*/8)
 	var 9: t.9 (u8*/8)
 	var 10: t.10 (u8/1)
 	var 11: t.11 (u8*/8)
 	var 12: t.12 (u8/1)
+	var 13: t.13 (u8*/8)
+	var 14: t.14 (u8/1)
 
-	const t.2, 1
-	addrof t.3, pos
-	store [t.3], t.2
-	addrof t.6, pos
-	load t.5, [t.6]
-	add t.4, t.5, 1
-	addrof t.7, pos
-	add t.7, 1
-	store [t.7], t.4
+	const t.2, 0
+	addrof a.3, nonBlockingEscapeState
+	store [a.3], t.2
+	const t.4, 1
+	addrof t.5, pos
+	store [t.5], t.4
+	addrof t.8, pos
+	load t.7, [t.8]
+	add t.6, t.7, 1
 	addrof t.9, pos
-	load t.8, [t.9]
-	call _printIntLf@u8[t.8]
+	add t.9, 1
+	store [t.9], t.6
 	addrof t.11, pos
-	add t.11, 1
 	load t.10, [t.11]
 	call _printIntLf@u8[t.10]
-	addrof x, pos
-	load t.12, [x]
+	addrof t.13, pos
+	add t.13, 1
+	load t.12, [t.13]
 	call _printIntLf@u8[t.12]
+	addrof x, pos
+	load t.14, [x]
+	call _printIntLf@u8[t.14]
 _main_ret:
 
 _printStringLength@@u8@i64:
@@ -119,6 +124,9 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 
 String literals
 	string lit 0 "\u001b[\0"

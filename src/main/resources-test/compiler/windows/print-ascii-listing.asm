@@ -153,9 +153,23 @@ _main:
         ; save clobbered non-volatile registers
         push rbx
         sub rsp, 32
-        ; const t.2.1{r1}, [string-0]
+        ; begin initialize global variables
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingExtended
+        lea rcx, [var_0]
+        ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rcx], al
+        ; const t.4.1{r0}, 0
+        mov al, 0
+        ; addrof a.5.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rcx], al
+        ; end initialize global variables
+        ; const t.6.1{r1}, [string-0]
         lea rcx, [string_0]
-        ; call _printString@@u8[t.2.1{r1}]
+        ; call _printString@@u8[t.6.1{r1}]
         call _printString@@u8
         ; const i.1{r0}, 0
         mov al, 0
@@ -165,11 +179,11 @@ _main:
         jmp for_3
 for_3_body:
         ; 20:3 if i & 7 == 0
-        ; move t.3.1{r0}, i.2{r6}
+        ; move t.7.1{r0}, i.2{r6}
         mov al, bl
-        ; and t.3.1{r0}, 7
+        ; and t.7.1{r0}, 7
         and al, 7
-        ; branch t.3.1{r0} notequals 0: if_4_end
+        ; branch t.7.1{r0} notequals 0: if_4_end
         cmp al, 0
         jne if_4_end
         ; const arg.1.0{r1}, 32
@@ -203,11 +217,11 @@ for_3:
         jmp for_5
 for_5_body:
         ; 28:3 if i & 15 == 0
-        ; move t.4.1{r0}, i.4{r6}
+        ; move t.8.1{r0}, i.4{r6}
         mov al, bl
-        ; and t.4.1{r0}, 15
+        ; and t.8.1{r0}, 15
         and al, 15
-        ; branch t.4.1{r0} notequals 0: if_6_end
+        ; branch t.8.1{r0} notequals 0: if_6_end
         cmp al, 0
         jne if_6_end
         ; move i.4{r1}, i.4{r6}
@@ -216,11 +230,11 @@ for_5_body:
         call _printHex2@u8
 if_6_end:
         ; 31:3 if i & 7 == 0
-        ; move t.5.1{r0}, i.4{r6}
+        ; move t.9.1{r0}, i.4{r6}
         mov al, bl
-        ; and t.5.1{r0}, 7
+        ; and t.9.1{r0}, 7
         and al, 7
-        ; branch t.5.1{r0} notequals 0: if_7_end
+        ; branch t.9.1{r0} notequals 0: if_7_end
         cmp al, 0
         jne if_7_end
         ; const arg.5.0{r1}, 32
@@ -233,11 +247,11 @@ if_7_end:
         ; call _printChar@u8[i.4{r1}]
         call _printChar@u8
         ; 35:3 if i & 15 == 15
-        ; move t.6.1{r0}, i.4{r6}
+        ; move t.10.1{r0}, i.4{r6}
         mov al, bl
-        ; and t.6.1{r0}, 15
+        ; and t.10.1{r0}, 15
         and al, 15
-        ; branch t.6.1{r0} notequals 15: for_5_continue
+        ; branch t.10.1{r0} notequals 15: for_5_continue
         cmp al, 15
         jne for_5_continue
         ; const arg.7.0{r1}, 10
@@ -301,6 +315,10 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
 
 section '.data' data readable
         string_0 db ' x', 0x00
@@ -318,4 +336,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

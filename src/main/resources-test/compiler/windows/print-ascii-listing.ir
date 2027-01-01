@@ -73,20 +73,30 @@ _main:
  Local variables
 	var 0: i (u8/1)
 	var 1: i (u8/1)
-	var 2: t.2 (u8*/8)
-	var 3: t.3 (u8/1)
+	var 2: t.2 (bool/1)
+	var 3: a.3 (bool*/8)
 	var 4: t.4 (u8/1)
-	var 5: t.5 (u8/1)
-	var 6: t.6 (u8/1)
+	var 5: a.5 (u8*/8)
+	var 6: t.6 (u8*/8)
+	var 7: t.7 (u8/1)
+	var 8: t.8 (u8/1)
+	var 9: t.9 (u8/1)
+	var 10: t.10 (u8/1)
 
-	const t.2, [string-0]
-	call _printString@@u8[t.2]
+	const t.2, 0
+	addrof a.3, nonBlockingExtended
+	store [a.3], t.2
+	const t.4, 0
+	addrof a.5, nonBlockingPrefix
+	store [a.5], t.4
+	const t.6, [string-0]
+	call _printString@@u8[t.6]
 	const i, 0
 for_3:
 	branch i gteq 16: for_3_break, for_3_body
 for_3_body:
-	and t.3, i, 7
-	branch t.3 notequals 0: if_4_end, if_4_then
+	and t.7, i, 7
+	branch t.7 notequals 0: if_4_end, if_4_then
 if_4_then:
 	call _printChar@u8[32]
 if_4_end:
@@ -100,19 +110,19 @@ for_3_break:
 for_5:
 	branch i gteq 128: _main_ret, for_5_body
 for_5_body:
-	and t.4, i, 15
-	branch t.4 notequals 0: if_6_end, if_6_then
+	and t.8, i, 15
+	branch t.8 notequals 0: if_6_end, if_6_then
 if_6_then:
 	call _printHex2@u8[i]
 if_6_end:
-	and t.5, i, 7
-	branch t.5 notequals 0: if_7_end, if_7_then
+	and t.9, i, 7
+	branch t.9 notequals 0: if_7_end, if_7_then
 if_7_then:
 	call _printChar@u8[32]
 if_7_end:
 	call _printChar@u8[i]
-	and t.6, i, 15
-	branch t.6 notequals 15: for_5_continue, if_8_then
+	and t.10, i, 15
+	branch t.10 notequals 15: for_5_continue, if_8_then
 if_8_then:
 	call _printChar@u8[10]
 for_5_continue:
@@ -133,6 +143,10 @@ _printStringLength@@u8@i64:
 	  call    [WriteFile]
 	mov     rsp, rdi
 	ret
+
+Global variables
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
 
 String literals
 	string lit 0 " x\0"

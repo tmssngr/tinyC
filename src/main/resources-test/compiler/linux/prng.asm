@@ -167,7 +167,7 @@ _initRandom@i32:
         ; move t.1.1{r0}, salt{r1}
         mov eax, edi
         ; addrof a.2.1{r1}, __random__
-        lea rdi, [var_0]
+        lea rdi, [var_1]
         ; store [a.2.1{r1}], t.1.1{r0}
         mov [rdi], eax
         add rsp, 8
@@ -177,7 +177,7 @@ _initRandom@i32:
 _random:
         sub rsp, 8
         ; addrof a.5.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_1]
         ; load r.1{r0}, [a.5.1{r0}]
         mov eax, [rax]
         ; move t.6.1{r1}, r.1{r0}
@@ -213,7 +213,7 @@ _random:
         ; add t.11.1{r1}, t.13.1{r0}
         add edi, eax
         ; addrof a.14.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_1]
         ; store [a.14.1{r0}], t.11.1{r1}
         mov [rax], edi
         ; 16:9 return __random__
@@ -240,10 +240,16 @@ _main:
         push rbx
         ; begin initialize global variables
         ; const t.2.1{r0}, 0
-        mov eax, 0
-        ; addrof a.3.1{r1}, __random__
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingEscapeState
         lea rdi, [var_0]
         ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rdi], al
+        ; const t.4.1{r0}, 0
+        mov eax, 0
+        ; addrof a.5.1{r1}, __random__
+        lea rdi, [var_1]
+        ; store [a.5.1{r1}], t.4.1{r0}
         mov [rdi], eax
         ; end initialize global variables
         ; const arg.0.0{r1}, 7439742
@@ -289,6 +295,8 @@ _printStringLength@@u8@i64:
         ret
 
 segment readable writable
-        ; variable 0: __random__ (i32/4)
-        var_0 rb 4
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
+        ; variable 1: __random__ (i32/4)
+        var_1 rb 4
 

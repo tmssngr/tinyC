@@ -150,9 +150,17 @@ _main:
         push r9
         push r10
         push rbx
-        ; const t.2.1{r1}, [string-1]
+        ; begin initialize global variables
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingEscapeState
+        lea rdi, [var_0]
+        ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rdi], al
+        ; end initialize global variables
+        ; const t.4.1{r1}, [string-1]
         lea rdi, [string_1]
-        ; call _printString@@u8[t.2.1{r1}]
+        ; call _printString@@u8[t.4.1{r1}]
         call _printString@@u8
         ; const i.1{r0}, 0
         mov al, 0
@@ -162,11 +170,11 @@ _main:
         jmp for_3
 for_3_body:
         ; 20:3 if i & 7 == 0
-        ; move t.3.1{r0}, i.2{r8}
+        ; move t.5.1{r0}, i.2{r8}
         mov al, bl
-        ; and t.3.1{r0}, 7
+        ; and t.5.1{r0}, 7
         and al, 7
-        ; branch t.3.1{r0} notequals 0: if_4_end
+        ; branch t.5.1{r0} notequals 0: if_4_end
         cmp al, 0
         jne if_4_end
         ; const arg.1.0{r1}, 32
@@ -200,11 +208,11 @@ for_3:
         jmp for_5
 for_5_body:
         ; 28:3 if i & 15 == 0
-        ; move t.4.1{r0}, i.4{r8}
+        ; move t.6.1{r0}, i.4{r8}
         mov al, bl
-        ; and t.4.1{r0}, 15
+        ; and t.6.1{r0}, 15
         and al, 15
-        ; branch t.4.1{r0} notequals 0: if_6_end
+        ; branch t.6.1{r0} notequals 0: if_6_end
         cmp al, 0
         jne if_6_end
         ; move i.4{r1}, i.4{r8}
@@ -213,11 +221,11 @@ for_5_body:
         call _printHex2@u8
 if_6_end:
         ; 31:3 if i & 7 == 0
-        ; move t.5.1{r0}, i.4{r8}
+        ; move t.7.1{r0}, i.4{r8}
         mov al, bl
-        ; and t.5.1{r0}, 7
+        ; and t.7.1{r0}, 7
         and al, 7
-        ; branch t.5.1{r0} notequals 0: if_7_end
+        ; branch t.7.1{r0} notequals 0: if_7_end
         cmp al, 0
         jne if_7_end
         ; const arg.5.0{r1}, 32
@@ -230,11 +238,11 @@ if_7_end:
         ; call _printChar@u8[i.4{r1}]
         call _printChar@u8
         ; 35:3 if i & 15 == 15
-        ; move t.6.1{r0}, i.4{r8}
+        ; move t.8.1{r0}, i.4{r8}
         mov al, bl
-        ; and t.6.1{r0}, 15
+        ; and t.8.1{r0}, 15
         and al, 15
-        ; branch t.6.1{r0} notequals 15: for_5_continue
+        ; branch t.8.1{r0} notequals 15: for_5_continue
         cmp al, 15
         jne for_5_continue
         ; const arg.7.0{r1}, 10
@@ -266,6 +274,10 @@ _printStringLength@@u8@i64:
         mov rax, 1
         syscall
         ret
+
+segment readable writable
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
 
 segment readable
         string_1 db ' x', 0x00

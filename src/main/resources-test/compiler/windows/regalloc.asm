@@ -169,4 +169,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

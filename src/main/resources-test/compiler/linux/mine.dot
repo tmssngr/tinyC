@@ -502,9 +502,9 @@ digraph program {
 		BasicBlock_25___revealNeighbors_Au8_Au8_Ai16__ret [label="__revealNeighbors_Au8_Au8_Ai16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_26___main [label="__main\lconst t_d8_d1, 0\laddrof a_d9_d1, ____random____\lstore [a_d9_d1], t_d8_d1\lconst t_d10_d1, 0\laddrof a_d11_d1, revealStackIndexTop\lstore [a_d11_d1], t_d10_d1\lconst t_d12_d1, 0\laddrof a_d13_d1, revealStackSize\lstore [a_d13_d1], t_d12_d1\lcall __initRandom_Ai32[7439742]\lcall __clearField[]\lcall __initializeScreen[]\lcall __setCursor_Ai16_Ai16[20, 0]\lconst col_d1, 20\lconst row_d1, 10\lconst bombsLeft_d1, -1\lmove col_d2, col_d1\lmove row_d2, row_d1\lmove bombsLeft_d2, bombsLeft_d1\ljump while__66",shape=box];
+		BasicBlock_26___main [label="__main\lconst t_d8_d1, 0\laddrof a_d9_d1, nonBlockingEscapeState\lstore [a_d9_d1], t_d8_d1\lconst t_d10_d1, 0\laddrof a_d11_d1, ____random____\lstore [a_d11_d1], t_d10_d1\lconst t_d12_d1, 0\laddrof a_d13_d1, revealStackIndexTop\lstore [a_d13_d1], t_d12_d1\lconst t_d14_d1, 0\laddrof a_d15_d1, revealStackSize\lstore [a_d15_d1], t_d14_d1\lcall __initRandom_Ai32[7439742]\lcall __clearField[]\lcall __initializeScreen[]\lcall __setCursor_Ai16_Ai16[20, 0]\lconst col_d1, 20\lconst row_d1, 10\lconst bombsLeft_d1, -1\lmove col_d2, col_d1\lmove row_d2, row_d1\lmove bombsLeft_d2, bombsLeft_d1\ljump while__66",shape=box];
 		BasicBlock_26___main -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
-		BasicBlock_26_if__67__end [label="if__67__end\lconst t_d15_d1, 1\lcall __showCursor_Au8_Au8_Abool[row_d2, col_d2, t_d15_d1]\lcall chr_d1 = __getChar[] -> i16\lconst t_d16_d1, 0\lcall __showCursor_Au8_Au8_Abool[row_d2, col_d2, t_d16_d1]\lbranch chr_d1 equals 27: __main_dno__critical__edge__33, if__68__end\ljump if__68__end",shape=box];
+		BasicBlock_26_if__67__end [label="if__67__end\lconst t_d17_d1, 1\lcall __showCursor_Au8_Au8_Abool[row_d2, col_d2, t_d17_d1]\lcall chr_d1 = __getChar[] -> i16\lconst t_d18_d1, 0\lcall __showCursor_Au8_Au8_Abool[row_d2, col_d2, t_d18_d1]\lbranch chr_d1 equals 27: __main_dno__critical__edge__33, if__68__end\ljump if__68__end",shape=box];
 		BasicBlock_26_if__67__end -> BasicBlock_26___main_dno__critical__edge__33;
 		BasicBlock_26_if__67__end -> BasicBlock_26_if__68__end [label="(bombsLeft.2,chr.1,col.2,row.2)"];
 		BasicBlock_26_if__68__end [label="if__68__end\lbranch chr_d1 notequals 10: if__69__else, if__69__then\ljump if__69__then",shape=box];
@@ -536,7 +536,7 @@ digraph program {
 		BasicBlock_26___main_dno__critical__edge__41 -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
 		BasicBlock_26_if__74__then [label="if__74__then\lmove row_d4, row_d2\lsub row_d4, 1\lmove col_d2, col_d2\lmove row_d2, row_d4\lmove bombsLeft_d2, bombsLeft_d2\ljump while__66",shape=box];
 		BasicBlock_26_if__74__then -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
-		BasicBlock_26_if__70__end [label="if__70__end\lcall index_d1 = __rowColumnToCell_Au8_Au8[row_d2, col_d2] -> i16\lcast t_d18_d1(i64), index_d1(i16)\laddrof t_d17_d1, field\lmove t_d17_d2, t_d17_d1\ladd t_d17_d2, t_d18_d1\lload cell_d1, [t_d17_d2]\lmove t_d19_d1, cell_d1\land t_d19_d1, 32\lbranch t_d19_d1 notequals 0: __main_dno__critical__edge__43, if__71__then\ljump if__71__then",shape=box];
+		BasicBlock_26_if__70__end [label="if__70__end\lcall index_d1 = __rowColumnToCell_Au8_Au8[row_d2, col_d2] -> i16\lcast t_d20_d1(i64), index_d1(i16)\laddrof t_d19_d1, field\lmove t_d19_d2, t_d19_d1\ladd t_d19_d2, t_d20_d1\lload cell_d1, [t_d19_d2]\lmove t_d21_d1, cell_d1\land t_d21_d1, 32\lbranch t_d21_d1 notequals 0: __main_dno__critical__edge__43, if__71__then\ljump if__71__then",shape=box];
 		BasicBlock_26_if__70__end -> BasicBlock_26___main_dno__critical__edge__43 [label="(bombsLeft.3,cell.1,col.2,row.2)"];
 		BasicBlock_26_if__70__end -> BasicBlock_26_if__71__then [label="(bombsLeft.3,cell.1,col.2,index.1,row.2)"];
 		BasicBlock_26_if__77__else [label="if__77__else\lbranch chr_d1 notequals -8115: if__79__else, if__79__then\ljump if__79__then",shape=box];
@@ -551,7 +551,7 @@ digraph program {
 		BasicBlock_26_if__76__then -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
 		BasicBlock_26___main_dno__critical__edge__43 [label="__main_dno__critical__edge__43\ljump if__71__end",shape=box];
 		BasicBlock_26___main_dno__critical__edge__43 -> BasicBlock_26_if__71__end [label="(bombsLeft.3,cell.1,col.2,row.2)"];
-		BasicBlock_26_if__71__then [label="if__71__then\lmove t_d20_d1, cell_d1\lor t_d20_d1, 32\lcast t_d22_d1(i64), index_d1(i16)\laddrof t_d21_d1, field\lmove t_d21_d2, t_d21_d1\ladd t_d21_d2, t_d22_d1\lstore [t_d21_d2], t_d20_d1\ljump if__71__end",shape=box];
+		BasicBlock_26_if__71__then [label="if__71__then\lmove t_d22_d1, cell_d1\lor t_d22_d1, 32\lcast t_d24_d1(i64), index_d1(i16)\laddrof t_d23_d1, field\lmove t_d23_d2, t_d23_d1\ladd t_d23_d2, t_d24_d1\lstore [t_d23_d2], t_d22_d1\ljump if__71__end",shape=box];
 		BasicBlock_26_if__71__then -> BasicBlock_26_if__71__end [label="(bombsLeft.3,cell.1,col.2,row.2)"];
 		BasicBlock_26_if__79__else [label="if__79__else\lbranch chr_d1 notequals 32: __main_dno__critical__edge__34, if__81__then\ljump if__81__then",shape=box];
 		BasicBlock_26_if__79__else -> BasicBlock_26___main_dno__critical__edge__34 [label="(bombsLeft.2,col.2,row.2)"];
@@ -563,7 +563,7 @@ digraph program {
 		BasicBlock_26___main_dno__critical__edge__39 -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
 		BasicBlock_26_if__78__then [label="if__78__then\lmove col_d5, col_d2\lsub col_d5, 1\lmove col_d2, col_d5\lmove row_d2, row_d2\lmove bombsLeft_d2, bombsLeft_d2\ljump while__66",shape=box];
 		BasicBlock_26_if__78__then -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
-		BasicBlock_26_if__71__end [label="if__71__end\lmove t_d23_d1, cell_d1\land t_d23_d1, 128\lbranch t_d23_d1 equals 0: if__72__end, if__72__then\ljump if__72__then",shape=box];
+		BasicBlock_26_if__71__end [label="if__71__end\lmove t_d25_d1, cell_d1\land t_d25_d1, 128\lbranch t_d25_d1 equals 0: if__72__end, if__72__then\ljump if__72__then",shape=box];
 		BasicBlock_26_if__71__end -> BasicBlock_26_if__72__end [label="(bombsLeft.3,col.2,row.2)"];
 		BasicBlock_26_if__71__end -> BasicBlock_26_if__72__then [label="(col.2,row.2)"];
 		BasicBlock_26___main_dno__critical__edge__34 [label="__main_dno__critical__edge__34\lmove col_d2, col_d2\lmove row_d2, row_d2\lmove bombsLeft_d2, bombsLeft_d2\ljump while__66",shape=box];
@@ -579,33 +579,33 @@ digraph program {
 		BasicBlock_26_if__72__end -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
 		BasicBlock_26___main_dno__critical__edge__35 [label="__main_dno__critical__edge__35\lmove col_d2, col_d2\lmove row_d2, row_d2\lmove bombsLeft_d2, bombsLeft_d2\ljump while__66",shape=box];
 		BasicBlock_26___main_dno__critical__edge__35 -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
-		BasicBlock_26_if__82__then [label="if__82__then\lcall index_d2 = __rowColumnToCell_Au8_Au8[row_d2, col_d2] -> i16\lcast t_d26_d1(i64), index_d2(i16)\laddrof t_d25_d1, field\lmove t_d25_d2, t_d25_d1\ladd t_d25_d2, t_d26_d1\lload cell_d3, [t_d25_d2]\lmove t_d27_d1, cell_d3\land t_d27_d1, 32\lbranch t_d27_d1 notequals 0: __main_dno__critical__edge__36, if__83__then\ljump if__83__then",shape=box];
+		BasicBlock_26_if__82__then [label="if__82__then\lcall index_d2 = __rowColumnToCell_Au8_Au8[row_d2, col_d2] -> i16\lcast t_d28_d1(i64), index_d2(i16)\laddrof t_d27_d1, field\lmove t_d27_d2, t_d27_d1\ladd t_d27_d2, t_d28_d1\lload cell_d3, [t_d27_d2]\lmove t_d29_d1, cell_d3\land t_d29_d1, 32\lbranch t_d29_d1 notequals 0: __main_dno__critical__edge__36, if__83__then\ljump if__83__then",shape=box];
 		BasicBlock_26_if__82__then -> BasicBlock_26___main_dno__critical__edge__36 [label="(bombsLeft.2,col.2,row.2)"];
 		BasicBlock_26_if__82__then -> BasicBlock_26_if__83__then [label="(bombsLeft.2,cell.3,col.2,index.2,row.2)"];
 		BasicBlock_26___main_dno__critical__edge__36 [label="__main_dno__critical__edge__36\lmove col_d2, col_d2\lmove row_d2, row_d2\lmove bombsLeft_d2, bombsLeft_d2\ljump while__66",shape=box];
 		BasicBlock_26___main_dno__critical__edge__36 -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
-		BasicBlock_26_if__83__then [label="if__83__then\lmove cell_d4, cell_d3\lxor cell_d4, 64\lmove t_d28_d1, cell_d4\land t_d28_d1, 128\lbranch t_d28_d1 equals 0: __main_dno__critical__edge__37, if__84__then\ljump if__84__then",shape=box];
+		BasicBlock_26_if__83__then [label="if__83__then\lmove cell_d4, cell_d3\lxor cell_d4, 64\lmove t_d30_d1, cell_d4\land t_d30_d1, 128\lbranch t_d30_d1 equals 0: __main_dno__critical__edge__37, if__84__then\ljump if__84__then",shape=box];
 		BasicBlock_26_if__83__then -> BasicBlock_26___main_dno__critical__edge__37 [label="(bombsLeft.2,cell.4,col.2,index.2,row.2)"];
 		BasicBlock_26_if__83__then -> BasicBlock_26_if__84__then [label="(bombsLeft.2,cell.4,col.2,index.2,row.2)"];
 		BasicBlock_26___main_dno__critical__edge__37 [label="__main_dno__critical__edge__37\lmove bombsLeft_d6, bombsLeft_d2\ljump if__84__end",shape=box];
 		BasicBlock_26___main_dno__critical__edge__37 -> BasicBlock_26_if__84__end [label="(bombsLeft.6,cell.4,col.2,index.2,row.2)"];
-		BasicBlock_26_if__84__then [label="if__84__then\lmove t_d29_d1, cell_d4\land t_d29_d1, 64\lbranch t_d29_d1 equals 0: if__85__else, if__85__then\ljump if__85__then",shape=box];
+		BasicBlock_26_if__84__then [label="if__84__then\lmove t_d31_d1, cell_d4\land t_d31_d1, 64\lbranch t_d31_d1 equals 0: if__85__else, if__85__then\ljump if__85__then",shape=box];
 		BasicBlock_26_if__84__then -> BasicBlock_26_if__85__else [label="(bombsLeft.2,cell.4,col.2,index.2,row.2)"];
 		BasicBlock_26_if__84__then -> BasicBlock_26_if__85__then [label="(bombsLeft.2,cell.4,col.2,index.2,row.2)"];
 		BasicBlock_26_if__85__else [label="if__85__else\lmove bombsLeft_d7, bombsLeft_d2\ladd bombsLeft_d7, 1\lmove bombsLeft_d6, bombsLeft_d7\ljump if__84__end",shape=box];
 		BasicBlock_26_if__85__else -> BasicBlock_26_if__84__end [label="(bombsLeft.6,cell.4,col.2,index.2,row.2)"];
 		BasicBlock_26_if__85__then [label="if__85__then\lmove bombsLeft_d8, bombsLeft_d2\lsub bombsLeft_d8, 1\lmove bombsLeft_d6, bombsLeft_d8\ljump if__84__end",shape=box];
 		BasicBlock_26_if__85__then -> BasicBlock_26_if__84__end [label="(bombsLeft.6,cell.4,col.2,index.2,row.2)"];
-		BasicBlock_26_if__84__end [label="if__84__end\lcast t_d31_d1(i64), index_d2(i16)\laddrof t_d30_d1, field\lmove t_d30_d2, t_d30_d1\ladd t_d30_d2, t_d31_d1\lstore [t_d30_d2], cell_d4\lcall __printCellAt_Au8_Au8_Au8[cell_d4, row_d2, col_d2]\lmove col_d2, col_d2\lmove row_d2, row_d2\lmove bombsLeft_d2, bombsLeft_d6\ljump while__66",shape=box];
+		BasicBlock_26_if__84__end [label="if__84__end\lcast t_d33_d1(i64), index_d2(i16)\laddrof t_d32_d1, field\lmove t_d32_d2, t_d32_d1\ladd t_d32_d2, t_d33_d1\lstore [t_d32_d2], cell_d4\lcall __printCellAt_Au8_Au8_Au8[cell_d4, row_d2, col_d2]\lmove col_d2, col_d2\lmove row_d2, row_d2\lmove bombsLeft_d2, bombsLeft_d6\ljump while__66",shape=box];
 		BasicBlock_26_if__84__end -> BasicBlock_26_while__66 [label="(bombsLeft.2,col.2,row.2)"];
 		BasicBlock_26_while__66 [label="while__66\lbranch bombsLeft_d2 notequals 0: if__67__end, if__67__then\ljump if__67__then",shape=box];
 		BasicBlock_26_while__66 -> BasicBlock_26_if__67__end [label="(bombsLeft.2,col.2,row.2)"];
 		BasicBlock_26_while__66 -> BasicBlock_26_if__67__then;
-		BasicBlock_26_if__67__then [label="if__67__then\lconst t_d14_d1, [string-2]\lcall __printString_A_Au8[t_d14_d1]\ljump __main__ret",shape=box];
+		BasicBlock_26_if__67__then [label="if__67__then\lconst t_d16_d1, [string-2]\lcall __printString_A_Au8[t_d16_d1]\ljump __main__ret",shape=box];
 		BasicBlock_26_if__67__then -> BasicBlock_26___main__ret;
 		BasicBlock_26___main_dno__critical__edge__33 [label="__main_dno__critical__edge__33\ljump __main__ret",shape=box];
 		BasicBlock_26___main_dno__critical__edge__33 -> BasicBlock_26___main__ret;
-		BasicBlock_26_if__72__then [label="if__72__then\lcall __printCellAt_Au8_Au8[row_d2, col_d2]\lconst t_d24_d1, [string-3]\lcall __printString_A_Au8[t_d24_d1]\ljump __main__ret",shape=box];
+		BasicBlock_26_if__72__then [label="if__72__then\lcall __printCellAt_Au8_Au8[row_d2, col_d2]\lconst t_d26_d1, [string-3]\lcall __printString_A_Au8[t_d26_d1]\ljump __main__ret",shape=box];
 		BasicBlock_26_if__72__then -> BasicBlock_26___main__ret;
 		BasicBlock_26___main__ret [label="__main__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}

@@ -173,9 +173,9 @@ _printStringLength@@u8@u8:
         ret
 
         ; void _main
-        ;   rsp+56: var t.3.1
-        ;   rsp+57: var t.4.1
-        ;   rsp+58: var t.5.1
+        ;   rsp+56: var t.7.1
+        ;   rsp+57: var t.8.1
+        ;   rsp+58: var t.9.1
         ;   rsp+32: var arg.5.4
 _main:
         sub rsp, 16
@@ -186,60 +186,70 @@ _main:
         ; begin initialize global variables
         ; const t.0.1{r0}, 0
         mov al, 0
-        ; addrof a.1.1{r1}, i
+        ; addrof a.1.1{r1}, nonBlockingExtended
         lea rcx, [var_0]
         ; store [a.1.1{r1}], t.0.1{r0}
         mov [rcx], al
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rcx], al
+        ; addrof a.5.1{r1}, i
+        lea rcx, [var_2]
+        ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rcx], al
         ; end initialize global variables
-        ; call t.2.1{r0} = _next[] -> u8
-        call _next
-        ; move t.2.1{r6}, t.2.1{r0}
-        mov bl, al
-        ; call t.3.1{r0} = _next[] -> u8
-        call _next
-        ; addrof memVarAddr{r7}, t.3.1
-        lea r12, [rsp+56]
-        ; store [memVarAddr{r7}], t.3.1{r0}
-        mov [r12], al
-        ; call t.4.1{r0} = _next[] -> u8
-        call _next
-        ; addrof memVarAddr{r7}, t.4.1
-        lea r12, [rsp+57]
-        ; store [memVarAddr{r7}], t.4.1{r0}
-        mov [r12], al
-        ; call t.5.1{r0} = _next[] -> u8
-        call _next
-        ; addrof memVarAddr{r7}, t.5.1
-        lea r12, [rsp+58]
-        ; store [memVarAddr{r7}], t.5.1{r0}
-        mov [r12], al
         ; call t.6.1{r0} = _next[] -> u8
+        call _next
+        ; move t.6.1{r6}, t.6.1{r0}
+        mov bl, al
+        ; call t.7.1{r0} = _next[] -> u8
+        call _next
+        ; addrof memVarAddr{r7}, t.7.1
+        lea r12, [rsp+56]
+        ; store [memVarAddr{r7}], t.7.1{r0}
+        mov [r12], al
+        ; call t.8.1{r0} = _next[] -> u8
+        call _next
+        ; addrof memVarAddr{r7}, t.8.1
+        lea r12, [rsp+57]
+        ; store [memVarAddr{r7}], t.8.1{r0}
+        mov [r12], al
+        ; call t.9.1{r0} = _next[] -> u8
+        call _next
+        ; addrof memVarAddr{r7}, t.9.1
+        lea r12, [rsp+58]
+        ; store [memVarAddr{r7}], t.9.1{r0}
+        mov [r12], al
+        ; call t.10.1{r0} = _next[] -> u8
         call _next
         ; addrof memVarAddr{r7}, arg.5.4
         lea r12, [rsp+32]
-        ; store [memVarAddr{r7}], t.6.1{r0}
+        ; store [memVarAddr{r7}], t.10.1{r0}
         mov [r12], al
-        ; move t.2.1{r1}, t.2.1{r6}
+        ; move t.6.1{r1}, t.6.1{r6}
         mov cl, bl
-        ; addrof memVarAddr{r7}, t.3.1
+        ; addrof memVarAddr{r7}, t.7.1
         lea r12, [rsp+56]
-        ; load t.3.1{r0}, [memVarAddr{r7}]
+        ; load t.7.1{r0}, [memVarAddr{r7}]
         mov al, [r12]
-        ; move t.3.1{r2}, t.3.1{r0}
+        ; move t.7.1{r2}, t.7.1{r0}
         mov dl, al
-        ; addrof memVarAddr{r7}, t.4.1
+        ; addrof memVarAddr{r7}, t.8.1
         lea r12, [rsp+57]
-        ; load t.4.1{r0}, [memVarAddr{r7}]
+        ; load t.8.1{r0}, [memVarAddr{r7}]
         mov al, [r12]
-        ; move t.4.1{r3}, t.4.1{r0}
+        ; move t.8.1{r3}, t.8.1{r0}
         mov r8b, al
-        ; addrof memVarAddr{r7}, t.5.1
+        ; addrof memVarAddr{r7}, t.9.1
         lea r12, [rsp+58]
-        ; load t.5.1{r0}, [memVarAddr{r7}]
+        ; load t.9.1{r0}, [memVarAddr{r7}]
         mov al, [r12]
-        ; move t.5.1{r4}, t.5.1{r0}
+        ; move t.9.1{r4}, t.9.1{r0}
         mov r9b, al
-        ; call _doPrint@u8@u8@u8@u8@u8[t.2.1{r1}, t.3.1{r2}, t.4.1{r3}, t.5.1{r4}, arg.5.4]
+        ; call _doPrint@u8@u8@u8@u8@u8[t.6.1{r1}, t.7.1{r2}, t.8.1{r3}, t.9.1{r4}, arg.5.4]
         call _doPrint@u8@u8@u8@u8@u8
         add rsp, 40
         ; restore clobbered non-volatile registers
@@ -252,13 +262,13 @@ _main:
 _next:
         sub rsp, 8
         ; addrof a.1.1{r0}, i
-        lea rax, [var_0]
+        lea rax, [var_2]
         ; load t.2.1{r0}, [a.1.1{r0}]
         mov al, [rax]
         ; add t.0.1{r0}, 1
         add al, 1
         ; addrof a.3.1{r1}, i
-        lea rcx, [var_0]
+        lea rcx, [var_2]
         ; store [a.3.1{r1}], t.0.1{r0}
         mov [rcx], al
         ; 11:9 return i
@@ -375,8 +385,12 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
-        ; variable 0: i (u8/1)
+        ; variable 0: nonBlockingExtended (bool/1)
         var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
+        ; variable 2: i (u8/1)
+        var_2 rb 1
 
 section '.idata' import data readable writeable
 
@@ -391,4 +405,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

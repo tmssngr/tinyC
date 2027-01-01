@@ -975,40 +975,45 @@ _main:
 	var 5: cell (u8/1)
 	var 6: index (i16/2)
 	var 7: cell (u8/1)
-	var 8: t.8 (i32/4)
-	var 9: a.9 (i32*/8)
-	var 10: t.10 (i16*/8)
-	var 11: a.11 (i16**/8)
-	var 12: t.12 (u8/1)
-	var 13: a.13 (u8*/8)
-	var 14: t.14 (u8*/8)
-	var 15: t.15 (bool/1)
-	var 16: t.16 (bool/1)
-	var 17: t.17 (u8*/8)
-	var 18: t.18 (i64/8)
-	var 19: t.19 (u8/1)
-	var 20: t.20 (u8/1)
-	var 21: t.21 (u8*/8)
-	var 22: t.22 (i64/8)
-	var 23: t.23 (u8/1)
-	var 24: t.24 (u8*/8)
-	var 25: t.25 (u8*/8)
-	var 26: t.26 (i64/8)
-	var 27: t.27 (u8/1)
-	var 28: t.28 (u8/1)
+	var 8: t.8 (u8/1)
+	var 9: a.9 (u8*/8)
+	var 10: t.10 (i32/4)
+	var 11: a.11 (i32*/8)
+	var 12: t.12 (i16*/8)
+	var 13: a.13 (i16**/8)
+	var 14: t.14 (u8/1)
+	var 15: a.15 (u8*/8)
+	var 16: t.16 (u8*/8)
+	var 17: t.17 (bool/1)
+	var 18: t.18 (bool/1)
+	var 19: t.19 (u8*/8)
+	var 20: t.20 (i64/8)
+	var 21: t.21 (u8/1)
+	var 22: t.22 (u8/1)
+	var 23: t.23 (u8*/8)
+	var 24: t.24 (i64/8)
+	var 25: t.25 (u8/1)
+	var 26: t.26 (u8*/8)
+	var 27: t.27 (u8*/8)
+	var 28: t.28 (i64/8)
 	var 29: t.29 (u8/1)
-	var 30: t.30 (u8*/8)
-	var 31: t.31 (i64/8)
+	var 30: t.30 (u8/1)
+	var 31: t.31 (u8/1)
+	var 32: t.32 (u8*/8)
+	var 33: t.33 (i64/8)
 
 	const t.8, 0
-	addrof a.9, __random__
+	addrof a.9, nonBlockingEscapeState
 	store [a.9], t.8
 	const t.10, 0
-	addrof a.11, revealStackIndexTop
+	addrof a.11, __random__
 	store [a.11], t.10
 	const t.12, 0
-	addrof a.13, revealStackSize
+	addrof a.13, revealStackIndexTop
 	store [a.13], t.12
+	const t.14, 0
+	addrof a.15, revealStackSize
+	store [a.15], t.14
 	call _initRandom@i32[7439742]
 	call _clearField[]
 	call _initializeScreen[]
@@ -1019,15 +1024,15 @@ _main:
 while_66:
 	branch bombsLeft notequals 0: if_67_end, if_67_then
 if_67_then:
-	const t.14, [string-2]
-	call _printString@@u8[t.14]
+	const t.16, [string-2]
+	call _printString@@u8[t.16]
 	jump _main_ret
 if_67_end:
-	const t.15, 1
-	call _showCursor@u8@u8@bool[row, col, t.15]
+	const t.17, 1
+	call _showCursor@u8@u8@bool[row, col, t.17]
 	call chr = _getChar[] -> i16
-	const t.16, 0
-	call _showCursor@u8@u8@bool[row, col, t.16]
+	const t.18, 0
+	call _showCursor@u8@u8@bool[row, col, t.18]
 	branch chr equals 27: _main_ret, if_68_end
 if_68_end:
 	branch chr notequals 10: if_69_else, if_69_then
@@ -1037,25 +1042,25 @@ if_70_then:
 	call bombsLeft = _initField@u8@u8[row, col] -> i16
 if_70_end:
 	call index = _rowColumnToCell@u8@u8[row, col] -> i16
-	cast t.18(i64), index(i16)
-	addrof t.17, field
-	add t.17, t.18
-	load cell, [t.17]
-	and t.19, cell, 32
-	branch t.19 notequals 0: if_71_end, if_71_then
+	cast t.20(i64), index(i16)
+	addrof t.19, field
+	add t.19, t.20
+	load cell, [t.19]
+	and t.21, cell, 32
+	branch t.21 notequals 0: if_71_end, if_71_then
 if_71_then:
-	or t.20, cell, 32
-	cast t.22(i64), index(i16)
-	addrof t.21, field
-	add t.21, t.22
-	store [t.21], t.20
+	or t.22, cell, 32
+	cast t.24(i64), index(i16)
+	addrof t.23, field
+	add t.23, t.24
+	store [t.23], t.22
 if_71_end:
-	and t.23, cell, 128
-	branch t.23 equals 0: if_72_end, if_72_then
+	and t.25, cell, 128
+	branch t.25 equals 0: if_72_end, if_72_then
 if_72_then:
 	call _printCellAt@u8@u8[row, col]
-	const t.24, [string-3]
-	call _printString@@u8[t.24]
+	const t.26, [string-3]
+	call _printString@@u8[t.26]
 	jump _main_ret
 if_72_end:
 	call _maybeRevealAround@u8@u8[row, col]
@@ -1094,29 +1099,29 @@ if_81_then:
 	branch bombsLeft lt 0: while_66, if_82_then
 if_82_then:
 	call index = _rowColumnToCell@u8@u8[row, col] -> i16
-	cast t.26(i64), index(i16)
-	addrof t.25, field
-	add t.25, t.26
-	load cell, [t.25]
-	and t.27, cell, 32
-	branch t.27 notequals 0: while_66, if_83_then
+	cast t.28(i64), index(i16)
+	addrof t.27, field
+	add t.27, t.28
+	load cell, [t.27]
+	and t.29, cell, 32
+	branch t.29 notequals 0: while_66, if_83_then
 if_83_then:
 	xor cell, 64
-	and t.28, cell, 128
-	branch t.28 equals 0: if_84_end, if_84_then
+	and t.30, cell, 128
+	branch t.30 equals 0: if_84_end, if_84_then
 if_84_then:
-	and t.29, cell, 64
-	branch t.29 equals 0: if_85_else, if_85_then
+	and t.31, cell, 64
+	branch t.31 equals 0: if_85_else, if_85_then
 if_85_then:
 	sub bombsLeft, 1
 	jump if_84_end
 if_85_else:
 	add bombsLeft, 1
 if_84_end:
-	cast t.31(i64), index(i16)
-	addrof t.30, field
-	add t.30, t.31
-	store [t.30], cell
+	cast t.33(i64), index(i16)
+	addrof t.32, field
+	add t.32, t.33
+	store [t.32], cell
 	call _printCellAt@u8@u8@u8[cell, row, col]
 	jump while_66
 _main_ret:
@@ -1163,13 +1168,14 @@ _____getChar:
 	ret
 
 Global variables
-	0: __random__ (i32/4)
-	1: field[] (u8*/800)
-	2: revealStackRows[] (u8*/16)
-	3: revealStackColumns[] (u8*/16)
-	4: revealStackIndices[] (i16*/32)
-	5: revealStackIndexTop (i16*/8)
-	6: revealStackSize (u8/1)
+	0: nonBlockingEscapeState (u8/1)
+	1: __random__ (i32/4)
+	2: field[] (u8*/800)
+	3: revealStackRows[] (u8*/16)
+	4: revealStackColumns[] (u8*/16)
+	5: revealStackIndices[] (i16*/32)
+	6: revealStackIndexTop (i16*/8)
+	7: revealStackSize (u8/1)
 
 String literals
 	string lit 0 "\u001b[\0"

@@ -40,7 +40,7 @@ digraph program {
 		BasicBlock_4___printStringLength_A_Au8_Au8__ret [label="__printStringLength_A_Au8_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_5___main [label="__main\lconst a_d1, 10\lcall __printIntLf_Au8[a_d1]\ljump __main__ret",shape=box];
+		BasicBlock_5___main [label="__main\lconst t_d1_d1, 0\laddrof a_d2_d1, nonBlockingExtended\lstore [a_d2_d1], t_d1_d1\lconst t_d3_d1, 0\laddrof a_d4_d1, nonBlockingPrefix\lstore [a_d4_d1], t_d3_d1\lconst a_d1, 10\lcall __printIntLf_Au8[a_d1]\ljump __main__ret",shape=box];
 		BasicBlock_5___main -> BasicBlock_5___main__ret;
 		BasicBlock_5___main__ret [label="__main__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}

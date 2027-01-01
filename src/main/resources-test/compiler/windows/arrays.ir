@@ -79,50 +79,60 @@ _main:
  Local variables
 	var 0: chr (u8/1)
 	var 1: result (u8/1)
-	var 2: t.2 (u8*/8)
-	var 3: t.3 (i64/8)
+	var 2: t.2 (bool/1)
+	var 3: a.3 (bool*/8)
 	var 4: t.4 (u8/1)
-	var 5: t.5 (u8/1)
+	var 5: a.5 (u8*/8)
 	var 6: t.6 (u8*/8)
 	var 7: t.7 (i64/8)
-	var 8: t.8 (u8*/8)
-	var 9: t.9 (i64/8)
-	var 10: t.10 (u8/1)
-	var 11: t.11 (u8/1)
+	var 8: t.8 (u8/1)
+	var 9: t.9 (u8/1)
+	var 10: t.10 (u8*/8)
+	var 11: t.11 (i64/8)
 	var 12: t.12 (u8*/8)
 	var 13: t.13 (i64/8)
-	var 14: t.14 (u8*/8)
-	var 15: t.15 (i64/8)
+	var 14: t.14 (u8/1)
+	var 15: t.15 (u8/1)
 	var 16: t.16 (u8*/8)
 	var 17: t.17 (i64/8)
+	var 18: t.18 (u8*/8)
+	var 19: t.19 (i64/8)
+	var 20: t.20 (u8*/8)
+	var 21: t.21 (i64/8)
 
+	const t.2, 0
+	addrof a.3, nonBlockingExtended
+	store [a.3], t.2
+	const t.4, 0
+	addrof a.5, nonBlockingPrefix
+	store [a.5], t.4
 	const chr, 32
-	const t.3, 0
-	addrof t.2, chars
-	add t.2, t.3
-	store [t.2], chr
 	const t.7, 0
 	addrof t.6, chars
 	add t.6, t.7
-	load t.5, [t.6]
-	add t.4, t.5, 1
-	const t.9, 1
-	addrof t.8, chars
-	add t.8, t.9
-	store [t.8], t.4
+	store [t.6], chr
+	const t.11, 0
+	addrof t.10, chars
+	add t.10, t.11
+	load t.9, [t.10]
+	add t.8, t.9, 1
 	const t.13, 1
 	addrof t.12, chars
 	add t.12, t.13
-	load t.11, [t.12]
-	add t.10, t.11, 2
-	const t.15, 2
-	addrof t.14, chars
-	add t.14, t.15
-	store [t.14], t.10
-	const t.17, 2
+	store [t.12], t.8
+	const t.17, 1
 	addrof t.16, chars
 	add t.16, t.17
-	load result, [t.16]
+	load t.15, [t.16]
+	add t.14, t.15, 2
+	const t.19, 2
+	addrof t.18, chars
+	add t.18, t.19
+	store [t.18], t.14
+	const t.21, 2
+	addrof t.20, chars
+	add t.20, t.21
+	load result, [t.20]
 	call _printIntLf@u8[result]
 _main_ret:
 
@@ -141,5 +151,7 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: chars[] (u8*/256)
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
+	2: chars[] (u8*/256)
 

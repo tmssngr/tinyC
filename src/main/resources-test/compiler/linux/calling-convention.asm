@@ -324,6 +324,14 @@ _main:
         push rbx
         push r12
         sub rsp, 16
+        ; begin initialize global variables
+        ; const t.1.1{r0}, 0
+        mov al, 0
+        ; addrof a.2.1{r1}, nonBlockingEscapeState
+        lea rdi, [var_0]
+        ; store [a.2.1{r1}], t.1.1{r0}
+        mov [rdi], al
+        ; end initialize global variables
         ; const argLit.0.6{r0}, 7
         mov ax, 7
         ; addrof memVarAddr{r9}, arg.0.6
@@ -371,4 +379,8 @@ _printStringLength@@u8@i64:
         mov rax, 1
         syscall
         ret
+
+segment readable writable
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
 

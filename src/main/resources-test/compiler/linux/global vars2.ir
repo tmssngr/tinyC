@@ -52,22 +52,27 @@ _main:
 	var 0: n (u8/1)
 	var 1: t.1 (u8/1)
 	var 2: a.2 (u8*/8)
-	var 3: t.3 (u8*/8)
-	var 4: t.4 (u8*/8)
+	var 3: t.3 (u8/1)
+	var 4: a.4 (u8*/8)
+	var 5: t.5 (u8*/8)
+	var 6: t.6 (u8*/8)
 
 	const t.1, 0
-	addrof a.2, global
+	addrof a.2, nonBlockingEscapeState
 	store [a.2], t.1
+	const t.3, 0
+	addrof a.4, global
+	store [a.4], t.3
 while_2:
-	const t.3, [string-1]
-	call _printString@@u8[t.3]
+	const t.5, [string-1]
+	call _printString@@u8[t.5]
 	call n = _next[] -> u8
 	branch n equals 3: _main_ret, if_3_end
 if_3_end:
 	branch n gteq 2: while_2, if_4_then
 if_4_then:
-	const t.4, [string-2]
-	call _printString@@u8[t.4]
+	const t.6, [string-2]
+	call _printString@@u8[t.6]
 	jump while_2
 _main_ret:
 
@@ -80,7 +85,8 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: global (u8/1)
+	0: nonBlockingEscapeState (u8/1)
+	1: global (u8/1)
 
 String literals
 	string lit 0 "\u001b[\0"

@@ -157,3 +157,10 @@ i16 getChar() asm {
 	"ld   r1, %13"
 	"ret"
 }
+
+i16 getCharNonBlocking() asm {
+	"call %081b"
+	"ld   r0, #0"
+	"ld   r1, %6d"
+	"ret"
+}

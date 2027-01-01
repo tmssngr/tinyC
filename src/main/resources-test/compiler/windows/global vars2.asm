@@ -66,7 +66,7 @@ for_1:
 _next:
         sub rsp, 8
         ; addrof a.1.1{r0}, global
-        lea rax, [var_0]
+        lea rax, [var_2]
         ; load copy.1{r0}, [a.1.1{r0}]
         mov al, [rax]
         ; move t.4.1{r1}, t.4.1{r0}
@@ -74,7 +74,7 @@ _next:
         ; add t.2.1{r1}, 1
         add cl, 1
         ; addrof a.5.1{r2}, global
-        lea rdx, [var_0]
+        lea rdx, [var_2]
         ; store [a.5.1{r2}], t.2.1{r1}
         mov [rdx], cl
         ; 8:9 return copy
@@ -89,9 +89,19 @@ _main:
         ; begin initialize global variables
         ; const t.1.1{r0}, 0
         mov al, 0
-        ; addrof a.2.1{r1}, global
+        ; addrof a.2.1{r1}, nonBlockingExtended
         lea rcx, [var_0]
         ; store [a.2.1{r1}], t.1.1{r0}
+        mov [rcx], al
+        ; const t.3.1{r0}, 0
+        mov al, 0
+        ; addrof a.4.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.4.1{r1}], t.3.1{r0}
+        mov [rcx], al
+        ; addrof a.6.1{r1}, global
+        lea rcx, [var_2]
+        ; store [a.6.1{r1}], t.5.1{r0}
         mov [rcx], al
         ; end initialize global variables
         ; 12:2 while true
@@ -100,14 +110,14 @@ if_3_end:
         ; branch n.1{r6} gteq 2: while_2
         cmp bl, 2
         jae while_2
-        ; const t.4.1{r1}, [string-1]
+        ; const t.8.1{r1}, [string-1]
         lea rcx, [string_1]
-        ; call _printString@@u8[t.4.1{r1}]
+        ; call _printString@@u8[t.8.1{r1}]
         call _printString@@u8
 while_2:
-        ; const t.3.1{r1}, [string-0]
+        ; const t.7.1{r1}, [string-0]
         lea rcx, [string_0]
-        ; call _printString@@u8[t.3.1{r1}]
+        ; call _printString@@u8[t.7.1{r1}]
         call _printString@@u8
         ; call n.1{r0} = _next[] -> u8
         call _next
@@ -163,8 +173,12 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
-        ; variable 0: global (u8/1)
+        ; variable 0: nonBlockingExtended (bool/1)
         var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
+        ; variable 2: global (u8/1)
+        var_2 rb 1
 
 section '.data' data readable
         string_0 db 'loop', 0x0a, 0x00
@@ -183,4 +197,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

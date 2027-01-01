@@ -74,8 +74,11 @@ _printStringLength@@u8@u8:
 _main:
  Local variables
 	var 0: b.3 (i16/2)
-	var 1: a.3 (i16/2)
+	var 1: a.4 (i16/2)
 
+	const t.2.1{r0}, 0
+	addrof a.3.1{r1}, nonBlockingEscapeState
+	store [a.3.1{r1}], t.2.1{r0}
 	const a.1{r0}, 0
 	const b.1{r1}, 1
 	move a.2{r8}, a.1{r0}
@@ -83,16 +86,16 @@ _main:
 	jump while_4
 while_4_body:
 	add b.3{r0}, a.2{r8}
-	move a.3{r2}, b.3{r0}
+	move a.4{r2}, b.3{r0}
 	addrof memVarAddr{r9}, b.3
 	store [memVarAddr{r9}], b.3{r0}
-	sub a.3{r2}, a.2{r8}
-	move a.3{r1}, a.3{r2}
-	addrof memVarAddr{r9}, a.3
-	store [memVarAddr{r9}], a.3{r2}
-	call _printIntLf@i16[a.3{r1}]
-	load a.3{r1}, [memVarAddr{r9}]
-	move a.2{r8}, a.3{r1}
+	sub a.4{r2}, a.2{r8}
+	move a.4{r1}, a.4{r2}
+	addrof memVarAddr{r9}, a.4
+	store [memVarAddr{r9}], a.4{r2}
+	call _printIntLf@i16[a.4{r1}]
+	load a.4{r1}, [memVarAddr{r9}]
+	move a.2{r8}, a.4{r1}
 	addrof memVarAddr{r9}, b.3
 	load b.3{r0}, [memVarAddr{r9}]
 while_4:
@@ -105,4 +108,7 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 

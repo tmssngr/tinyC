@@ -72,6 +72,9 @@ _printStringLength@@u8@u8:
 	call _printStringLength@@u8@i64[str{r1}, t.2.1{r2}]
 
 _main:
+	const t.1.1{r0}, 0
+	addrof a.2.1{r1}, nonBlockingEscapeState
+	store [a.2.1{r1}], t.1.1{r0}
 	const i.1{r0}, 5
 	move i.2{r8}, i.1{r0}
 	jump while_4
@@ -96,4 +99,7 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 

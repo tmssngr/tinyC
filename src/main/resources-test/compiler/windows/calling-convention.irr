@@ -151,6 +151,12 @@ _main:
 	var 2: arg.0.6 (i16/2)
 	var 3: arg.0.7 (i16/2)
 
+	const t.1.1{r0}, 0
+	addrof a.2.1{r1}, nonBlockingExtended
+	store [a.2.1{r1}], t.1.1{r0}
+	const t.3.1{r0}, 0
+	addrof a.4.1{r1}, nonBlockingPrefix
+	store [a.4.1{r1}], t.3.1{r0}
 	const argLit.0.4{r0}, 5
 	addrof memVarAddr{r7}, arg.0.4
 	store [memVarAddr{r7}], argLit.0.4{r0}
@@ -184,4 +190,8 @@ _printStringLength@@u8@i64:
 	  call    [WriteFile]
 	mov     rsp, rdi
 	ret
+
+Global variables
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
 

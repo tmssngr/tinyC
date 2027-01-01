@@ -176,49 +176,63 @@ _printStringLength@@u8@u8:
 _main:
         sub rsp, 8
         sub rsp, 32
+        ; begin initialize global variables
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingExtended
+        lea rcx, [var_0]
+        ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rcx], al
+        ; const t.4.1{r0}, 0
+        mov al, 0
+        ; addrof a.5.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rcx], al
+        ; end initialize global variables
         ; const chr.1{r0}, 32
         mov al, 32
-        ; const t.3.1{r1}, 0
+        ; const t.7.1{r1}, 0
         mov rcx, 0
-        ; addrof t.2.1{r2}, chars
-        lea rdx, [var_0]
-        ; add t.2.2{r2}, t.3.1{r1}
+        ; addrof t.6.1{r2}, chars
+        lea rdx, [var_2]
+        ; add t.6.2{r2}, t.7.1{r1}
         add rdx, rcx
-        ; store [t.2.2{r2}], chr.1{r0}
+        ; store [t.6.2{r2}], chr.1{r0}
         mov [rdx], al
-        ; move t.6.2{r1}, t.6.2{r2}
+        ; move t.10.2{r1}, t.10.2{r2}
         mov rcx, rdx
-        ; load t.5.1{r0}, [t.6.2{r1}]
+        ; load t.9.1{r0}, [t.10.2{r1}]
         mov al, [rcx]
-        ; add t.4.1{r0}, 1
+        ; add t.8.1{r0}, 1
         add al, 1
-        ; const t.9.1{r1}, 1
+        ; const t.13.1{r1}, 1
         mov rcx, 1
-        ; addrof t.8.1{r2}, chars
-        lea rdx, [var_0]
-        ; add t.8.2{r2}, t.9.1{r1}
+        ; addrof t.12.1{r2}, chars
+        lea rdx, [var_2]
+        ; add t.12.2{r2}, t.13.1{r1}
         add rdx, rcx
-        ; store [t.8.2{r2}], t.4.1{r0}
+        ; store [t.12.2{r2}], t.8.1{r0}
         mov [rdx], al
-        ; move t.12.2{r1}, t.12.2{r2}
-        mov rcx, rdx
-        ; load t.11.1{r0}, [t.12.2{r1}]
-        mov al, [rcx]
-        ; add t.10.1{r0}, 2
-        add al, 2
-        ; const t.15.1{r1}, 2
-        mov rcx, 2
-        ; addrof t.14.1{r2}, chars
-        lea rdx, [var_0]
-        ; add t.14.2{r2}, t.15.1{r1}
-        add rdx, rcx
-        ; store [t.14.2{r2}], t.10.1{r0}
-        mov [rdx], al
-        ; const t.17.1{r0}, 2
-        mov rax, 2
         ; move t.16.2{r1}, t.16.2{r2}
         mov rcx, rdx
-        ; load result.1{r1}, [t.16.2{r1}]
+        ; load t.15.1{r0}, [t.16.2{r1}]
+        mov al, [rcx]
+        ; add t.14.1{r0}, 2
+        add al, 2
+        ; const t.19.1{r1}, 2
+        mov rcx, 2
+        ; addrof t.18.1{r2}, chars
+        lea rdx, [var_2]
+        ; add t.18.2{r2}, t.19.1{r1}
+        add rdx, rcx
+        ; store [t.18.2{r2}], t.14.1{r0}
+        mov [rdx], al
+        ; const t.21.1{r0}, 2
+        mov rax, 2
+        ; move t.20.2{r1}, t.20.2{r2}
+        mov rcx, rdx
+        ; load result.1{r1}, [t.20.2{r1}]
         mov cl, [rcx]
         ; call _printIntLf@u8[result.1{r1}]
         call _printIntLf@u8
@@ -267,8 +281,12 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
-        ; variable 0: chars[] (u8*/256)
-        var_0 rb 256
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
+        ; variable 2: chars[] (u8*/256)
+        var_2 rb 256
 
 section '.idata' import data readable writeable
 
@@ -283,4 +301,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

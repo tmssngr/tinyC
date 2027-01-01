@@ -79,37 +79,47 @@ _main:
  Local variables
 	var 0: pos (u8/2)
 	var 1: x (u8*/8)
-	var 2: t.2 (u8/1)
-	var 3: t.3 (u8*/8)
+	var 2: t.2 (bool/1)
+	var 3: a.3 (bool*/8)
 	var 4: t.4 (u8/1)
-	var 5: t.5 (u8/1)
-	var 6: t.6 (u8*/8)
+	var 5: a.5 (u8*/8)
+	var 6: t.6 (u8/1)
 	var 7: t.7 (u8*/8)
 	var 8: t.8 (u8/1)
-	var 9: t.9 (u8*/8)
-	var 10: t.10 (u8/1)
+	var 9: t.9 (u8/1)
+	var 10: t.10 (u8*/8)
 	var 11: t.11 (u8*/8)
 	var 12: t.12 (u8/1)
+	var 13: t.13 (u8*/8)
+	var 14: t.14 (u8/1)
+	var 15: t.15 (u8*/8)
+	var 16: t.16 (u8/1)
 
-	const t.2, 1
-	addrof t.3, pos
-	store [t.3], t.2
-	addrof t.6, pos
-	load t.5, [t.6]
-	add t.4, t.5, 1
+	const t.2, 0
+	addrof a.3, nonBlockingExtended
+	store [a.3], t.2
+	const t.4, 0
+	addrof a.5, nonBlockingPrefix
+	store [a.5], t.4
+	const t.6, 1
 	addrof t.7, pos
-	add t.7, 1
-	store [t.7], t.4
-	addrof t.9, pos
-	load t.8, [t.9]
-	call _printIntLf@u8[t.8]
+	store [t.7], t.6
+	addrof t.10, pos
+	load t.9, [t.10]
+	add t.8, t.9, 1
 	addrof t.11, pos
 	add t.11, 1
-	load t.10, [t.11]
-	call _printIntLf@u8[t.10]
-	addrof x, pos
-	load t.12, [x]
+	store [t.11], t.8
+	addrof t.13, pos
+	load t.12, [t.13]
 	call _printIntLf@u8[t.12]
+	addrof t.15, pos
+	add t.15, 1
+	load t.14, [t.15]
+	call _printIntLf@u8[t.14]
+	addrof x, pos
+	load t.16, [x]
+	call _printIntLf@u8[t.16]
 _main_ret:
 
 _printStringLength@@u8@i64:
@@ -125,4 +135,8 @@ _printStringLength@@u8@i64:
 	  call    [WriteFile]
 	mov     rsp, rdi
 	ret
+
+Global variables
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
 

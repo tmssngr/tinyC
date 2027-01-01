@@ -1,3 +1,5 @@
+bool nonBlockingExtended;
+u8 nonBlockingPrefix;
 u8 zero;
 u8 one;
 u8 two;

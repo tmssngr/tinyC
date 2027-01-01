@@ -82,39 +82,44 @@ _main:
 	var 2: bazz (i16/2)
 	var 3: a (i16/2)
 	var 4: b (i16/2)
-	var 5: t.5 (i16/2)
-	var 6: t.6 (i16/2)
+	var 5: t.5 (u8/1)
+	var 6: a.6 (u8*/8)
 	var 7: t.7 (i16/2)
 	var 8: t.8 (i16/2)
 	var 9: t.9 (i16/2)
 	var 10: t.10 (i16/2)
+	var 11: t.11 (i16/2)
+	var 12: t.12 (i16/2)
 
+	const t.5, 0
+	addrof a.6, nonBlockingEscapeState
+	store [a.6], t.5
 	const foo, 22
 	mul bar, foo, foo
 	const foo, 1
-	add t.5, bar, foo
-	call _printIntLf@i16[t.5]
+	add t.7, bar, foo
+	call _printIntLf@i16[t.7]
 	const foo, 21
 	call _printIntLf@i16[foo]
 	const bazz, 0
 	call _printIntLf@i16[bazz]
 	const a, 1000
 	const b, 10
-	div t.6, a, b
-	call _printIntLf@i16[t.6]
-	and t.7, a, 255
-	call _printIntLf@i16[t.7]
+	div t.8, a, b
+	call _printIntLf@i16[t.8]
+	and t.9, a, 255
+	call _printIntLf@i16[t.9]
 	const a, 10
 	const b, 1
-	shiftright t.8, a, b
-	call _printIntLf@i16[t.8]
+	shiftright t.10, a, b
+	call _printIntLf@i16[t.10]
 	const a, 9
 	const b, 2
-	shiftright t.9, a, b
-	call _printIntLf@i16[t.9]
+	shiftright t.11, a, b
+	call _printIntLf@i16[t.11]
 	const a, 1
-	shiftleft t.10, a, b
-	call _printIntLf@i16[t.10]
+	shiftleft t.12, a, b
+	call _printIntLf@i16[t.12]
 _main_ret:
 
 _printStringLength@@u8@i64:
@@ -124,6 +129,9 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 
 String literals
 	string lit 0 "\u001b[\0"

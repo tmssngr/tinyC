@@ -152,6 +152,9 @@ _main:
 	var 0: arg.0.6 (i16/2)
 	var 1: arg.0.7 (i16/2)
 
+	const t.1.1{r0}, 0
+	addrof a.2.1{r1}, nonBlockingEscapeState
+	store [a.2.1{r1}], t.1.1{r0}
 	const argLit.0.6{r0}, 7
 	addrof memVarAddr{r9}, arg.0.6
 	store [memVarAddr{r9}], argLit.0.6{r0}
@@ -175,4 +178,7 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 

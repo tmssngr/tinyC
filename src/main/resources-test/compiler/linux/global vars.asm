@@ -164,48 +164,54 @@ _printStringLength@@u8@u8:
 _main:
         sub rsp, 8
         ; begin initialize global variables
-        ; const t.0.1{r0}, 32
-        mov ax, 32
-        ; addrof a.1.1{r1}, space
+        ; const t.0.1{r0}, 0
+        mov al, 0
+        ; addrof a.1.1{r1}, nonBlockingEscapeState
         lea rdi, [var_0]
         ; store [a.1.1{r1}], t.0.1{r0}
-        mov [rdi], ax
-        ; const t.2.1{r0}, 63
-        mov ax, 63
-        ; addrof a.3.1{r1}, next
+        mov [rdi], al
+        ; const t.2.1{r0}, 32
+        mov ax, 32
+        ; addrof a.3.1{r1}, space
         lea rdi, [var_1]
         ; store [a.3.1{r1}], t.2.1{r0}
         mov [rdi], ax
-        ; addrof t.4.1{r0}, space
-        lea rax, [var_0]
-        ; addrof a.5.1{r1}, ptrToSpace
+        ; const t.4.1{r0}, 63
+        mov ax, 63
+        ; addrof a.5.1{r1}, next
         lea rdi, [var_2]
         ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rdi], ax
+        ; addrof t.6.1{r0}, space
+        lea rax, [var_1]
+        ; addrof a.7.1{r1}, ptrToSpace
+        lea rdi, [var_3]
+        ; store [a.7.1{r1}], t.6.1{r0}
         mov [rdi], rax
         ; end initialize global variables
-        ; addrof a.6.1{r0}, next
-        lea rax, [var_1]
-        ; load t.7.1{r1}, [a.6.1{r0}]
-        mov di, [rax]
-        ; call _printIntLf@i16[t.7.1{r1}]
-        call _printIntLf@i16
-        ; addrof a.9.1{r0}, ptrToSpace
+        ; addrof a.8.1{r0}, next
         lea rax, [var_2]
-        ; load t.10.1{r0}, [a.9.1{r0}]
-        mov rax, [rax]
-        ; add t.8.1{r0}, 2
-        add rax, 2
-        ; addrof a.11.1{r1}, ptrToSpace
-        lea rdi, [var_2]
-        ; store [a.11.1{r1}], t.8.1{r0}
-        mov [rdi], rax
-        ; move a.13.1{r0}, a.13.1{r1}
-        mov rax, rdi
-        ; load t.14.1{r0}, [a.13.1{r0}]
-        mov rax, [rax]
-        ; load t.12.1{r1}, [t.14.1{r0}]
+        ; load t.9.1{r1}, [a.8.1{r0}]
         mov di, [rax]
-        ; call _printIntLf@i16[t.12.1{r1}]
+        ; call _printIntLf@i16[t.9.1{r1}]
+        call _printIntLf@i16
+        ; addrof a.11.1{r0}, ptrToSpace
+        lea rax, [var_3]
+        ; load t.12.1{r0}, [a.11.1{r0}]
+        mov rax, [rax]
+        ; add t.10.1{r0}, 2
+        add rax, 2
+        ; addrof a.13.1{r1}, ptrToSpace
+        lea rdi, [var_3]
+        ; store [a.13.1{r1}], t.10.1{r0}
+        mov [rdi], rax
+        ; move a.15.1{r0}, a.15.1{r1}
+        mov rax, rdi
+        ; load t.16.1{r0}, [a.15.1{r0}]
+        mov rax, [rax]
+        ; load t.14.1{r1}, [t.16.1{r0}]
+        mov di, [rax]
+        ; call _printIntLf@i16[t.14.1{r1}]
         call _printIntLf@i16
         add rsp, 8
         ret
@@ -220,10 +226,12 @@ _printStringLength@@u8@i64:
         ret
 
 segment readable writable
-        ; variable 0: space (i16/2)
-        var_0 rb 2
-        ; variable 1: next (i16/2)
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
+        ; variable 1: space (i16/2)
         var_1 rb 2
-        ; variable 2: ptrToSpace (i16*/8)
-        var_2 rb 8
+        ; variable 2: next (i16/2)
+        var_2 rb 2
+        ; variable 3: ptrToSpace (i16*/8)
+        var_3 rb 8
 

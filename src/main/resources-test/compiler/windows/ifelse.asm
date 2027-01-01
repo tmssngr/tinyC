@@ -177,16 +177,30 @@ _main:
         ; save clobbered non-volatile registers
         push rbx
         sub rsp, 32
+        ; begin initialize global variables
+        ; const t.1.1{r0}, 0
+        mov al, 0
+        ; addrof a.2.1{r1}, nonBlockingExtended
+        lea rcx, [var_0]
+        ; store [a.2.1{r1}], t.1.1{r0}
+        mov [rcx], al
+        ; const t.3.1{r0}, 0
+        mov al, 0
+        ; addrof a.4.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.4.1{r1}], t.3.1{r0}
+        mov [rcx], al
+        ; end initialize global variables
         ; const a.1{r6}, 1
         mov bx, 1
         ; 5:2 if a > 0
         ; branch a.1{r6} gt 0: if_4_then
         cmp bx, 0
         jg if_4_then
-        ; neg a.2{r1}, a.1{r6}
+        ; neg a.3{r1}, a.1{r6}
         mov rcx, rbx
         neg rcx
-        ; call _printIntLf@i16[a.2{r1}]
+        ; call _printIntLf@i16[a.3{r1}]
         call _printIntLf@i16
         jmp _main_ret
 if_4_then:
@@ -241,6 +255,10 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
 
 section '.idata' import data readable writeable
 
@@ -255,4 +273,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

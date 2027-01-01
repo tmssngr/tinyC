@@ -115,41 +115,46 @@ _main:
 	var 1: b (i16*/8)
 	var 2: c (i16/2)
 	var 3: d (i16*/8)
-	var 4: t.4 (i16/2)
-	var 5: a.5 (i16*/8)
-	var 6: a.6 (i16*/8)
-	var 7: t.7 (i16/2)
-	var 8: t.8 (i16/2)
+	var 4: t.4 (u8/1)
+	var 5: a.5 (u8*/8)
+	var 6: t.6 (i16/2)
+	var 7: a.7 (i16*/8)
+	var 8: a.8 (i16*/8)
 	var 9: t.9 (i16/2)
-	var 10: a.10 (i16*/8)
-	var 11: a.11 (i16*/8)
-	var 12: t.12 (i16/2)
-	var 13: t.13 (i16/2)
+	var 10: t.10 (i16/2)
+	var 11: t.11 (i16/2)
+	var 12: a.12 (i16*/8)
+	var 13: a.13 (i16*/8)
 	var 14: t.14 (i16/2)
-	var 15: a.15 (i16*/8)
+	var 15: t.15 (i16/2)
 	var 16: t.16 (i16/2)
+	var 17: a.17 (i16*/8)
+	var 18: t.18 (i16/2)
 
-	const t.4, 10
-	addrof a.5, a
+	const t.4, 0
+	addrof a.5, nonBlockingEscapeState
 	store [a.5], t.4
-	addrof a.6, a
-	load t.7, [a.6]
-	call _printIntLf@i16[t.7]
+	const t.6, 10
+	addrof a.7, a
+	store [a.7], t.6
+	addrof a.8, a
+	load t.9, [a.8]
+	call _printIntLf@i16[t.9]
 	addrof b, a
-	load t.9, [b]
-	sub t.8, t.9, 1
-	addrof a.10, c
-	store [a.10], t.8
-	addrof a.11, c
-	load t.12, [a.11]
-	call _printIntLf@i16[t.12]
+	load t.11, [b]
+	sub t.10, t.11, 1
+	addrof a.12, c
+	store [a.12], t.10
+	addrof a.13, c
+	load t.14, [a.13]
+	call _printIntLf@i16[t.14]
 	addrof d, c
-	load t.14, [d]
-	sub t.13, t.14, 1
-	store [d], t.13
-	addrof a.15, c
-	load t.16, [a.15]
-	call _printIntLf@i16[t.16]
+	load t.16, [d]
+	sub t.15, t.16, 1
+	store [d], t.15
+	addrof a.17, c
+	load t.18, [a.17]
+	call _printIntLf@i16[t.18]
 	call _testIf@u8[1]
 _main_ret:
 
@@ -160,6 +165,9 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 
 String literals
 	string lit 0 "\u001b[\0"

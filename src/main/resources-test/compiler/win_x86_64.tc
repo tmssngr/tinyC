@@ -31,6 +31,9 @@ const CURSOR_LEFT = 0xE04B as i16
 const CURSOR_RIGHT = 0xE04D as i16
 const CURSOR_DOWN = 0xE050 as i16
 
+bool nonBlockingExtended = false
+u8 nonBlockingPrefix = 0
+
 i16 getChar() asm {
 	"push   rbx"
 	"sub    rsp, 20h" // 20h for calling _getch
@@ -48,6 +51,47 @@ i16 getChar() asm {
 	"add    rsp, 20h"
 	"pop    rbx"
 	"ret"
+}
+
+i16 getCharNonBlocking() {
+	while (true) {
+		i16 c = __getCharNonBlocking()
+		if c == -1 {
+			return 0
+		}
+		if nonBlockingExtended {
+			nonBlockingExtended = false
+			i16 prefix = nonBlockingPrefix as i16
+			if nonBlockingPrefix == 0 {
+				prefix = 0xFF00 as i16
+			}
+			else {
+				prefix = prefix << 8
+			}
+			return prefix | (c as i16)
+		}
+		if c == 0 || c == 0xE0 {
+			nonBlockingPrefix = c as u8
+			nonBlockingExtended = true
+			continue
+		}
+		return c
+	}
+}
+
+i16 __getCharNonBlocking() asm {
+	"sub    rsp, 28h"
+	"  call  [_kbhit]"
+	"  test  eax, eax"
+	"  jz    .no_key"
+	"  call  [_getch]"
+	"  movzx eax, al"
+	"  add   rsp, 28h"
+	"  ret"
+	".no_key:"
+	"  mov   rax, -1"
+	"  add   rsp, 28h"
+	"  ret"
 }
 
 void setCursor(i16 row, i16 column) asm {

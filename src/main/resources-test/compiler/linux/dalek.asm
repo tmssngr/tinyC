@@ -20,7 +20,7 @@ if_2_end:
         call _____getChar
         ; move c.2{r8}, c.2{r0}
         mov bx, ax
-        ; 37:3 if c == 27
+        ; 39:3 if c == 27
         ; branch c.2{r8} equals 27: if_3_then
         cmp bx, 27
         je if_3_then
@@ -29,7 +29,7 @@ if_2_end:
         jne while_1
         ; call c.3{r0} = _____getChar[] -> i16
         call _____getChar
-        ; 45:3 if c == 65
+        ; 47:3 if c == 65
         ; branch c.3{r0} equals 65: if_5_then
         cmp ax, 65
         je if_5_then
@@ -45,14 +45,14 @@ if_2_end:
 while_1:
         ; call c.1{r0} = _____getChar[] -> i16
         call _____getChar
-        ; 32:3 if c != 27
+        ; 34:3 if c != 27
         ; branch c.1{r0} equals 27: if_2_end
         cmp ax, 27
         je if_2_end
-        ; 33:11 return c
+        ; 35:11 return c
         jmp _getChar_ret
 if_3_then:
-        ; 38:11 return c
+        ; 40:11 return c
         ; move c.2{r0}, c.2{r8}
         mov ax, bx
         jmp _getChar_ret
@@ -300,7 +300,7 @@ _initRandom@i32:
         ; move t.1.1{r0}, salt{r1}
         mov eax, edi
         ; addrof a.2.1{r1}, __random__
-        lea rdi, [var_0]
+        lea rdi, [var_1]
         ; store [a.2.1{r1}], t.1.1{r0}
         mov [rdi], eax
         add rsp, 8
@@ -310,7 +310,7 @@ _initRandom@i32:
 _random:
         sub rsp, 8
         ; addrof a.5.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_1]
         ; load r.1{r0}, [a.5.1{r0}]
         mov eax, [rax]
         ; move t.6.1{r1}, r.1{r0}
@@ -346,7 +346,7 @@ _random:
         ; add t.11.1{r1}, t.13.1{r0}
         add edi, eax
         ; addrof a.14.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_1]
         ; store [a.14.1{r0}], t.11.1{r1}
         mov [rax], edi
         ; 16:9 return __random__
@@ -384,7 +384,7 @@ for_12_body:
         ; mul t.8.2{r3}, t.7.1{r2}
         imul  rdx, rsi
         ; addrof t.6.1{r2}, positions
-        lea rsi, [var_1]
+        lea rsi, [var_2]
         ; add t.6.2{r2}, t.8.2{r3}
         add rsi, rdx
         ; load t.5.1{r2}, [t.6.2{r2}]
@@ -398,7 +398,7 @@ for_12_body:
         add al, 1
 for_12:
         ; addrof a.2.1{r2}, dalekCount
-        lea rsi, [var_2]
+        lea rsi, [var_3]
         ; load t.3.1{r2}, [a.2.1{r2}]
         mov sil, [rsi]
         ; branch i.2{r0} lt t.3.1{r2}: for_12_body
@@ -789,7 +789,7 @@ _spawnDalek:
         push rbx
         push r12
         ; addrof a.5.1{r0}, playerPos
-        lea rax, [var_4]
+        lea rax, [var_5]
         ; load t.6.1{r1}, [a.5.1{r0}]
         mov di, [rax]
         ; call playerX.1{r0} = _posToX@i16[t.6.1{r1}] -> u8
@@ -797,7 +797,7 @@ _spawnDalek:
         ; move playerX.1{r8}, playerX.1{r0}
         mov bl, al
         ; addrof a.7.1{r0}, playerPos
-        lea rax, [var_4]
+        lea rax, [var_5]
         ; load t.8.1{r1}, [a.7.1{r0}]
         mov di, [rax]
         ; call playerY.1{r0} = _posToY@i16[t.8.1{r1}] -> u8
@@ -882,7 +882,7 @@ while_17:
         jmp if_18_end
 if_19_end:
         ; addrof a.14.1{r0}, dalekCount
-        lea rax, [var_2]
+        lea rax, [var_3]
         ; load t.15.1{r0}, [a.14.1{r0}]
         mov al, [rax]
         ; cast t.13.1{r0}(i64), t.15.1{r0}(u8)
@@ -892,7 +892,7 @@ if_19_end:
         ; mul t.16.2{r1}, t.13.1{r0}
         imul  rdi, rax
         ; addrof t.12.1{r0}, positions
-        lea rax, [var_1]
+        lea rax, [var_2]
         ; add t.12.2{r0}, t.16.2{r1}
         add rax, rdi
         ; addrof memVarAddr{r9}, pos.1
@@ -902,23 +902,23 @@ if_19_end:
         ; store [t.12.2{r0}], pos.1{r1}
         mov [rax], di
         ; addrof a.18.1{r0}, dalekCount
-        lea rax, [var_2]
+        lea rax, [var_3]
         ; load t.19.1{r0}, [a.18.1{r0}]
         mov al, [rax]
         ; add t.17.1{r0}, 1
         add al, 1
         ; addrof a.20.1{r2}, dalekCount
-        lea rsi, [var_2]
+        lea rsi, [var_3]
         ; store [a.20.1{r2}], t.17.1{r0}
         mov [rsi], al
         ; addrof a.22.1{r0}, daleksAlive
-        lea rax, [var_3]
+        lea rax, [var_4]
         ; load t.23.1{r0}, [a.22.1{r0}]
         mov al, [rax]
         ; add t.21.1{r0}, 1
         add al, 1
         ; addrof a.24.1{r2}, daleksAlive
-        lea rsi, [var_3]
+        lea rsi, [var_4]
         ; store [a.24.1{r2}], t.21.1{r0}
         mov [rsi], al
         ; 116:10 return pos
@@ -943,7 +943,7 @@ _movePlayer:
         push rbx
         push r12
         ; addrof a.4.1{r0}, playerPos
-        lea rax, [var_4]
+        lea rax, [var_5]
         ; load t.5.1{r2}, [a.4.1{r0}]
         mov si, [rax]
         ; const arg.0.0{r1}, 64
@@ -951,7 +951,7 @@ _movePlayer:
         ; call _drawObject@u8@i16[arg.0.0{r1}, t.5.1{r2}]
         call _drawObject@u8@i16
         ; addrof a.6.1{r0}, playerPos
-        lea rax, [var_4]
+        lea rax, [var_5]
         ; load t.7.1{r1}, [a.6.1{r0}]
         mov di, [rax]
         ; call _setCursor@i16[t.7.1{r1}]
@@ -994,7 +994,7 @@ if_25_end:
         cmp bx, 83
         je if_26_then
         ; addrof a.8.1{r0}, playerPos
-        lea rax, [var_4]
+        lea rax, [var_5]
         ; load pos.1{r0}, [a.8.1{r0}]
         mov ax, [rax]
         ; move pos.1{r1}, pos.1{r0}
@@ -1136,7 +1136,7 @@ while_44:
         mov bx, ax
         ; 160:5 if pos == playerPos
         ; addrof a.9.1{r0}, playerPos
-        lea rax, [var_4]
+        lea rax, [var_5]
         ; load t.10.1{r0}, [a.9.1{r0}]
         mov ax, [rax]
         ; branch pos.15{r8} equals t.10.1{r0}: while_44, if_45_end
@@ -1146,7 +1146,7 @@ while_44:
 if_43_end:
         ; 172:3 if pos == playerPos
         ; addrof a.12.1{r0}, playerPos
-        lea rax, [var_4]
+        lea rax, [var_5]
         ; load t.13.1{r0}, [a.12.1{r0}]
         mov ax, [rax]
         ; branch pos.13{r8} equals t.13.1{r0}: while_21
@@ -1178,7 +1178,7 @@ if_26_then:
         jmp _movePlayer_ret
 if_48_end:
         ; addrof a.15.1{r1}, playerPos
-        lea rdi, [var_4]
+        lea rdi, [var_5]
         ; load t.16.1{r2}, [a.15.1{r1}]
         mov si, [rdi]
         ; const arg.8.0{r1}, 32
@@ -1188,7 +1188,7 @@ if_48_end:
         ; move t.17.1{r0}, pos.13{r8}
         mov ax, bx
         ; addrof a.18.1{r1}, playerPos
-        lea rdi, [var_4]
+        lea rdi, [var_5]
         ; store [a.18.1{r1}], t.17.1{r0}
         mov [rdi], ax
         ; move pos.13{r2}, pos.13{r8}
@@ -1233,7 +1233,7 @@ for_49_body:
         ; mul t.10.2{r1}, t.9.1{r0}
         imul  rdi, rax
         ; addrof t.8.1{r0}, positions
-        lea rax, [var_1]
+        lea rax, [var_2]
         ; add t.8.2{r0}, t.10.2{r1}
         add rax, rdi
         ; load pos1.1{r0}, [t.8.2{r0}]
@@ -1252,7 +1252,7 @@ for_50_body:
         ; mul t.15.2{r3}, t.14.1{r2}
         imul  rdx, rsi
         ; addrof t.13.1{r2}, positions
-        lea rsi, [var_1]
+        lea rsi, [var_2]
         ; add t.13.2{r2}, t.15.2{r3}
         add rsi, rdx
         ; load pos2.1{r2}, [t.13.2{r2}]
@@ -1290,19 +1290,19 @@ if_51_end:
         ; mul t.20.2{r4}, t.19.1{r3}
         imul  rcx, rdx
         ; addrof t.18.1{r3}, positions
-        lea rdx, [var_1]
+        lea rdx, [var_2]
         ; add t.18.2{r3}, t.20.2{r4}
         add rdx, rcx
         ; store [t.18.2{r3}], pos1.5{r0}
         mov [rdx], ax
         ; addrof a.22.1{r3}, daleksAlive
-        lea rdx, [var_3]
+        lea rdx, [var_4]
         ; load t.23.1{r3}, [a.22.1{r3}]
         mov dl, [rdx]
         ; sub t.21.1{r3}, 1
         sub dl, 1
         ; addrof a.24.1{r4}, daleksAlive
-        lea rcx, [var_3]
+        lea rcx, [var_4]
         ; store [a.24.1{r4}], t.21.1{r3}
         mov [rcx], dl
 if_52_end:
@@ -1333,19 +1333,19 @@ if_53_then:
         ; mul t.28.2{r1}, t.27.1{r3}
         imul  rdi, rdx
         ; addrof t.26.1{r3}, positions
-        lea rdx, [var_1]
+        lea rdx, [var_2]
         ; add t.26.2{r3}, t.28.2{r1}
         add rdx, rdi
         ; store [t.26.2{r3}], pos2.3{r2}
         mov [rdx], si
         ; addrof a.30.1{r1}, daleksAlive
-        lea rdi, [var_3]
+        lea rdi, [var_4]
         ; load t.31.1{r1}, [a.30.1{r1}]
         mov dil, [rdi]
         ; sub t.29.1{r1}, 1
         sub dil, 1
         ; addrof a.32.1{r2}, daleksAlive
-        lea rsi, [var_3]
+        lea rsi, [var_4]
         ; store [a.32.1{r2}], t.29.1{r1}
         mov [rsi], dil
 if_53_end:
@@ -1355,7 +1355,7 @@ if_53_end:
         and si, 32767
         ; 210:4 if pos != playerPos
         ; addrof a.33.1{r1}, playerPos
-        lea rdi, [var_4]
+        lea rdi, [var_5]
         ; load t.34.1{r1}, [a.33.1{r1}]
         mov di, [rdi]
         ; branch pos.1{r2} notequals t.34.1{r1}: if_54_then
@@ -1386,7 +1386,7 @@ for_50_continue:
         add dil, 1
 for_50:
         ; addrof a.11.1{r2}, dalekCount
-        lea rsi, [var_2]
+        lea rsi, [var_3]
         ; load t.12.1{r2}, [a.11.1{r2}]
         mov sil, [rsi]
         ; branch j.2{r1} lt t.12.1{r2}: for_50_body
@@ -1400,7 +1400,7 @@ for_50:
         mov bl, al
 for_49:
         ; addrof a.6.1{r0}, dalekCount
-        lea rax, [var_2]
+        lea rax, [var_3]
         ; load t.7.1{r0}, [a.6.1{r0}]
         mov al, [rax]
         ; branch i.2{r8} lt t.7.1{r0}: for_49_body
@@ -1434,7 +1434,7 @@ for_55_body:
         ; mul t.6.2{r1}, t.5.1{r0}
         imul  rdi, rax
         ; addrof t.4.1{r0}, positions
-        lea rax, [var_1]
+        lea rax, [var_2]
         ; add t.4.2{r0}, t.6.2{r1}
         add rax, rdi
         ; load pos.1{r2}, [t.4.2{r0}]
@@ -1460,7 +1460,7 @@ for_55_continue:
         mov bl, al
 for_55:
         ; addrof a.2.1{r0}, dalekCount
-        lea rax, [var_2]
+        lea rax, [var_3]
         ; load t.3.1{r0}, [a.2.1{r0}]
         mov al, [rax]
         ; branch i.2{r8} lt t.3.1{r0}: for_55_body
@@ -1491,7 +1491,7 @@ _moveDaleks:
         ; call _hideAllDaleks[]
         call _hideAllDaleks
         ; addrof a.7.1{r0}, playerPos
-        lea rax, [var_4]
+        lea rax, [var_5]
         ; load t.8.1{r1}, [a.7.1{r0}]
         mov di, [rax]
         ; call playerX.1{r0} = _posToX@i16[t.8.1{r1}] -> u8
@@ -1499,7 +1499,7 @@ _moveDaleks:
         ; move playerX.1{r8}, playerX.1{r0}
         mov bl, al
         ; addrof a.9.1{r0}, playerPos
-        lea rax, [var_4]
+        lea rax, [var_5]
         ; load t.10.1{r1}, [a.9.1{r0}]
         mov di, [rax]
         ; call playerY.1{r0} = _posToY@i16[t.10.1{r1}] -> u8
@@ -1534,7 +1534,7 @@ for_57_body:
         ; mul t.15.2{r1}, t.14.1{r2}
         imul  rdi, rsi
         ; addrof t.13.1{r2}, positions
-        lea rsi, [var_1]
+        lea rsi, [var_2]
         ; add t.13.2{r2}, t.15.2{r1}
         add rsi, rdi
         ; load pos.1{r2}, [t.13.2{r2}]
@@ -1661,14 +1661,14 @@ if_61_end:
         ; mul t.19.2{r1}, t.18.1{r2}
         imul  rdi, rsi
         ; addrof t.17.1{r2}, positions
-        lea rsi, [var_1]
+        lea rsi, [var_2]
         ; add t.17.2{r2}, t.19.2{r1}
         add rsi, rdi
         ; store [t.17.2{r2}], pos.6{r0}
         mov [rsi], ax
         ; 258:3 if pos == playerPos
         ; addrof a.20.1{r1}, playerPos
-        lea rdi, [var_4]
+        lea rdi, [var_5]
         ; load t.21.1{r1}, [a.20.1{r1}]
         mov di, [rdi]
         ; branch pos.6{r0} equals t.21.1{r1}: if_63_then
@@ -1734,7 +1734,7 @@ for_57_continue:
         mov [r12], al
 for_57:
         ; addrof a.11.1{r0}, dalekCount
-        lea rax, [var_2]
+        lea rax, [var_3]
         ; load t.12.1{r0}, [a.11.1{r0}]
         mov al, [rax]
         ; branch i.2{r1} lt t.12.1{r0}: for_57_body
@@ -1752,7 +1752,7 @@ for_57:
         cmp al, 0
         je _moveDaleks_ret
         ; addrof a.23.1{r0}, daleksAlive
-        lea rax, [var_3]
+        lea rax, [var_4]
         ; load t.24.1{r0}, [a.23.1{r0}]
         mov al, [rax]
         ; gt t.22.3{r0}, t.24.1{r0}, 0
@@ -1777,7 +1777,7 @@ _printDaleksLeft:
         ; call _setCursor@i16@i16[arg.0.0{r1}, arg.0.1{r2}]
         call _setCursor@i16@i16
         ; addrof a.0.1{r0}, daleksAlive
-        lea rax, [var_3]
+        lea rax, [var_4]
         ; load t.1.1{r1}, [a.0.1{r0}]
         mov dil, [rax]
         ; call _printUint@u8[t.1.1{r1}]
@@ -1806,26 +1806,32 @@ _main:
         push r12
         ; begin initialize global variables
         ; const t.10.1{r0}, 0
-        mov eax, 0
-        ; addrof a.11.1{r1}, __random__
+        mov al, 0
+        ; addrof a.11.1{r1}, nonBlockingEscapeState
         lea rdi, [var_0]
         ; store [a.11.1{r1}], t.10.1{r0}
-        mov [rdi], eax
-        ; const t.12.1{r0}, 0
-        mov al, 0
-        ; addrof a.13.1{r1}, dalekCount
-        lea rdi, [var_2]
-        ; store [a.13.1{r1}], t.12.1{r0}
         mov [rdi], al
-        ; addrof a.15.1{r1}, daleksAlive
+        ; const t.12.1{r0}, 0
+        mov eax, 0
+        ; addrof a.13.1{r1}, __random__
+        lea rdi, [var_1]
+        ; store [a.13.1{r1}], t.12.1{r0}
+        mov [rdi], eax
+        ; const t.14.1{r0}, 0
+        mov al, 0
+        ; addrof a.15.1{r1}, dalekCount
         lea rdi, [var_3]
         ; store [a.15.1{r1}], t.14.1{r0}
         mov [rdi], al
-        ; const t.16.1{r0}, 0
-        mov ax, 0
-        ; addrof a.17.1{r1}, playerPos
+        ; addrof a.17.1{r1}, daleksAlive
         lea rdi, [var_4]
         ; store [a.17.1{r1}], t.16.1{r0}
+        mov [rdi], al
+        ; const t.18.1{r0}, 0
+        mov ax, 0
+        ; addrof a.19.1{r1}, playerPos
+        lea rdi, [var_5]
+        ; store [a.19.1{r1}], t.18.1{r0}
         mov [rdi], ax
         ; end initialize global variables
         ; const arg.0.0{r1}, 7439742
@@ -1836,9 +1842,9 @@ _main:
         mov dil, 12
         ; call _printChar@u8[arg.1.0{r1}]
         call _printChar@u8
-        ; const t.18.1{r1}, [string-1]
+        ; const t.20.1{r1}, [string-1]
         lea rdi, [string_1]
-        ; call _printString@@u8[t.18.1{r1}]
+        ; call _printString@@u8[t.20.1{r1}]
         call _printString@@u8
         ; const left.1{r8}, 35
         mov bx, 35
@@ -1848,9 +1854,9 @@ _main:
         mov di, 2
         ; call _setCursor@i16@i16[arg.3.0{r1}, left.1{r2}]
         call _setCursor@i16@i16
-        ; const t.19.1{r1}, [string-2]
+        ; const t.21.1{r1}, [string-2]
         lea rdi, [string_2]
-        ; call _printString@@u8[t.19.1{r1}]
+        ; call _printString@@u8[t.21.1{r1}]
         call _printString@@u8
         ; move left.1{r2}, left.1{r8}
         mov si, bx
@@ -1858,9 +1864,9 @@ _main:
         mov di, 3
         ; call _setCursor@i16@i16[arg.5.0{r1}, left.1{r2}]
         call _setCursor@i16@i16
-        ; const t.20.1{r1}, [string-3]
+        ; const t.22.1{r1}, [string-3]
         lea rdi, [string_3]
-        ; call _printString@@u8[t.20.1{r1}]
+        ; call _printString@@u8[t.22.1{r1}]
         call _printString@@u8
         ; move left.1{r2}, left.1{r8}
         mov si, bx
@@ -1868,9 +1874,9 @@ _main:
         mov di, 4
         ; call _setCursor@i16@i16[arg.7.0{r1}, left.1{r2}]
         call _setCursor@i16@i16
-        ; const t.21.1{r1}, [string-4]
+        ; const t.23.1{r1}, [string-4]
         lea rdi, [string_4]
-        ; call _printString@@u8[t.21.1{r1}]
+        ; call _printString@@u8[t.23.1{r1}]
         call _printString@@u8
         ; move left.1{r2}, left.1{r8}
         mov si, bx
@@ -1878,9 +1884,9 @@ _main:
         mov di, 6
         ; call _setCursor@i16@i16[arg.9.0{r1}, left.1{r2}]
         call _setCursor@i16@i16
-        ; const t.22.1{r1}, [string-5]
+        ; const t.24.1{r1}, [string-5]
         lea rdi, [string_5]
-        ; call _printString@@u8[t.22.1{r1}]
+        ; call _printString@@u8[t.24.1{r1}]
         call _printString@@u8
         ; move left.1{r2}, left.1{r8}
         mov si, bx
@@ -1888,9 +1894,9 @@ _main:
         mov di, 7
         ; call _setCursor@i16@i16[arg.11.0{r1}, left.1{r2}]
         call _setCursor@i16@i16
-        ; const t.23.1{r1}, [string-6]
+        ; const t.25.1{r1}, [string-6]
         lea rdi, [string_6]
-        ; call _printString@@u8[t.23.1{r1}]
+        ; call _printString@@u8[t.25.1{r1}]
         call _printString@@u8
         ; const initialDalekCount.1{r0}, 8
         mov al, 8
@@ -1926,29 +1932,29 @@ for_67:
         jmp for_67_body
 if_69_end:
         ; 316:4 if !_moveDaleks([])
-        ; call t.31.1{r0} = _moveDaleks[] -> bool
+        ; call t.33.1{r0} = _moveDaleks[] -> bool
         call _moveDaleks
-        ; branch t.31.1{r0} equals 0: while_68_break, while_68
+        ; branch t.33.1{r0} equals 0: while_68_break, while_68
         cmp al, 0
         je while_68_break
 while_68:
         ; call _printDaleksLeft[]
         call _printDaleksLeft
         ; 312:4 if !_movePlayer([])
-        ; call t.30.1{r0} = _movePlayer[] -> bool
+        ; call t.32.1{r0} = _movePlayer[] -> bool
         call _movePlayer
-        ; branch t.30.1{r0} notequals 0: if_69_end, while_68_break
+        ; branch t.32.1{r0} notequals 0: if_69_end, while_68_break
         cmp al, 0
         jne if_69_end
 while_68_break:
         ; call _printDaleksLeft[]
         call _printDaleksLeft
         ; 323:3 if daleksAlive > 0
-        ; addrof a.32.1{r0}, daleksAlive
-        lea rax, [var_3]
-        ; load t.33.1{r0}, [a.32.1{r0}]
+        ; addrof a.34.1{r0}, daleksAlive
+        lea rax, [var_4]
+        ; load t.35.1{r0}, [a.34.1{r0}]
         mov al, [rax]
-        ; branch t.33.1{r0} gt 0: if_71_then
+        ; branch t.35.1{r0} gt 0: if_71_then
         cmp al, 0
         ja if_71_then
         ; const top.1{r0}, 7
@@ -1979,25 +1985,25 @@ while_68_break:
         add al, 2
         ; move left.3{r1}, left.3{r0}
         mov dil, al
-        ; cast t.40.1{r2}(i16), top.2{r0}(u8)
+        ; cast t.42.1{r2}(i16), top.2{r0}(u8)
         movzx si, al
         ; addrof memVarAddr{r9}, top.2
         lea r12, [rsp+35]
         ; store [memVarAddr{r9}], top.2{r0}
         mov [r12], al
-        ; move t.41.1{r0}, t.41.1{r2}
+        ; move t.43.1{r0}, t.43.1{r2}
         mov ax, si
         ; addrof memVarAddr{r9}, left.3
         lea r12, [rsp+36]
         ; store [memVarAddr{r9}], left.3{r1}
         mov [r12], dil
-        ; move t.40.1{r1}, t.40.1{r2}
+        ; move t.42.1{r1}, t.42.1{r2}
         mov di, si
-        ; call _setCursor@i16@i16[t.40.1{r1}, t.41.1{r2}]
+        ; call _setCursor@i16@i16[t.42.1{r1}, t.43.1{r2}]
         call _setCursor@i16@i16
-        ; const t.42.1{r1}, [string-9]
+        ; const t.44.1{r1}, [string-9]
         lea rdi, [string_9]
-        ; call _printString@@u8[t.42.1{r1}]
+        ; call _printString@@u8[t.44.1{r1}]
         call _printString@@u8
         ; addrof memVarAddr{r9}, top.2
         lea r12, [rsp+35]
@@ -2011,17 +2017,17 @@ while_68_break:
         mov dil, [r12]
         ; add left.4{r1}, 6
         add dil, 6
-        ; cast t.43.1{r0}(i16), top.3{r0}(u8)
+        ; cast t.45.1{r0}(i16), top.3{r0}(u8)
         movzx ax, al
-        ; cast t.44.1{r2}(i16), left.4{r1}(u8)
+        ; cast t.46.1{r2}(i16), left.4{r1}(u8)
         movzx si, dil
-        ; move t.43.1{r1}, t.43.1{r0}
+        ; move t.45.1{r1}, t.45.1{r0}
         mov di, ax
-        ; call _setCursor@i16@i16[t.43.1{r1}, t.44.1{r2}]
+        ; call _setCursor@i16@i16[t.45.1{r1}, t.46.1{r2}]
         call _setCursor@i16@i16
-        ; const t.45.1{r1}, [string-8]
+        ; const t.47.1{r1}, [string-8]
         lea rdi, [string_8]
-        ; call _printString@@u8[t.45.1{r1}]
+        ; call _printString@@u8[t.47.1{r1}]
         call _printString@@u8
         ; call key.1{r0} = _getChar[] -> i16
         call _getChar
@@ -2057,19 +2063,19 @@ if_71_then:
         mov al, dil
         ; add left.6{r0}, 2
         add al, 2
-        ; cast t.34.1{r1}(i16), top.5{r8}(u8)
+        ; cast t.36.1{r1}(i16), top.5{r8}(u8)
         movzx di, bl
-        ; cast t.35.1{r2}(i16), left.6{r0}(u8)
+        ; cast t.37.1{r2}(i16), left.6{r0}(u8)
         movzx si, al
         ; addrof memVarAddr{r9}, left.6
         lea r12, [rsp+38]
         ; store [memVarAddr{r9}], left.6{r0}
         mov [r12], al
-        ; call _setCursor@i16@i16[t.34.1{r1}, t.35.1{r2}]
+        ; call _setCursor@i16@i16[t.36.1{r1}, t.37.1{r2}]
         call _setCursor@i16@i16
-        ; const t.36.1{r1}, [string-7]
+        ; const t.38.1{r1}, [string-7]
         lea rdi, [string_7]
-        ; call _printString@@u8[t.36.1{r1}]
+        ; call _printString@@u8[t.38.1{r1}]
         call _printString@@u8
         ; move top.6{r0}, top.5{r8}
         mov al, bl
@@ -2079,17 +2085,17 @@ if_71_then:
         mov dil, [r12]
         ; add left.7{r1}, 3
         add dil, 3
-        ; cast t.37.1{r0}(i16), top.6{r0}(u8)
+        ; cast t.39.1{r0}(i16), top.6{r0}(u8)
         movzx ax, al
-        ; cast t.38.1{r2}(i16), left.7{r1}(u8)
+        ; cast t.40.1{r2}(i16), left.7{r1}(u8)
         movzx si, dil
-        ; move t.37.1{r1}, t.37.1{r0}
+        ; move t.39.1{r1}, t.39.1{r0}
         mov di, ax
-        ; call _setCursor@i16@i16[t.37.1{r1}, t.38.1{r2}]
+        ; call _setCursor@i16@i16[t.39.1{r1}, t.40.1{r2}]
         call _setCursor@i16@i16
-        ; const t.39.1{r1}, [string-8]
+        ; const t.41.1{r1}, [string-8]
         lea rdi, [string_8]
-        ; call _printString@@u8[t.39.1{r1}]
+        ; call _printString@@u8[t.41.1{r1}]
         call _printString@@u8
         ; call key.2{r0} = _getChar[] -> i16
         call _getChar
@@ -2126,21 +2132,21 @@ if_74_then:
 while_66:
         ; call _drawOutline[]
         call _drawOutline
-        ; call t.24.1{r0} = _randomPos[] -> i16
+        ; call t.26.1{r0} = _randomPos[] -> i16
         call _randomPos
-        ; addrof a.25.1{r1}, playerPos
-        lea rdi, [var_4]
-        ; store [a.25.1{r1}], t.24.1{r0}
-        mov [rdi], ax
-        ; const t.26.1{r0}, 0
-        mov al, 0
-        ; addrof a.27.1{r1}, dalekCount
-        lea rdi, [var_2]
+        ; addrof a.27.1{r1}, playerPos
+        lea rdi, [var_5]
         ; store [a.27.1{r1}], t.26.1{r0}
-        mov [rdi], al
-        ; addrof a.29.1{r1}, daleksAlive
+        mov [rdi], ax
+        ; const t.28.1{r0}, 0
+        mov al, 0
+        ; addrof a.29.1{r1}, dalekCount
         lea rdi, [var_3]
         ; store [a.29.1{r1}], t.28.1{r0}
+        mov [rdi], al
+        ; addrof a.31.1{r1}, daleksAlive
+        lea rdi, [var_4]
+        ; store [a.31.1{r1}], t.30.1{r0}
         mov [rdi], al
         ; move i.1{r0}, initialDalekCount.2{r8}
         mov al, bl
@@ -2205,16 +2211,18 @@ _____getChar:
         ret
 
 segment readable writable
-        ; variable 0: __random__ (i32/4)
-        var_0 rb 4
-        ; variable 1: positions[] (i16*/80)
-        var_1 rb 80
-        ; variable 2: dalekCount (u8/1)
-        var_2 rb 1
-        ; variable 3: daleksAlive (u8/1)
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
+        ; variable 1: __random__ (i32/4)
+        var_1 rb 4
+        ; variable 2: positions[] (i16*/80)
+        var_2 rb 80
+        ; variable 3: dalekCount (u8/1)
         var_3 rb 1
-        ; variable 4: playerPos (i16/2)
-        var_4 rb 2
+        ; variable 4: daleksAlive (u8/1)
+        var_4 rb 1
+        ; variable 5: playerPos (i16/2)
+        var_5 rb 2
 
 segment readable
         string_0 db 0x1b, '[', 0x00

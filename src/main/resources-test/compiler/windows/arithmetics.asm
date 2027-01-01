@@ -177,6 +177,20 @@ _main:
         ; save clobbered non-volatile registers
         push rbx
         sub rsp, 32
+        ; begin initialize global variables
+        ; const t.5.1{r0}, 0
+        mov al, 0
+        ; addrof a.6.1{r1}, nonBlockingExtended
+        lea rcx, [var_0]
+        ; store [a.6.1{r1}], t.5.1{r0}
+        mov [rcx], al
+        ; const t.7.1{r0}, 0
+        mov al, 0
+        ; addrof a.8.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.8.1{r1}], t.7.1{r0}
+        mov [rcx], al
+        ; end initialize global variables
         ; const foo.1{r0}, 22
         mov ax, 22
         ; move bar.1{r1}, foo.1{r0}
@@ -187,9 +201,9 @@ _main:
         imul  rcx, rax
         ; const foo.2{r0}, 1
         mov ax, 1
-        ; add t.5.1{r1}, foo.2{r0}
+        ; add t.9.1{r1}, foo.2{r0}
         add cx, ax
-        ; call _printIntLf@i16[t.5.1{r1}]
+        ; call _printIntLf@i16[t.9.1{r1}]
         call _printIntLf@i16
         ; const foo.3{r1}, 21
         mov cx, 21
@@ -203,36 +217,36 @@ _main:
         mov bx, 1000
         ; const b.1{r1}, 10
         mov cx, 10
-        ; move t.6.1{r3}, a.1{r6}
+        ; move t.10.1{r3}, a.1{r6}
         mov r8w, bx
-        ; move t.6.1{r0}, t.6.1{r3}
+        ; move t.10.1{r0}, t.10.1{r3}
         mov ax, r8w
-        ; div t.6.1{r0}, b.1{r1}
+        ; div t.10.1{r0}, b.1{r1}
         movsx rax, ax
         movsx rcx, cx
         cqo
         idiv rcx
-        ; move t.6.1{r3}, t.6.1{r0}
+        ; move t.10.1{r3}, t.10.1{r0}
         mov r8w, ax
-        ; move t.6.1{r1}, t.6.1{r3}
+        ; move t.10.1{r1}, t.10.1{r3}
         mov cx, r8w
-        ; call _printIntLf@i16[t.6.1{r1}]
+        ; call _printIntLf@i16[t.10.1{r1}]
         call _printIntLf@i16
-        ; move t.7.1{r1}, a.1{r6}
+        ; move t.11.1{r1}, a.1{r6}
         mov cx, bx
-        ; and t.7.1{r1}, 255
+        ; and t.11.1{r1}, 255
         and cx, 255
-        ; call _printIntLf@i16[t.7.1{r1}]
+        ; call _printIntLf@i16[t.11.1{r1}]
         call _printIntLf@i16
         ; const a.2{r0}, 10
         mov ax, 10
         ; const b.2{r1}, 1
         mov cx, 1
-        ; shiftright t.8.1{r0}, b.2{r1}
+        ; shiftright t.12.1{r0}, b.2{r1}
         sar ax, cl
-        ; move t.8.1{r1}, t.8.1{r0}
+        ; move t.12.1{r1}, t.12.1{r0}
         mov cx, ax
-        ; call _printIntLf@i16[t.8.1{r1}]
+        ; call _printIntLf@i16[t.12.1{r1}]
         call _printIntLf@i16
         ; const a.3{r0}, 9
         mov ax, 9
@@ -240,21 +254,21 @@ _main:
         mov bx, 2
         ; move b.3{r1}, b.3{r6}
         mov cx, bx
-        ; shiftright t.9.1{r0}, b.3{r1}
+        ; shiftright t.13.1{r0}, b.3{r1}
         sar ax, cl
-        ; move t.9.1{r1}, t.9.1{r0}
+        ; move t.13.1{r1}, t.13.1{r0}
         mov cx, ax
-        ; call _printIntLf@i16[t.9.1{r1}]
+        ; call _printIntLf@i16[t.13.1{r1}]
         call _printIntLf@i16
         ; const a.4{r0}, 1
         mov ax, 1
         ; move b.3{r1}, b.3{r6}
         mov cx, bx
-        ; shiftleft t.10.1{r0}, b.3{r1}
+        ; shiftleft t.14.1{r0}, b.3{r1}
         sal ax, cl
-        ; move t.10.1{r1}, t.10.1{r0}
+        ; move t.14.1{r1}, t.14.1{r0}
         mov cx, ax
-        ; call _printIntLf@i16[t.10.1{r1}]
+        ; call _printIntLf@i16[t.14.1{r1}]
         call _printIntLf@i16
         add rsp, 32
         ; restore clobbered non-volatile registers
@@ -302,6 +316,10 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
 
 section '.idata' import data readable writeable
 
@@ -316,4 +334,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

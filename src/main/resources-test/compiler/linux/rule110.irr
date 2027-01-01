@@ -67,57 +67,59 @@ for_2:
 	call _printString@@u8[t.4.1{r1}]
 
 _main:
-	const i.1{r0}, 0
+	const t.4.1{r0}, 0
+	addrof a.5.1{r1}, nonBlockingEscapeState
+	store [a.5.1{r1}], t.4.1{r0}
 	jump for_4
 for_4_body:
-	const t.4.1{r1}, 0
-	cast t.6.1{r2}(i64), i.2{r0}(u8)
-	addrof t.5.1{r3}, board
-	add t.5.2{r3}, t.6.1{r2}
-	store [t.5.2{r3}], t.4.1{r1}
+	const t.6.1{r1}, 0
+	cast t.8.1{r2}(i64), i.2{r0}(u8)
+	addrof t.7.1{r3}, board
+	add t.7.2{r3}, t.8.1{r2}
+	store [t.7.2{r3}], t.6.1{r1}
 	add i.5{r0}, 1
 for_4:
 	branch i.2{r0} lt 30: for_4_body
-	const t.7.1{r0}, 1
-	const t.9.1{r1}, 29
-	addrof t.8.1{r2}, board
-	add t.8.2{r2}, t.9.1{r1}
-	store [t.8.2{r2}], t.7.1{r0}
+	const t.9.1{r0}, 1
+	const t.11.1{r1}, 29
+	addrof t.10.1{r2}, board
+	add t.10.2{r2}, t.11.1{r1}
+	store [t.10.2{r2}], t.9.1{r0}
 	call _printBoard[]
 	const i.3{r0}, 0
 	move i.4{r8}, i.3{r0}
 	jump for_5
 for_5_body:
-	const t.13.1{r0}, 0
-	addrof t.12.1{r1}, board
-	add t.12.2{r1}, t.13.1{r0}
-	load t.11.1{r0}, [t.12.2{r1}]
-	shiftleft t.10.1{r0}, 1
-	const t.16.1{r1}, 1
-	addrof t.15.1{r2}, board
-	add t.15.2{r2}, t.16.1{r1}
-	load t.14.1{r1}, [t.15.2{r2}]
-	or pattern.1{r0}, t.14.1{r1}
+	const t.15.1{r0}, 0
+	addrof t.14.1{r1}, board
+	add t.14.2{r1}, t.15.1{r0}
+	load t.13.1{r0}, [t.14.2{r1}]
+	shiftleft t.12.1{r0}, 1
+	const t.18.1{r1}, 1
+	addrof t.17.1{r2}, board
+	add t.17.2{r2}, t.18.1{r1}
+	load t.16.1{r1}, [t.17.2{r2}]
+	or pattern.1{r0}, t.16.1{r1}
 	const j.1{r1}, 1
 	jump for_6
 for_6_body:
-	shiftleft t.18.1{r0}, 1
-	and t.17.1{r0}, 7
-	move t.22.1{r2}, j.2{r1}
-	add t.22.1{r2}, 1
-	cast t.21.1{r2}(i64), t.22.1{r2}(u8)
-	addrof t.20.1{r3}, board
-	add t.20.2{r3}, t.21.1{r2}
-	load t.19.1{r2}, [t.20.2{r3}]
-	or pattern.3{r0}, t.19.1{r2}
-	const t.25.1{r2}, 110
+	shiftleft t.20.1{r0}, 1
+	and t.19.1{r0}, 7
+	move t.24.1{r2}, j.2{r1}
+	add t.24.1{r2}, 1
+	cast t.23.1{r2}(i64), t.24.1{r2}(u8)
+	addrof t.22.1{r3}, board
+	add t.22.2{r3}, t.23.1{r2}
+	load t.21.1{r2}, [t.22.2{r3}]
+	or pattern.3{r0}, t.21.1{r2}
+	const t.27.1{r2}, 110
 	move pattern.3{r4}, pattern.3{r0}
-	shiftright t.24.1{r2}, pattern.3{r4}
-	and t.23.1{r2}, 1
-	cast t.27.1{r3}(i64), j.2{r1}(u8)
-	addrof t.26.1{r4}, board
-	add t.26.2{r4}, t.27.1{r3}
-	store [t.26.2{r4}], t.23.1{r2}
+	shiftright t.26.1{r2}, pattern.3{r4}
+	and t.25.1{r2}, 1
+	cast t.29.1{r3}(i64), j.2{r1}(u8)
+	addrof t.28.1{r4}, board
+	add t.28.2{r4}, t.29.1{r3}
+	store [t.28.2{r4}], t.25.1{r2}
 	add j.3{r1}, 1
 for_6:
 	branch j.2{r1} lt 29: for_6_body
@@ -137,7 +139,8 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: board[] (u8*/30)
+	0: nonBlockingEscapeState (u8/1)
+	1: board[] (u8*/30)
 
 String literals
 	string lit 1 "|\n\0"

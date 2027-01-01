@@ -814,9 +814,23 @@ _main:
         push rbx
         push r12
         sub rsp, 32
-        ; const t.9.1{r1}, [string-7]
+        ; begin initialize global variables
+        ; const t.9.1{r0}, 0
+        mov al, 0
+        ; addrof a.10.1{r1}, nonBlockingExtended
+        lea rcx, [var_0]
+        ; store [a.10.1{r1}], t.9.1{r0}
+        mov [rcx], al
+        ; const t.11.1{r0}, 0
+        mov al, 0
+        ; addrof a.12.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.12.1{r1}], t.11.1{r0}
+        mov [rcx], al
+        ; end initialize global variables
+        ; const t.13.1{r1}, [string-7]
         lea rcx, [string_7]
-        ; call _printString@@u8[t.9.1{r1}]
+        ; call _printString@@u8[t.13.1{r1}]
         call _printString@@u8
         ; const a.1{r6}, 0
         mov bx, 0
@@ -850,113 +864,113 @@ _main:
         lea r12, [rsp+55]
         ; store [memVarAddr{r7}], f.1{r0}
         mov [r12], al
-        ; move t.10.1{r1}, a.1{r6}
+        ; move t.14.1{r1}, a.1{r6}
         mov cx, bx
-        ; and t.10.1{r1}, a.1{r6}
+        ; and t.14.1{r1}, a.1{r6}
         and cx, bx
-        ; call _printIntLf@i16[t.10.1{r1}]
+        ; call _printIntLf@i16[t.14.1{r1}]
         call _printIntLf@i16
-        ; move t.11.1{r1}, a.1{r6}
+        ; move t.15.1{r1}, a.1{r6}
         mov cx, bx
         ; addrof memVarAddr{r7}, b.1
         lea r12, [rsp+48]
         ; load b.1{r0}, [memVarAddr{r7}]
         mov ax, [r12]
-        ; and t.11.1{r1}, b.1{r0}
+        ; and t.15.1{r1}, b.1{r0}
         and cx, ax
-        ; call _printIntLf@i16[t.11.1{r1}]
-        call _printIntLf@i16
-        ; load b.1{r0}, [memVarAddr{r7}]
-        mov ax, [r12]
-        ; move t.12.1{r1}, b.1{r0}
-        mov cx, ax
-        ; and t.12.1{r1}, a.1{r6}
-        and cx, bx
-        ; call _printIntLf@i16[t.12.1{r1}]
-        call _printIntLf@i16
-        ; load b.1{r0}, [memVarAddr{r7}]
-        mov ax, [r12]
-        ; move t.13.1{r1}, b.1{r0}
-        mov cx, ax
-        ; and t.13.1{r1}, b.1{r0}
-        and cx, ax
-        ; call _printIntLf@i16[t.13.1{r1}]
-        call _printIntLf@i16
-        ; const t.14.1{r1}, [string-8]
-        lea rcx, [string_8]
-        ; call _printString@@u8[t.14.1{r1}]
-        call _printString@@u8
-        ; move t.15.1{r1}, a.1{r6}
-        mov cx, bx
-        ; or t.15.1{r1}, a.1{r6}
-        or cx, bx
         ; call _printIntLf@i16[t.15.1{r1}]
         call _printIntLf@i16
-        ; move t.16.1{r1}, a.1{r6}
-        mov cx, bx
         ; load b.1{r0}, [memVarAddr{r7}]
         mov ax, [r12]
-        ; or t.16.1{r1}, b.1{r0}
-        or cx, ax
+        ; move t.16.1{r1}, b.1{r0}
+        mov cx, ax
+        ; and t.16.1{r1}, a.1{r6}
+        and cx, bx
         ; call _printIntLf@i16[t.16.1{r1}]
         call _printIntLf@i16
         ; load b.1{r0}, [memVarAddr{r7}]
         mov ax, [r12]
         ; move t.17.1{r1}, b.1{r0}
         mov cx, ax
-        ; or t.17.1{r1}, a.1{r6}
-        or cx, bx
+        ; and t.17.1{r1}, b.1{r0}
+        and cx, ax
         ; call _printIntLf@i16[t.17.1{r1}]
+        call _printIntLf@i16
+        ; const t.18.1{r1}, [string-8]
+        lea rcx, [string_8]
+        ; call _printString@@u8[t.18.1{r1}]
+        call _printString@@u8
+        ; move t.19.1{r1}, a.1{r6}
+        mov cx, bx
+        ; or t.19.1{r1}, a.1{r6}
+        or cx, bx
+        ; call _printIntLf@i16[t.19.1{r1}]
+        call _printIntLf@i16
+        ; move t.20.1{r1}, a.1{r6}
+        mov cx, bx
+        ; load b.1{r0}, [memVarAddr{r7}]
+        mov ax, [r12]
+        ; or t.20.1{r1}, b.1{r0}
+        or cx, ax
+        ; call _printIntLf@i16[t.20.1{r1}]
         call _printIntLf@i16
         ; load b.1{r0}, [memVarAddr{r7}]
         mov ax, [r12]
-        ; move t.18.1{r1}, b.1{r0}
+        ; move t.21.1{r1}, b.1{r0}
         mov cx, ax
-        ; or t.18.1{r1}, b.1{r0}
+        ; or t.21.1{r1}, a.1{r6}
+        or cx, bx
+        ; call _printIntLf@i16[t.21.1{r1}]
+        call _printIntLf@i16
+        ; load b.1{r0}, [memVarAddr{r7}]
+        mov ax, [r12]
+        ; move t.22.1{r1}, b.1{r0}
+        mov cx, ax
+        ; or t.22.1{r1}, b.1{r0}
         or cx, ax
-        ; call _printIntLf@i16[t.18.1{r1}]
+        ; call _printIntLf@i16[t.22.1{r1}]
         call _printIntLf@i16
-        ; const t.19.1{r1}, [string-9]
+        ; const t.23.1{r1}, [string-9]
         lea rcx, [string_9]
-        ; call _printString@@u8[t.19.1{r1}]
+        ; call _printString@@u8[t.23.1{r1}]
         call _printString@@u8
-        ; move t.20.1{r1}, a.1{r6}
+        ; move t.24.1{r1}, a.1{r6}
         mov cx, bx
-        ; xor t.20.1{r1}, a.1{r6}
+        ; xor t.24.1{r1}, a.1{r6}
         xor cx, bx
-        ; call _printIntLf@i16[t.20.1{r1}]
+        ; call _printIntLf@i16[t.24.1{r1}]
         call _printIntLf@i16
-        ; move t.21.1{r1}, a.1{r6}
+        ; move t.25.1{r1}, a.1{r6}
         mov cx, bx
         ; addrof memVarAddr{r7}, c.1
         lea r12, [rsp+50]
         ; load c.1{r0}, [memVarAddr{r7}]
         mov ax, [r12]
-        ; xor t.21.1{r1}, c.1{r0}
+        ; xor t.25.1{r1}, c.1{r0}
         xor cx, ax
-        ; call _printIntLf@i16[t.21.1{r1}]
+        ; call _printIntLf@i16[t.25.1{r1}]
         call _printIntLf@i16
         ; addrof memVarAddr{r7}, b.1
         lea r12, [rsp+48]
         ; load b.1{r0}, [memVarAddr{r7}]
         mov ax, [r12]
-        ; move t.22.1{r1}, b.1{r0}
+        ; move t.26.1{r1}, b.1{r0}
         mov cx, ax
-        ; xor t.22.1{r1}, a.1{r6}
+        ; xor t.26.1{r1}, a.1{r6}
         xor cx, bx
-        ; call _printIntLf@i16[t.22.1{r1}]
+        ; call _printIntLf@i16[t.26.1{r1}]
         call _printIntLf@i16
         ; load b.1{r6}, [memVarAddr{r7}]
         mov bx, [r12]
-        ; move t.23.1{r1}, b.1{r6}
+        ; move t.27.1{r1}, b.1{r6}
         mov cx, bx
         ; addrof memVarAddr{r7}, c.1
         lea r12, [rsp+50]
         ; load c.1{r0}, [memVarAddr{r7}]
         mov ax, [r12]
-        ; xor t.23.1{r1}, c.1{r0}
+        ; xor t.27.1{r1}, c.1{r0}
         xor cx, ax
-        ; call _printIntLf@i16[t.23.1{r1}]
+        ; call _printIntLf@i16[t.27.1{r1}]
         call _printIntLf@i16
         ; call _logicNot[]
         call _logicNot
@@ -965,24 +979,24 @@ _main:
         ; call _logicOr[]
         call _logicOr
         ; 82:2 if !_getTrue([]) && _getTrue([]) || !_getFalse([]) && _getFalse([])
-        ; call t.24.1{r0} = _getTrue[] -> bool
+        ; call t.28.1{r0} = _getTrue[] -> bool
         call _getTrue
-        ; branch t.24.1{r0} equals 0: if_44_then
+        ; branch t.28.1{r0} equals 0: if_44_then
         cmp al, 0
         je if_44_then
-        ; call t.25.1{r0} = _getTrue[] -> bool
+        ; call t.29.1{r0} = _getTrue[] -> bool
         call _getTrue
-        ; branch t.25.1{r0} equals 0: if_44_then
+        ; branch t.29.1{r0} equals 0: if_44_then
         cmp al, 0
         je if_44_then
-        ; call t.26.1{r0} = _getFalse[] -> bool
+        ; call t.30.1{r0} = _getFalse[] -> bool
         call _getFalse
-        ; branch t.26.1{r0} equals 0: if_44_then
+        ; branch t.30.1{r0} equals 0: if_44_then
         cmp al, 0
         je if_44_then
-        ; call t.27.1{r0} = _getFalse[] -> bool
+        ; call t.31.1{r0} = _getFalse[] -> bool
         call _getFalse
-        ; branch t.27.1{r0} equals 0: if_44_then
+        ; branch t.31.1{r0} equals 0: if_44_then
         cmp al, 0
         je if_44_then
         ; call _printError[]
@@ -998,15 +1012,15 @@ if_44_end:
         lea r12, [rsp+54]
         ; load t.1{r0}, [memVarAddr{r7}]
         mov al, [r12]
-        ; move t.29.1{r1}, t.1{r0}
+        ; move t.33.1{r1}, t.1{r0}
         mov cl, al
-        ; notlog t.28.1{r0}, t.29.2{r0}
+        ; notlog t.32.1{r0}, t.33.2{r0}
         or al, al
         sete al
-        ; branch t.28.1{r0} equals 0: or_2nd_48
+        ; branch t.32.1{r0} equals 0: or_2nd_48
         cmp al, 0
         je or_2nd_48
-        ; move t.28.2{r1}, t.28.1{r0}
+        ; move t.32.2{r1}, t.32.1{r0}
         mov cl, al
         jmp or_next_48
 or_2nd_48:
@@ -1015,17 +1029,17 @@ or_2nd_48:
         lea r12, [rsp+55]
         ; load f.1{r0}, [memVarAddr{r7}]
         mov al, [r12]
-        ; notlog t.28.3{r0}, t.30.2{r0}
+        ; notlog t.32.3{r0}, t.34.2{r0}
         or al, al
         sete al
-        ; move t.28.2{r1}, t.28.3{r0}
+        ; move t.32.2{r1}, t.32.3{r0}
         mov cl, al
 or_next_48:
-        ; call _printIntLf@bool[t.28.2{r1}]
+        ; call _printIntLf@bool[t.32.2{r1}]
         call _printIntLf@bool
-        ; const t.31.1{r1}, [string-10]
+        ; const t.35.1{r1}, [string-10]
         lea rcx, [string_10]
-        ; call _printString@@u8[t.31.1{r1}]
+        ; call _printString@@u8[t.35.1{r1}]
         call _printString@@u8
         ; const b10.1{r0}, 10
         mov al, 10
@@ -1033,83 +1047,83 @@ or_next_48:
         mov cl, 6
         ; const b1.1{r2}, 1
         mov dl, 1
-        ; and t.33.1{r0}, b6.1{r1}
+        ; and t.37.1{r0}, b6.1{r1}
         and al, cl
-        ; move t.32.1{r1}, t.33.1{r0}
+        ; move t.36.1{r1}, t.37.1{r0}
         mov cl, al
-        ; or t.32.1{r1}, b1.1{r2}
+        ; or t.36.1{r1}, b1.1{r2}
         or cl, dl
         ; addrof memVarAddr{r7}, b1.1
         lea r12, [rsp+56]
         ; store [memVarAddr{r7}], b1.1{r2}
         mov [r12], dl
-        ; call _printIntLf@u8[t.32.1{r1}]
+        ; call _printIntLf@u8[t.36.1{r1}]
         call _printIntLf@u8
         ; 95:20 logic or
         ; addrof memVarAddr{r7}, c.1
         lea r12, [rsp+50]
         ; load c.1{r0}, [memVarAddr{r7}]
         mov ax, [r12]
-        ; equals t.34.1{r1}, b.1{r6}, c.1{r0}
+        ; equals t.38.1{r1}, b.1{r6}, c.1{r0}
         cmp bx, ax
         sete cl
-        ; branch t.34.1{r1} notequals 0: or_next_51
+        ; branch t.38.1{r1} notequals 0: or_next_51
         cmp cl, 0
         jne or_next_51
         ; addrof memVarAddr{r7}, d.1
         lea r12, [rsp+52]
         ; load d.1{r1}, [memVarAddr{r7}]
         mov cx, [r12]
-        ; lt t.34.3{r2}, c.1{r0}, d.1{r1}
+        ; lt t.38.3{r2}, c.1{r0}, d.1{r1}
         cmp ax, cx
         setl dl
         ; addrof memVarAddr{r7}, d.1
         lea r12, [rsp+52]
-        ; move t.34.2{r1}, t.34.3{r2}
+        ; move t.38.2{r1}, t.38.3{r2}
         mov cl, dl
 or_next_51:
-        ; call _printIntLf@bool[t.34.2{r1}]
+        ; call _printIntLf@bool[t.38.2{r1}]
         call _printIntLf@bool
         ; 96:20 logic and
         ; addrof memVarAddr{r7}, c.1
         lea r12, [rsp+50]
         ; load c.1{r0}, [memVarAddr{r7}]
         mov ax, [r12]
-        ; equals t.35.1{r1}, b.1{r6}, c.1{r0}
+        ; equals t.39.1{r1}, b.1{r6}, c.1{r0}
         cmp bx, ax
         sete cl
-        ; branch t.35.1{r1} equals 0: and_next_52
+        ; branch t.39.1{r1} equals 0: and_next_52
         cmp cl, 0
         je and_next_52
         ; addrof memVarAddr{r7}, d.1
         lea r12, [rsp+52]
         ; load d.1{r1}, [memVarAddr{r7}]
         mov cx, [r12]
-        ; lt t.35.3{r0}, c.1{r0}, d.1{r1}
+        ; lt t.39.3{r0}, c.1{r0}, d.1{r1}
         cmp ax, cx
         setl al
-        ; move t.35.2{r1}, t.35.3{r0}
+        ; move t.39.2{r1}, t.39.3{r0}
         mov cl, al
 and_next_52:
-        ; call _printIntLf@bool[t.35.2{r1}]
+        ; call _printIntLf@bool[t.39.2{r1}]
         call _printIntLf@bool
         ; const arg.29.0{r1}, -1
         mov cx, -1
         ; call _printIntLf@i16[arg.29.0{r1}]
         call _printIntLf@i16
-        ; neg t.36.1{r1}, b.1{r6}
+        ; neg t.40.1{r1}, b.1{r6}
         mov rcx, rbx
         neg rcx
-        ; call _printIntLf@i16[t.36.1{r1}]
+        ; call _printIntLf@i16[t.40.1{r1}]
         call _printIntLf@i16
         ; addrof memVarAddr{r7}, b1.1
         lea r12, [rsp+56]
         ; load b1.1{r0}, [memVarAddr{r7}]
         mov al, [r12]
-        ; not t.37.1{r1}, b1.1{r0}
+        ; not t.41.1{r1}, b1.1{r0}
         mov rcx, rax
         not rcx
-        ; call _printIntLf@u8[t.37.1{r1}]
+        ; call _printIntLf@u8[t.41.1{r1}]
         call _printIntLf@u8
         add rsp, 32
         ; restore clobbered non-volatile registers
@@ -1159,6 +1173,10 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
 
 section '.data' data readable
         string_0 db ' true', 0x00
@@ -1186,4 +1204,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

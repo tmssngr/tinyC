@@ -117,30 +117,40 @@ _main:
  Local variables
 	var 0: second (u8*/8)
 	var 1: chr (u8/1)
-	var 2: t.2 (u8*/8)
-	var 3: a.3 (u8**/8)
-	var 4: a.4 (u8**/8)
-	var 5: t.5 (u8*/8)
-	var 6: t.6 (i64/8)
+	var 2: t.2 (bool/1)
+	var 3: a.3 (bool*/8)
+	var 4: t.4 (u8/1)
+	var 5: a.5 (u8*/8)
+	var 6: t.6 (u8*/8)
 	var 7: a.7 (u8**/8)
 	var 8: a.8 (u8**/8)
 	var 9: t.9 (u8*/8)
+	var 10: t.10 (i64/8)
+	var 11: a.11 (u8**/8)
+	var 12: a.12 (u8**/8)
+	var 13: t.13 (u8*/8)
 
-	const t.2, [string-0]
-	addrof a.3, text
+	const t.2, 0
+	addrof a.3, nonBlockingExtended
 	store [a.3], t.2
-	addrof a.4, text
-	load t.5, [a.4]
-	call _printString@@u8[t.5]
-	call _printLength[]
-	const t.6, 1
+	const t.4, 0
+	addrof a.5, nonBlockingPrefix
+	store [a.5], t.4
+	const t.6, [string-0]
 	addrof a.7, text
-	load second, [a.7]
-	add second, t.6
-	call _printString@@u8[second]
+	store [a.7], t.6
 	addrof a.8, text
 	load t.9, [a.8]
-	load chr, [t.9]
+	call _printString@@u8[t.9]
+	call _printLength[]
+	const t.10, 1
+	addrof a.11, text
+	load second, [a.11]
+	add second, t.10
+	call _printString@@u8[second]
+	addrof a.12, text
+	load t.13, [a.12]
+	load chr, [t.13]
 	call _printIntLf@u8[chr]
 _main_ret:
 
@@ -181,7 +191,9 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: text (u8*/8)
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
+	2: text (u8*/8)
 
 String literals
 	string lit 0 "hello world\n\0"

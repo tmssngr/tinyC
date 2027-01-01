@@ -816,87 +816,97 @@ _main:
 	var 7: top (u8/1)
 	var 8: left (u8/1)
 	var 9: key (i16/2)
-	var 10: t.10 (i32/4)
-	var 11: a.11 (i32*/8)
+	var 10: t.10 (bool/1)
+	var 11: a.11 (bool*/8)
 	var 12: t.12 (u8/1)
 	var 13: a.13 (u8*/8)
-	var 14: t.14 (u8/1)
-	var 15: a.15 (u8*/8)
-	var 16: t.16 (i16/2)
-	var 17: a.17 (i16*/8)
-	var 18: t.18 (u8*/8)
-	var 19: t.19 (u8*/8)
-	var 20: t.20 (u8*/8)
-	var 21: t.21 (u8*/8)
+	var 14: t.14 (i32/4)
+	var 15: a.15 (i32*/8)
+	var 16: t.16 (u8/1)
+	var 17: a.17 (u8*/8)
+	var 18: t.18 (u8/1)
+	var 19: a.19 (u8*/8)
+	var 20: t.20 (i16/2)
+	var 21: a.21 (i16*/8)
 	var 22: t.22 (u8*/8)
 	var 23: t.23 (u8*/8)
-	var 24: t.24 (i16/2)
-	var 25: a.25 (i16*/8)
-	var 26: t.26 (u8/1)
-	var 27: a.27 (u8*/8)
-	var 28: t.28 (u8/1)
-	var 29: a.29 (u8*/8)
-	var 30: t.30 (bool/1)
-	var 31: t.31 (bool/1)
-	var 32: a.32 (u8*/8)
-	var 33: t.33 (u8/1)
-	var 34: t.34 (i16/2)
-	var 35: t.35 (i16/2)
-	var 36: t.36 (u8*/8)
-	var 37: t.37 (i16/2)
+	var 24: t.24 (u8*/8)
+	var 25: t.25 (u8*/8)
+	var 26: t.26 (u8*/8)
+	var 27: t.27 (u8*/8)
+	var 28: t.28 (i16/2)
+	var 29: a.29 (i16*/8)
+	var 30: t.30 (u8/1)
+	var 31: a.31 (u8*/8)
+	var 32: t.32 (u8/1)
+	var 33: a.33 (u8*/8)
+	var 34: t.34 (bool/1)
+	var 35: t.35 (bool/1)
+	var 36: a.36 (u8*/8)
+	var 37: t.37 (u8/1)
 	var 38: t.38 (i16/2)
-	var 39: t.39 (u8*/8)
-	var 40: t.40 (i16/2)
+	var 39: t.39 (i16/2)
+	var 40: t.40 (u8*/8)
 	var 41: t.41 (i16/2)
-	var 42: t.42 (u8*/8)
-	var 43: t.43 (i16/2)
+	var 42: t.42 (i16/2)
+	var 43: t.43 (u8*/8)
 	var 44: t.44 (i16/2)
-	var 45: t.45 (u8*/8)
+	var 45: t.45 (i16/2)
+	var 46: t.46 (u8*/8)
+	var 47: t.47 (i16/2)
+	var 48: t.48 (i16/2)
+	var 49: t.49 (u8*/8)
 
 	const t.10, 0
-	addrof a.11, __random__
+	addrof a.11, nonBlockingExtended
 	store [a.11], t.10
 	const t.12, 0
-	addrof a.13, dalekCount
+	addrof a.13, nonBlockingPrefix
 	store [a.13], t.12
 	const t.14, 0
-	addrof a.15, daleksAlive
+	addrof a.15, __random__
 	store [a.15], t.14
 	const t.16, 0
-	addrof a.17, playerPos
+	addrof a.17, dalekCount
 	store [a.17], t.16
+	const t.18, 0
+	addrof a.19, daleksAlive
+	store [a.19], t.18
+	const t.20, 0
+	addrof a.21, playerPos
+	store [a.21], t.20
 	call _initRandom@i32[7439742]
 	call _printChar@u8[12]
-	const t.18, [string-0]
-	call _printString@@u8[t.18]
+	const t.22, [string-0]
+	call _printString@@u8[t.22]
 	const left, 35
 	call _setCursor@i16@i16[2, left]
-	const t.19, [string-1]
-	call _printString@@u8[t.19]
-	call _setCursor@i16@i16[3, left]
-	const t.20, [string-2]
-	call _printString@@u8[t.20]
-	call _setCursor@i16@i16[4, left]
-	const t.21, [string-3]
-	call _printString@@u8[t.21]
-	call _setCursor@i16@i16[6, left]
-	const t.22, [string-4]
-	call _printString@@u8[t.22]
-	call _setCursor@i16@i16[7, left]
-	const t.23, [string-5]
+	const t.23, [string-1]
 	call _printString@@u8[t.23]
+	call _setCursor@i16@i16[3, left]
+	const t.24, [string-2]
+	call _printString@@u8[t.24]
+	call _setCursor@i16@i16[4, left]
+	const t.25, [string-3]
+	call _printString@@u8[t.25]
+	call _setCursor@i16@i16[6, left]
+	const t.26, [string-4]
+	call _printString@@u8[t.26]
+	call _setCursor@i16@i16[7, left]
+	const t.27, [string-5]
+	call _printString@@u8[t.27]
 	const initialDalekCount, 8
 while_58:
 	call _drawOutline[]
-	call t.24 = _randomPos[] -> i16
-	addrof a.25, playerPos
-	store [a.25], t.24
-	const t.26, 0
-	addrof a.27, dalekCount
-	store [a.27], t.26
-	const t.28, 0
-	addrof a.29, daleksAlive
+	call t.28 = _randomPos[] -> i16
+	addrof a.29, playerPos
 	store [a.29], t.28
+	const t.30, 0
+	addrof a.31, dalekCount
+	store [a.31], t.30
+	const t.32, 0
+	addrof a.33, daleksAlive
+	store [a.33], t.32
 	move i, initialDalekCount
 for_59:
 	branch i lteq 0: for_59_break, for_59_body
@@ -909,34 +919,34 @@ for_59_continue:
 for_59_break:
 while_60:
 	call _printDaleksLeft[]
-	call t.30 = _movePlayer[] -> bool
-	branch t.30 equals 0: while_60_break, if_61_end
+	call t.34 = _movePlayer[] -> bool
+	branch t.34 equals 0: while_60_break, if_61_end
 if_61_end:
-	call t.31 = _moveDaleks[] -> bool
-	branch t.31 notequals 0: while_60, while_60_break
+	call t.35 = _moveDaleks[] -> bool
+	branch t.35 notequals 0: while_60, while_60_break
 while_60_break:
 	call _printDaleksLeft[]
-	addrof a.32, daleksAlive
-	load t.33, [a.32]
-	branch t.33 lteq 0: if_63_else, if_63_then
+	addrof a.36, daleksAlive
+	load t.37, [a.36]
+	branch t.37 lteq 0: if_63_else, if_63_then
 if_63_then:
 	const top, 7
 	const left, 9
 	call _drawBox@u8@u8@u8@u8[left, top, 16, 4]
 	add top, 2
 	add left, 2
-	cast t.34(i16), top(u8)
-	cast t.35(i16), left(u8)
-	call _setCursor@i16@i16[t.34, t.35]
-	const t.36, [string-6]
-	call _printString@@u8[t.36]
+	cast t.38(i16), top(u8)
+	cast t.39(i16), left(u8)
+	call _setCursor@i16@i16[t.38, t.39]
+	const t.40, [string-6]
+	call _printString@@u8[t.40]
 	add top, 1
 	add left, 3
-	cast t.37(i16), top(u8)
-	cast t.38(i16), left(u8)
-	call _setCursor@i16@i16[t.37, t.38]
-	const t.39, [string-7]
-	call _printString@@u8[t.39]
+	cast t.41(i16), top(u8)
+	cast t.42(i16), left(u8)
+	call _setCursor@i16@i16[t.41, t.42]
+	const t.43, [string-7]
+	call _printString@@u8[t.43]
 	call key = _getChar[] -> i16
 	branch key equals 27: while_58_break, if_64_end
 if_64_end:
@@ -948,18 +958,18 @@ if_63_else:
 	call _drawBox@u8@u8@u8@u8[left, top, 19, 4]
 	add top, 2
 	add left, 2
-	cast t.40(i16), top(u8)
-	cast t.41(i16), left(u8)
-	call _setCursor@i16@i16[t.40, t.41]
-	const t.42, [string-8]
-	call _printString@@u8[t.42]
+	cast t.44(i16), top(u8)
+	cast t.45(i16), left(u8)
+	call _setCursor@i16@i16[t.44, t.45]
+	const t.46, [string-8]
+	call _printString@@u8[t.46]
 	add top, 1
 	add left, 6
-	cast t.43(i16), top(u8)
-	cast t.44(i16), left(u8)
-	call _setCursor@i16@i16[t.43, t.44]
-	const t.45, [string-7]
-	call _printString@@u8[t.45]
+	cast t.47(i16), top(u8)
+	cast t.48(i16), left(u8)
+	call _setCursor@i16@i16[t.47, t.48]
+	const t.49, [string-7]
+	call _printString@@u8[t.49]
 	call key = _getChar[] -> i16
 	branch key equals 27: while_58_break, if_65_end
 if_65_end:
@@ -1017,11 +1027,13 @@ _setCursor@i16@i16:
 	ret
 
 Global variables
-	0: __random__ (i32/4)
-	1: positions[] (i16*/80)
-	2: dalekCount (u8/1)
-	3: daleksAlive (u8/1)
-	4: playerPos (i16/2)
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
+	2: __random__ (i32/4)
+	3: positions[] (i16*/80)
+	4: dalekCount (u8/1)
+	5: daleksAlive (u8/1)
+	6: playerPos (i16/2)
 
 String literals
 	string lit 0 "Dalek\0"

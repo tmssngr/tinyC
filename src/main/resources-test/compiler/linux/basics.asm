@@ -139,32 +139,38 @@ _unusedArgs@u8@bool@u8@u8:
 _main:
         sub rsp, 8
         ; begin initialize global variables
-        ; const t.3.1{r0}, 48
-        mov al, 48
-        ; addrof a.4.1{r1}, zero
+        ; const t.3.1{r0}, 0
+        mov al, 0
+        ; addrof a.4.1{r1}, nonBlockingEscapeState
         lea rdi, [var_0]
         ; store [a.4.1{r1}], t.3.1{r0}
         mov [rdi], al
-        ; const t.5.1{r0}, 49
-        mov al, 49
-        ; addrof a.6.1{r1}, one
+        ; const t.5.1{r0}, 48
+        mov al, 48
+        ; addrof a.6.1{r1}, zero
         lea rdi, [var_1]
         ; store [a.6.1{r1}], t.5.1{r0}
         mov [rdi], al
-        ; const t.7.1{r0}, 50
-        mov al, 50
-        ; addrof a.8.1{r1}, two
+        ; const t.7.1{r0}, 49
+        mov al, 49
+        ; addrof a.8.1{r1}, one
         lea rdi, [var_2]
         ; store [a.8.1{r1}], t.7.1{r0}
         mov [rdi], al
-        ; const t.9.1{r0}, 34
-        mov al, 34
-        ; addrof a.10.1{r1}, threeFour
+        ; const t.9.1{r0}, 50
+        mov al, 50
+        ; addrof a.10.1{r1}, two
         lea rdi, [var_3]
         ; store [a.10.1{r1}], t.9.1{r0}
         mov [rdi], al
+        ; const t.11.1{r0}, 34
+        mov al, 34
+        ; addrof a.12.1{r1}, threeFour
+        lea rdi, [var_4]
+        ; store [a.12.1{r1}], t.11.1{r0}
+        mov [rdi], al
         ; end initialize global variables
-        ; const t.11.1{r2}, 1
+        ; const t.13.1{r2}, 1
         mov sil, 1
         ; const arg.0.0{r1}, 1
         mov dil, 1
@@ -172,35 +178,35 @@ _main:
         mov dl, 2
         ; const arg.0.3{r4}, 3
         mov cl, 3
-        ; call _ = _unusedArgs@u8@bool@u8@u8[arg.0.0{r1}, t.11.1{r2}, arg.0.2{r3}, arg.0.3{r4}] -> i64
+        ; call _ = _unusedArgs@u8@bool@u8@u8[arg.0.0{r1}, t.13.1{r2}, arg.0.2{r3}, arg.0.3{r4}] -> i64
         call _unusedArgs@u8@bool@u8@u8
-        ; addrof a.12.1{r0}, zero
-        lea rax, [var_0]
-        ; load t.13.1{r1}, [a.12.1{r0}]
-        mov dil, [rax]
-        ; call _printChar@u8[t.13.1{r1}]
-        call _printChar@u8
-        ; addrof onePtr.1{r0}, one
+        ; addrof a.14.1{r0}, zero
         lea rax, [var_1]
-        ; load t.14.1{r1}, [onePtr.1{r0}]
-        mov dil, [rax]
-        ; call _printChar@u8[t.14.1{r1}]
-        call _printChar@u8
-        ; addrof twoPtr.1{r0}, two
-        lea rax, [var_2]
-        ; const t.17.1{r1}, 0
-        mov rdi, 0
-        ; add t.16.2{r0}, t.17.1{r1}
-        add rax, rdi
-        ; load t.15.1{r1}, [t.16.2{r0}]
+        ; load t.15.1{r1}, [a.14.1{r0}]
         mov dil, [rax]
         ; call _printChar@u8[t.15.1{r1}]
         call _printChar@u8
-        ; addrof a.18.1{r0}, threeFour
-        lea rax, [var_3]
-        ; load t.19.1{r1}, [a.18.1{r0}]
+        ; addrof onePtr.1{r0}, one
+        lea rax, [var_2]
+        ; load t.16.1{r1}, [onePtr.1{r0}]
         mov dil, [rax]
-        ; call _printUint@u8[t.19.1{r1}]
+        ; call _printChar@u8[t.16.1{r1}]
+        call _printChar@u8
+        ; addrof twoPtr.1{r0}, two
+        lea rax, [var_3]
+        ; const t.19.1{r1}, 0
+        mov rdi, 0
+        ; add t.18.2{r0}, t.19.1{r1}
+        add rax, rdi
+        ; load t.17.1{r1}, [t.18.2{r0}]
+        mov dil, [rax]
+        ; call _printChar@u8[t.17.1{r1}]
+        call _printChar@u8
+        ; addrof a.20.1{r0}, threeFour
+        lea rax, [var_4]
+        ; load t.21.1{r1}, [a.20.1{r0}]
+        mov dil, [rax]
+        ; call _printUint@u8[t.21.1{r1}]
         call _printUint@u8
         ; const arg.5.0{r1}, 10
         mov dil, 10
@@ -219,12 +225,14 @@ _printStringLength@@u8@i64:
         ret
 
 segment readable writable
-        ; variable 0: zero (u8/1)
+        ; variable 0: nonBlockingEscapeState (u8/1)
         var_0 rb 1
-        ; variable 1: one (u8/1)
+        ; variable 1: zero (u8/1)
         var_1 rb 1
-        ; variable 2: two (u8/1)
+        ; variable 2: one (u8/1)
         var_2 rb 1
-        ; variable 3: threeFour (u8/1)
+        ; variable 3: two (u8/1)
         var_3 rb 1
+        ; variable 4: threeFour (u8/1)
+        var_4 rb 1
 

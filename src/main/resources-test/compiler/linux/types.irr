@@ -72,6 +72,9 @@ _printStringLength@@u8@u8:
 	call _printStringLength@@u8@i64[str{r1}, t.2.1{r2}]
 
 _main:
+	const t.2.1{r0}, 0
+	addrof a.3.1{r1}, nonBlockingEscapeState
+	store [a.3.1{r1}], t.2.1{r0}
 	const i.1{r0}, 250
 	move i.2{r8}, i.1{r0}
 	jump for_4
@@ -84,8 +87,8 @@ for_4_body:
 for_4:
 	branch i.2{r8} notequals 2: for_4_body
 	const v.1{r0}, 260
-	cast t.2.1{r1}(u8), v.1{r0}(i16)
-	call _printIntLf@u8[t.2.1{r1}]
+	cast t.4.1{r1}(u8), v.1{r0}(i16)
+	call _printIntLf@u8[t.4.1{r1}]
 
 _printStringLength@@u8@i64:
 	mov rdx, rsi
@@ -94,4 +97,7 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 

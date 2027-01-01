@@ -189,7 +189,7 @@ _initRandom@i32:
         ; move t.1.1{r0}, salt{r1}
         mov eax, ecx
         ; addrof a.2.1{r1}, __random__
-        lea rcx, [var_0]
+        lea rcx, [var_2]
         ; store [a.2.1{r1}], t.1.1{r0}
         mov [rcx], eax
         add rsp, 8
@@ -199,7 +199,7 @@ _initRandom@i32:
 _random:
         sub rsp, 8
         ; addrof a.5.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_2]
         ; load r.1{r0}, [a.5.1{r0}]
         mov eax, [rax]
         ; move t.6.1{r1}, r.1{r0}
@@ -235,7 +235,7 @@ _random:
         ; add t.11.1{r1}, t.13.1{r0}
         add ecx, eax
         ; addrof a.14.1{r0}, __random__
-        lea rax, [var_0]
+        lea rax, [var_2]
         ; store [a.14.1{r0}], t.11.1{r1}
         mov [rax], ecx
         ; 16:9 return __random__
@@ -302,7 +302,7 @@ for_5_body:
         ; cast t.7.1{r1}(i64), index.2{r0}(u8)
         movzx rcx, al
         ; addrof t.6.1{r2}, tiles
-        lea rdx, [var_1]
+        lea rdx, [var_3]
         ; add t.6.2{r2}, t.7.1{r1}
         add rdx, rcx
         ; load t.5.1{r1}, [t.6.2{r2}]
@@ -356,7 +356,7 @@ for_8_body:
         ; cast t.13.1{r0}(i64), index.4{r6}(u8)
         movzx rax, bl
         ; addrof t.12.1{r1}, tiles
-        lea rcx, [var_1]
+        lea rcx, [var_3]
         ; add t.12.2{r1}, t.13.1{r0}
         add rcx, rax
         ; load t.11.1{r0}, [t.12.2{r1}]
@@ -426,7 +426,7 @@ if_11_end:
         ; cast t.17.1{r1}(i64), index.4{r6}(u8)
         movzx rcx, bl
         ; addrof t.16.1{r2}, tiles
-        lea rdx, [var_1]
+        lea rdx, [var_3]
         ; add t.16.2{r2}, t.17.1{r1}
         add rdx, rcx
         ; store [t.16.2{r2}], tile.2{r0}
@@ -522,7 +522,7 @@ for_12_body:
         ; store [memVarAddr{r7}], source.2{r0}
         mov [r12], al
         ; addrof sourceTile.1{r0}, tiles
-        lea rax, [var_1]
+        lea rax, [var_3]
         ; add sourceTile.2{r0}, t.14.1{r5}
         add rax, r10
         ; load tile.1{r5}, [sourceTile.2{r0}]
@@ -635,7 +635,7 @@ if_14_then:
         ; cast t.16.1{r1}(i64), previous.1{r5}(u8)
         movzx rcx, r10b
         ; addrof previousTile.1{r2}, tiles
-        lea rdx, [var_1]
+        lea rdx, [var_3]
         ; add previousTile.2{r2}, t.16.1{r1}
         add rdx, rcx
         ; 100:5 if *previousTile == tile
@@ -683,7 +683,7 @@ if_16_then:
         ; cast t.20.1{r3}(i64), source.2{r1}(u8)
         movzx r8, cl
         ; addrof t.19.1{r1}, moveTargets
-        lea rcx, [var_3]
+        lea rcx, [var_5]
         ; add t.19.2{r1}, t.20.1{r3}
         add rcx, r8
         ; store [t.19.2{r1}], t.18.1{r0}
@@ -709,13 +709,13 @@ if_16_then:
         ; cast mergedScore.1{r0}(i32), t.21.1{r0}(i16)
         movsx eax, ax
         ; addrof a.23.1{r1}, score
-        lea rcx, [var_4]
+        lea rcx, [var_6]
         ; load t.24.1{r1}, [a.23.1{r1}]
         mov ecx, [rcx]
         ; add t.22.1{r1}, mergedScore.1{r0}
         add ecx, eax
         ; addrof a.25.1{r0}, score
-        lea rax, [var_4]
+        lea rax, [var_6]
         ; store [a.25.1{r0}], t.22.1{r1}
         mov [rax], ecx
         ; 107:6 if nextTile == 11
@@ -727,7 +727,7 @@ if_16_then:
         ; const t.26.1{r0}, 1
         mov al, 1
         ; addrof a.27.1{r1}, gameState
-        lea rcx, [var_5]
+        lea rcx, [var_7]
         ; store [a.27.1{r1}], t.26.1{r0}
         mov [rcx], al
 if_17_end:
@@ -766,7 +766,7 @@ if_18_then:
         ; cast t.29.1{r1}(i64), source.2{r3}(u8)
         movzx rcx, r8b
         ; addrof t.28.1{r4}, moveTargets
-        lea r9, [var_3]
+        lea r9, [var_5]
         ; add t.28.2{r4}, t.29.1{r1}
         add r9, rcx
         ; store [t.28.2{r4}], target.2{r0}
@@ -774,7 +774,7 @@ if_18_then:
         ; cast t.31.1{r1}(i64), target.2{r0}(u8)
         movzx rcx, al
         ; addrof t.30.1{r4}, tiles
-        lea r9, [var_1]
+        lea r9, [var_3]
         ; add t.30.2{r4}, t.31.1{r1}
         add r9, rcx
         ; addrof memVarAddr{r7}, tile.1
@@ -843,7 +843,7 @@ for_20_body:
         ; cast t.8.1{r1}(i64), index.2{r0}(u8)
         movzx rcx, al
         ; addrof t.7.1{r2}, tiles
-        lea rdx, [var_1]
+        lea rdx, [var_3]
         ; add t.7.2{r2}, t.8.1{r1}
         add rdx, rcx
         ; load t.6.1{r1}, [t.7.2{r2}]
@@ -851,7 +851,7 @@ for_20_body:
         ; cast t.10.1{r2}(i64), index.2{r0}(u8)
         movzx rdx, al
         ; addrof t.9.1{r3}, moveTiles
-        lea r8, [var_2]
+        lea r8, [var_4]
         ; add t.9.2{r3}, t.10.1{r2}
         add r8, rdx
         ; store [t.9.2{r3}], t.6.1{r1}
@@ -859,7 +859,7 @@ for_20_body:
         ; move t.12.1{r1}, t.12.1{r2}
         mov rcx, rdx
         ; addrof t.11.1{r2}, moveTargets
-        lea rdx, [var_3]
+        lea rdx, [var_5]
         ; add t.11.2{r2}, t.12.1{r1}
         add rdx, rcx
         ; store [t.11.2{r2}], index.2{r0}
@@ -990,7 +990,7 @@ for_26_body:
         ; cast t.3.1{r1}(i64), index.2{r0}(u8)
         movzx rcx, al
         ; addrof t.2.1{r2}, tiles
-        lea rdx, [var_1]
+        lea rdx, [var_3]
         ; add t.2.2{r2}, t.3.1{r1}
         add rdx, rcx
         ; load tile.1{r1}, [t.2.2{r2}]
@@ -1014,7 +1014,7 @@ for_26_body:
         ; cast t.7.1{r2}(i64), t.8.1{r2}(u8)
         movzx rdx, dl
         ; addrof t.6.1{r3}, tiles
-        lea r8, [var_1]
+        lea r8, [var_3]
         ; add t.6.2{r3}, t.7.1{r2}
         add r8, rdx
         ; load t.5.1{r2}, [t.6.2{r3}]
@@ -1033,7 +1033,7 @@ if_28_end:
         ; cast t.11.1{r2}(i64), t.12.1{r2}(u8)
         movzx rdx, dl
         ; addrof t.10.1{r3}, tiles
-        lea r8, [var_1]
+        lea r8, [var_3]
         ; add t.10.2{r3}, t.11.1{r2}
         add r8, rdx
         ; load t.9.1{r2}, [t.10.2{r3}]
@@ -1638,7 +1638,7 @@ if_52_end:
         ; store [memVarAddr{r7}], travel{r3}
         mov [r12], r8b
         ; addrof t.19.1{r3}, moveTiles
-        lea r8, [var_2]
+        lea r8, [var_4]
         ; add t.19.2{r3}, t.20.1{r6}
         add r8, rbx
         ; load exponent.1{r3}, [t.19.2{r3}]
@@ -1670,7 +1670,7 @@ if_53_end:
         ; store [memVarAddr{r7}], exponent.1{r3}
         mov [r12], r8b
         ; addrof t.22.1{r3}, moveTargets
-        lea r8, [var_3]
+        lea r8, [var_5]
         ; add t.22.2{r3}, t.23.1{r6}
         add r8, rbx
         ; load t.21.1{r3}, [t.22.2{r3}]
@@ -1801,7 +1801,7 @@ or_60:
         ; store [memVarAddr{r7}], target.1{r6}
         mov [r12], bl
         ; addrof t.26.1{r6}, tiles
-        lea rbx, [var_1]
+        lea rbx, [var_3]
         ; add t.26.2{r6}, t.27.1{r5}
         add rbx, r10
         ; load t.25.1{r5}, [t.26.2{r6}]
@@ -2019,7 +2019,7 @@ if_65_then:
         ; cast t.38.1{r1}(i64), index.2{r0}(u8)
         movzx rcx, al
         ; addrof t.37.1{r2}, moveTargets
-        lea rdx, [var_3]
+        lea rdx, [var_5]
         ; add t.37.2{r2}, t.38.1{r1}
         add rdx, rcx
         ; load t.36.1{r1}, [t.37.2{r2}]
@@ -2037,7 +2037,7 @@ if_65_then:
         ; cast t.51.1{r1}(i64), target.1{r2}(u8)
         movzx rcx, dl
         ; addrof t.50.1{r3}, moveTargets
-        lea r8, [var_3]
+        lea r8, [var_5]
         ; add t.50.2{r3}, t.51.1{r1}
         add r8, rcx
         ; load t.49.1{r1}, [t.50.2{r3}]
@@ -2056,7 +2056,7 @@ if_66_then:
         ; cast t.42.1{r1}(i64), target.1{r2}(u8)
         movzx rcx, dl
         ; addrof t.41.1{r3}, moveTargets
-        lea r8, [var_3]
+        lea r8, [var_5]
         ; add t.41.2{r3}, t.42.1{r1}
         add r8, rcx
         ; load t.40.1{r1}, [t.41.2{r3}]
@@ -2066,7 +2066,7 @@ if_66_then:
         ; cast t.44.1{r2}(i64), target.1{r2}(u8)
         movzx rdx, dl
         ; addrof t.43.1{r3}, moveTargets
-        lea r8, [var_3]
+        lea r8, [var_5]
         ; add t.43.2{r3}, t.44.1{r2}
         add r8, rdx
         ; store [t.43.2{r3}], t.39.1{r1}
@@ -2076,7 +2076,7 @@ if_66_then:
         ; cast t.47.1{r0}(i64), index.2{r0}(u8)
         movzx rax, al
         ; addrof t.46.1{r2}, moveTiles
-        lea rdx, [var_2]
+        lea rdx, [var_4]
         ; add t.46.2{r2}, t.47.1{r0}
         add rdx, rax
         ; store [t.46.2{r2}], t.45.1{r1}
@@ -2116,7 +2116,7 @@ if_67_then:
         ; cast t.58.1{r0}(i64), target.1{r0}(u8)
         movzx rax, al
         ; addrof t.57.1{r1}, tiles
-        lea rcx, [var_1]
+        lea rcx, [var_3]
         ; add t.57.2{r1}, t.58.1{r0}
         add rcx, rax
         ; load t.56.1{r3}, [t.57.2{r1}]
@@ -2136,7 +2136,7 @@ if_67_then:
         ; cast t.61.1{r1}(i64), index.2{r1}(u8)
         movzx rcx, cl
         ; addrof t.60.1{r2}, moveTiles
-        lea rdx, [var_2]
+        lea rdx, [var_4]
         ; add t.60.2{r2}, t.61.1{r1}
         add rdx, rcx
         ; store [t.60.2{r2}], t.59.1{r0}
@@ -2272,7 +2272,7 @@ for_69_body:
         ; cast t.11.1{r0}(i64), index.2{r6}(u8)
         movzx rax, bl
         ; addrof t.10.1{r1}, moveTargets
-        lea rcx, [var_3]
+        lea rcx, [var_5]
         ; add t.10.2{r1}, t.11.1{r0}
         add rcx, rax
         ; load t.9.1{r0}, [t.10.2{r1}]
@@ -2283,7 +2283,7 @@ for_69_body:
         ; cast t.14.1{r1}(i64), index.2{r6}(u8)
         movzx rcx, bl
         ; addrof t.13.1{r2}, moveTiles
-        lea rdx, [var_2]
+        lea rdx, [var_4]
         ; add t.13.2{r2}, t.14.1{r1}
         add rdx, rcx
         ; load t.12.1{r1}, [t.13.2{r2}]
@@ -2294,7 +2294,7 @@ for_69_body:
         ; cast t.17.1{r1}(i64), index.2{r6}(u8)
         movzx rcx, bl
         ; addrof t.16.1{r2}, moveTiles
-        lea rdx, [var_2]
+        lea rdx, [var_4]
         ; add t.16.2{r2}, t.17.1{r1}
         add rdx, rcx
         ; load t.15.1{r1}, [t.16.2{r2}]
@@ -2302,7 +2302,7 @@ for_69_body:
         ; cast t.20.1{r2}(i64), target.1{r0}(u8)
         movzx rdx, al
         ; addrof t.19.1{r3}, tiles
-        lea r8, [var_1]
+        lea r8, [var_3]
         ; add t.19.2{r3}, t.20.1{r2}
         add r8, rdx
         ; load t.18.1{r2}, [t.19.2{r3}]
@@ -2355,7 +2355,7 @@ for_69_body:
         ; cast t.29.1{r0}(i64), target.1{r1}(u8)
         movzx rax, cl
         ; addrof t.28.1{r1}, tiles
-        lea rcx, [var_1]
+        lea rcx, [var_3]
         ; add t.28.2{r1}, t.29.1{r0}
         add rcx, rax
         ; load t.27.1{r1}, [t.28.2{r1}]
@@ -2515,7 +2515,7 @@ for_74_body:
         ; cast t.7.1{r1}(i64), index.3{r6}(u8)
         movzx rcx, bl
         ; addrof t.6.1{r2}, tiles
-        lea rdx, [var_1]
+        lea rdx, [var_3]
         ; add t.6.2{r2}, t.7.1{r1}
         add rdx, rcx
         ; load t.5.1{r4}, [t.6.2{r2}]
@@ -2598,7 +2598,7 @@ _drawScore:
         ; call _printString@@u8[t.0.1{r1}]
         call _printString@@u8
         ; addrof a.1.1{r0}, score
-        lea rax, [var_4]
+        lea rax, [var_6]
         ; load t.2.1{r1}, [a.1.1{r0}]
         mov ecx, [rax]
         ; call _printUint@i32[t.2.1{r1}]
@@ -2633,7 +2633,7 @@ _drawStatus:
         call _setCursor@i16@i16
         ; 445:2 if gameState == 1
         ; addrof a.1.1{r0}, gameState
-        lea rax, [var_5]
+        lea rax, [var_7]
         ; load t.2.1{r0}, [a.1.1{r0}]
         mov al, [rax]
         ; branch t.2.1{r0} equals 1: if_75_then
@@ -2641,7 +2641,7 @@ _drawStatus:
         je if_75_then
         ; 448:7 if gameState == 2
         ; addrof a.4.1{r0}, gameState
-        lea rax, [var_5]
+        lea rax, [var_7]
         ; load t.5.1{r0}, [a.4.1{r0}]
         mov al, [rax]
         ; branch t.5.1{r0} notequals 2: _drawStatus_ret, if_76_then
@@ -2678,7 +2678,7 @@ for_77_body:
         ; cast t.3.1{r2}(i64), index.2{r0}(u8)
         movzx rdx, al
         ; addrof t.2.1{r3}, tiles
-        lea r8, [var_1]
+        lea r8, [var_3]
         ; add t.2.2{r3}, t.3.1{r2}
         add r8, rdx
         ; store [t.2.2{r3}], t.1.1{r1}
@@ -2692,7 +2692,7 @@ for_77:
         ; const t.4.1{r0}, 0
         mov eax, 0
         ; addrof a.5.1{r1}, score
-        lea rcx, [var_4]
+        lea rcx, [var_6]
         ; store [a.5.1{r1}], t.4.1{r0}
         mov [rcx], eax
         ; call _drawScore[]
@@ -2700,7 +2700,7 @@ for_77:
         ; const t.6.1{r0}, 0
         mov al, 0
         ; addrof a.7.1{r1}, gameState
-        lea rcx, [var_5]
+        lea rcx, [var_7]
         ; store [a.7.1{r1}], t.6.1{r0}
         mov [rcx], al
         ; call _ = _spawnTile[] -> u8
@@ -2722,7 +2722,7 @@ for_77:
         ret
 
         ; void _main
-        ;   rsp+48: var t.12.1
+        ;   rsp+48: var t.16.1
 _main:
         sub rsp, 8
         ; save clobbered non-volatile registers
@@ -2731,20 +2731,32 @@ _main:
         sub rsp, 32
         ; begin initialize global variables
         ; const t.3.1{r0}, 0
-        mov eax, 0
-        ; addrof a.4.1{r1}, __random__
+        mov al, 0
+        ; addrof a.4.1{r1}, nonBlockingExtended
         lea rcx, [var_0]
         ; store [a.4.1{r1}], t.3.1{r0}
-        mov [rcx], eax
-        ; addrof a.6.1{r1}, score
-        lea rcx, [var_4]
-        ; store [a.6.1{r1}], t.5.1{r0}
-        mov [rcx], eax
-        ; const t.7.1{r0}, 0
+        mov [rcx], al
+        ; const t.5.1{r0}, 0
         mov al, 0
-        ; addrof a.8.1{r1}, gameState
-        lea rcx, [var_5]
+        ; addrof a.6.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.6.1{r1}], t.5.1{r0}
+        mov [rcx], al
+        ; const t.7.1{r0}, 0
+        mov eax, 0
+        ; addrof a.8.1{r1}, __random__
+        lea rcx, [var_2]
         ; store [a.8.1{r1}], t.7.1{r0}
+        mov [rcx], eax
+        ; addrof a.10.1{r1}, score
+        lea rcx, [var_6]
+        ; store [a.10.1{r1}], t.9.1{r0}
+        mov [rcx], eax
+        ; const t.11.1{r0}, 0
+        mov al, 0
+        ; addrof a.12.1{r1}, gameState
+        lea rcx, [var_7]
+        ; store [a.12.1{r1}], t.11.1{r0}
         mov [rcx], al
         ; end initialize global variables
         ; const arg.0.0{r1}, 7439742
@@ -2765,11 +2777,11 @@ if_79_end:
         cmp bx, 82
         je if_80_then
         ; 480:3 if gameState != 0
-        ; addrof a.9.1{r0}, gameState
-        lea rax, [var_5]
-        ; load t.10.1{r0}, [a.9.1{r0}]
+        ; addrof a.13.1{r0}, gameState
+        lea rax, [var_7]
+        ; load t.14.1{r0}, [a.13.1{r0}]
         mov al, [rax]
-        ; branch t.10.1{r0} notequals 0: while_78
+        ; branch t.14.1{r0} notequals 0: while_78
         cmp al, 0
         jne while_78
         ; branch key.1{r6} equals -8117: if_83_then, or_85
@@ -2847,9 +2859,9 @@ if_83_end:
         ; 500:3 if !_slide@u8([ExprVarAccess[varName=direction, index=1, scope=function, type=u8, varIsArray=false, location=500:13]])
         ; move direction.3{r1}, direction.3{r6}
         mov cl, bl
-        ; call t.11.1{r0} = _slide@u8[direction.3{r1}] -> bool
+        ; call t.15.1{r0} = _slide@u8[direction.3{r1}] -> bool
         call _slide@u8
-        ; branch t.11.1{r0} equals 0: while_78
+        ; branch t.15.1{r0} equals 0: while_78
         cmp al, 0
         je while_78
         ; move direction.3{r1}, direction.3{r6}
@@ -2866,61 +2878,61 @@ if_83_end:
         je if_96_end
         ; move spawned.1{r1}, spawned.1{r6}
         mov cl, bl
-        ; call t.13.1{r0} = _tileRow@u8[spawned.1{r1}] -> u8
+        ; call t.17.1{r0} = _tileRow@u8[spawned.1{r1}] -> u8
         call _tileRow@u8
-        ; cast t.12.1{r1}(i16), t.13.1{r0}(u8)
+        ; cast t.16.1{r1}(i16), t.17.1{r0}(u8)
         movzx cx, al
-        ; addrof memVarAddr{r7}, t.12.1
+        ; addrof memVarAddr{r7}, t.16.1
         lea r12, [rsp+48]
-        ; store [memVarAddr{r7}], t.12.1{r1}
+        ; store [memVarAddr{r7}], t.16.1{r1}
         mov [r12], cx
         ; move spawned.1{r1}, spawned.1{r6}
         mov cl, bl
-        ; call t.15.1{r0} = _tileColumn@u8[spawned.1{r1}] -> u8
+        ; call t.19.1{r0} = _tileColumn@u8[spawned.1{r1}] -> u8
         call _tileColumn@u8
-        ; cast t.14.1{r2}(i16), t.15.1{r0}(u8)
+        ; cast t.18.1{r2}(i16), t.19.1{r0}(u8)
         movzx dx, al
-        ; cast t.18.1{r0}(i64), spawned.1{r6}(u8)
+        ; cast t.22.1{r0}(i64), spawned.1{r6}(u8)
         movzx rax, bl
-        ; addrof t.17.1{r1}, tiles
-        lea rcx, [var_1]
-        ; add t.17.2{r1}, t.18.1{r0}
+        ; addrof t.21.1{r1}, tiles
+        lea rcx, [var_3]
+        ; add t.21.2{r1}, t.22.1{r0}
         add rcx, rax
-        ; load t.16.1{r3}, [t.17.2{r1}]
+        ; load t.20.1{r3}, [t.21.2{r1}]
         mov r8b, [rcx]
-        ; load t.12.1{r1}, [memVarAddr{r7}]
+        ; load t.16.1{r1}, [memVarAddr{r7}]
         mov cx, [r12]
-        ; call _drawTileAt@i16@i16@u8[t.12.1{r1}, t.14.1{r2}, t.16.1{r3}]
+        ; call _drawTileAt@i16@i16@u8[t.16.1{r1}, t.18.1{r2}, t.20.1{r3}]
         call _drawTileAt@i16@i16@u8
 if_96_end:
         ; 509:3 if gameState == 0 && !_canMove([])
-        ; addrof a.19.1{r0}, gameState
-        lea rax, [var_5]
-        ; load t.20.1{r0}, [a.19.1{r0}]
+        ; addrof a.23.1{r0}, gameState
+        lea rax, [var_7]
+        ; load t.24.1{r0}, [a.23.1{r0}]
         mov al, [rax]
-        ; branch t.20.1{r0} notequals 0: if_97_end
+        ; branch t.24.1{r0} notequals 0: if_97_end
         cmp al, 0
         jne if_97_end
-        ; call t.21.1{r0} = _canMove[] -> bool
+        ; call t.25.1{r0} = _canMove[] -> bool
         call _canMove
-        ; branch t.21.1{r0} notequals 0: if_97_end
+        ; branch t.25.1{r0} notequals 0: if_97_end
         cmp al, 0
         jne if_97_end
-        ; const t.22.1{r0}, 2
+        ; const t.26.1{r0}, 2
         mov al, 2
-        ; addrof a.23.1{r1}, gameState
-        lea rcx, [var_5]
-        ; store [a.23.1{r1}], t.22.1{r0}
+        ; addrof a.27.1{r1}, gameState
+        lea rcx, [var_7]
+        ; store [a.27.1{r1}], t.26.1{r0}
         mov [rcx], al
 if_97_end:
         ; call _drawScore[]
         call _drawScore
         ; 513:3 if gameState != 0
-        ; addrof a.24.1{r0}, gameState
-        lea rax, [var_5]
-        ; load t.25.1{r0}, [a.24.1{r0}]
+        ; addrof a.28.1{r0}, gameState
+        lea rax, [var_7]
+        ; load t.29.1{r0}, [a.28.1{r0}]
         mov al, [rax]
-        ; branch t.25.1{r0} equals 0: if_99_end
+        ; branch t.29.1{r0} equals 0: if_99_end
         cmp al, 0
         je if_99_end
         ; call _drawStatus[]
@@ -3029,18 +3041,22 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
-        ; variable 0: __random__ (i32/4)
-        var_0 rb 4
-        ; variable 1: tiles[] (u8*/16)
-        var_1 rb 16
-        ; variable 2: moveTiles[] (u8*/16)
-        var_2 rb 16
-        ; variable 3: moveTargets[] (u8*/16)
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
+        ; variable 2: __random__ (i32/4)
+        var_2 rb 4
+        ; variable 3: tiles[] (u8*/16)
         var_3 rb 16
-        ; variable 4: score (i32/4)
-        var_4 rb 4
-        ; variable 5: gameState (u8/1)
-        var_5 rb 1
+        ; variable 4: moveTiles[] (u8*/16)
+        var_4 rb 16
+        ; variable 5: moveTargets[] (u8*/16)
+        var_5 rb 16
+        ; variable 6: score (i32/4)
+        var_6 rb 4
+        ; variable 7: gameState (u8/1)
+        var_7 rb 1
 
 section '.data' data readable
         string_0 db '      ', 0x00
@@ -3079,4 +3095,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

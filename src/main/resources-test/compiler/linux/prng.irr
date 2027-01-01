@@ -107,8 +107,11 @@ _randomU8:
 
 _main:
 	const t.2.1{r0}, 0
-	addrof a.3.1{r1}, __random__
+	addrof a.3.1{r1}, nonBlockingEscapeState
 	store [a.3.1{r1}], t.2.1{r0}
+	const t.4.1{r0}, 0
+	addrof a.5.1{r1}, __random__
+	store [a.5.1{r1}], t.4.1{r0}
 	const arg.0.0{r1}, 7439742
 	call _initRandom@i32[arg.0.0{r1}]
 	const i.1{r0}, 0
@@ -133,5 +136,6 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: __random__ (i32/4)
+	0: nonBlockingEscapeState (u8/1)
+	1: __random__ (i32/4)
 

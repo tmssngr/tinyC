@@ -594,7 +594,7 @@ digraph program {
 		BasicBlock_26___newGame__ret [label="__newGame__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_27___main [label="__main\lconst t_d3_d1, 0\laddrof a_d4_d1, ____random____\lstore [a_d4_d1], t_d3_d1\lconst t_d5_d1, 0\laddrof a_d6_d1, score\lstore [a_d6_d1], t_d5_d1\lconst t_d7_d1, 0\laddrof a_d8_d1, gameState\lstore [a_d8_d1], t_d7_d1\lcall __initRandom_Ai32[7439742]\lcall __drawFrame[]\lcall __newGame[]\ljump while__78",shape=box];
+		BasicBlock_27___main [label="__main\lconst t_d3_d1, 0\laddrof a_d4_d1, nonBlockingExtended\lstore [a_d4_d1], t_d3_d1\lconst t_d5_d1, 0\laddrof a_d6_d1, nonBlockingPrefix\lstore [a_d6_d1], t_d5_d1\lconst t_d7_d1, 0\laddrof a_d8_d1, ____random____\lstore [a_d8_d1], t_d7_d1\lconst t_d9_d1, 0\laddrof a_d10_d1, score\lstore [a_d10_d1], t_d9_d1\lconst t_d11_d1, 0\laddrof a_d12_d1, gameState\lstore [a_d12_d1], t_d11_d1\lcall __initRandom_Ai32[7439742]\lcall __drawFrame[]\lcall __newGame[]\ljump while__78",shape=box];
 		BasicBlock_27___main -> BasicBlock_27_while__78;
 		BasicBlock_27_if__79__end [label="if__79__end\lbranch key_d1 equals 114: __main_dno__critical__edge__32, or__81\ljump or__81",shape=box];
 		BasicBlock_27_if__79__end -> BasicBlock_27___main_dno__critical__edge__32;
@@ -604,7 +604,7 @@ digraph program {
 		BasicBlock_27_or__81 [label="or__81\lbranch key_d1 notequals 82: if__80__end, __main_dno__critical__edge__33\ljump __main_dno__critical__edge__33",shape=box];
 		BasicBlock_27_or__81 -> BasicBlock_27_if__80__end [label="(key.1)"];
 		BasicBlock_27_or__81 -> BasicBlock_27___main_dno__critical__edge__33;
-		BasicBlock_27_if__80__end [label="if__80__end\laddrof a_d9_d1, gameState\lload t_d10_d1, [a_d9_d1]\lbranch t_d10_d1 notequals 0: __main_dno__critical__edge__34, if__82__end\ljump if__82__end",shape=box];
+		BasicBlock_27_if__80__end [label="if__80__end\laddrof a_d13_d1, gameState\lload t_d14_d1, [a_d13_d1]\lbranch t_d14_d1 notequals 0: __main_dno__critical__edge__34, if__82__end\ljump if__82__end",shape=box];
 		BasicBlock_27_if__80__end -> BasicBlock_27___main_dno__critical__edge__34;
 		BasicBlock_27_if__80__end -> BasicBlock_27_if__82__end [label="(key.1)"];
 		BasicBlock_27___main_dno__critical__edge__33 [label="__main_dno__critical__edge__33\ljump if__80__then",shape=box];
@@ -683,7 +683,7 @@ digraph program {
 		BasicBlock_27___main_dno__critical__edge__52 -> BasicBlock_27_if__92__then;
 		BasicBlock_27_if__92__then [label="if__92__then\lconst direction_d6, 3\lmove direction_d3, direction_d6\ljump if__83__end",shape=box];
 		BasicBlock_27_if__92__then -> BasicBlock_27_if__83__end [label="(direction.3)"];
-		BasicBlock_27_if__83__end [label="if__83__end\lcall t_d11_d1 = __slide_Au8[direction_d3] -> bool\lbranch t_d11_d1 equals 0: __main_dno__critical__edge__36, if__95__end\ljump if__95__end",shape=box];
+		BasicBlock_27_if__83__end [label="if__83__end\lcall t_d15_d1 = __slide_Au8[direction_d3] -> bool\lbranch t_d15_d1 equals 0: __main_dno__critical__edge__36, if__95__end\ljump if__95__end",shape=box];
 		BasicBlock_27_if__83__end -> BasicBlock_27___main_dno__critical__edge__36;
 		BasicBlock_27_if__83__end -> BasicBlock_27_if__95__end [label="(direction.3)"];
 		BasicBlock_27___main_dno__critical__edge__36 [label="__main_dno__critical__edge__36\ljump while__78",shape=box];
@@ -693,21 +693,21 @@ digraph program {
 		BasicBlock_27_if__95__end -> BasicBlock_27_if__96__then [label="(spawned.1)"];
 		BasicBlock_27___main_dno__critical__edge__37 [label="__main_dno__critical__edge__37\ljump if__96__end",shape=box];
 		BasicBlock_27___main_dno__critical__edge__37 -> BasicBlock_27_if__96__end;
-		BasicBlock_27_if__96__then [label="if__96__then\lcall t_d13_d1 = __tileRow_Au8[spawned_d1] -> u8\lcast t_d12_d1(i16), t_d13_d1(u8)\lcall t_d15_d1 = __tileColumn_Au8[spawned_d1] -> u8\lcast t_d14_d1(i16), t_d15_d1(u8)\lcast t_d18_d1(i64), spawned_d1(u8)\laddrof t_d17_d1, tiles\lmove t_d17_d2, t_d17_d1\ladd t_d17_d2, t_d18_d1\lload t_d16_d1, [t_d17_d2]\lcall __drawTileAt_Ai16_Ai16_Au8[t_d12_d1, t_d14_d1, t_d16_d1]\ljump if__96__end",shape=box];
+		BasicBlock_27_if__96__then [label="if__96__then\lcall t_d17_d1 = __tileRow_Au8[spawned_d1] -> u8\lcast t_d16_d1(i16), t_d17_d1(u8)\lcall t_d19_d1 = __tileColumn_Au8[spawned_d1] -> u8\lcast t_d18_d1(i16), t_d19_d1(u8)\lcast t_d22_d1(i64), spawned_d1(u8)\laddrof t_d21_d1, tiles\lmove t_d21_d2, t_d21_d1\ladd t_d21_d2, t_d22_d1\lload t_d20_d1, [t_d21_d2]\lcall __drawTileAt_Ai16_Ai16_Au8[t_d16_d1, t_d18_d1, t_d20_d1]\ljump if__96__end",shape=box];
 		BasicBlock_27_if__96__then -> BasicBlock_27_if__96__end;
-		BasicBlock_27_if__96__end [label="if__96__end\laddrof a_d19_d1, gameState\lload t_d20_d1, [a_d19_d1]\lbranch t_d20_d1 notequals 0: __main_dno__critical__edge__38, and__98\ljump and__98",shape=box];
+		BasicBlock_27_if__96__end [label="if__96__end\laddrof a_d23_d1, gameState\lload t_d24_d1, [a_d23_d1]\lbranch t_d24_d1 notequals 0: __main_dno__critical__edge__38, and__98\ljump and__98",shape=box];
 		BasicBlock_27_if__96__end -> BasicBlock_27___main_dno__critical__edge__38;
 		BasicBlock_27_if__96__end -> BasicBlock_27_and__98;
 		BasicBlock_27___main_dno__critical__edge__38 [label="__main_dno__critical__edge__38\ljump if__97__end",shape=box];
 		BasicBlock_27___main_dno__critical__edge__38 -> BasicBlock_27_if__97__end;
-		BasicBlock_27_and__98 [label="and__98\lcall t_d21_d1 = __canMove[] -> bool\lbranch t_d21_d1 notequals 0: __main_dno__critical__edge__40, if__97__then\ljump if__97__then",shape=box];
+		BasicBlock_27_and__98 [label="and__98\lcall t_d25_d1 = __canMove[] -> bool\lbranch t_d25_d1 notequals 0: __main_dno__critical__edge__40, if__97__then\ljump if__97__then",shape=box];
 		BasicBlock_27_and__98 -> BasicBlock_27___main_dno__critical__edge__40;
 		BasicBlock_27_and__98 -> BasicBlock_27_if__97__then;
 		BasicBlock_27___main_dno__critical__edge__40 [label="__main_dno__critical__edge__40\ljump if__97__end",shape=box];
 		BasicBlock_27___main_dno__critical__edge__40 -> BasicBlock_27_if__97__end;
-		BasicBlock_27_if__97__then [label="if__97__then\lconst t_d22_d1, 2\laddrof a_d23_d1, gameState\lstore [a_d23_d1], t_d22_d1\ljump if__97__end",shape=box];
+		BasicBlock_27_if__97__then [label="if__97__then\lconst t_d26_d1, 2\laddrof a_d27_d1, gameState\lstore [a_d27_d1], t_d26_d1\ljump if__97__end",shape=box];
 		BasicBlock_27_if__97__then -> BasicBlock_27_if__97__end;
-		BasicBlock_27_if__97__end [label="if__97__end\lcall __drawScore[]\laddrof a_d24_d1, gameState\lload t_d25_d1, [a_d24_d1]\lbranch t_d25_d1 equals 0: __main_dno__critical__edge__39, if__99__then\ljump if__99__then",shape=box];
+		BasicBlock_27_if__97__end [label="if__97__end\lcall __drawScore[]\laddrof a_d28_d1, gameState\lload t_d29_d1, [a_d28_d1]\lbranch t_d29_d1 equals 0: __main_dno__critical__edge__39, if__99__then\ljump if__99__then",shape=box];
 		BasicBlock_27_if__97__end -> BasicBlock_27___main_dno__critical__edge__39;
 		BasicBlock_27_if__97__end -> BasicBlock_27_if__99__then;
 		BasicBlock_27___main_dno__critical__edge__39 [label="__main_dno__critical__edge__39\ljump if__99__end",shape=box];

@@ -57,7 +57,7 @@ digraph program {
 		BasicBlock_6___testIf_Au8__ret [label="__testIf_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_7___main [label="__main\lconst t_d4_d1, 10\laddrof a_d5_d1, a\lstore [a_d5_d1], t_d4_d1\laddrof a_d6_d1, a\lload t_d7_d1, [a_d6_d1]\lcall __printIntLf_Ai16[t_d7_d1]\laddrof b_d1, a\lload t_d9_d1, [b_d1]\lmove t_d8_d1, t_d9_d1\lsub t_d8_d1, 1\laddrof a_d10_d1, c\lstore [a_d10_d1], t_d8_d1\laddrof a_d11_d1, c\lload t_d12_d1, [a_d11_d1]\lcall __printIntLf_Ai16[t_d12_d1]\laddrof d_d1, c\lload t_d14_d1, [d_d1]\lmove t_d13_d1, t_d14_d1\lsub t_d13_d1, 1\lstore [d_d1], t_d13_d1\laddrof a_d15_d1, c\lload t_d16_d1, [a_d15_d1]\lcall __printIntLf_Ai16[t_d16_d1]\lcall __testIf_Au8[1]\ljump __main__ret",shape=box];
+		BasicBlock_7___main [label="__main\lconst t_d4_d1, 0\laddrof a_d5_d1, nonBlockingEscapeState\lstore [a_d5_d1], t_d4_d1\lconst t_d6_d1, 10\laddrof a_d7_d1, a\lstore [a_d7_d1], t_d6_d1\laddrof a_d8_d1, a\lload t_d9_d1, [a_d8_d1]\lcall __printIntLf_Ai16[t_d9_d1]\laddrof b_d1, a\lload t_d11_d1, [b_d1]\lmove t_d10_d1, t_d11_d1\lsub t_d10_d1, 1\laddrof a_d12_d1, c\lstore [a_d12_d1], t_d10_d1\laddrof a_d13_d1, c\lload t_d14_d1, [a_d13_d1]\lcall __printIntLf_Ai16[t_d14_d1]\laddrof d_d1, c\lload t_d16_d1, [d_d1]\lmove t_d15_d1, t_d16_d1\lsub t_d15_d1, 1\lstore [d_d1], t_d15_d1\laddrof a_d17_d1, c\lload t_d18_d1, [a_d17_d1]\lcall __printIntLf_Ai16[t_d18_d1]\lcall __testIf_Au8[1]\ljump __main__ret",shape=box];
 		BasicBlock_7___main -> BasicBlock_7___main__ret [label="(a,c)"];
 		BasicBlock_7___main__ret [label="__main__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}

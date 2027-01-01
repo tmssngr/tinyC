@@ -115,7 +115,17 @@ _printAndSum@i16@i16@i16@i16@i16@i16@i16@i16_ret:
 _main:
  Local variables
 	var 0: sum (i16/2)
+	var 1: t.1 (bool/1)
+	var 2: a.2 (bool*/8)
+	var 3: t.3 (u8/1)
+	var 4: a.4 (u8*/8)
 
+	const t.1, 0
+	addrof a.2, nonBlockingExtended
+	store [a.2], t.1
+	const t.3, 0
+	addrof a.4, nonBlockingPrefix
+	store [a.4], t.3
 	call sum = _printAndSum@i16@i16@i16@i16@i16@i16@i16@i16[1, 2, 3, 4, 5, 6, 7, 8] -> i16
 	call _printIntLf@i16[sum]
 _main_ret:
@@ -133,4 +143,8 @@ _printStringLength@@u8@i64:
 	  call    [WriteFile]
 	mov     rsp, rdi
 	ret
+
+Global variables
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
 

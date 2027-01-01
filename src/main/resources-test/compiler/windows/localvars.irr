@@ -73,6 +73,12 @@ _printStringLength@@u8@u8:
 	call _printStringLength@@u8@i64[str{r1}, t.2.1{r2}]
 
 _main:
+	const t.1.1{r0}, 0
+	addrof a.2.1{r1}, nonBlockingExtended
+	store [a.2.1{r1}], t.1.1{r0}
+	const t.3.1{r0}, 0
+	addrof a.4.1{r1}, nonBlockingPrefix
+	store [a.4.1{r1}], t.3.1{r0}
 	const a.1{r1}, 10
 	call _printIntLf@u8[a.1{r1}]
 
@@ -89,4 +95,8 @@ _printStringLength@@u8@i64:
 	  call    [WriteFile]
 	mov     rsp, rdi
 	ret
+
+Global variables
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
 

@@ -174,13 +174,27 @@ _printStringLength@@u8@u8:
 
         ; void _main
         ;   rsp+48: var b.3
-        ;   rsp+50: var a.3
+        ;   rsp+50: var a.4
 _main:
         sub rsp, 8
         ; save clobbered non-volatile registers
         push rbx
         push r12
         sub rsp, 32
+        ; begin initialize global variables
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingExtended
+        lea rcx, [var_0]
+        ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rcx], al
+        ; const t.4.1{r0}, 0
+        mov al, 0
+        ; addrof a.5.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rcx], al
+        ; end initialize global variables
         ; const a.1{r0}, 0
         mov ax, 0
         ; const b.1{r1}, 1
@@ -194,25 +208,25 @@ _main:
 while_4_body:
         ; add b.3{r0}, a.2{r6}
         add ax, bx
-        ; move a.3{r2}, b.3{r0}
+        ; move a.4{r2}, b.3{r0}
         mov dx, ax
         ; addrof memVarAddr{r7}, b.3
         lea r12, [rsp+48]
         ; store [memVarAddr{r7}], b.3{r0}
         mov [r12], ax
-        ; sub a.3{r2}, a.2{r6}
+        ; sub a.4{r2}, a.2{r6}
         sub dx, bx
-        ; move a.3{r1}, a.3{r2}
+        ; move a.4{r1}, a.4{r2}
         mov cx, dx
-        ; addrof memVarAddr{r7}, a.3
+        ; addrof memVarAddr{r7}, a.4
         lea r12, [rsp+50]
-        ; store [memVarAddr{r7}], a.3{r2}
+        ; store [memVarAddr{r7}], a.4{r2}
         mov [r12], dx
-        ; call _printIntLf@i16[a.3{r1}]
+        ; call _printIntLf@i16[a.4{r1}]
         call _printIntLf@i16
-        ; load a.3{r1}, [memVarAddr{r7}]
+        ; load a.4{r1}, [memVarAddr{r7}]
         mov cx, [r12]
-        ; move a.2{r6}, a.3{r1}
+        ; move a.2{r6}, a.4{r1}
         mov bx, cx
         ; addrof memVarAddr{r7}, b.3
         lea r12, [rsp+48]
@@ -270,6 +284,10 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
 
 section '.idata' import data readable writeable
 
@@ -284,4 +302,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

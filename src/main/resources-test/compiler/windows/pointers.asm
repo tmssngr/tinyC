@@ -224,43 +224,57 @@ if_4_end:
 _main:
         sub rsp, 8
         sub rsp, 32
-        ; const t.4.1{r0}, 10
-        mov ax, 10
-        ; addrof a.5.1{r1}, a
-        lea rcx, [rsp+32]
+        ; begin initialize global variables
+        ; const t.4.1{r0}, 0
+        mov al, 0
+        ; addrof a.5.1{r1}, nonBlockingExtended
+        lea rcx, [var_0]
         ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rcx], al
+        ; const t.6.1{r0}, 0
+        mov al, 0
+        ; addrof a.7.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.7.1{r1}], t.6.1{r0}
+        mov [rcx], al
+        ; end initialize global variables
+        ; const t.8.1{r0}, 10
+        mov ax, 10
+        ; addrof a.9.1{r1}, a
+        lea rcx, [rsp+32]
+        ; store [a.9.1{r1}], t.8.1{r0}
         mov [rcx], ax
-        ; move a.6.1{r0}, a.6.1{r1}
+        ; move a.10.1{r0}, a.10.1{r1}
         mov rax, rcx
-        ; load t.7.1{r1}, [a.6.1{r0}]
+        ; load t.11.1{r1}, [a.10.1{r0}]
         mov cx, [rax]
-        ; call _printIntLf@i16[t.7.1{r1}]
+        ; call _printIntLf@i16[t.11.1{r1}]
         call _printIntLf@i16
         ; addrof b.1{r0}, a
         lea rax, [rsp+32]
-        ; load t.9.1{r0}, [b.1{r0}]
+        ; load t.13.1{r0}, [b.1{r0}]
         mov ax, [rax]
-        ; sub t.8.1{r0}, 1
+        ; sub t.12.1{r0}, 1
         sub ax, 1
-        ; addrof a.10.1{r1}, c
+        ; addrof a.14.1{r1}, c
         lea rcx, [rsp+34]
-        ; store [a.10.1{r1}], t.8.1{r0}
+        ; store [a.14.1{r1}], t.12.1{r0}
         mov [rcx], ax
-        ; move a.11.1{r0}, a.11.1{r1}
+        ; move a.15.1{r0}, a.15.1{r1}
         mov rax, rcx
-        ; load t.12.1{r1}, [a.11.1{r0}]
+        ; load t.16.1{r1}, [a.15.1{r0}]
         mov cx, [rax]
-        ; call _printIntLf@i16[t.12.1{r1}]
+        ; call _printIntLf@i16[t.16.1{r1}]
         call _printIntLf@i16
         ; addrof d.1{r0}, c
         lea rax, [rsp+34]
-        ; load t.14.1{r1}, [d.1{r0}]
+        ; load t.18.1{r1}, [d.1{r0}]
         mov cx, [rax]
-        ; sub t.13.1{r1}, 1
+        ; sub t.17.1{r1}, 1
         sub cx, 1
-        ; store [d.1{r0}], t.13.1{r1}
+        ; store [d.1{r0}], t.17.1{r1}
         mov [rax], cx
-        ; call _printIntLf@i16[t.16.1{r1}]
+        ; call _printIntLf@i16[t.20.1{r1}]
         call _printIntLf@i16
         ; const arg.3.0{r1}, 1
         mov cl, 1
@@ -311,6 +325,10 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
 
 section '.idata' import data readable writeable
 
@@ -325,4 +343,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

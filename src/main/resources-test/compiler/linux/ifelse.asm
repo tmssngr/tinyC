@@ -166,16 +166,24 @@ _main:
         push r9
         push r10
         push rbx
+        ; begin initialize global variables
+        ; const t.1.1{r0}, 0
+        mov al, 0
+        ; addrof a.2.1{r1}, nonBlockingEscapeState
+        lea rdi, [var_0]
+        ; store [a.2.1{r1}], t.1.1{r0}
+        mov [rdi], al
+        ; end initialize global variables
         ; const a.1{r8}, 1
         mov bx, 1
         ; 5:2 if a > 0
         ; branch a.1{r8} gt 0: if_4_then
         cmp bx, 0
         jg if_4_then
-        ; neg a.2{r1}, a.1{r8}
+        ; neg a.3{r1}, a.1{r8}
         mov rdi, rbx
         neg rdi
-        ; call _printIntLf@i16[a.2{r1}]
+        ; call _printIntLf@i16[a.3{r1}]
         call _printIntLf@i16
         jmp _main_ret
 if_4_then:
@@ -198,4 +206,8 @@ _printStringLength@@u8@i64:
         mov rax, 1
         syscall
         ret
+
+segment readable writable
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
 

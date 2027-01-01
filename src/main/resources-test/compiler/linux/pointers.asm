@@ -207,43 +207,51 @@ if_4_end:
         ;   rsp+2: var c
 _main:
         sub rsp, 8
-        ; const t.4.1{r0}, 10
-        mov ax, 10
-        ; addrof a.5.1{r1}, a
-        lea rdi, [rsp+0]
+        ; begin initialize global variables
+        ; const t.4.1{r0}, 0
+        mov al, 0
+        ; addrof a.5.1{r1}, nonBlockingEscapeState
+        lea rdi, [var_0]
         ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rdi], al
+        ; end initialize global variables
+        ; const t.6.1{r0}, 10
+        mov ax, 10
+        ; addrof a.7.1{r1}, a
+        lea rdi, [rsp+0]
+        ; store [a.7.1{r1}], t.6.1{r0}
         mov [rdi], ax
-        ; move a.6.1{r0}, a.6.1{r1}
+        ; move a.8.1{r0}, a.8.1{r1}
         mov rax, rdi
-        ; load t.7.1{r1}, [a.6.1{r0}]
+        ; load t.9.1{r1}, [a.8.1{r0}]
         mov di, [rax]
-        ; call _printIntLf@i16[t.7.1{r1}]
+        ; call _printIntLf@i16[t.9.1{r1}]
         call _printIntLf@i16
         ; addrof b.1{r0}, a
         lea rax, [rsp+0]
-        ; load t.9.1{r0}, [b.1{r0}]
+        ; load t.11.1{r0}, [b.1{r0}]
         mov ax, [rax]
-        ; sub t.8.1{r0}, 1
+        ; sub t.10.1{r0}, 1
         sub ax, 1
-        ; addrof a.10.1{r1}, c
+        ; addrof a.12.1{r1}, c
         lea rdi, [rsp+2]
-        ; store [a.10.1{r1}], t.8.1{r0}
+        ; store [a.12.1{r1}], t.10.1{r0}
         mov [rdi], ax
-        ; move a.11.1{r0}, a.11.1{r1}
+        ; move a.13.1{r0}, a.13.1{r1}
         mov rax, rdi
-        ; load t.12.1{r1}, [a.11.1{r0}]
+        ; load t.14.1{r1}, [a.13.1{r0}]
         mov di, [rax]
-        ; call _printIntLf@i16[t.12.1{r1}]
+        ; call _printIntLf@i16[t.14.1{r1}]
         call _printIntLf@i16
         ; addrof d.1{r0}, c
         lea rax, [rsp+2]
-        ; load t.14.1{r1}, [d.1{r0}]
+        ; load t.16.1{r1}, [d.1{r0}]
         mov di, [rax]
-        ; sub t.13.1{r1}, 1
+        ; sub t.15.1{r1}, 1
         sub di, 1
-        ; store [d.1{r0}], t.13.1{r1}
+        ; store [d.1{r0}], t.15.1{r1}
         mov [rax], di
-        ; call _printIntLf@i16[t.16.1{r1}]
+        ; call _printIntLf@i16[t.18.1{r1}]
         call _printIntLf@i16
         ; const arg.3.0{r1}, 1
         mov dil, 1
@@ -260,4 +268,8 @@ _printStringLength@@u8@i64:
         mov rax, 1
         syscall
         ret
+
+segment readable writable
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
 

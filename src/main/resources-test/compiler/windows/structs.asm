@@ -177,47 +177,61 @@ _printStringLength@@u8@u8:
 _main:
         sub rsp, 8
         sub rsp, 32
-        ; const t.2.1{r0}, 1
+        ; begin initialize global variables
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingExtended
+        lea rcx, [var_0]
+        ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rcx], al
+        ; const t.4.1{r0}, 0
+        mov al, 0
+        ; addrof a.5.1{r1}, nonBlockingPrefix
+        lea rcx, [var_1]
+        ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rcx], al
+        ; end initialize global variables
+        ; const t.6.1{r0}, 1
         mov al, 1
         ; 9:6 ExprVarAccess[varName=pos, index=0, scope=function, type=Pos, varIsArray=false, location=9:2].x
-        ; addrof t.3.1{r1}, pos
+        ; addrof t.7.1{r1}, pos
         lea rcx, [rsp+32]
-        ; store [t.3.1{r1}], t.2.1{r0}
+        ; store [t.7.1{r1}], t.6.1{r0}
         mov [rcx], al
         ; 10:14 ExprVarAccess[varName=pos, index=0, scope=function, type=Pos, varIsArray=false, location=10:10].x
-        ; move t.6.1{r0}, t.6.1{r1}
+        ; move t.10.1{r0}, t.10.1{r1}
         mov rax, rcx
-        ; load t.5.1{r0}, [t.6.1{r0}]
+        ; load t.9.1{r0}, [t.10.1{r0}]
         mov al, [rax]
-        ; add t.4.1{r0}, 1
+        ; add t.8.1{r0}, 1
         add al, 1
         ; 10:6 ExprVarAccess[varName=pos, index=0, scope=function, type=Pos, varIsArray=false, location=10:2].y
-        ; add t.7.2{r1}, 1
+        ; add t.11.2{r1}, 1
         add rcx, 1
-        ; store [t.7.2{r1}], t.4.1{r0}
+        ; store [t.11.2{r1}], t.8.1{r0}
         mov [rcx], al
         ; 11:17 ExprVarAccess[varName=pos, index=0, scope=function, type=Pos, varIsArray=false, location=11:13].x
-        ; addrof t.9.1{r0}, pos
+        ; addrof t.13.1{r0}, pos
         lea rax, [rsp+32]
-        ; load t.8.1{r1}, [t.9.1{r0}]
+        ; load t.12.1{r1}, [t.13.1{r0}]
         mov cl, [rax]
-        ; call _printIntLf@u8[t.8.1{r1}]
+        ; call _printIntLf@u8[t.12.1{r1}]
         call _printIntLf@u8
         ; 12:17 ExprVarAccess[varName=pos, index=0, scope=function, type=Pos, varIsArray=false, location=12:13].y
-        ; addrof t.11.1{r0}, pos
+        ; addrof t.15.1{r0}, pos
         lea rax, [rsp+32]
-        ; add t.11.2{r0}, 1
+        ; add t.15.2{r0}, 1
         add rax, 1
-        ; load t.10.1{r1}, [t.11.2{r0}]
+        ; load t.14.1{r1}, [t.15.2{r0}]
         mov cl, [rax]
-        ; call _printIntLf@u8[t.10.1{r1}]
+        ; call _printIntLf@u8[t.14.1{r1}]
         call _printIntLf@u8
         ; 13:15 ExprVarAccess[varName=pos, index=0, scope=function, type=Pos, varIsArray=false, location=13:11].x
         ; addrof x.1{r0}, pos
         lea rax, [rsp+32]
-        ; load t.12.1{r1}, [x.1{r0}]
+        ; load t.16.1{r1}, [x.1{r0}]
         mov cl, [rax]
-        ; call _printIntLf@u8[t.12.1{r1}]
+        ; call _printIntLf@u8[t.16.1{r1}]
         call _printIntLf@u8
         add rsp, 32
         add rsp, 8
@@ -264,6 +278,10 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
 
 section '.idata' import data readable writeable
 
@@ -278,4 +296,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

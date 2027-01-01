@@ -162,7 +162,7 @@ _printStringLength@@u8@u8:
 
         ; void _main
         ;   rsp+32: var b.3
-        ;   rsp+34: var a.3
+        ;   rsp+34: var a.4
 _main:
         sub rsp, 8
         ; save clobbered non-volatile registers
@@ -170,6 +170,14 @@ _main:
         push r10
         push rbx
         push r12
+        ; begin initialize global variables
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingEscapeState
+        lea rdi, [var_0]
+        ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rdi], al
+        ; end initialize global variables
         ; const a.1{r0}, 0
         mov ax, 0
         ; const b.1{r1}, 1
@@ -183,25 +191,25 @@ _main:
 while_4_body:
         ; add b.3{r0}, a.2{r8}
         add ax, bx
-        ; move a.3{r2}, b.3{r0}
+        ; move a.4{r2}, b.3{r0}
         mov si, ax
         ; addrof memVarAddr{r9}, b.3
         lea r12, [rsp+32]
         ; store [memVarAddr{r9}], b.3{r0}
         mov [r12], ax
-        ; sub a.3{r2}, a.2{r8}
+        ; sub a.4{r2}, a.2{r8}
         sub si, bx
-        ; move a.3{r1}, a.3{r2}
+        ; move a.4{r1}, a.4{r2}
         mov di, si
-        ; addrof memVarAddr{r9}, a.3
+        ; addrof memVarAddr{r9}, a.4
         lea r12, [rsp+34]
-        ; store [memVarAddr{r9}], a.3{r2}
+        ; store [memVarAddr{r9}], a.4{r2}
         mov [r12], si
-        ; call _printIntLf@i16[a.3{r1}]
+        ; call _printIntLf@i16[a.4{r1}]
         call _printIntLf@i16
-        ; load a.3{r1}, [memVarAddr{r9}]
+        ; load a.4{r1}, [memVarAddr{r9}]
         mov di, [r12]
-        ; move a.2{r8}, a.3{r1}
+        ; move a.2{r8}, a.4{r1}
         mov bx, di
         ; addrof memVarAddr{r9}, b.3
         lea r12, [rsp+32]
@@ -227,4 +235,8 @@ _printStringLength@@u8@i64:
         mov rax, 1
         syscall
         ret
+
+segment readable writable
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
 

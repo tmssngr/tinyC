@@ -163,49 +163,57 @@ _printStringLength@@u8@u8:
         ; void _main
 _main:
         sub rsp, 8
+        ; begin initialize global variables
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingEscapeState
+        lea rdi, [var_0]
+        ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rdi], al
+        ; end initialize global variables
         ; const chr.1{r0}, 32
         mov al, 32
-        ; const t.3.1{r1}, 0
+        ; const t.5.1{r1}, 0
         mov rdi, 0
-        ; addrof t.2.1{r2}, chars
-        lea rsi, [var_0]
-        ; add t.2.2{r2}, t.3.1{r1}
+        ; addrof t.4.1{r2}, chars
+        lea rsi, [var_1]
+        ; add t.4.2{r2}, t.5.1{r1}
         add rsi, rdi
-        ; store [t.2.2{r2}], chr.1{r0}
+        ; store [t.4.2{r2}], chr.1{r0}
         mov [rsi], al
-        ; move t.6.2{r1}, t.6.2{r2}
+        ; move t.8.2{r1}, t.8.2{r2}
         mov rdi, rsi
-        ; load t.5.1{r0}, [t.6.2{r1}]
+        ; load t.7.1{r0}, [t.8.2{r1}]
         mov al, [rdi]
-        ; add t.4.1{r0}, 1
+        ; add t.6.1{r0}, 1
         add al, 1
-        ; const t.9.1{r1}, 1
+        ; const t.11.1{r1}, 1
         mov rdi, 1
-        ; addrof t.8.1{r2}, chars
-        lea rsi, [var_0]
-        ; add t.8.2{r2}, t.9.1{r1}
+        ; addrof t.10.1{r2}, chars
+        lea rsi, [var_1]
+        ; add t.10.2{r2}, t.11.1{r1}
         add rsi, rdi
-        ; store [t.8.2{r2}], t.4.1{r0}
+        ; store [t.10.2{r2}], t.6.1{r0}
         mov [rsi], al
-        ; move t.12.2{r1}, t.12.2{r2}
+        ; move t.14.2{r1}, t.14.2{r2}
         mov rdi, rsi
-        ; load t.11.1{r0}, [t.12.2{r1}]
+        ; load t.13.1{r0}, [t.14.2{r1}]
         mov al, [rdi]
-        ; add t.10.1{r0}, 2
+        ; add t.12.1{r0}, 2
         add al, 2
-        ; const t.15.1{r1}, 2
+        ; const t.17.1{r1}, 2
         mov rdi, 2
-        ; addrof t.14.1{r2}, chars
-        lea rsi, [var_0]
-        ; add t.14.2{r2}, t.15.1{r1}
+        ; addrof t.16.1{r2}, chars
+        lea rsi, [var_1]
+        ; add t.16.2{r2}, t.17.1{r1}
         add rsi, rdi
-        ; store [t.14.2{r2}], t.10.1{r0}
+        ; store [t.16.2{r2}], t.12.1{r0}
         mov [rsi], al
-        ; const t.17.1{r0}, 2
+        ; const t.19.1{r0}, 2
         mov rax, 2
-        ; move t.16.2{r1}, t.16.2{r2}
+        ; move t.18.2{r1}, t.18.2{r2}
         mov rdi, rsi
-        ; load result.1{r1}, [t.16.2{r1}]
+        ; load result.1{r1}, [t.18.2{r1}]
         mov dil, [rdi]
         ; call _printIntLf@u8[result.1{r1}]
         call _printIntLf@u8
@@ -222,6 +230,8 @@ _printStringLength@@u8@i64:
         ret
 
 segment readable writable
-        ; variable 0: chars[] (u8*/256)
-        var_0 rb 256
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
+        ; variable 1: chars[] (u8*/256)
+        var_1 rb 256
 

@@ -23,16 +23,16 @@ digraph program {
 		BasicBlock_2___next__ret [label="__next__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_3___main [label="__main\lconst t_d1_d1, 0\laddrof a_d2_d1, global\lstore [a_d2_d1], t_d1_d1\ljump while__2",shape=box];
+		BasicBlock_3___main [label="__main\lconst t_d1_d1, 0\laddrof a_d2_d1, nonBlockingExtended\lstore [a_d2_d1], t_d1_d1\lconst t_d3_d1, 0\laddrof a_d4_d1, nonBlockingPrefix\lstore [a_d4_d1], t_d3_d1\lconst t_d5_d1, 0\laddrof a_d6_d1, global\lstore [a_d6_d1], t_d5_d1\ljump while__2",shape=box];
 		BasicBlock_3___main -> BasicBlock_3_while__2;
 		BasicBlock_3_if__3__end [label="if__3__end\lbranch n_d1 gteq 2: __main_dno__critical__edge__5, if__4__then\ljump if__4__then",shape=box];
 		BasicBlock_3_if__3__end -> BasicBlock_3___main_dno__critical__edge__5;
 		BasicBlock_3_if__3__end -> BasicBlock_3_if__4__then;
 		BasicBlock_3___main_dno__critical__edge__5 [label="__main_dno__critical__edge__5\ljump while__2",shape=box];
 		BasicBlock_3___main_dno__critical__edge__5 -> BasicBlock_3_while__2;
-		BasicBlock_3_if__4__then [label="if__4__then\lconst t_d4_d1, [string-1]\lcall __printString_A_Au8[t_d4_d1]\ljump while__2",shape=box];
+		BasicBlock_3_if__4__then [label="if__4__then\lconst t_d8_d1, [string-1]\lcall __printString_A_Au8[t_d8_d1]\ljump while__2",shape=box];
 		BasicBlock_3_if__4__then -> BasicBlock_3_while__2;
-		BasicBlock_3_while__2 [label="while__2\lconst t_d3_d1, [string-0]\lcall __printString_A_Au8[t_d3_d1]\lcall n_d1 = __next[] -> u8\lbranch n_d1 equals 3: __main__ret, if__3__end\ljump if__3__end",shape=box];
+		BasicBlock_3_while__2 [label="while__2\lconst t_d7_d1, [string-0]\lcall __printString_A_Au8[t_d7_d1]\lcall n_d1 = __next[] -> u8\lbranch n_d1 equals 3: __main__ret, if__3__end\ljump if__3__end",shape=box];
 		BasicBlock_3_while__2 -> BasicBlock_3___main__ret;
 		BasicBlock_3_while__2 -> BasicBlock_3_if__3__end [label="(n.1)"];
 		BasicBlock_3___main__ret [label="__main__ret",shape=oval,style=filled,fillcolor="#fff5ee"];

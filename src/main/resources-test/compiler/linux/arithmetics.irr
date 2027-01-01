@@ -72,43 +72,46 @@ _printStringLength@@u8@u8:
 	call _printStringLength@@u8@i64[str{r1}, t.2.1{r2}]
 
 _main:
+	const t.5.1{r0}, 0
+	addrof a.6.1{r1}, nonBlockingEscapeState
+	store [a.6.1{r1}], t.5.1{r0}
 	const foo.1{r0}, 22
 	move bar.1{r1}, foo.1{r0}
 	mul bar.1{r1}, foo.1{r0}
 	const foo.2{r0}, 1
-	add t.5.1{r1}, foo.2{r0}
-	call _printIntLf@i16[t.5.1{r1}]
+	add t.7.1{r1}, foo.2{r0}
+	call _printIntLf@i16[t.7.1{r1}]
 	const foo.3{r1}, 21
 	call _printIntLf@i16[foo.3{r1}]
 	const bazz.1{r1}, 0
 	call _printIntLf@i16[bazz.1{r1}]
 	const a.1{r8}, 1000
 	const b.1{r1}, 10
-	move t.6.1{r2}, a.1{r8}
-	move t.6.1{r0}, t.6.1{r2}
-	div t.6.1{r0}, b.1{r1}
-	move t.6.1{r2}, t.6.1{r0}
-	move t.6.1{r1}, t.6.1{r2}
-	call _printIntLf@i16[t.6.1{r1}]
-	move t.7.1{r1}, a.1{r8}
-	and t.7.1{r1}, 255
-	call _printIntLf@i16[t.7.1{r1}]
+	move t.8.1{r2}, a.1{r8}
+	move t.8.1{r0}, t.8.1{r2}
+	div t.8.1{r0}, b.1{r1}
+	move t.8.1{r2}, t.8.1{r0}
+	move t.8.1{r1}, t.8.1{r2}
+	call _printIntLf@i16[t.8.1{r1}]
+	move t.9.1{r1}, a.1{r8}
+	and t.9.1{r1}, 255
+	call _printIntLf@i16[t.9.1{r1}]
 	const a.2{r0}, 10
 	const b.2{r4}, 1
-	move t.8.1{r1}, a.2{r0}
-	shiftright t.8.1{r1}, b.2{r4}
-	call _printIntLf@i16[t.8.1{r1}]
+	move t.10.1{r1}, a.2{r0}
+	shiftright t.10.1{r1}, b.2{r4}
+	call _printIntLf@i16[t.10.1{r1}]
 	const a.3{r0}, 9
 	const b.3{r8}, 2
-	move t.9.1{r1}, a.3{r0}
+	move t.11.1{r1}, a.3{r0}
 	move b.3{r4}, b.3{r8}
-	shiftright t.9.1{r1}, b.3{r4}
-	call _printIntLf@i16[t.9.1{r1}]
+	shiftright t.11.1{r1}, b.3{r4}
+	call _printIntLf@i16[t.11.1{r1}]
 	const a.4{r0}, 1
-	move t.10.1{r1}, a.4{r0}
+	move t.12.1{r1}, a.4{r0}
 	move b.3{r4}, b.3{r8}
-	shiftleft t.10.1{r1}, b.3{r4}
-	call _printIntLf@i16[t.10.1{r1}]
+	shiftleft t.12.1{r1}, b.3{r4}
+	call _printIntLf@i16[t.12.1{r1}]
 
 _printStringLength@@u8@i64:
 	mov rdx, rsi
@@ -117,4 +120,7 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 

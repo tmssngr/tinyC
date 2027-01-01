@@ -40,10 +40,10 @@ digraph program {
 		BasicBlock_4___printStringLength_A_Au8_Au8__ret [label="__printStringLength_A_Au8_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_5___main [label="__main\lconst a_d1, 1\lbranch a_d1 lteq 0: if__4__else, if__4__then\ljump if__4__then",shape=box];
+		BasicBlock_5___main [label="__main\lconst t_d1_d1, 0\laddrof a_d2_d1, nonBlockingExtended\lstore [a_d2_d1], t_d1_d1\lconst t_d3_d1, 0\laddrof a_d4_d1, nonBlockingPrefix\lstore [a_d4_d1], t_d3_d1\lconst a_d1, 1\lbranch a_d1 lteq 0: if__4__else, if__4__then\ljump if__4__then",shape=box];
 		BasicBlock_5___main -> BasicBlock_5_if__4__else [label="(a.1)"];
 		BasicBlock_5___main -> BasicBlock_5_if__4__then [label="(a.1)"];
-		BasicBlock_5_if__4__else [label="if__4__else\lneg a_d2, a_d1\lcall __printIntLf_Ai16[a_d2]\ljump __main__ret",shape=box];
+		BasicBlock_5_if__4__else [label="if__4__else\lneg a_d3, a_d1\lcall __printIntLf_Ai16[a_d3]\ljump __main__ret",shape=box];
 		BasicBlock_5_if__4__else -> BasicBlock_5___main__ret;
 		BasicBlock_5_if__4__then [label="if__4__then\lcall __printIntLf_Ai16[a_d1]\ljump __main__ret",shape=box];
 		BasicBlock_5_if__4__then -> BasicBlock_5___main__ret;

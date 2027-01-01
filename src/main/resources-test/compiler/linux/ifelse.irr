@@ -72,10 +72,13 @@ _printStringLength@@u8@u8:
 	call _printStringLength@@u8@i64[str{r1}, t.2.1{r2}]
 
 _main:
+	const t.1.1{r0}, 0
+	addrof a.2.1{r1}, nonBlockingEscapeState
+	store [a.2.1{r1}], t.1.1{r0}
 	const a.1{r8}, 1
 	branch a.1{r8} gt 0: if_4_then
-	neg a.2{r1}, a.1{r8}
-	call _printIntLf@i16[a.2{r1}]
+	neg a.3{r1}, a.1{r8}
+	call _printIntLf@i16[a.3{r1}]
 	jump _main_ret
 if_4_then:
 	move a.1{r1}, a.1{r8}
@@ -89,4 +92,7 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 

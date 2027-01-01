@@ -1,3 +1,4 @@
+u8 nonBlockingEscapeState;
 i32 __random__;
 u8* tiles[16];
 u8* moveTiles[16];

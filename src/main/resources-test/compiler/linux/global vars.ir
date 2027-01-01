@@ -77,43 +77,48 @@ _printStringLength@@u8@u8_ret:
 
 _main:
  Local variables
-	var 0: t.0 (i16/2)
-	var 1: a.1 (i16*/8)
+	var 0: t.0 (u8/1)
+	var 1: a.1 (u8*/8)
 	var 2: t.2 (i16/2)
 	var 3: a.3 (i16*/8)
-	var 4: t.4 (i16*/8)
-	var 5: a.5 (i16**/8)
-	var 6: a.6 (i16*/8)
-	var 7: t.7 (i16/2)
-	var 8: t.8 (i16*/8)
-	var 9: a.9 (i16**/8)
+	var 4: t.4 (i16/2)
+	var 5: a.5 (i16*/8)
+	var 6: t.6 (i16*/8)
+	var 7: a.7 (i16**/8)
+	var 8: a.8 (i16*/8)
+	var 9: t.9 (i16/2)
 	var 10: t.10 (i16*/8)
 	var 11: a.11 (i16**/8)
-	var 12: t.12 (i16/2)
+	var 12: t.12 (i16*/8)
 	var 13: a.13 (i16**/8)
-	var 14: t.14 (i16*/8)
+	var 14: t.14 (i16/2)
+	var 15: a.15 (i16**/8)
+	var 16: t.16 (i16*/8)
 
-	const t.0, 32
-	addrof a.1, space
+	const t.0, 0
+	addrof a.1, nonBlockingEscapeState
 	store [a.1], t.0
-	const t.2, 63
-	addrof a.3, next
+	const t.2, 32
+	addrof a.3, space
 	store [a.3], t.2
-	addrof t.4, space
-	addrof a.5, ptrToSpace
+	const t.4, 63
+	addrof a.5, next
 	store [a.5], t.4
-	addrof a.6, next
-	load t.7, [a.6]
-	call _printIntLf@i16[t.7]
-	addrof a.9, ptrToSpace
-	load t.10, [a.9]
-	add t.8, t.10, 2
+	addrof t.6, space
+	addrof a.7, ptrToSpace
+	store [a.7], t.6
+	addrof a.8, next
+	load t.9, [a.8]
+	call _printIntLf@i16[t.9]
 	addrof a.11, ptrToSpace
-	store [a.11], t.8
+	load t.12, [a.11]
+	add t.10, t.12, 2
 	addrof a.13, ptrToSpace
-	load t.14, [a.13]
-	load t.12, [t.14]
-	call _printIntLf@i16[t.12]
+	store [a.13], t.10
+	addrof a.15, ptrToSpace
+	load t.16, [a.15]
+	load t.14, [t.16]
+	call _printIntLf@i16[t.14]
 _main_ret:
 
 _printStringLength@@u8@i64:
@@ -125,9 +130,10 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: space (i16/2)
-	1: next (i16/2)
-	2: ptrToSpace (i16*/8)
+	0: nonBlockingEscapeState (u8/1)
+	1: space (i16/2)
+	2: next (i16/2)
+	3: ptrToSpace (i16*/8)
 
 String literals
 	string lit 0 "\u001b[\0"

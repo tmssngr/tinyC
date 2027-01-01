@@ -55,7 +55,7 @@ digraph program {
 		BasicBlock_7___randomU8__ret [label="__randomU8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_8___main [label="__main\lconst t_d2_d1, 0\laddrof a_d3_d1, ____random____\lstore [a_d3_d1], t_d2_d1\lcall __initRandom_Ai32[7439742]\lconst i_d1, 0\lmove i_d2, i_d1\ljump for__4",shape=box];
+		BasicBlock_8___main [label="__main\lconst t_d2_d1, 0\laddrof a_d3_d1, nonBlockingEscapeState\lstore [a_d3_d1], t_d2_d1\lconst t_d4_d1, 0\laddrof a_d5_d1, ____random____\lstore [a_d5_d1], t_d4_d1\lcall __initRandom_Ai32[7439742]\lconst i_d1, 0\lmove i_d2, i_d1\ljump for__4",shape=box];
 		BasicBlock_8___main -> BasicBlock_8_for__4 [label="(i.2)"];
 		BasicBlock_8_for__4__body [label="for__4__body\lcall r_d1 = __randomU8[] -> u8\lcall __printIntLf_Au8[r_d1]\lmove i_d3, i_d2\ladd i_d3, 1\lmove i_d2, i_d3\ljump for__4",shape=box];
 		BasicBlock_8_for__4__body -> BasicBlock_8_for__4 [label="(i.2)"];

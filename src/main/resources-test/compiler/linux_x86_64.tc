@@ -26,6 +26,8 @@ const CURSOR_LEFT = 0xE04B as i16
 const CURSOR_RIGHT = 0xE04D as i16
 const CURSOR_DOWN = 0xE050 as i16
 
+u8 nonBlockingEscapeState = 0
+
 i16 getChar() {
 	while (true) {
 		i16 c = __getChar()
@@ -54,6 +56,47 @@ i16 getChar() {
 		if c == 'D' {
 			return CURSOR_LEFT
 		}
+	}
+}
+
+i16 getCharNonBlocking() {
+	while (true) {
+		i16 c = __getCharNonBlocking()
+		if c == -1 {
+			return 0
+		}
+		if nonBlockingEscapeState == 1 {
+			nonBlockingEscapeState = 0
+			if c == ESCAPE {
+				return c
+			}
+			if c != '[' {
+				return c
+			}
+			nonBlockingEscapeState = 2
+			continue
+		}
+		if nonBlockingEscapeState == 2 {
+			nonBlockingEscapeState = 0
+			if c == 'A' {
+				return CURSOR_UP
+			}
+			if c == 'B' {
+				return CURSOR_DOWN
+			}
+			if c == 'C' {
+				return CURSOR_RIGHT
+			}
+			if c == 'D' {
+				return CURSOR_LEFT
+			}
+			return c
+		}
+		if c == ESCAPE {
+			nonBlockingEscapeState = 1
+			continue
+		}
+		return c
 	}
 }
 
@@ -114,6 +157,42 @@ i16 __getChar() asm {
 	"syscall"
 	"mov    eax, r10d"      // return the saved result in rax (i16 uses its low 16 bits)
 	"add    rsp, 48"        // release the stack buffer
+	"ret"
+}
+
+i16 __getCharNonBlocking() asm {
+	// Like __getChar, but VMIN=0 makes read return immediately when no byte is available.
+	// Returns one byte (0..255), or -1 if no byte is available.
+	"sub    rsp, 48"
+	"xor    edi, edi"
+	"mov    eax, 16"
+	"mov    esi, 5401h"
+	"mov    rdx, rsp"
+	"syscall"
+	"mov    r8d, [rsp+12]"
+	"mov    r9w, [rsp+22]"
+	"and    dword [rsp+12], not 4Ah"
+	"mov    word [rsp+22], 0"
+	"mov    eax, 16"
+	"mov    esi, 5402h"
+	"syscall"
+	"xor    eax, eax"
+	"lea    rsi, [rsp+40]"
+	"mov    edx, 1"
+	"syscall"
+	"mov    r10d, -1"
+	"cmp    eax, 1"
+	"jne    .restore"
+	"movzx  r10d, byte [rsp+40]"
+	".restore:"
+	"mov    [rsp+12], r8d"
+	"mov    [rsp+22], r9w"
+	"mov    eax, 16"
+	"mov    esi, 5402h"
+	"mov    rdx, rsp"
+	"syscall"
+	"mov    eax, r10d"
+	"add    rsp, 48"
 	"ret"
 }
 

@@ -177,48 +177,60 @@ _main:
         sub rsp, 8
         sub rsp, 32
         ; begin initialize global variables
-        ; const t.0.1{r0}, 32
-        mov ax, 32
-        ; addrof a.1.1{r1}, space
+        ; const t.0.1{r0}, 0
+        mov al, 0
+        ; addrof a.1.1{r1}, nonBlockingExtended
         lea rcx, [var_0]
         ; store [a.1.1{r1}], t.0.1{r0}
-        mov [rcx], ax
-        ; const t.2.1{r0}, 63
-        mov ax, 63
-        ; addrof a.3.1{r1}, next
+        mov [rcx], al
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingPrefix
         lea rcx, [var_1]
         ; store [a.3.1{r1}], t.2.1{r0}
-        mov [rcx], ax
-        ; addrof t.4.1{r0}, space
-        lea rax, [var_0]
-        ; addrof a.5.1{r1}, ptrToSpace
+        mov [rcx], al
+        ; const t.4.1{r0}, 32
+        mov ax, 32
+        ; addrof a.5.1{r1}, space
         lea rcx, [var_2]
         ; store [a.5.1{r1}], t.4.1{r0}
+        mov [rcx], ax
+        ; const t.6.1{r0}, 63
+        mov ax, 63
+        ; addrof a.7.1{r1}, next
+        lea rcx, [var_3]
+        ; store [a.7.1{r1}], t.6.1{r0}
+        mov [rcx], ax
+        ; addrof t.8.1{r0}, space
+        lea rax, [var_2]
+        ; addrof a.9.1{r1}, ptrToSpace
+        lea rcx, [var_4]
+        ; store [a.9.1{r1}], t.8.1{r0}
         mov [rcx], rax
         ; end initialize global variables
-        ; addrof a.6.1{r0}, next
-        lea rax, [var_1]
-        ; load t.7.1{r1}, [a.6.1{r0}]
+        ; addrof a.10.1{r0}, next
+        lea rax, [var_3]
+        ; load t.11.1{r1}, [a.10.1{r0}]
         mov cx, [rax]
-        ; call _printIntLf@i16[t.7.1{r1}]
+        ; call _printIntLf@i16[t.11.1{r1}]
         call _printIntLf@i16
-        ; addrof a.9.1{r0}, ptrToSpace
-        lea rax, [var_2]
-        ; load t.10.1{r0}, [a.9.1{r0}]
-        mov rax, [rax]
-        ; add t.8.1{r0}, 2
-        add rax, 2
-        ; addrof a.11.1{r1}, ptrToSpace
-        lea rcx, [var_2]
-        ; store [a.11.1{r1}], t.8.1{r0}
-        mov [rcx], rax
-        ; move a.13.1{r0}, a.13.1{r1}
-        mov rax, rcx
+        ; addrof a.13.1{r0}, ptrToSpace
+        lea rax, [var_4]
         ; load t.14.1{r0}, [a.13.1{r0}]
         mov rax, [rax]
-        ; load t.12.1{r1}, [t.14.1{r0}]
+        ; add t.12.1{r0}, 2
+        add rax, 2
+        ; addrof a.15.1{r1}, ptrToSpace
+        lea rcx, [var_4]
+        ; store [a.15.1{r1}], t.12.1{r0}
+        mov [rcx], rax
+        ; move a.17.1{r0}, a.17.1{r1}
+        mov rax, rcx
+        ; load t.18.1{r0}, [a.17.1{r0}]
+        mov rax, [rax]
+        ; load t.16.1{r1}, [t.18.1{r0}]
         mov cx, [rax]
-        ; call _printIntLf@i16[t.12.1{r1}]
+        ; call _printIntLf@i16[t.16.1{r1}]
         call _printIntLf@i16
         add rsp, 32
         add rsp, 8
@@ -265,12 +277,16 @@ section '.data' data readable writeable
         hStdIn  rb 8
         hStdOut rb 8
         hStdErr rb 8
-        ; variable 0: space (i16/2)
-        var_0 rb 2
-        ; variable 1: next (i16/2)
-        var_1 rb 2
-        ; variable 2: ptrToSpace (i16*/8)
-        var_2 rb 8
+        ; variable 0: nonBlockingExtended (bool/1)
+        var_0 rb 1
+        ; variable 1: nonBlockingPrefix (u8/1)
+        var_1 rb 1
+        ; variable 2: space (i16/2)
+        var_2 rb 2
+        ; variable 3: next (i16/2)
+        var_3 rb 2
+        ; variable 4: ptrToSpace (i16*/8)
+        var_4 rb 8
 
 section '.idata' import data readable writeable
 
@@ -285,4 +301,5 @@ import kernel32,\
        WriteFile,'WriteFile'
 
 import msvcrt,\
-       _getch,'_getch'
+       _getch,'_getch',\
+       _kbhit,'_kbhit'

@@ -75,24 +75,27 @@ _main:
  Local variables
 	var 0: pos (u8/2)
 
-	const t.2.1{r0}, 1
-	addrof t.3.1{r1}, pos
-	store [t.3.1{r1}], t.2.1{r0}
-	move t.6.1{r0}, t.6.1{r1}
-	load t.5.1{r0}, [t.6.1{r0}]
-	add t.4.1{r0}, 1
-	add t.7.2{r1}, 1
-	store [t.7.2{r1}], t.4.1{r0}
-	addrof t.9.1{r0}, pos
-	load t.8.1{r1}, [t.9.1{r0}]
-	call _printIntLf@u8[t.8.1{r1}]
+	const t.2.1{r0}, 0
+	addrof a.3.1{r1}, nonBlockingEscapeState
+	store [a.3.1{r1}], t.2.1{r0}
+	const t.4.1{r0}, 1
+	addrof t.5.1{r1}, pos
+	store [t.5.1{r1}], t.4.1{r0}
+	move t.8.1{r0}, t.8.1{r1}
+	load t.7.1{r0}, [t.8.1{r0}]
+	add t.6.1{r0}, 1
+	add t.9.2{r1}, 1
+	store [t.9.2{r1}], t.6.1{r0}
 	addrof t.11.1{r0}, pos
-	add t.11.2{r0}, 1
-	load t.10.1{r1}, [t.11.2{r0}]
+	load t.10.1{r1}, [t.11.1{r0}]
 	call _printIntLf@u8[t.10.1{r1}]
-	addrof x.1{r0}, pos
-	load t.12.1{r1}, [x.1{r0}]
+	addrof t.13.1{r0}, pos
+	add t.13.2{r0}, 1
+	load t.12.1{r1}, [t.13.2{r0}]
 	call _printIntLf@u8[t.12.1{r1}]
+	addrof x.1{r0}, pos
+	load t.14.1{r1}, [x.1{r0}]
+	call _printIntLf@u8[t.14.1{r1}]
 
 _printStringLength@@u8@i64:
 	mov rdx, rsi
@@ -101,4 +104,7 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 

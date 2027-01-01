@@ -1,3 +1,4 @@
+u8 nonBlockingEscapeState;
 i16 space;
 i16 next;
 i16* ptrToSpace;

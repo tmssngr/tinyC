@@ -31,16 +31,21 @@ _next:
 
 _main:
 	const t.1.1{r0}, 0
-	addrof a.2.1{r1}, global
+	addrof a.2.1{r1}, nonBlockingExtended
 	store [a.2.1{r1}], t.1.1{r0}
+	const t.3.1{r0}, 0
+	addrof a.4.1{r1}, nonBlockingPrefix
+	store [a.4.1{r1}], t.3.1{r0}
+	addrof a.6.1{r1}, global
+	store [a.6.1{r1}], t.5.1{r0}
 	jump while_2
 if_3_end:
 	branch n.1{r6} gteq 2: while_2
-	const t.4.1{r1}, [string-1]
-	call _printString@@u8[t.4.1{r1}]
+	const t.8.1{r1}, [string-1]
+	call _printString@@u8[t.8.1{r1}]
 while_2:
-	const t.3.1{r1}, [string-0]
-	call _printString@@u8[t.3.1{r1}]
+	const t.7.1{r1}, [string-0]
+	call _printString@@u8[t.7.1{r1}]
 	call n.1{r0} = _next[] -> u8
 	move n.1{r6}, n.1{r0}
 	branch n.1{r6} notequals 3: if_3_end
@@ -60,7 +65,9 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: global (u8/1)
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
+	2: global (u8/1)
 
 String literals
 	string lit 0 "loop\n\0"

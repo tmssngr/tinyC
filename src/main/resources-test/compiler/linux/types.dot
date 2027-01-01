@@ -40,14 +40,14 @@ digraph program {
 		BasicBlock_4___printStringLength_A_Au8_Au8__ret [label="__printStringLength_A_Au8_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_5___main [label="__main\lconst i_d1, 250\lmove i_d2, i_d1\ljump for__4",shape=box];
+		BasicBlock_5___main [label="__main\lconst t_d2_d1, 0\laddrof a_d3_d1, nonBlockingEscapeState\lstore [a_d3_d1], t_d2_d1\lconst i_d1, 250\lmove i_d2, i_d1\ljump for__4",shape=box];
 		BasicBlock_5___main -> BasicBlock_5_for__4 [label="(i.2)"];
 		BasicBlock_5_for__4__body [label="for__4__body\lcall __printIntLf_Au8[i_d2]\lmove i_d3, i_d2\ladd i_d3, 1\lmove i_d2, i_d3\ljump for__4",shape=box];
 		BasicBlock_5_for__4__body -> BasicBlock_5_for__4 [label="(i.2)"];
 		BasicBlock_5_for__4 [label="for__4\lbranch i_d2 equals 2: for__4__break, for__4__body\ljump for__4__body",shape=box];
 		BasicBlock_5_for__4 -> BasicBlock_5_for__4__break;
 		BasicBlock_5_for__4 -> BasicBlock_5_for__4__body [label="(i.2)"];
-		BasicBlock_5_for__4__break [label="for__4__break\lconst v_d1, 260\lcast t_d2_d1(u8), v_d1(i16)\lcall __printIntLf_Au8[t_d2_d1]\ljump __main__ret",shape=box];
+		BasicBlock_5_for__4__break [label="for__4__break\lconst v_d1, 260\lcast t_d4_d1(u8), v_d1(i16)\lcall __printIntLf_Au8[t_d4_d1]\ljump __main__ret",shape=box];
 		BasicBlock_5_for__4__break -> BasicBlock_5___main__ret;
 		BasicBlock_5___main__ret [label="__main__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}

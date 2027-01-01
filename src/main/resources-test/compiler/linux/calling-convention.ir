@@ -115,7 +115,12 @@ _printAndSum@i16@i16@i16@i16@i16@i16@i16@i16_ret:
 _main:
  Local variables
 	var 0: sum (i16/2)
+	var 1: t.1 (u8/1)
+	var 2: a.2 (u8*/8)
 
+	const t.1, 0
+	addrof a.2, nonBlockingEscapeState
+	store [a.2], t.1
 	call sum = _printAndSum@i16@i16@i16@i16@i16@i16@i16@i16[1, 2, 3, 4, 5, 6, 7, 8] -> i16
 	call _printIntLf@i16[sum]
 _main_ret:
@@ -127,6 +132,9 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 
 String literals
 	string lit 0 "\u001b[\0"

@@ -40,7 +40,7 @@ digraph program {
 		BasicBlock_4___printStringLength_A_Au8_Au8__ret [label="__printStringLength_A_Au8_Au8__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_5___main [label="__main\lconst t_d0_d1, 0\laddrof a_d1_d1, i\lstore [a_d1_d1], t_d0_d1\lcall t_d2_d1 = __next[] -> u8\lcall t_d3_d1 = __next[] -> u8\lcall t_d4_d1 = __next[] -> u8\lcall t_d5_d1 = __next[] -> u8\lcall t_d6_d1 = __next[] -> u8\lcall __doPrint_Au8_Au8_Au8_Au8_Au8[t_d2_d1, t_d3_d1, t_d4_d1, t_d5_d1, t_d6_d1]\ljump __main__ret",shape=box];
+		BasicBlock_5___main [label="__main\lconst t_d0_d1, 0\laddrof a_d1_d1, nonBlockingExtended\lstore [a_d1_d1], t_d0_d1\lconst t_d2_d1, 0\laddrof a_d3_d1, nonBlockingPrefix\lstore [a_d3_d1], t_d2_d1\lconst t_d4_d1, 0\laddrof a_d5_d1, i\lstore [a_d5_d1], t_d4_d1\lcall t_d6_d1 = __next[] -> u8\lcall t_d7_d1 = __next[] -> u8\lcall t_d8_d1 = __next[] -> u8\lcall t_d9_d1 = __next[] -> u8\lcall t_d10_d1 = __next[] -> u8\lcall __doPrint_Au8_Au8_Au8_Au8_Au8[t_d6_d1, t_d7_d1, t_d8_d1, t_d9_d1, t_d10_d1]\ljump __main__ret",shape=box];
 		BasicBlock_5___main -> BasicBlock_5___main__ret;
 		BasicBlock_5___main__ret [label="__main__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}

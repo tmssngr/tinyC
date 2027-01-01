@@ -828,48 +828,54 @@ _main:
 	var 6: left.6 (u8/1)
 
 	const t.10.1{r0}, 0
-	addrof a.11.1{r1}, __random__
+	addrof a.11.1{r1}, nonBlockingExtended
 	store [a.11.1{r1}], t.10.1{r0}
 	const t.12.1{r0}, 0
-	addrof a.13.1{r1}, dalekCount
+	addrof a.13.1{r1}, nonBlockingPrefix
 	store [a.13.1{r1}], t.12.1{r0}
-	addrof a.15.1{r1}, daleksAlive
+	const t.14.1{r0}, 0
+	addrof a.15.1{r1}, __random__
 	store [a.15.1{r1}], t.14.1{r0}
 	const t.16.1{r0}, 0
-	addrof a.17.1{r1}, playerPos
+	addrof a.17.1{r1}, dalekCount
 	store [a.17.1{r1}], t.16.1{r0}
+	addrof a.19.1{r1}, daleksAlive
+	store [a.19.1{r1}], t.18.1{r0}
+	const t.20.1{r0}, 0
+	addrof a.21.1{r1}, playerPos
+	store [a.21.1{r1}], t.20.1{r0}
 	const arg.0.0{r1}, 7439742
 	call _initRandom@i32[arg.0.0{r1}]
 	const arg.1.0{r1}, 12
 	call _printChar@u8[arg.1.0{r1}]
-	const t.18.1{r1}, [string-0]
-	call _printString@@u8[t.18.1{r1}]
+	const t.22.1{r1}, [string-0]
+	call _printString@@u8[t.22.1{r1}]
 	const left.1{r6}, 35
 	move left.1{r2}, left.1{r6}
 	const arg.3.0{r1}, 2
 	call _setCursor@i16@i16[arg.3.0{r1}, left.1{r2}]
-	const t.19.1{r1}, [string-1]
-	call _printString@@u8[t.19.1{r1}]
+	const t.23.1{r1}, [string-1]
+	call _printString@@u8[t.23.1{r1}]
 	move left.1{r2}, left.1{r6}
 	const arg.5.0{r1}, 3
 	call _setCursor@i16@i16[arg.5.0{r1}, left.1{r2}]
-	const t.20.1{r1}, [string-2]
-	call _printString@@u8[t.20.1{r1}]
+	const t.24.1{r1}, [string-2]
+	call _printString@@u8[t.24.1{r1}]
 	move left.1{r2}, left.1{r6}
 	const arg.7.0{r1}, 4
 	call _setCursor@i16@i16[arg.7.0{r1}, left.1{r2}]
-	const t.21.1{r1}, [string-3]
-	call _printString@@u8[t.21.1{r1}]
+	const t.25.1{r1}, [string-3]
+	call _printString@@u8[t.25.1{r1}]
 	move left.1{r2}, left.1{r6}
 	const arg.9.0{r1}, 6
 	call _setCursor@i16@i16[arg.9.0{r1}, left.1{r2}]
-	const t.22.1{r1}, [string-4]
-	call _printString@@u8[t.22.1{r1}]
+	const t.26.1{r1}, [string-4]
+	call _printString@@u8[t.26.1{r1}]
 	move left.1{r2}, left.1{r6}
 	const arg.11.0{r1}, 7
 	call _setCursor@i16@i16[arg.11.0{r1}, left.1{r2}]
-	const t.23.1{r1}, [string-5]
-	call _printString@@u8[t.23.1{r1}]
+	const t.27.1{r1}, [string-5]
+	call _printString@@u8[t.27.1{r1}]
 	const initialDalekCount.1{r0}, 8
 	move initialDalekCount.2{r6}, initialDalekCount.1{r0}
 	jump while_58
@@ -888,17 +894,17 @@ for_59:
 	store [memVarAddr{r7}], i.2{r0}
 	jump for_59_body
 if_61_end:
-	call t.31.1{r0} = _moveDaleks[] -> bool
-	branch t.31.1{r0} equals 0: while_60_break, while_60
+	call t.35.1{r0} = _moveDaleks[] -> bool
+	branch t.35.1{r0} equals 0: while_60_break, while_60
 while_60:
 	call _printDaleksLeft[]
-	call t.30.1{r0} = _movePlayer[] -> bool
-	branch t.30.1{r0} notequals 0: if_61_end, while_60_break
+	call t.34.1{r0} = _movePlayer[] -> bool
+	branch t.34.1{r0} notequals 0: if_61_end, while_60_break
 while_60_break:
 	call _printDaleksLeft[]
-	addrof a.32.1{r0}, daleksAlive
-	load t.33.1{r0}, [a.32.1{r0}]
-	branch t.33.1{r0} gt 0: if_63_then
+	addrof a.36.1{r0}, daleksAlive
+	load t.37.1{r0}, [a.36.1{r0}]
+	branch t.37.1{r0} gt 0: if_63_then
 	const top.1{r0}, 7
 	const left.2{r2}, 7
 	move left.2{r1}, left.2{r2}
@@ -913,28 +919,28 @@ while_60_break:
 	move top.2{r0}, top.1{r2}
 	add top.2{r0}, 2
 	move left.3{r1}, left.3{r0}
-	cast t.40.1{r2}(i16), top.2{r0}(u8)
+	cast t.44.1{r2}(i16), top.2{r0}(u8)
 	addrof memVarAddr{r7}, top.2
 	store [memVarAddr{r7}], top.2{r0}
-	move t.41.1{r0}, t.41.1{r2}
+	move t.45.1{r0}, t.45.1{r2}
 	addrof memVarAddr{r7}, left.3
 	store [memVarAddr{r7}], left.3{r1}
-	move t.40.1{r1}, t.40.1{r2}
-	call _setCursor@i16@i16[t.40.1{r1}, t.41.1{r2}]
-	const t.42.1{r1}, [string-8]
-	call _printString@@u8[t.42.1{r1}]
+	move t.44.1{r1}, t.44.1{r2}
+	call _setCursor@i16@i16[t.44.1{r1}, t.45.1{r2}]
+	const t.46.1{r1}, [string-8]
+	call _printString@@u8[t.46.1{r1}]
 	addrof memVarAddr{r7}, top.2
 	load top.2{r0}, [memVarAddr{r7}]
 	add top.3{r0}, 1
 	addrof memVarAddr{r7}, left.3
 	load left.3{r1}, [memVarAddr{r7}]
 	add left.4{r1}, 6
-	cast t.43.1{r0}(i16), top.3{r0}(u8)
-	cast t.44.1{r2}(i16), left.4{r1}(u8)
-	move t.43.1{r1}, t.43.1{r0}
-	call _setCursor@i16@i16[t.43.1{r1}, t.44.1{r2}]
-	const t.45.1{r1}, [string-7]
-	call _printString@@u8[t.45.1{r1}]
+	cast t.47.1{r0}(i16), top.3{r0}(u8)
+	cast t.48.1{r2}(i16), left.4{r1}(u8)
+	move t.47.1{r1}, t.47.1{r0}
+	call _setCursor@i16@i16[t.47.1{r1}, t.48.1{r2}]
+	const t.49.1{r1}, [string-7]
+	call _printString@@u8[t.49.1{r1}]
 	call key.1{r0} = _getChar[] -> i16
 	branch key.1{r0} equals 27: while_58_break, if_65_end
 	jump if_65_end
@@ -952,23 +958,23 @@ if_63_then:
 	load left.5{r1}, [memVarAddr{r7}]
 	move left.6{r0}, left.5{r1}
 	add left.6{r0}, 2
-	cast t.34.1{r1}(i16), top.5{r6}(u8)
-	cast t.35.1{r2}(i16), left.6{r0}(u8)
+	cast t.38.1{r1}(i16), top.5{r6}(u8)
+	cast t.39.1{r2}(i16), left.6{r0}(u8)
 	addrof memVarAddr{r7}, left.6
 	store [memVarAddr{r7}], left.6{r0}
-	call _setCursor@i16@i16[t.34.1{r1}, t.35.1{r2}]
-	const t.36.1{r1}, [string-6]
-	call _printString@@u8[t.36.1{r1}]
+	call _setCursor@i16@i16[t.38.1{r1}, t.39.1{r2}]
+	const t.40.1{r1}, [string-6]
+	call _printString@@u8[t.40.1{r1}]
 	move top.6{r0}, top.5{r6}
 	add top.6{r0}, 1
 	load left.6{r1}, [memVarAddr{r7}]
 	add left.7{r1}, 3
-	cast t.37.1{r0}(i16), top.6{r0}(u8)
-	cast t.38.1{r2}(i16), left.7{r1}(u8)
-	move t.37.1{r1}, t.37.1{r0}
-	call _setCursor@i16@i16[t.37.1{r1}, t.38.1{r2}]
-	const t.39.1{r1}, [string-7]
-	call _printString@@u8[t.39.1{r1}]
+	cast t.41.1{r0}(i16), top.6{r0}(u8)
+	cast t.42.1{r2}(i16), left.7{r1}(u8)
+	move t.41.1{r1}, t.41.1{r0}
+	call _setCursor@i16@i16[t.41.1{r1}, t.42.1{r2}]
+	const t.43.1{r1}, [string-7]
+	call _printString@@u8[t.43.1{r1}]
 	call key.2{r0} = _getChar[] -> i16
 	branch key.2{r0} equals 27: while_58_break, if_64_end
 	jump if_64_end
@@ -989,14 +995,14 @@ if_66_then:
 	move initialDalekCount.2{r6}, initialDalekCount.8{r0}
 while_58:
 	call _drawOutline[]
-	call t.24.1{r0} = _randomPos[] -> i16
-	addrof a.25.1{r1}, playerPos
-	store [a.25.1{r1}], t.24.1{r0}
-	const t.26.1{r0}, 0
-	addrof a.27.1{r1}, dalekCount
-	store [a.27.1{r1}], t.26.1{r0}
-	addrof a.29.1{r1}, daleksAlive
+	call t.28.1{r0} = _randomPos[] -> i16
+	addrof a.29.1{r1}, playerPos
 	store [a.29.1{r1}], t.28.1{r0}
+	const t.30.1{r0}, 0
+	addrof a.31.1{r1}, dalekCount
+	store [a.31.1{r1}], t.30.1{r0}
+	addrof a.33.1{r1}, daleksAlive
+	store [a.33.1{r1}], t.32.1{r0}
 	move i.1{r0}, initialDalekCount.2{r6}
 	jump for_59
 while_58_break:
@@ -1049,11 +1055,13 @@ _setCursor@i16@i16:
 	ret
 
 Global variables
-	0: __random__ (i32/4)
-	1: positions[] (i16*/80)
-	2: dalekCount (u8/1)
-	3: daleksAlive (u8/1)
-	4: playerPos (i16/2)
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
+	2: __random__ (i32/4)
+	3: positions[] (i16*/80)
+	4: dalekCount (u8/1)
+	5: daleksAlive (u8/1)
+	6: playerPos (i16/2)
 
 String literals
 	string lit 0 "Dalek\0"

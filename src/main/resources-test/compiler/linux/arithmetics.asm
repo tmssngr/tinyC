@@ -166,6 +166,14 @@ _main:
         push r9
         push r10
         push rbx
+        ; begin initialize global variables
+        ; const t.5.1{r0}, 0
+        mov al, 0
+        ; addrof a.6.1{r1}, nonBlockingEscapeState
+        lea rdi, [var_0]
+        ; store [a.6.1{r1}], t.5.1{r0}
+        mov [rdi], al
+        ; end initialize global variables
         ; const foo.1{r0}, 22
         mov ax, 22
         ; move bar.1{r1}, foo.1{r0}
@@ -176,9 +184,9 @@ _main:
         imul  rdi, rax
         ; const foo.2{r0}, 1
         mov ax, 1
-        ; add t.5.1{r1}, foo.2{r0}
+        ; add t.7.1{r1}, foo.2{r0}
         add di, ax
-        ; call _printIntLf@i16[t.5.1{r1}]
+        ; call _printIntLf@i16[t.7.1{r1}]
         call _printIntLf@i16
         ; const foo.3{r1}, 21
         mov di, 21
@@ -192,58 +200,58 @@ _main:
         mov bx, 1000
         ; const b.1{r1}, 10
         mov di, 10
-        ; move t.6.1{r2}, a.1{r8}
+        ; move t.8.1{r2}, a.1{r8}
         mov si, bx
-        ; move t.6.1{r0}, t.6.1{r2}
+        ; move t.8.1{r0}, t.8.1{r2}
         mov ax, si
-        ; div t.6.1{r0}, b.1{r1}
+        ; div t.8.1{r0}, b.1{r1}
         movsx rax, ax
         movsx rdi, di
         cqo
         idiv rdi
-        ; move t.6.1{r2}, t.6.1{r0}
+        ; move t.8.1{r2}, t.8.1{r0}
         mov si, ax
-        ; move t.6.1{r1}, t.6.1{r2}
+        ; move t.8.1{r1}, t.8.1{r2}
         mov di, si
-        ; call _printIntLf@i16[t.6.1{r1}]
+        ; call _printIntLf@i16[t.8.1{r1}]
         call _printIntLf@i16
-        ; move t.7.1{r1}, a.1{r8}
+        ; move t.9.1{r1}, a.1{r8}
         mov di, bx
-        ; and t.7.1{r1}, 255
+        ; and t.9.1{r1}, 255
         and di, 255
-        ; call _printIntLf@i16[t.7.1{r1}]
+        ; call _printIntLf@i16[t.9.1{r1}]
         call _printIntLf@i16
         ; const a.2{r0}, 10
         mov ax, 10
         ; const b.2{r4}, 1
         mov cx, 1
-        ; move t.8.1{r1}, a.2{r0}
+        ; move t.10.1{r1}, a.2{r0}
         mov di, ax
-        ; shiftright t.8.1{r1}, b.2{r4}
+        ; shiftright t.10.1{r1}, b.2{r4}
         sar di, cl
-        ; call _printIntLf@i16[t.8.1{r1}]
+        ; call _printIntLf@i16[t.10.1{r1}]
         call _printIntLf@i16
         ; const a.3{r0}, 9
         mov ax, 9
         ; const b.3{r8}, 2
         mov bx, 2
-        ; move t.9.1{r1}, a.3{r0}
+        ; move t.11.1{r1}, a.3{r0}
         mov di, ax
         ; move b.3{r4}, b.3{r8}
         mov cx, bx
-        ; shiftright t.9.1{r1}, b.3{r4}
+        ; shiftright t.11.1{r1}, b.3{r4}
         sar di, cl
-        ; call _printIntLf@i16[t.9.1{r1}]
+        ; call _printIntLf@i16[t.11.1{r1}]
         call _printIntLf@i16
         ; const a.4{r0}, 1
         mov ax, 1
-        ; move t.10.1{r1}, a.4{r0}
+        ; move t.12.1{r1}, a.4{r0}
         mov di, ax
         ; move b.3{r4}, b.3{r8}
         mov cx, bx
-        ; shiftleft t.10.1{r1}, b.3{r4}
+        ; shiftleft t.12.1{r1}, b.3{r4}
         sal di, cl
-        ; call _printIntLf@i16[t.10.1{r1}]
+        ; call _printIntLf@i16[t.12.1{r1}]
         call _printIntLf@i16
         ; restore clobbered non-volatile registers
         pop rbx
@@ -259,4 +267,8 @@ _printStringLength@@u8@i64:
         mov rax, 1
         syscall
         ret
+
+segment readable writable
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
 

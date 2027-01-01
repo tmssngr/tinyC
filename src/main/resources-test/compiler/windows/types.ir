@@ -79,8 +79,18 @@ _main:
  Local variables
 	var 0: i (u8/1)
 	var 1: v (i16/2)
-	var 2: t.2 (u8/1)
+	var 2: t.2 (bool/1)
+	var 3: a.3 (bool*/8)
+	var 4: t.4 (u8/1)
+	var 5: a.5 (u8*/8)
+	var 6: t.6 (u8/1)
 
+	const t.2, 0
+	addrof a.3, nonBlockingExtended
+	store [a.3], t.2
+	const t.4, 0
+	addrof a.5, nonBlockingPrefix
+	store [a.5], t.4
 	const i, 250
 for_4:
 	branch i equals 2: for_4_break, for_4_body
@@ -91,8 +101,8 @@ for_4_continue:
 	jump for_4
 for_4_break:
 	const v, 260
-	cast t.2(u8), v(i16)
-	call _printIntLf@u8[t.2]
+	cast t.6(u8), v(i16)
+	call _printIntLf@u8[t.6]
 _main_ret:
 
 _printStringLength@@u8@i64:
@@ -108,4 +118,8 @@ _printStringLength@@u8@i64:
 	  call    [WriteFile]
 	mov     rsp, rdi
 	ret
+
+Global variables
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
 

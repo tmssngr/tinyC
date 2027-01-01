@@ -994,14 +994,20 @@ _main:
 	var 4: bombsLeft.6 (i16/2)
 
 	const t.8.1{r0}, 0
-	addrof a.9.1{r1}, __random__
+	addrof a.9.1{r1}, nonBlockingExtended
 	store [a.9.1{r1}], t.8.1{r0}
 	const t.10.1{r0}, 0
-	addrof a.11.1{r1}, revealStackIndexTop
+	addrof a.11.1{r1}, nonBlockingPrefix
 	store [a.11.1{r1}], t.10.1{r0}
 	const t.12.1{r0}, 0
-	addrof a.13.1{r1}, revealStackSize
+	addrof a.13.1{r1}, __random__
 	store [a.13.1{r1}], t.12.1{r0}
+	const t.14.1{r0}, 0
+	addrof a.15.1{r1}, revealStackIndexTop
+	store [a.15.1{r1}], t.14.1{r0}
+	const t.16.1{r0}, 0
+	addrof a.17.1{r1}, revealStackSize
+	store [a.17.1{r1}], t.16.1{r0}
 	const arg.0.0{r1}, 7439742
 	call _initRandom@i32[arg.0.0{r1}]
 	call _clearField[]
@@ -1027,19 +1033,19 @@ if_57_end:
 	store [memVarAddr{r7}], bombsLeft.2{r0}
 	addrof memVarAddr{r7}, row.2
 	load row.2{r0}, [memVarAddr{r7}]
-	const t.15.1{r3}, 1
+	const t.19.1{r3}, 1
 	move row.2{r1}, row.2{r0}
 	move col.2{r2}, col.2{r6}
-	call _showCursor@u8@u8@bool[row.2{r1}, col.2{r2}, t.15.1{r3}]
+	call _showCursor@u8@u8@bool[row.2{r1}, col.2{r2}, t.19.1{r3}]
 	call chr.1{r0} = _getChar[] -> i16
 	addrof memVarAddr{r7}, chr.1
 	store [memVarAddr{r7}], chr.1{r0}
-	const t.16.1{r3}, 0
+	const t.20.1{r3}, 0
 	addrof memVarAddr{r7}, row.2
 	load row.2{r0}, [memVarAddr{r7}]
 	move row.2{r1}, row.2{r0}
 	move col.2{r2}, col.2{r6}
-	call _showCursor@u8@u8@bool[row.2{r1}, col.2{r2}, t.16.1{r3}]
+	call _showCursor@u8@u8@bool[row.2{r1}, col.2{r2}, t.20.1{r3}]
 	addrof memVarAddr{r7}, chr.1
 	load chr.1{r0}, [memVarAddr{r7}]
 	branch chr.1{r0} equals 27: _main_ret
@@ -1118,13 +1124,13 @@ if_60_end:
 	store [memVarAddr{r7}], row.2{r0}
 	move col.2{r2}, col.2{r6}
 	call index.1{r0} = _rowColumnToCell@u8@u8[row.2{r1}, col.2{r2}] -> i16
-	cast t.18.1{r1}(i64), index.1{r0}(i16)
-	addrof t.17.1{r2}, field
-	add t.17.2{r2}, t.18.1{r1}
-	load cell.1{r1}, [t.17.2{r2}]
-	move t.19.1{r2}, cell.1{r1}
-	and t.19.1{r2}, 32
-	branch t.19.1{r2} notequals 0: _main.no_critical_edge_43, if_61_then
+	cast t.22.1{r1}(i64), index.1{r0}(i16)
+	addrof t.21.1{r2}, field
+	add t.21.2{r2}, t.22.1{r1}
+	load cell.1{r1}, [t.21.2{r2}]
+	move t.23.1{r2}, cell.1{r1}
+	and t.23.1{r2}, 32
+	branch t.23.1{r2} notequals 0: _main.no_critical_edge_43, if_61_then
 	jump if_61_then
 if_67_else:
 	addrof memVarAddr{r7}, chr.1
@@ -1159,12 +1165,12 @@ _main.no_critical_edge_43:
 if_61_then:
 	addrof memVarAddr{r7}, row.2
 	load row.2{r2}, [memVarAddr{r7}]
-	move t.20.1{r3}, cell.1{r1}
-	or t.20.1{r3}, 32
-	cast t.22.1{r0}(i64), index.1{r0}(i16)
-	addrof t.21.1{r4}, field
-	add t.21.2{r4}, t.22.1{r0}
-	store [t.21.2{r4}], t.20.1{r3}
+	move t.24.1{r3}, cell.1{r1}
+	or t.24.1{r3}, 32
+	cast t.26.1{r0}(i64), index.1{r0}(i16)
+	addrof t.25.1{r4}, field
+	add t.25.2{r4}, t.26.1{r0}
+	store [t.25.2{r4}], t.24.1{r3}
 	jump if_61_end
 if_69_else:
 	addrof memVarAddr{r7}, bombsLeft.2
@@ -1198,9 +1204,9 @@ if_68_then:
 	move bombsLeft.2{r0}, bombsLeft.2{r1}
 	jump while_56
 if_61_end:
-	move t.23.1{r0}, cell.1{r1}
-	and t.23.1{r0}, 128
-	branch t.23.1{r0} equals 0: if_62_end, if_62_then
+	move t.27.1{r0}, cell.1{r1}
+	and t.27.1{r0}, 128
+	branch t.27.1{r0} equals 0: if_62_end, if_62_then
 	jump if_62_then
 _main.no_critical_edge_34:
 	addrof memVarAddr{r7}, row.2
@@ -1255,13 +1261,13 @@ if_72_then:
 	store [memVarAddr{r7}], row.2{r0}
 	move col.2{r2}, col.2{r6}
 	call index.2{r0} = _rowColumnToCell@u8@u8[row.2{r1}, col.2{r2}] -> i16
-	cast t.26.1{r1}(i64), index.2{r0}(i16)
-	addrof t.25.1{r2}, field
-	add t.25.2{r2}, t.26.1{r1}
-	load cell.3{r1}, [t.25.2{r2}]
-	move t.27.1{r2}, cell.3{r1}
-	and t.27.1{r2}, 32
-	branch t.27.1{r2} equals 0: if_73_then
+	cast t.30.1{r1}(i64), index.2{r0}(i16)
+	addrof t.29.1{r2}, field
+	add t.29.2{r2}, t.30.1{r1}
+	load cell.3{r1}, [t.29.2{r2}]
+	move t.31.1{r2}, cell.3{r1}
+	and t.31.1{r2}, 32
+	branch t.31.1{r2} equals 0: if_73_then
 	load row.2{r3}, [memVarAddr{r7}]
 	addrof memVarAddr{r7}, bombsLeft.2
 	load bombsLeft.2{r2}, [memVarAddr{r7}]
@@ -1274,16 +1280,16 @@ if_73_then:
 	addrof memVarAddr{r7}, row.2
 	load row.2{r3}, [memVarAddr{r7}]
 	xor cell.4{r1}, 64
-	move t.28.1{r4}, cell.4{r1}
-	and t.28.1{r4}, 128
-	branch t.28.1{r4} notequals 0: if_74_then
+	move t.32.1{r4}, cell.4{r1}
+	and t.32.1{r4}, 128
+	branch t.32.1{r4} notequals 0: if_74_then
 	addrof memVarAddr{r7}, bombsLeft.6
 	store [memVarAddr{r7}], bombsLeft.6{r2}
 	jump if_74_end
 if_74_then:
-	move t.29.1{r4}, cell.4{r1}
-	and t.29.1{r4}, 64
-	branch t.29.1{r4} notequals 0: if_75_then
+	move t.33.1{r4}, cell.4{r1}
+	and t.33.1{r4}, 64
+	branch t.33.1{r4} notequals 0: if_75_then
 	add bombsLeft.7{r2}, 1
 	addrof memVarAddr{r7}, bombsLeft.6
 	store [memVarAddr{r7}], bombsLeft.6{r2}
@@ -1293,10 +1299,10 @@ if_75_then:
 	addrof memVarAddr{r7}, bombsLeft.6
 	store [memVarAddr{r7}], bombsLeft.6{r2}
 if_74_end:
-	cast t.31.1{r0}(i64), index.2{r0}(i16)
-	addrof t.30.1{r2}, field
-	add t.30.2{r2}, t.31.1{r0}
-	store [t.30.2{r2}], cell.4{r1}
+	cast t.35.1{r0}(i64), index.2{r0}(i16)
+	addrof t.34.1{r2}, field
+	add t.34.2{r2}, t.35.1{r0}
+	store [t.34.2{r2}], cell.4{r1}
 	move row.2{r2}, row.2{r3}
 	addrof memVarAddr{r7}, row.2
 	store [memVarAddr{r7}], row.2{r3}
@@ -1307,8 +1313,8 @@ if_74_end:
 	load bombsLeft.6{r0}, [memVarAddr{r7}]
 while_56:
 	branch bombsLeft.2{r0} notequals 0: if_57_end
-	const t.14.1{r1}, [string-1]
-	call _printString@@u8[t.14.1{r1}]
+	const t.18.1{r1}, [string-1]
+	call _printString@@u8[t.18.1{r1}]
 	jump _main_ret
 if_62_then:
 	addrof memVarAddr{r7}, row.2
@@ -1316,8 +1322,8 @@ if_62_then:
 	move row.2{r1}, row.2{r2}
 	move col.2{r2}, col.2{r6}
 	call _printCellAt@u8@u8[row.2{r1}, col.2{r2}]
-	const t.24.1{r1}, [string-2]
-	call _printString@@u8[t.24.1{r1}]
+	const t.28.1{r1}, [string-2]
+	call _printString@@u8[t.28.1{r1}]
 _main_ret:
 
 _printStringLength@@u8@i64:
@@ -1365,13 +1371,15 @@ _setCursor@i16@i16:
 	ret
 
 Global variables
-	0: __random__ (i32/4)
-	1: field[] (u8*/800)
-	2: revealStackRows[] (u8*/16)
-	3: revealStackColumns[] (u8*/16)
-	4: revealStackIndices[] (i16*/32)
-	5: revealStackIndexTop (i16*/8)
-	6: revealStackSize (u8/1)
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
+	2: __random__ (i32/4)
+	3: field[] (u8*/800)
+	4: revealStackRows[] (u8*/16)
+	5: revealStackColumns[] (u8*/16)
+	6: revealStackIndices[] (i16*/32)
+	7: revealStackIndexTop (i16*/8)
+	8: revealStackSize (u8/1)
 
 String literals
 	string lit 0 " |\0"

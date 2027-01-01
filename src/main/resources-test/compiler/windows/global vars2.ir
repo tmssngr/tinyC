@@ -50,24 +50,34 @@ _next_ret:
 _main:
  Local variables
 	var 0: n (u8/1)
-	var 1: t.1 (u8/1)
-	var 2: a.2 (u8*/8)
-	var 3: t.3 (u8*/8)
-	var 4: t.4 (u8*/8)
+	var 1: t.1 (bool/1)
+	var 2: a.2 (bool*/8)
+	var 3: t.3 (u8/1)
+	var 4: a.4 (u8*/8)
+	var 5: t.5 (u8/1)
+	var 6: a.6 (u8*/8)
+	var 7: t.7 (u8*/8)
+	var 8: t.8 (u8*/8)
 
 	const t.1, 0
-	addrof a.2, global
+	addrof a.2, nonBlockingExtended
 	store [a.2], t.1
+	const t.3, 0
+	addrof a.4, nonBlockingPrefix
+	store [a.4], t.3
+	const t.5, 0
+	addrof a.6, global
+	store [a.6], t.5
 while_2:
-	const t.3, [string-0]
-	call _printString@@u8[t.3]
+	const t.7, [string-0]
+	call _printString@@u8[t.7]
 	call n = _next[] -> u8
 	branch n equals 3: _main_ret, if_3_end
 if_3_end:
 	branch n gteq 2: while_2, if_4_then
 if_4_then:
-	const t.4, [string-1]
-	call _printString@@u8[t.4]
+	const t.8, [string-1]
+	call _printString@@u8[t.8]
 	jump while_2
 _main_ret:
 
@@ -86,7 +96,9 @@ _printStringLength@@u8@i64:
 	ret
 
 Global variables
-	0: global (u8/1)
+	0: nonBlockingExtended (bool/1)
+	1: nonBlockingPrefix (u8/1)
+	2: global (u8/1)
 
 String literals
 	string lit 0 "loop\n\0"

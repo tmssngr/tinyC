@@ -116,7 +116,8 @@ public final class X86_64_WindowsAsmWriter extends X86_64_AsmWriter {
 				                  WriteFile,'WriteFile'
 
 				           import msvcrt,\\
-				                  _getch,'_getch'
+				                  _getch,'_getch',\\
+				                  _kbhit,'_kbhit'
 				           """);
 	}
 }

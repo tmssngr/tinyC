@@ -166,6 +166,14 @@ _main:
         push r9
         push r10
         push rbx
+        ; begin initialize global variables
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingEscapeState
+        lea rdi, [var_0]
+        ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rdi], al
+        ; end initialize global variables
         ; const i.1{r0}, 250
         mov al, 250
         ; 4:3 for i != 2
@@ -189,9 +197,9 @@ for_4:
         jne for_4_body
         ; const v.1{r0}, 260
         mov ax, 260
-        ; cast t.2.1{r1}(u8), v.1{r0}(i16)
+        ; cast t.4.1{r1}(u8), v.1{r0}(i16)
         mov dil, al
-        ; call _printIntLf@u8[t.2.1{r1}]
+        ; call _printIntLf@u8[t.4.1{r1}]
         call _printIntLf@u8
         ; restore clobbered non-volatile registers
         pop rbx
@@ -207,4 +215,8 @@ _printStringLength@@u8@i64:
         mov rax, 1
         syscall
         ret
+
+segment readable writable
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
 

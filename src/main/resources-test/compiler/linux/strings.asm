@@ -223,36 +223,42 @@ _printStringLength@@u8@u8:
 _main:
         sub rsp, 8
         ; begin initialize global variables
-        ; const t.2.1{r0}, [string-0]
-        lea rax, [string_0]
-        ; addrof a.3.1{r1}, text
+        ; const t.2.1{r0}, 0
+        mov al, 0
+        ; addrof a.3.1{r1}, nonBlockingEscapeState
         lea rdi, [var_0]
         ; store [a.3.1{r1}], t.2.1{r0}
+        mov [rdi], al
+        ; const t.4.1{r0}, [string-0]
+        lea rax, [string_0]
+        ; addrof a.5.1{r1}, text
+        lea rdi, [var_1]
+        ; store [a.5.1{r1}], t.4.1{r0}
         mov [rdi], rax
         ; end initialize global variables
-        ; move a.4.1{r0}, a.4.1{r1}
+        ; move a.6.1{r0}, a.6.1{r1}
         mov rax, rdi
-        ; load t.5.1{r1}, [a.4.1{r0}]
+        ; load t.7.1{r1}, [a.6.1{r0}]
         mov rdi, [rax]
-        ; call _printString@@u8[t.5.1{r1}]
+        ; call _printString@@u8[t.7.1{r1}]
         call _printString@@u8
         ; call _printLength[]
         call _printLength
-        ; const t.6.1{r0}, 1
+        ; const t.8.1{r0}, 1
         mov rax, 1
-        ; addrof a.7.1{r1}, text
-        lea rdi, [var_0]
-        ; load second.1{r1}, [a.7.1{r1}]
+        ; addrof a.9.1{r1}, text
+        lea rdi, [var_1]
+        ; load second.1{r1}, [a.9.1{r1}]
         mov rdi, [rdi]
-        ; add second.2{r1}, t.6.1{r0}
+        ; add second.2{r1}, t.8.1{r0}
         add rdi, rax
         ; call _printString@@u8[second.2{r1}]
         call _printString@@u8
-        ; addrof a.8.1{r0}, text
-        lea rax, [var_0]
-        ; load t.9.1{r0}, [a.8.1{r0}]
+        ; addrof a.10.1{r0}, text
+        lea rax, [var_1]
+        ; load t.11.1{r0}, [a.10.1{r0}]
         mov rax, [rax]
-        ; load chr.1{r1}, [t.9.1{r0}]
+        ; load chr.1{r1}, [t.11.1{r0}]
         mov dil, [rax]
         ; call _printIntLf@u8[chr.1{r1}]
         call _printIntLf@u8
@@ -265,7 +271,7 @@ _printLength:
         ; const length.1{r0}, 0
         mov ax, 0
         ; addrof a.2.1{r1}, text
-        lea rdi, [var_0]
+        lea rdi, [var_1]
         ; load ptr.1{r1}, [a.2.1{r1}]
         mov rdi, [rdi]
         ; 16:2 for *ptr != 0
@@ -298,8 +304,10 @@ _printStringLength@@u8@i64:
         ret
 
 segment readable writable
-        ; variable 0: text (u8*/8)
-        var_0 rb 8
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
+        ; variable 1: text (u8*/8)
+        var_1 rb 8
 
 segment readable
         string_0 db 'hello world', 0x0a, 0x00

@@ -78,7 +78,12 @@ _printStringLength@@u8@u8_ret:
 _main:
  Local variables
 	var 0: a (i16/2)
+	var 1: t.1 (u8/1)
+	var 2: a.2 (u8*/8)
 
+	const t.1, 0
+	addrof a.2, nonBlockingEscapeState
+	store [a.2], t.1
 	const a, 1
 	branch a lteq 0: if_4_else, if_4_then
 if_4_then:
@@ -96,6 +101,9 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 
 String literals
 	string lit 0 "\u001b[\0"

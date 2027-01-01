@@ -45,7 +45,7 @@ digraph program {
 		BasicBlock_5___printAndSum_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16__ret [label="__printAndSum_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}
 	subgraph fn___main {
-		BasicBlock_6___main [label="__main\lcall sum_d1 = __printAndSum_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16[1, 2, 3, 4, 5, 6, 7, 8] -> i16\lcall __printIntLf_Ai16[sum_d1]\ljump __main__ret",shape=box];
+		BasicBlock_6___main [label="__main\lconst t_d1_d1, 0\laddrof a_d2_d1, nonBlockingEscapeState\lstore [a_d2_d1], t_d1_d1\lcall sum_d1 = __printAndSum_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16_Ai16[1, 2, 3, 4, 5, 6, 7, 8] -> i16\lcall __printIntLf_Ai16[sum_d1]\ljump __main__ret",shape=box];
 		BasicBlock_6___main -> BasicBlock_6___main__ret;
 		BasicBlock_6___main__ret [label="__main__ret",shape=oval,style=filled,fillcolor="#fff5ee"];
 	}

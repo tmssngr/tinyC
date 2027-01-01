@@ -1436,16 +1436,19 @@ for_85:
 
 _main:
  Local variables
-	var 0: t.12.1 (i16/2)
+	var 0: t.14.1 (i16/2)
 
 	const t.3.1{r0}, 0
-	addrof a.4.1{r1}, __random__
+	addrof a.4.1{r1}, nonBlockingEscapeState
 	store [a.4.1{r1}], t.3.1{r0}
-	addrof a.6.1{r1}, score
+	const t.5.1{r0}, 0
+	addrof a.6.1{r1}, __random__
 	store [a.6.1{r1}], t.5.1{r0}
-	const t.7.1{r0}, 0
-	addrof a.8.1{r1}, gameState
+	addrof a.8.1{r1}, score
 	store [a.8.1{r1}], t.7.1{r0}
+	const t.9.1{r0}, 0
+	addrof a.10.1{r1}, gameState
+	store [a.10.1{r1}], t.9.1{r0}
 	const arg.0.0{r1}, 7439742
 	call _initRandom@i32[arg.0.0{r1}]
 	call _drawFrame[]
@@ -1454,9 +1457,9 @@ _main:
 if_87_end:
 	branch key.1{r8} equals 114: if_88_then
 	branch key.1{r8} equals 82: if_88_then
-	addrof a.9.1{r0}, gameState
-	load t.10.1{r0}, [a.9.1{r0}]
-	branch t.10.1{r0} notequals 0: while_86
+	addrof a.11.1{r0}, gameState
+	load t.12.1{r0}, [a.11.1{r0}]
+	branch t.12.1{r0} notequals 0: while_86
 	branch key.1{r8} equals -8117: if_91_then, or_93
 	jump or_93
 if_88_then:
@@ -1497,41 +1500,41 @@ if_100_then:
 	move direction.3{r8}, direction.6{r0}
 if_91_end:
 	move direction.3{r1}, direction.3{r8}
-	call t.11.1{r0} = _slide@u8[direction.3{r1}] -> bool
-	branch t.11.1{r0} equals 0: while_86
+	call t.13.1{r0} = _slide@u8[direction.3{r1}] -> bool
+	branch t.13.1{r0} equals 0: while_86
 	move direction.3{r1}, direction.3{r8}
 	call _animateMove@u8[direction.3{r1}]
 	call spawned.1{r0} = _spawnTile[] -> u8
 	move spawned.1{r8}, spawned.1{r0}
 	branch spawned.1{r8} equals 255: if_104_end
 	move spawned.1{r1}, spawned.1{r8}
-	call t.13.1{r0} = _tileRow@u8[spawned.1{r1}] -> u8
-	cast t.12.1{r1}(i16), t.13.1{r0}(u8)
-	addrof memVarAddr{r9}, t.12.1
-	store [memVarAddr{r9}], t.12.1{r1}
+	call t.15.1{r0} = _tileRow@u8[spawned.1{r1}] -> u8
+	cast t.14.1{r1}(i16), t.15.1{r0}(u8)
+	addrof memVarAddr{r9}, t.14.1
+	store [memVarAddr{r9}], t.14.1{r1}
 	move spawned.1{r1}, spawned.1{r8}
-	call t.15.1{r0} = _tileColumn@u8[spawned.1{r1}] -> u8
-	cast t.14.1{r2}(i16), t.15.1{r0}(u8)
-	cast t.18.1{r0}(i64), spawned.1{r8}(u8)
-	addrof t.17.1{r1}, tiles
-	add t.17.2{r1}, t.18.1{r0}
-	load t.16.1{r3}, [t.17.2{r1}]
-	load t.12.1{r1}, [memVarAddr{r9}]
-	call _drawTileAt@i16@i16@u8[t.12.1{r1}, t.14.1{r2}, t.16.1{r3}]
+	call t.17.1{r0} = _tileColumn@u8[spawned.1{r1}] -> u8
+	cast t.16.1{r2}(i16), t.17.1{r0}(u8)
+	cast t.20.1{r0}(i64), spawned.1{r8}(u8)
+	addrof t.19.1{r1}, tiles
+	add t.19.2{r1}, t.20.1{r0}
+	load t.18.1{r3}, [t.19.2{r1}]
+	load t.14.1{r1}, [memVarAddr{r9}]
+	call _drawTileAt@i16@i16@u8[t.14.1{r1}, t.16.1{r2}, t.18.1{r3}]
 if_104_end:
-	addrof a.19.1{r0}, gameState
-	load t.20.1{r0}, [a.19.1{r0}]
-	branch t.20.1{r0} notequals 0: if_105_end
-	call t.21.1{r0} = _canMove[] -> bool
-	branch t.21.1{r0} notequals 0: if_105_end
-	const t.22.1{r0}, 2
-	addrof a.23.1{r1}, gameState
-	store [a.23.1{r1}], t.22.1{r0}
+	addrof a.21.1{r0}, gameState
+	load t.22.1{r0}, [a.21.1{r0}]
+	branch t.22.1{r0} notequals 0: if_105_end
+	call t.23.1{r0} = _canMove[] -> bool
+	branch t.23.1{r0} notequals 0: if_105_end
+	const t.24.1{r0}, 2
+	addrof a.25.1{r1}, gameState
+	store [a.25.1{r1}], t.24.1{r0}
 if_105_end:
 	call _drawScore[]
-	addrof a.24.1{r0}, gameState
-	load t.25.1{r0}, [a.24.1{r0}]
-	branch t.25.1{r0} equals 0: if_107_end
+	addrof a.26.1{r0}, gameState
+	load t.27.1{r0}, [a.26.1{r0}]
+	branch t.27.1{r0} equals 0: if_107_end
 	call _drawStatus[]
 if_107_end:
 	const arg.13.0{r1}, 21
@@ -1595,12 +1598,13 @@ _waitFrame:
 	ret
 
 Global variables
-	0: __random__ (i32/4)
-	1: tiles[] (u8*/16)
-	2: moveTiles[] (u8*/16)
-	3: moveTargets[] (u8*/16)
-	4: score (i32/4)
-	5: gameState (u8/1)
+	0: nonBlockingEscapeState (u8/1)
+	1: __random__ (i32/4)
+	2: tiles[] (u8*/16)
+	3: moveTiles[] (u8*/16)
+	4: moveTargets[] (u8*/16)
+	5: score (i32/4)
+	6: gameState (u8/1)
 
 String literals
 	string lit 0 "\u001b[\0"

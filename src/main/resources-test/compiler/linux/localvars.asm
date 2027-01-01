@@ -163,6 +163,14 @@ _printStringLength@@u8@u8:
         ; void _main
 _main:
         sub rsp, 8
+        ; begin initialize global variables
+        ; const t.1.1{r0}, 0
+        mov al, 0
+        ; addrof a.2.1{r1}, nonBlockingEscapeState
+        lea rdi, [var_0]
+        ; store [a.2.1{r1}], t.1.1{r0}
+        mov [rdi], al
+        ; end initialize global variables
         ; const a.1{r1}, 10
         mov dil, 10
         ; call _printIntLf@u8[a.1{r1}]
@@ -178,4 +186,8 @@ _printStringLength@@u8@i64:
         mov rax, 1
         syscall
         ret
+
+segment readable writable
+        ; variable 0: nonBlockingEscapeState (u8/1)
+        var_0 rb 1
 

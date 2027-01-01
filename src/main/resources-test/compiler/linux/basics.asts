@@ -1,3 +1,4 @@
+u8 nonBlockingEscapeState;
 u8 zero;
 u8 one;
 u8 two;

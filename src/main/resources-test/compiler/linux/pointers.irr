@@ -100,25 +100,28 @@ _main:
 	var 0: a (i16/2)
 	var 1: c (i16/2)
 
-	const t.4.1{r0}, 10
-	addrof a.5.1{r1}, a
+	const t.4.1{r0}, 0
+	addrof a.5.1{r1}, nonBlockingEscapeState
 	store [a.5.1{r1}], t.4.1{r0}
-	move a.6.1{r0}, a.6.1{r1}
-	load t.7.1{r1}, [a.6.1{r0}]
-	call _printIntLf@i16[t.7.1{r1}]
+	const t.6.1{r0}, 10
+	addrof a.7.1{r1}, a
+	store [a.7.1{r1}], t.6.1{r0}
+	move a.8.1{r0}, a.8.1{r1}
+	load t.9.1{r1}, [a.8.1{r0}]
+	call _printIntLf@i16[t.9.1{r1}]
 	addrof b.1{r0}, a
-	load t.9.1{r0}, [b.1{r0}]
-	sub t.8.1{r0}, 1
-	addrof a.10.1{r1}, c
-	store [a.10.1{r1}], t.8.1{r0}
-	move a.11.1{r0}, a.11.1{r1}
-	load t.12.1{r1}, [a.11.1{r0}]
-	call _printIntLf@i16[t.12.1{r1}]
+	load t.11.1{r0}, [b.1{r0}]
+	sub t.10.1{r0}, 1
+	addrof a.12.1{r1}, c
+	store [a.12.1{r1}], t.10.1{r0}
+	move a.13.1{r0}, a.13.1{r1}
+	load t.14.1{r1}, [a.13.1{r0}]
+	call _printIntLf@i16[t.14.1{r1}]
 	addrof d.1{r0}, c
-	load t.14.1{r1}, [d.1{r0}]
-	sub t.13.1{r1}, 1
-	store [d.1{r0}], t.13.1{r1}
-	call _printIntLf@i16[t.16.1{r1}]
+	load t.16.1{r1}, [d.1{r0}]
+	sub t.15.1{r1}, 1
+	store [d.1{r0}], t.15.1{r1}
+	call _printIntLf@i16[t.18.1{r1}]
 	const arg.3.0{r1}, 1
 	call _testIf@u8[arg.3.0{r1}]
 
@@ -129,4 +132,7 @@ _printStringLength@@u8@i64:
 	mov rax, 1
 	syscall
 	ret
+
+Global variables
+	0: nonBlockingEscapeState (u8/1)
 
