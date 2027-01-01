@@ -89,6 +89,8 @@ final class LSPreprocessorCallingConventionLayer extends IRConverterAbstractLaye
 			}
 			callIndex++;
 		}
+		// Return values go in register 0. The move copies the full value, so a
+		// wide value uses register 0 and the following registers.
 		case IRRetValue retValue -> {
 			final IRValue value = retValue.value();
 			final IRVar var = value.var();

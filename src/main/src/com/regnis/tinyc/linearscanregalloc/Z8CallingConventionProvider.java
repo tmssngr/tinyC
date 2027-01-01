@@ -32,6 +32,9 @@ public final class Z8CallingConventionProvider implements LSCallingConventionPro
 	private Z8CallingConventionProvider() {
 	}
 
+	// The return type does not change argument assignment. A return value always
+	// goes in v0 and uses one register per byte, so i32 uses v0-v3 and i64 uses
+	// v0-v7. The widest type therefore fits in the 8 volatile registers.
 	@NotNull
 	@Override
 	public LSCallingConvention getCallingConvention(@NotNull Type targetType, @NotNull List<Type> argTypes) {

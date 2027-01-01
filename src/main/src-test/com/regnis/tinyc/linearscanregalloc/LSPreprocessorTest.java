@@ -66,6 +66,26 @@ public class LSPreprocessorTest {
 	}
 
 	@Test
+	public void testZ8WideReturnUsesRegister0() {
+		final IRVar result = new IRVar("result", 0, VariableScope.function, Type.I64);
+		final IRVarInfos globalVarInfos = new IRVarInfos(List.of(), Set.of(), null);
+		final var processed = LSPreprocessor.process(new IRFunction("wideReturn", Type.I64,
+		                                                         new IRVarInfos(List.of(
+				                                                         new IRVarDef(result, 8)
+		                                                         ), Set.of(), globalVarInfos),
+		                                                         List.of(
+				                                                         new IRCall(result, Type.I64, "makeWide", List.of()),
+				                                                         new IRRetValue(result)
+		                                                         )), Z8CallingConventionProvider.INSTANCE, null, false, Type.I16);
+		assertEquals(8, Z8CallingConventionProvider.INSTANCE.getCallingConvention(Type.I64, List.of()).volatileRegisterCount());
+		final Iterator<IRInstruction> it = processed.second().iterator();
+		assertEquals(new IRCall(result.asRegister(0), Type.I64, "makeWide", List.of()), it.next());
+		assertEquals(new IRMove(result, result.asRegister(0)), it.next());
+		assertEquals(new IRMove(result.asRegister(0), result), it.next());
+		assertFalse(it.hasNext());
+	}
+
+	@Test
 	public void testPrintChar() {
 		final IRVar varChr = new IRVar("chr", 0, VariableScope.parameter, Type.U8);
 		final IRVar varT1 = new IRVar("t.1", 1, VariableScope.function, Type.POINTER_U8);
