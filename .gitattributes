@@ -1,2 +1,3 @@
 * text=auto
+mvnw text eol=lf
 src/main/resources-test/*.out text eol=lf
